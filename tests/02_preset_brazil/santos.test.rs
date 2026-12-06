@@ -34,7 +34,8 @@ const OUTSIDE_POLYGON: &str =
   "POLYGON((-45.0 -25.5,-44.9 -25.5,-44.9 -25.4,-45.0 -25.4,-45.0 -25.5))";
 
 // the point of house number 197 on a single-segment street carrying the numbers 70, 197, 232, 235;
-// the street ends 20 m past 235, where a number beyond every stored one lands
+// the street ends 20 m past 235, where a number beyond every stored one lands as 254, the number
+// the street holds there
 const NUMBERED_POINT: &str = "-23.98202,-46.31005";
 const NUMBERED_STREET_NAME: &str = "Rua Januário dos Santos";
 const NUMBERED_STREET_END: (f64, f64) = (-23.98243, -46.31049);
@@ -45,7 +46,8 @@ const FAR_POLYGON: &str = "POLYGON((-46.3040 -23.9830,-46.3020 -23.9830,-46.3020
 const POST_CODED_STREET: &str = "Ateneu São Vicente";
 const POST_CODED_POINT: &str = "-23.96675,-46.37675";
 // rua deputado emilio justo carries its own post code and the numbers 23 and 259; the point is
-// 23's, and the street ends 6 m past 259, where a number beyond every stored one lands
+// 23's, and the street ends 6 m past 259, where a number beyond every stored one lands as 265, the
+// number the street holds there
 const POST_CODED_NUMBERED_QUERY: &str = "rua deputado emilio justo 23, 11725-440";
 const POST_CODED_NUMBERED_POINT: &str = "-23.99429,-46.41588";
 const POST_CODED_NUMBERED_STREET_END: (f64, f64) = (-23.99215, -46.41644);
@@ -174,15 +176,15 @@ fn _00_01_a_house_number_between_two_known_ones_is_presumed_from_the_references_
   );
 }
 
-// 00.02. result quality: a number beyond every stored one is presumed from them and stops at the
-// end of the street its numbering grows to
+// 00.02. result quality: a number beyond every stored one is presumed from them and answers the
+// number the street holds at the end its numbering grows to
 #[test]
 #[ignore]
-fn _00_02_an_out_of_range_house_number_is_presumed_and_clamped_at_the_end_of_the_street() {
+fn _00_02_an_out_of_range_house_number_answers_the_last_number_of_the_street() {
   let w = world();
   let numbered = w.assert_cli(
     &ask("rua januario dos santos, santos 99999"),
-    &json!({ "matches": [{ "house_number": { "number": "99999", "kind": MULTIPLE_REFERENCES } }] }),
+    &json!({ "matches": [{ "house_number": { "number": "254", "kind": MULTIPLE_REFERENCES } }] }),
   );
   let top = first(&numbered);
   assert_eq!(
@@ -427,18 +429,17 @@ fn _00_09_both_services_write_the_numbered_label_along_the_path() {
   }
 }
 
-// 00.10. result quality: a number beyond every stored one joins the label like a stored one, and
-// lands at the end of the street its numbering grows to
+// 00.10. result quality: a number beyond every stored one joins the label as the number the street
+// holds at the end its numbering grows to, where it lands
 #[test]
 #[ignore]
-fn _00_10_an_out_of_range_number_joins_the_label_and_stops_at_the_end_the_numbering_grows_towards()
-{
+fn _00_10_an_out_of_range_number_joins_the_label_as_the_last_number_the_street_holds() {
   let result = world().assert_cli(
     &ask("rua deputado emilio justo 99999, 11725-440"),
     &json!({
       "matches": [{
-        "friendly_name": "Rua Deputado Emilio Justo, 99999, Sítio do Campo, São Paulo, Brasil, 11725-440",
-        "house_number": { "number": "99999", "kind": MULTIPLE_REFERENCES },
+        "friendly_name": "Rua Deputado Emilio Justo, 265, Sítio do Campo, São Paulo, Brasil, 11725-440",
+        "house_number": { "number": "265", "kind": MULTIPLE_REFERENCES },
       }]
     }),
   );

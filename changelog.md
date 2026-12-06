@@ -19,6 +19,10 @@
 1. ADDED `geolite address <id>` answering the record `/address` answers, so the shapes of an address are read without the server.
 1. ADDED a stored id to every address of a base, so an address is named by one key and not by its path.
 
+## **planned** - 0.0.19
+
+1. MODIFIED the text path to answer, for a number the street is too short for, the number the street holds at the end it ran past instead of the typed one, so a number past the street is never placed on it and both surfaces read one number at an end.
+
 ## **2026-11-07** - 0.0.18
 
 1. REMOVED the `wkt` of the admin levels from the answers of `/geocode` and `geolite query`, with the `include_wkt` option of both (not backward compatible), so an answer weighs its matches and never the ring of a country.

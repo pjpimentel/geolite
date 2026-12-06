@@ -100,8 +100,10 @@ the adapter between a street and `house_number`, run once per street before any 
 a match is composed once and nothing is re-rendered afterwards. on the text path `from_query` has
 `token::first_house_number` pick the number left after the street's own name tokens are removed and
 `resolution::place` put it on the street's geometry; the match is built on the number's point,
-with the number in `house_number` and in the label, and `similarity` gains +0.01 when the number
-came from the street's own numbers (`from_osm_data` or presumed from two or more references): a
+with the number in `house_number` and in the label — the typed number when the street has room
+for it, the number the street holds at the end it ran past when it has not, so the label and the
+id carry the number answered — and `similarity` gains +0.01 when the number came from the
+street's own numbers (`from_osm_data` or presumed from two or more references): a
 street split into several osm segments shares one score, and the nudge is what lifts the segment
 that holds the number above the ones that presumed it from less. a text without a number, a
 compound number the street does not store and a hit that is not a street answer bare. on the
@@ -194,8 +196,10 @@ stored for it: `encode` reads the internal ids of the path (`admin_level::id`) a
 them back, lowercase, the base named by the prefix, so a client can also build the id from the
 `osm_*` and the `house_number` of an answer. `record` answers the match of an id again through
 `path`, the number placed on the street once more by `house_number::on_street` (the same
-`resolution::place` the text service uses, so the point and the origin are the ones answered; a
-number on a leaf that is no street is no address), and `with_shapes` then fills every level from
+`resolution::place` the text service uses, so the point and the origin are the ones answered; an
+id naming a number the street is too short for answers the record of the number the street holds
+at that end, under that number's id; a number on a leaf that is no street is no address), and
+`with_shapes` then fills every level from
 `wkt_by_ids` (`attach_wkt`), apart so the http server locates a record before it decides a `304`
 and reads the polygons only for a `200`: the one answer that carries a shape, with nothing of a
 question in it — `similarity`, `score` and `coordinates_distance_in_meters` are `null`.

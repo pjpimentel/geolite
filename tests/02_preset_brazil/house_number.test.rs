@@ -1,7 +1,7 @@
 use crate::common::ask::ask;
 use crate::common::harness::{decode_wkb, query_at, record_of, relabel_country};
 use crate::common::query::{
-  distances, first, kind_of, levels_of, matches, meters_per_number, name_at, number_of,
+  distances, first, id_of, kind_of, levels_of, matches, meters_per_number, name_at, number_of,
   osm_node_ids, point_of, street_way, wkt_at,
 };
 use crate::hierarchy::{REGENERATE, geometry_of, way};
@@ -52,6 +52,11 @@ const NEIGHBOURHOOD_NUMBER: &str = "410";
 const BARE_STREET: &str = "Rua Bolivar";
 const BARE_STREET_ID: i64 = 371_699_630;
 const BARE_STREET_QUERY: &str = "rua bolivar, boqueirao, santos";
+// praça doutor hipólito do rego is two lines sharing one vertex, 69 and 36 m, the second turning
+// back from the first, so the axis is the longest line alone; it carries no number
+const SQUARE: &str = "Praça Doutor Hipólito do Rego";
+const SQUARE_ID: i64 = 96_981_944;
+const SQUARE_QUERY: &str = "praca doutor hipolito do rego, embare, santos";
 // the digits of these two names are words of the name; the rua 7 de setembro of vila nova, way
 // 48459786, carries 47 and outranks its homonym without numbers
 const NAMED_BY_NUMBER_STREET: &str = "Rua 15 de Novembro";
@@ -76,6 +81,24 @@ fn street_line(id: i64) -> LineString<f64> {
     Geometry::LineString(line) => line,
     _ => panic!("street {id} is not one line; {REGENERATE}"),
   }
+}
+
+// the line the axis of a street of several lines is read along, when the others turn back from it
+fn longest_line(id: i64) -> LineString<f64> {
+  match geometry_of(&world().open_sqlite(), id) {
+    Geometry::LineString(line) => line,
+    Geometry::MultiLineString(lines) => lines
+      .0
+      .into_iter()
+      .max_by(|a, b| a.haversine_length().total_cmp(&b.haversine_length()))
+      .unwrap_or_else(|| panic!("street {id} has no line; {REGENERATE}")),
+    _ => panic!("street {id} is not made of lines; {REGENERATE}"),
+  }
+}
+
+// a presumed number as the domain rounds it: to the nearest whole number, never below one
+fn last_number(value: f64) -> String {
+  (value.round().max(1.0) as u32).to_string()
 }
 
 // the stored numbers of a street as (node, value, point), one per value, the first in node id
@@ -514,55 +537,68 @@ fn _00_04_a_number_on_a_street_without_references_walks_from_the_start_of_the_li
   }
 }
 
-// 00.05. result quality: a number the street is too short for stops at the end its numbering
-// grows to, in every presumed scenario
+// 00.05. result quality: a number the street is too short for answers the number the street holds
+// at the end its numbering runs past, on that end, in every presumed scenario
 #[test]
 #[ignore]
-fn _00_05_a_number_past_the_street_is_clamped_at_the_end_the_numbering_grows_towards() {
-  for (query, typed, street, id, kind, at_start) in [
+fn _00_05_a_number_past_the_street_answers_the_last_number_the_street_holds_at_that_end() {
+  let numbered = street_line(NUMBERED_STREET_ID);
+  let numbered_length = numbered.haversine_length();
+  let references = references_of(NUMBERED_STREET_ID, &numbered);
+  let (anchor, anchor_at) = references
+    .iter()
+    .copied()
+    .max_by(|a, b| a.1.total_cmp(&b.1))
+    .expect("a reference");
+  let (one_reference, reference, direction) = one_reference_axis(BRAZIL_METERS_PER_NUMBER);
+  let one_reference_length = one_reference.haversine_length();
+  let bare = street_line(BARE_STREET_ID);
+  let bare_length = bare.haversine_length();
+  for (query, typed, street, kind, line, end, expected) in [
     (
       NUMBERED_STREET_QUERY,
       99999,
       NUMBERED_STREET,
-      NUMBERED_STREET_ID,
       MULTIPLE_REFERENCES,
-      false,
+      &numbered,
+      numbered_length,
+      f64::from(anchor) + (numbered_length - anchor_at) / factor_of(&references),
     ),
     (
       ONE_REFERENCE_STREET_QUERY,
       99999,
       ONE_REFERENCE_STREET,
-      ONE_REFERENCE_STREET_ID,
       ONE_REFERENCE,
-      true,
+      &one_reference,
+      0.0,
+      f64::from(ONE_REFERENCE_NUMBER) + direction * (0.0 - reference) / BRAZIL_METERS_PER_NUMBER,
     ),
     (
       ONE_REFERENCE_STREET_QUERY,
       1,
       ONE_REFERENCE_STREET,
-      ONE_REFERENCE_STREET_ID,
       ONE_REFERENCE,
-      false,
+      &one_reference,
+      one_reference_length,
+      f64::from(ONE_REFERENCE_NUMBER)
+        + direction * (one_reference_length - reference) / BRAZIL_METERS_PER_NUMBER,
     ),
     (
       BARE_STREET_QUERY,
       99999,
       BARE_STREET,
-      BARE_STREET_ID,
       CONSTANTS,
-      false,
+      &bare,
+      bare_length,
+      bare_length / BRAZIL_METERS_PER_NUMBER,
     ),
   ] {
     let context = format!("{typed} on {street}");
+    let answered = last_number(expected);
+    assert_ne!(answered, typed.to_string(), "{context}; {REGENERATE}");
     let m = text_answer("brazil", query, typed, street);
-    assert_numbered(&m, &typed.to_string(), kind, &context);
-    let line = street_line(id);
-    let end = if at_start {
-      0.0
-    } else {
-      line.haversine_length()
-    };
-    assert_placed_at(&m, &line, end, &context);
+    assert_numbered(&m, &answered, kind, &context);
+    assert_placed_at(&m, line, end, &context);
   }
 }
 
@@ -654,22 +690,66 @@ fn _00_07_the_metres_per_number_come_from_the_country_of_the_row() {
 }
 
 // 00.08. result quality: a presumed number is one answer on both surfaces, from several
-// references and from one
+// references, from one, and past the end of a street without any
 #[test]
 #[ignore]
 fn _00_08_both_surfaces_answer_the_same_presumed_number() {
   let w = world();
   let s = w.start_server();
-  for (query, number, kind) in [
-    (NUMBERED_STREET_QUERY, "210", MULTIPLE_REFERENCES),
-    (ONE_REFERENCE_STREET_QUERY, "400", ONE_REFERENCE),
+  let past_the_bare_street =
+    last_number(street_line(BARE_STREET_ID).haversine_length() / BRAZIL_METERS_PER_NUMBER);
+  for (query, typed, answered, kind) in [
+    (NUMBERED_STREET_QUERY, "210", "210", MULTIPLE_REFERENCES),
+    (ONE_REFERENCE_STREET_QUERY, "400", "400", ONE_REFERENCE),
+    (
+      BARE_STREET_QUERY,
+      "99999",
+      past_the_bare_street.as_str(),
+      CONSTANTS,
+    ),
   ] {
     w.assert_both(
       &s,
-      &ask(&format!("{query} {number}")),
-      &json!({ "matches": [{ "house_number": { "number": number, "kind": kind } }] }),
+      &ask(&format!("{query} {typed}")),
+      &json!({ "matches": [{ "house_number": { "number": answered, "kind": kind } }] }),
     );
   }
+}
+
+// 00.09. result quality: a square with no number holds a number a metre from its start to its end
+// and no more; a number past its end answers the number at the end, the one a point there reads
+#[test]
+#[ignore]
+fn _00_09_a_number_past_a_square_without_references_answers_the_number_at_its_end() {
+  let line = longest_line(SQUARE_ID);
+  assert!(references_of(SQUARE_ID, &line).is_empty(), "{REGENERATE}");
+  let length = line.haversine_length();
+  let last = last_number(length / BRAZIL_METERS_PER_NUMBER);
+  assert_ne!(last, "300", "{REGENERATE}");
+
+  let within = text_answer("brazil", SQUARE_QUERY, 7, SQUARE);
+  assert_numbered(&within, "7", CONSTANTS, "7 on the square");
+  assert_placed_at(
+    &within,
+    &line,
+    7.0 * BRAZIL_METERS_PER_NUMBER,
+    "7 on the square",
+  );
+
+  let past = text_answer("brazil", SQUARE_QUERY, 300, SQUARE);
+  assert_numbered(&past, &last, CONSTANTS, "300 on the square");
+  assert_eq!(meters_per_number(&past), Some(BRAZIL_METERS_PER_NUMBER));
+  assert_placed_at(&past, &line, length, "300 on the square");
+  let id = id_of(&past);
+  assert!(id.ends_with(&format!(".n{last}")), "{id}");
+
+  let read = coordinate_answer("brazil", &line, length, SQUARE);
+  assert_read_back(
+    &read,
+    length / BRAZIL_METERS_PER_NUMBER,
+    CONSTANTS,
+    "the end of the square",
+  );
 }
 
 // 01.00. result quality: a point within 50 m of a stored number reads that number from the osm
@@ -859,6 +939,46 @@ fn _02_00_a_typed_number_read_back_from_its_point_is_the_same_number() {
   }
 }
 
+// 02.01. result quality: the end a number past the street lands on reads back the number answered
+// there, not the number typed, wherever no stored number lies within 50 m of that end
+#[test]
+#[ignore]
+fn _02_01_a_number_past_the_street_read_back_from_its_end_is_the_number_answered() {
+  for (query, typed, street, kind) in [
+    (
+      ONE_REFERENCE_STREET_QUERY,
+      99999,
+      ONE_REFERENCE_STREET,
+      ONE_REFERENCE,
+    ),
+    (
+      ONE_REFERENCE_STREET_QUERY,
+      1,
+      ONE_REFERENCE_STREET,
+      ONE_REFERENCE,
+    ),
+    (BARE_STREET_QUERY, 99999, BARE_STREET, CONSTANTS),
+    (SQUARE_QUERY, 300, SQUARE, CONSTANTS),
+  ] {
+    let context = format!("{street} {typed} read back from the end");
+    let placed = text_answer("brazil", query, typed, street);
+    assert_eq!(kind_of(&placed), Some(kind), "{context}");
+    let answered = presumed_number(&placed);
+    assert_ne!(answered, f64::from(typed), "{context}; {REGENERATE}");
+    let w = world();
+    let back = query_at(w, &w.data_path, &lat_lon(answered_point(&placed)));
+    let m = street_match(&back, street);
+    assert!(
+      m["coordinates_distance_in_meters"]
+        .as_u64()
+        .is_some_and(|distance| distance <= 1),
+      "{context}: {} m from the street",
+      m["coordinates_distance_in_meters"]
+    );
+    assert_read_back(m, answered, kind, &context);
+  }
+}
+
 // 03.00. result quality: a text without a number answers the bare street, on its own point
 #[test]
 #[ignore]
@@ -879,7 +999,8 @@ fn _03_00_a_text_without_a_number_answers_the_bare_street() {
 }
 
 // 03.01. result quality: a number is placed on a street only; the area that ranks among the
-// streets answers without one, while every street around it carries it
+// streets answers without one, while every street around it carries one: the number typed where
+// the street has room for it, the number at its end where it has not
 #[test]
 #[ignore]
 fn _03_01_a_hit_that_is_not_a_street_never_carries_a_number() {
@@ -899,12 +1020,23 @@ fn _03_01_a_hit_that_is_not_a_street_never_carries_a_number() {
     .filter(|m| levels_of(m).contains(&12))
     .collect();
   assert!(!streets.is_empty(), "{REGENERATE}");
+  let mut typed_number_answered = false;
   for m in streets {
     let street = name_at(m, 12).expect("a street has a name");
+    let number = number_of(m).unwrap_or_else(|| panic!("{street} answers no number"));
+    assert!(
+      !number.is_empty() && number.bytes().all(|b| b.is_ascii_digit()),
+      "{street}: {number:?} is not a plain number"
+    );
     let kind = kind_of(m).unwrap_or_else(|| panic!("{street} answers no kind"));
     assert!(SCENARIOS.contains(&kind), "{street}: {kind:?}");
-    assert_numbered(m, NEIGHBOURHOOD_NUMBER, kind, &street);
+    assert_numbered(m, number, kind, &street);
+    typed_number_answered |= number == NEIGHBOURHOOD_NUMBER;
   }
+  assert!(
+    typed_number_answered,
+    "no street has room for {NEIGHBOURHOOD_NUMBER}; {REGENERATE}"
+  );
 }
 
 // 03.02. result quality: a number that is a word of the street's own name is not its house

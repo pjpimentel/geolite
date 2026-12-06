@@ -1,11 +1,14 @@
 use crate::common::harness::{encode, get, get_with, record_of};
-use crate::common::query::{first, id_of, matches};
+use crate::common::query::{first, id_of, matches, name_at};
 use crate::general::world;
 use serde_json::{Value, json};
 
 const ANY_TEXT: &str = "rua castro alves";
 const NUMBERED_TEXT: &str = "rua castro alves 35";
 const ANY_POINT: &str = "-23.970949,-46.318730";
+// the square is 69 m long and carries no number: 300 is past its end
+const PAST_THE_SQUARE_TEXT: &str = "praca doutor hipolito do rego 300, embare, santos";
+const SQUARE: &str = "Praça Doutor Hipólito do Rego";
 
 // the levels of a match or of a record as a client reads them, in one order whatever the service
 fn ladder_of(m: &Value) -> Vec<Value> {
@@ -137,6 +140,41 @@ fn _00_06_the_record_of_a_numbered_text_match_carries_the_number() {
   assert_eq!(street["id"], bare, "the same street without its number");
   assert!(street.get("house_number").is_none());
   assert_ne!(street["friendly_name"], top["friendly_name"]);
+}
+
+// 00.07. contract: a record asked under a number the street is too short for is the record of the
+// number the street holds at that end, under that number's own id
+#[test]
+#[ignore]
+fn _00_07_a_record_asked_under_a_number_the_street_is_too_short_for_answers_the_number_at_its_end()
+{
+  let s = world().start_server();
+  let answer = get(
+    s.port,
+    &format!("/geocode?query={}", encode(PAST_THE_SQUARE_TEXT)),
+  )
+  .json();
+  let top = first(&answer);
+  assert_eq!(name_at(top, 12).as_deref(), Some(SQUARE), "{top}");
+  let answered = top["house_number"]["number"]
+    .as_str()
+    .expect("the square answers a number");
+  assert_ne!(answered, "300", "{top}");
+  let id = id_of(top);
+  let suffix = format!(".n{answered}");
+  assert!(id.ends_with(&suffix), "the number comes last: {id}");
+  let asked = format!("{}.n300", &id[..id.len() - suffix.len()]);
+
+  let record = get(s.port, &path_of(&asked));
+  assert_eq!(record.status, 200, "{}", record.text());
+  let record = record.json();
+  assert_eq!(
+    record["id"], id,
+    "the record is the one of the number answered"
+  );
+  assert_eq!(record["house_number"], top["house_number"]);
+  assert_eq!(record["latitude"], top["latitude"]);
+  assert_eq!(record["longitude"], top["longitude"]);
 }
 
 // 00.02. contract: every id an answer gives is found again
