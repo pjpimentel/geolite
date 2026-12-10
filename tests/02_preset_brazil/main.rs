@@ -11,3 +11,6 @@ mod hierarchy;
 
 #[path = "house_number.test.rs"]
 mod house_number;
+
+#[path = "fortaleza.test.rs"]
+mod fortaleza;
