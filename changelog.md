@@ -25,6 +25,7 @@
 1. ADDED an e2e base of fortaleza, a partial pbf of the whole city and 29 landmarks checked against other sources, so the answers are measured on a second real city.
 1. ADDED a table of numbers and their words to the preset of a country and to the search index, 1 to 31 in portuguese for brazil, so `vinte e cinco de março` and `25 de março` find the same street.
 1. ADDED aliases of a name at a level to the preset of a country and to the search index, the codes of the states for brazil, so `fortaleza-ce` finds fortaleza in ceará.
+1. ADDED the `ref` of a street to the base and to the search index, written as osm writes it and without punctuation, so `rod br116` finds the road a city names otherwise.
 
 ## **2026-11-07** - 0.0.18
 

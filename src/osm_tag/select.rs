@@ -32,7 +32,11 @@ pub fn normalized_coalesce(payload_expr: &str, tags: &[osm_tag]) -> String {
     .iter()
     .map(|&tag| extract(payload_expr, tag))
     .collect();
-  format!("NULLIF(UPPER(TRIM(COALESCE({}))), '')", parts.join(", "))
+  let first_present = match parts.as_slice() {
+    [only] => only.clone(),
+    _ => format!("COALESCE({})", parts.join(", ")),
+  };
+  format!("NULLIF(UPPER(TRIM({first_present})), '')")
 }
 
 pub fn equals(payload_expr: &str, tag: osm_tag, value: &str) -> String {

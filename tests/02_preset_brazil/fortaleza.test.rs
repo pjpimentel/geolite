@@ -211,6 +211,18 @@ const LANDMARKS: &[landmark] = &[
     street: "Rua Sobral",
     reference: (-3.7248056, -38.5247589),
   },
+  // https://viacep.com.br/ws/60873815/json/
+  landmark {
+    query: "ROD BR116 9690 FORTALEZA-CE",
+    street: "Rodovia Santos Dumont",
+    reference: (-3.829944, -38.505202),
+  },
+  // https://viacep.com.br/ws/60060120/json/
+  landmark {
+    query: "Fortaleza-CE Rua Vinte e Cinco de Março 139",
+    street: "Rua 25 de Março",
+    reference: (-3.7255054, -38.5211042),
+  },
 ];
 
 fn miss_of(w: &world, expected: &landmark) -> Option<String> {

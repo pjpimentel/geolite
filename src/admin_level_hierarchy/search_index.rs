@@ -209,6 +209,23 @@ fn with_level_alias(name: &str, admin_level: level, preset: &index_addresses_pre
     .map_or_else(|| name.to_string(), |(_, _, alias)| format!("{name} {alias}"))
 }
 
+fn with_road_ref(name: &str, road_ref: Option<&str>) -> String {
+  let mut text = name.to_string();
+  for each_ref in road_ref.into_iter().flat_map(|refs| refs.split(';')).map(str::trim) {
+    if each_ref.is_empty() {
+      continue;
+    }
+    text.push(' ');
+    text.push_str(each_ref);
+    let compact: String = each_ref.chars().filter(char::is_ascii_alphanumeric).collect();
+    if compact != each_ref {
+      text.push(' ');
+      text.push_str(&compact);
+    }
+  }
+  text
+}
+
 // whole words only, unlike the abbreviations: a substring `1` would rewrite `1025` and `um` would
 // rewrite `cumbuco`. the table runs ascending and is read reversed, so a compound (`vinte e cinco`)
 // is replaced before its parts (`vinte`, `cinco`)
@@ -269,7 +286,10 @@ pub fn build(conn: &Connection, index_path: &Path) -> tantivy_index {
   let mut country_rows: HashMap<i64, index_addresses_preset> = HashMap::new();
   for row in crate::admin_level::repository::load_all_names(conn) {
     let preset = index_preset_of(row.country_iso_code.as_deref());
-    let name = with_level_alias(&row.name, row.admin_level, &preset);
+    let name = with_road_ref(
+      &with_level_alias(&row.name, row.admin_level, &preset),
+      row.road_ref.as_deref(),
+    );
     names_map.insert(row.id, build_entity_text(&name, row.post_code.as_deref()));
     levels_map.insert(row.id, row.admin_level.value() as u64);
     if row.country_iso_code.is_some() {

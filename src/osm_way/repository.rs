@@ -46,6 +46,7 @@ pub struct way_coord_row {
   pub way_id: u64,
   pub names: Vec<Option<String>>,
   pub post_code: Option<String>,
+  pub road_ref: Option<String>,
   pub lon: f64,
   pub lat: f64,
 }
@@ -134,12 +135,14 @@ pub fn way_coords_chunk(
   // named after the osm tag: codeql reads a `post_code` local reaching the query as personal data
   // stored in clear (rust/cleartext-storage-database), and this is a column expression
   let postal_code_select = select::normalized_coalesce(PAYLOAD, key::POST_CODE);
+  let road_ref_select = select::normalized_coalesce(PAYLOAD, key::ROAD_REF);
   let sql = format!(
     "
     SELECT
       osm_ways.id AS way_id,
       {name_selects}
       {postal_code_select} AS post_code,
+      {road_ref_select} AS road_ref,
       CAST(JSON_EXTRACT(osm_nodes.payload, '$.lon') AS REAL) AS lon,
       CAST(JSON_EXTRACT(osm_nodes.payload, '$.lat') AS REAL) AS lat
     FROM osm_ways,
@@ -157,8 +160,9 @@ pub fn way_coords_chunk(
         .map(|at| row.get::<_, Option<String>>(at))
         .collect::<rusqlite::Result<Vec<_>>>()?,
       post_code: row.get(after_names)?,
-      lon: row.get(after_names + 1)?,
-      lat: row.get(after_names + 2)?,
+      road_ref: row.get(after_names + 1)?,
+      lon: row.get(after_names + 2)?,
+      lat: row.get(after_names + 3)?,
     })
   })
 }

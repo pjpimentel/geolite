@@ -194,6 +194,7 @@ fn process_one_relation(
     name: identity.name,
     country_iso_code: Some(identity.iso.to_string()),
     post_code: meta.post_code.clone(),
+    road_ref: None,
     wkb: geom.into(),
   })
 }

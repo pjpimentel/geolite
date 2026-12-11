@@ -9,4 +9,5 @@ pub struct admin_level {
   pub name: String,
   pub country_iso_code: Option<String>,
   pub post_code: Option<String>,
+  pub road_ref: Option<String>,
 }
