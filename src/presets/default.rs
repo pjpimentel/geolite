@@ -17,6 +17,7 @@ pub const DEFAULT: preset = preset {
   },
   index_addresses: index_addresses_preset {
     abbreviations: &[],
+    level_aliases: &[],
     spelled_numbers: &[],
     boosts: crate::admin_level_hierarchy::tantivy_boosts {
       name_exact: 5.0,

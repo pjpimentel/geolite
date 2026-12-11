@@ -265,7 +265,7 @@ fn _00_04_the_text_query_matches_are_exactly_these() {
         "id": "br.r59470.r298204.r298442.r4282882.w255710390",
         "latitude": -23.9694,
         "longitude": -46.3175,
-        "score": 109.585,
+        "score": 109.758,
         "similarity": 1.0,
       },
     ]),

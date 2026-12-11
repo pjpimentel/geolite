@@ -148,8 +148,11 @@ names, or the country on its path for a row written before every row carried one
 in both directions into the folded text, so `rua` finds `r.` and back. the same preset's `spelled_numbers`, a table of numbers and
 their words (1 to 31 for brazil, the days of the dates streets are named after), add a variant of
 every name with each whole number of the table in the other form, so `vinte e cinco de março` finds
-`Rua 25 de Março` and `13 de maio` finds `Treze de Maio`; the variant does not reach `coverage`, as
-the abbreviations do not.
+`Rua 25 de Março` and `13 de maio` finds `Treze de Maio`. its `level_aliases` add an alias to a row
+of the level they name whose name matches one whole, so `fortaleza-ce` finds fortaleza in ceará — a
+table of whole names at a level, not an abbreviation, because a substring `ce` would rewrite
+`cecília`, and the level is the preset's to name, since what a level means changes from country to
+country. neither reaches `coverage`, as the abbreviations do not.
 
 `search` runs one of three queries, the one `search_tier` names; the caller walks them in the
 order of `search_tier::WALK`, each one only when the one before answered nothing — `address`'s

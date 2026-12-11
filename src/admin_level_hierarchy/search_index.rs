@@ -201,6 +201,14 @@ fn index_preset_of(iso: Option<&str>) -> index_addresses_preset {
   crate::presets::for_country(iso).index_addresses
 }
 
+fn with_level_alias(name: &str, admin_level: level, preset: &index_addresses_preset) -> String {
+  preset
+    .level_aliases
+    .iter()
+    .find(|(at, aliased, _)| *at == admin_level && aliased.eq_ignore_ascii_case(name))
+    .map_or_else(|| name.to_string(), |(_, _, alias)| format!("{name} {alias}"))
+}
+
 // whole words only, unlike the abbreviations: a substring `1` would rewrite `1025` and `um` would
 // rewrite `cumbuco`. the table runs ascending and is read reversed, so a compound (`vinte e cinco`)
 // is replaced before its parts (`vinte`, `cinco`)
@@ -260,10 +268,11 @@ pub fn build(conn: &Connection, index_path: &Path) -> tantivy_index {
   let mut presets_map: HashMap<i64, index_addresses_preset> = HashMap::new();
   let mut country_rows: HashMap<i64, index_addresses_preset> = HashMap::new();
   for row in crate::admin_level::repository::load_all_names(conn) {
-    names_map.insert(row.id, build_entity_text(&row.name, row.post_code.as_deref()));
+    let preset = index_preset_of(row.country_iso_code.as_deref());
+    let name = with_level_alias(&row.name, row.admin_level, &preset);
+    names_map.insert(row.id, build_entity_text(&name, row.post_code.as_deref()));
     levels_map.insert(row.id, row.admin_level.value() as u64);
-    if let Some(iso) = row.country_iso_code.as_deref() {
-      let preset = index_preset_of(Some(iso));
+    if row.country_iso_code.is_some() {
       presets_map.insert(row.id, preset);
       if row.admin_level == level::country {
         country_rows.insert(row.id, preset);
