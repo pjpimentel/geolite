@@ -36,6 +36,7 @@ struct landmark {
   reference: (f64, f64),
 }
 
+// spellchecker:off
 const LANDMARKS: &[landmark] = &[
   // https://urbanismoemeioambiente.fortaleza.ce.gov.br/images/urbanismo-e-meio-ambiente/infocidade/Plano_Diretor/LEI_N_10.9222019_-_INSTITUI_O_NUCLEO_GESTOR.pdf
   landmark {
@@ -224,6 +225,7 @@ const LANDMARKS: &[landmark] = &[
     reference: (-3.7255054, -38.5211042),
   },
 ];
+// spellchecker:on
 
 fn miss_of(w: &world, expected: &landmark) -> Option<String> {
   let result = w.query_json(&[expected.query]);
