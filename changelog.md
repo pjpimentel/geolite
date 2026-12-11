@@ -3,8 +3,8 @@
 ## **planned** - 0.0.x
 
 1. REMOVED the web ui served at `/` by `http-server`, so the server serves only the api.
-1. MODIFIED the storage of a base to one file, the `data.sqlite3` and the `index.tantivy` of its folder packed together, so a base is one file to copy, publish and merge.
 1. MODIFIED the abbreviations of a preset to be replaced in the name when the row is written, `r.` stored as `rua`, instead of expanded as aliases on indexing and on query, so a name is persisted once in its full form and the index holds one token per word.
+1. MODIFIED the data of a base to a storage format of our own in place of the sqlite pages, read-only and compact, so a base takes less disk to keep, download and publish.
 1. ADDED a repository of prebuilt data per region and schema version, with a `geolite fetch <region>` that downloads instead of building, so a user queries without the build.
 1. ADDED a study of a geofabrik proxy that mirrors, caches and versions the extracts, so a build is reproducible and survives the origin being down.
 1. ADDED a layer compatible with the google geocoding and places sdk (`/maps/api/geocode/json`, `/maps/api/place/*`), so a client of the sdk changes only the endpoint.
@@ -22,6 +22,7 @@
 ## **planned** - 0.0.19
 
 1. MODIFIED the text path to answer, for a number the street is too short for, the number the street holds at the end it ran past instead of the typed one, so a number past the street is never placed on it and both surfaces read one number at an end.
+1. MODIFIED the storage of a base to one file, `<iso>.geolite` in the data path holding the sqlite pages and the files of the search index, packed by `build` and read in place, so a base is one file to copy, publish and merge.
 1. ADDED an e2e base of fortaleza, a partial pbf of the whole city and 29 landmarks checked against other sources, so the answers are measured on a second real city.
 1. ADDED a table of numbers and their words to the preset of a country and to the search index, 1 to 31 in portuguese for brazil, so `vinte e cinco de março` and `25 de março` find the same street.
 1. ADDED aliases of a name at a level to the preset of a country and to the search index, the codes of the states for brazil, so `fortaleza-ce` finds fortaleza in ceará.

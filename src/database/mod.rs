@@ -8,6 +8,8 @@ use rusqlite::{Connection, OpenFlags};
 pub const SCHEMA_VERSION: u32 = 4;
 
 pub mod jsonb;
+pub mod pack;
+pub mod packed_directory;
 pub mod store;
 
 pub(crate) trait table {
@@ -181,34 +183,21 @@ fn require_schema_version(conn: &Connection, path: &str) -> u32 {
   stamped
 }
 
-// what a build leaves behind is read-only at the os level as well, a file or a directory with
-// everything inside it, and stays so: nothing lifts it. tantivy takes its meta lock to read, so
-// the lock files keep their write bit
 pub fn seal_path(path: impl AsRef<Path>) {
   seal(path.as_ref());
 }
 
 pub fn is_sealed(path: impl AsRef<Path>) -> bool {
-  std::fs::metadata(path).is_ok_and(|metadata| metadata.permissions().readonly())
+  let path = path.as_ref();
+  store::is_packed_path(&path.to_string_lossy())
+    || std::fs::metadata(path).is_ok_and(|metadata| metadata.permissions().readonly())
 }
 
 #[cfg(unix)]
 fn seal(path: &Path) {
   use std::os::unix::fs::PermissionsExt;
 
-  let Ok(metadata) = std::fs::metadata(path) else {
-    return;
-  };
-  if metadata.is_dir() {
-    for entry in std::fs::read_dir(path).into_iter().flatten().flatten() {
-      seal(&entry.path());
-    }
-  }
-  if path.extension().is_some_and(|ext| ext == "lock") {
-    return;
-  }
-  let mode = if metadata.is_dir() { 0o555 } else { 0o444 };
-  std::fs::set_permissions(path, std::fs::Permissions::from_mode(mode))
+  std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o444))
     .unwrap_or_else(|e| panic!("failed to seal {}: {e}", path.display()));
 }
 

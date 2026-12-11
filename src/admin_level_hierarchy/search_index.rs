@@ -359,10 +359,7 @@ pub fn build(conn: &Connection, index_path: &Path) -> tantivy_index {
 }
 
 pub fn load(index_path: &Path, boosts: tantivy_boosts) -> Option<tantivy_index> {
-  if !index_path.exists() {
-    return None;
-  }
-  let index = Index::open_in_dir(index_path).ok()?;
+  let index = open_index(index_path)?;
   register_tokenizers(&index);
   let reader = index.reader().ok()?;
   let schema = index.schema();
@@ -396,6 +393,14 @@ pub fn load(index_path: &Path, boosts: tantivy_boosts) -> Option<tantivy_index> 
     hier_lower_field,
     boosts,
   })
+}
+
+fn open_index(path: &Path) -> Option<Index> {
+  if path.is_dir() {
+    return Index::open_in_dir(path).ok();
+  }
+  let packed = crate::database::pack::packed_base::open(path)?;
+  Index::open(crate::database::packed_directory::packed_directory::new(packed)).ok()
 }
 
 pub fn coverage<'a>(
