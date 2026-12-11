@@ -23,6 +23,7 @@
 
 1. MODIFIED the text path to answer, for a number the street is too short for, the number the street holds at the end it ran past instead of the typed one, so a number past the street is never placed on it and both surfaces read one number at an end.
 1. ADDED an e2e base of fortaleza, a partial pbf of the whole city and 29 landmarks checked against other sources, so the answers are measured on a second real city.
+1. ADDED a table of numbers and their words to the preset of a country and to the search index, 1 to 31 in portuguese for brazil, so `vinte e cinco de março` and `25 de março` find the same street.
 
 ## **2026-11-07** - 0.0.18
 

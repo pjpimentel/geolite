@@ -145,7 +145,11 @@ one tantivy document per hierarchy row: the area's own name with its post code i
 three field variants — folded (lower case, no diacritics), strict (as written) and lower
 (diacritics kept). the abbreviations of the country of each row — the one its `country_iso_code`
 names, or the country on its path for a row written before every row carried one — are expanded
-in both directions into the folded text, so `rua` finds `r.` and back.
+in both directions into the folded text, so `rua` finds `r.` and back. the same preset's `spelled_numbers`, a table of numbers and
+their words (1 to 31 for brazil, the days of the dates streets are named after), add a variant of
+every name with each whole number of the table in the other form, so `vinte e cinco de março` finds
+`Rua 25 de Março` and `13 de maio` finds `Treze de Maio`; the variant does not reach `coverage`, as
+the abbreviations do not.
 
 `search` runs one of three queries, the one `search_tier` names; the caller walks them in the
 order of `search_tier::WALK`, each one only when the one before answered nothing — `address`'s
