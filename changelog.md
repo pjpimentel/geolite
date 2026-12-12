@@ -23,7 +23,8 @@
 
 1. MODIFIED the text path to answer, for a number the street is too short for, the number the street holds at the end it ran past instead of the typed one, so a number past the street is never placed on it and both surfaces read one number at an end.
 1. MODIFIED the storage of a base to one file, `<iso>.geolite` in the data path holding the sqlite pages and the files of the search index, packed by `build` and read in place, so a base is one file to copy, publish and merge.
-1. ADDED an e2e base of fortaleza, a partial pbf of the whole city and 31 quality parameters checked against other sources, so the answers are measured on a second real city.
+1. ADDED an e2e base of fortaleza, a partial pbf of the whole city, so the answers are measured on a second real city.
+1. ADDED `quality_parameters.csv`, the addresses fortaleza and santos must answer by name and within a radius of a point of another source, and the points that must answer their street, so an address is checked both ways by adding a row.
 1. ADDED a table of numbers and their words to the preset of a country and to the search index, 1 to 31 in portuguese for brazil, so `vinte e cinco de março` and `25 de março` find the same street.
 1. ADDED aliases of a name at a level to the preset of a country and to the search index, the codes of the states for brazil, so `fortaleza-ce` finds fortaleza in ceará.
 1. ADDED the `ref` of a street to the base and to the search index, written as osm writes it and without punctuation, so `rod br116` finds the road a city names otherwise.

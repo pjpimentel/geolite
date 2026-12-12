@@ -1,29 +1,16 @@
+use crate::base::world;
 use crate::common::ask::ask;
-use crate::common::harness::{
-  encode, get, query_at, record_of, relabel_country, scenario, world, world_cell,
-};
+use crate::common::harness::{encode, get, query_at, record_of, relabel_country};
 use crate::common::query::{
   distances, first, id_of, kind_of, leaves, level_at, levels_of, matches, name_at, names_at,
   number_of, point_of, street_way, way_ids, wkt_at,
 };
 use crate::house_number::{
-  CONSTANTS, FROM_OSM_DATA, MULTIPLE_REFERENCES, PLACEMENT_TOLERANCE_IN_METERS, assert_numbered,
+  FROM_OSM_DATA, MULTIPLE_REFERENCES, PLACEMENT_TOLERANCE_IN_METERS, assert_numbered,
 };
 use geo::{Distance, Euclidean, Geometry, Haversine, Point};
 use geozero::{ToGeo, wkb::SpatiaLiteWkb, wkt::Wkt};
 use serde_json::{Value, json};
-
-pub static SCENARIO: scenario = scenario {
-  region: "02_preset_brazil",
-  fixture_dir: "02_preset_brazil",
-  pbf: "brazil.osm.pbf",
-};
-
-pub(crate) static WORLD: world_cell = world_cell::new();
-
-pub(crate) fn world() -> &'static world {
-  WORLD.get(&SCENARIO)
-}
 
 const TEXT_QUERY: &str = "rua castro alves, embare, santos, sao paulo";
 const COORDINATES_QUERY: &str = "-23.970949,-46.318730";
@@ -590,16 +577,6 @@ fn _00_17_a_suffixed_number_matches_its_stored_form_whatever_the_case_typed() {
       &format!("{typed}: the fixture stores 40A on Rua Inglaterra"),
     );
   }
-}
-
-// 00.18. result quality: a typed number is a word no document holds, and the street covering every
-// other word still ranks first; the fixture tempts with a rua 11 in saboó and with the ferries
-// named santos - guarujá
-#[test]
-#[ignore]
-fn _00_18_a_street_covering_every_word_but_the_number_ranks_first() {
-  let result = world().run(&["rua guaruja 11 saboo santos"]);
-  assert_eq!(first(&result)["friendly_name"], TEMPTED_STREET_ANSWER);
 }
 
 // 00.19. result quality: the number is demanded of no document, so where it is typed does not
@@ -1335,41 +1312,6 @@ fn _06_01_a_typo_beside_a_number_still_resolves_the_number() {
 ///////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////
 
-// 02.03. ambiguity: the documented query plus ten spellings, every one landing on the same street
-#[test]
-#[ignore]
-fn _02_03_every_spelling_of_the_address_lands_on_the_same_street() {
-  let w = world();
-  let s = w.start_server();
-  for input in [
-    TEXT_QUERY,
-    "rua castro alves embare santos",
-    "Rua Castro Alves, Embaré, Santos",
-    "RUA CASTRO ALVES EMBARE SANTOS",
-    "rua castro alves,embare,santos",
-    "rua castro alves - embare - santos",
-    "rua  castro   alves    embare  santos",
-    "castro alves embare santos",
-    "santos, embare, rua castro alves",
-    "rua castro alves, embare, santos, sp",
-    "Rua Castro Alves - Embaré - Santos/SP",
-  ] {
-    let result = w.assert_both(
-      &s,
-      &ask(input),
-      &json!({
-        "service": "text_to_address",
-        "matches": [{ "friendly_name": "Rua Castro Alves, Embaré, Santos, São Paulo, Brasil" }],
-      }),
-    );
-    assert_eq!(
-      levels_of(first(&result)),
-      vec![2, 4, 8, 10, 12],
-      "{input:?} must resolve the full ladder"
-    );
-  }
-}
-
 // 02.04. ambiguity: the documented coordinate plus ten points along the street, each landing on it
 #[test]
 #[ignore]
@@ -1404,42 +1346,6 @@ fn _02_04_every_point_along_the_street_lands_on_the_same_street() {
           ],
         }],
       }),
-    );
-  }
-}
-
-// 02.05. ambiguity: ten spellings of the same square, every one landing on the same square
-#[test]
-#[ignore]
-fn _02_05_every_spelling_of_the_square_lands_on_the_same_square() {
-  let w = world();
-  let s = w.start_server();
-  for input in [
-    "praca doutor hipolito do rego embare santos",
-    "Praça Doutor Hipólito do Rego, Embaré, Santos",
-    "PRACA DOUTOR HIPOLITO DO REGO EMBARE SANTOS",
-    "praca doutor hipolito do rego,embare,santos",
-    "praca doutor hipolito do rego - embare - santos",
-    "pç. doutor hipolito do rego embare santos",
-    "pca. doutor hipolito do rego embare santos",
-    "praca dr. hipolito do rego embare santos",
-    "santos, embare, praca doutor hipolito do rego",
-    "Praça Doutor Hipólito do Rego - Embaré - Santos/SP",
-  ] {
-    let result = w.assert_both(
-      &s,
-      &ask(input),
-      &json!({
-        "service": "text_to_address",
-        "matches": [{
-          "friendly_name": "Praça Doutor Hipólito do Rego, Embaré, Santos, São Paulo, Brasil",
-        }],
-      }),
-    );
-    assert_eq!(
-      levels_of(first(&result)),
-      vec![2, 4, 8, 10, 12],
-      "{input:?} must resolve the full ladder"
     );
   }
 }
@@ -1481,43 +1387,6 @@ fn _02_06_every_point_along_the_square_lands_on_the_same_square() {
   }
 }
 
-// 02.07. ambiguity: ten spellings of the same numbered address, every one landing on the same house
-#[test]
-#[ignore]
-fn _02_07_every_spelling_of_the_numbered_address_lands_on_the_same_house() {
-  let w = world();
-  let s = w.start_server();
-  for input in [
-    "rua doutor galeao carvalhal, 15 gonzaga santos",
-    "Rua Doutor Galeão Carvalhal, 15, Gonzaga, Santos",
-    "RUA DOUTOR GALEAO CARVALHAL 15 GONZAGA SANTOS",
-    "rua doutor galeao carvalhal 15 - gonzaga - santos",
-    "rua dr. galeao carvalhal, 15, gonzaga, santos",
-    "r. dr. galeao carvalhal, 15, gonzaga, santos",
-    "rua doutor galeao carvalhal, nº 15, gonzaga, santos",
-    "15 rua doutor galeao carvalhal gonzaga santos",
-    "santos, gonzaga, rua doutor galeao carvalhal, 15",
-    "Rua Doutor Galeão Carvalhal, 15 - Gonzaga - Santos/SP",
-  ] {
-    let result = w.assert_both(
-      &s,
-      &ask(input),
-      &json!({
-        "service": "text_to_address",
-        "matches": [{
-          "friendly_name": "Rua Doutor Galeão Carvalhal, 15, Gonzaga, Santos, São Paulo, Brasil",
-          "house_number": { "number": "15" },
-        }],
-      }),
-    );
-    assert_eq!(
-      levels_of(first(&result)),
-      vec![2, 4, 8, 10, 12],
-      "{input:?} must resolve the full ladder down to the street"
-    );
-  }
-}
-
 // 02.08. ambiguity: five points along the whole street, every one landing on the same street
 #[test]
 #[ignore]
@@ -1550,47 +1419,6 @@ fn _02_08_every_point_along_the_numbered_street_lands_on_the_same_street() {
   }
 }
 
-// 02.09. ambiguity: twelve spellings of the square address, every one landing on the same street,
-// with the number presumed from the metres per number of the street's country on a street without any
-#[test]
-#[ignore]
-fn _02_09_every_spelling_of_the_square_address_lands_on_the_street_along_it_with_a_presumed_number()
-{
-  let w = world();
-  let s = w.start_server();
-  for input in [
-    "praca visconde de maua, 29 centro santos",
-    "Praça Visconde de Mauá, 29, Centro, Santos",
-    "PRACA VISCONDE DE MAUA 29 CENTRO SANTOS",
-    "praca visconde de maua 29 - centro - santos",
-    "pç. visconde de maua, 29, centro, santos",
-    "pca. visconde de maua, 29, centro, santos",
-    "praca visc. de maua, 29, centro, santos",
-    "pç. visc. de maua, 29, centro, santos",
-    "praca visconde de maua, nº 29, centro, santos",
-    "29 praca visconde de maua centro santos",
-    "santos, centro, praca visconde de maua, 29",
-    "Praça Visconde de Mauá, 29 - Centro - Santos/SP",
-  ] {
-    let result = w.assert_both(
-      &s,
-      &ask(input),
-      &json!({
-        "service": "text_to_address",
-        "matches": [{
-          "friendly_name": "Rua Visconde de Mauá, 29, Centro, Santos, São Paulo, Brasil",
-          "house_number": { "number": "29", "kind": CONSTANTS },
-        }],
-      }),
-    );
-    assert_eq!(
-      levels_of(first(&result)),
-      vec![2, 4, 8, 10, 12],
-      "{input:?} must resolve the full ladder down to the street, the number presumed beside it"
-    );
-  }
-}
-
 // 02.10. ambiguity: five points along the street that borders the square, every one landing on it
 #[test]
 #[ignore]
@@ -1619,42 +1447,6 @@ fn _02_10_every_point_along_the_street_that_borders_the_square_lands_on_the_same
           ],
         }],
       }),
-    );
-  }
-}
-
-// 02.11. ambiguity: ten spellings of the same square, every one landing on the same square
-#[test]
-#[ignore]
-fn _02_11_every_spelling_of_the_jose_menino_square_lands_on_the_same_square() {
-  let w = world();
-  let s = w.start_server();
-  for input in [
-    "praca washington jose menino santos",
-    "Praça Washington, José Menino, Santos",
-    "PRACA WASHINGTON JOSE MENINO SANTOS",
-    "praca washington,jose menino,santos",
-    "praca washington - jose menino - santos",
-    "praca  washington   jose  menino  santos",
-    "pç. washington jose menino santos",
-    "pca. washington jose menino santos",
-    "santos, jose menino, praca washington",
-    "praça washington, josé menino, santos, são paulo",
-  ] {
-    let result = w.assert_both(
-      &s,
-      &ask(input),
-      &json!({
-        "service": "text_to_address",
-        "matches": [{
-          "friendly_name": "Praça Washington, José Menino, Santos, São Paulo, Brasil",
-        }],
-      }),
-    );
-    assert_eq!(
-      levels_of(first(&result)),
-      vec![2, 4, 8, 10, 12],
-      "{input:?} must resolve the full ladder"
     );
   }
 }

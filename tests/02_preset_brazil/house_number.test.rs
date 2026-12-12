@@ -1,3 +1,4 @@
+use crate::base::world;
 use crate::common::ask::ask;
 use crate::common::harness::{decode_wkb, query_at, record_of, relabel_country};
 use crate::common::query::{
@@ -5,7 +6,6 @@ use crate::common::query::{
   osm_node_ids, point_of, street_way, wkt_at,
 };
 use crate::hierarchy::{REGENERATE, geometry_of, way};
-use crate::santos::world;
 use geo::{
   Distance, Euclidean, Geometry, Haversine, InterpolateLine, Length, LineLocatePoint, LineString,
   Point,

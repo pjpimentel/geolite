@@ -1,10 +1,10 @@
 use geo::Geometry;
 use rusqlite::Connection;
 
+use crate::base::world;
 use crate::common::harness::{decode_wkb, merged_way_ids_of};
 use crate::common::leaf::{MAP_COLUMNS, assert_the_map_fits, leaf, leaf_of};
 use crate::common::query::{first, level_at, matches, name_at};
-use crate::santos::world;
 
 const BRASIL: i64 = 118_941;
 const SAO_PAULO: i64 = 596_409;
