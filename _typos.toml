@@ -1,7 +1,6 @@
-[default]
-# a block between `spellchecker:off` and `spellchecker:on` comments is not checked, for data in
-# another language such as the addresses an e2e test asks for
-extend-ignore-re = ["(?s)//\\s*spellchecker:off.*?//\\s*spellchecker:on"]
+[files]
+# addresses in portuguese, data of the e2e tests
+extend-exclude = ["tests/**/*.csv"]
 
 [default.extend-words]
 # portuguese words flagged as english misspellings

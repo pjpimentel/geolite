@@ -12,11 +12,13 @@ on the fixture's md5, so a regenerated file rebuilds on its own.
 a newer source moves what the scenarios pin; the santos assertions that can move carry a
 `REGENERATE` note.
 
-## the fortaleza landmarks
+## the quality parameters
 
-`fortaleza.test.rs` asks each landmark by street, number and bairro and expects the first match on
-that street, within 500 m of its reference point; a comment above each landmark links the page that
-confirms its address.
+`quality_parameters.csv` holds one address per row, named by its line in the file: the
+`input_pbf_file` it is asked on, the `input_query`, the `expected_first_friendly_name` the first
+match must answer whole, the `expected_first_coordinates` (`latitude,longitude`) of the reference
+point and the `coordinates_tolerance_radius_in_meters` the first match must be within of it. only
+`fortaleza.test.rs` reads it so far.
 
 ## licence
 

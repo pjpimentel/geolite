@@ -52,3 +52,6 @@ strip = "symbols"
 [profile.e2e]
 inherits = "release"
 panic = "unwind"
+
+[dev-dependencies]
+csv = "1.4.0"

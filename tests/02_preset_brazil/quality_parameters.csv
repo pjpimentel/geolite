@@ -1,0 +1,32 @@
+input_pbf_file,input_query,expected_first_friendly_name,expected_first_coordinates,coordinates_tolerance_radius_in_meters
+fortaleza.osm.pbf,"rua sao jose 1, centro, fortaleza","Rua São José, 1, Centro, Fortaleza, Ceará, Brasil","-3.7252515,-38.5236484",500
+fortaleza.osm.pbf,"rua doutor thompson bulcao 830, engenheiro luciano cavalcante, fortaleza","Rua Doutor Thompson Bulcão, 830, Engenheiro Luciano Cavalcante, Fortaleza, Ceará, Brasil","-3.7681126,-38.4961203",500
+fortaleza.osm.pbf,"rua liberato barroso 525, centro, fortaleza","Rua Liberato Barroso, 525, Centro, Fortaleza, Ceará, Brasil, 60030-160","-3.7277159,-38.5316706",500
+fortaleza.osm.pbf,"avenida alberto nepomuceno 199, centro, fortaleza","Avenida Alberto Nepomuceno, 199, Centro, Fortaleza, Ceará, Brasil","-3.7234137,-38.5241365",500
+fortaleza.osm.pbf,"rua dragao do mar 81, praia de iracema, fortaleza","Rua Dragão do Mar, 81, Praia de Iracema, Fortaleza, Ceará, Brasil, 60060-390","-3.7211225,-38.5200885",500
+fortaleza.osm.pbf,"rua senador pompeu 350, centro, fortaleza","Rua Senador Pompeu, 350, Centro, Fortaleza, Ceará, Brasil","-3.7218928,-38.528635",500
+fortaleza.osm.pbf,"avenida barao de studart 505, meireles, fortaleza","Avenida Barão de Studart, 505, Meireles, Fortaleza, Ceará, Brasil, 60120-013","-3.72836,-38.5044512",500
+fortaleza.osm.pbf,"avenida desembargador moreira 2807, dionisio torres, fortaleza","Avenida Desembargador Moreira, 2807, Dionísio Torres, Fortaleza, Ceará, Brasil, 60170-173","-3.7505331,-38.5021556",500
+fortaleza.osm.pbf,"avenida alberto craveiro 2901, castelao, fortaleza","Avenida Alberto Craveiro, 2901, Boa Vista/Castelão, Fortaleza, Ceará, Brasil","-3.8072834,-38.5224331",500
+fortaleza.osm.pbf,"avenida washington soares 85, edson queiroz, fortaleza","Avenida Washington Soares, 85, Edson Queiroz, Fortaleza, Ceará, Brasil","-3.7552905,-38.4886231",500
+fortaleza.osm.pbf,"avenida washington soares 1321, edson queiroz, fortaleza","Avenida Washington Soares, 1321, Edson Queiroz, Fortaleza, Ceará, Brasil","-3.7687753,-38.478061",500
+fortaleza.osm.pbf,"avenida washington soares 999, edson queiroz, fortaleza","Avenida Washington Soares, 999, Edson Queiroz, Fortaleza, Ceará, Brasil","-3.7645871,-38.4811877",500
+fortaleza.osm.pbf,"avenida senador carlos jereissati 3000, serrinha, fortaleza","Avenida Senador Carlos Jereissati, 3000, Serrinha, Fortaleza, Ceará, Brasil","-3.7787914,-38.540554",500
+fortaleza.osm.pbf,"rua sao paulo 51, centro, fortaleza","Rua São Paulo, 51, Centro, Fortaleza, Ceará, Brasil","-3.7264702,-38.5266044",500
+fortaleza.osm.pbf,"avenida presidente castelo branco 255, moura brasil, fortaleza","Avenida Presidente Castelo Branco, 255, Moura Brasil, Fortaleza, Ceará, Brasil","-3.7228459,-38.5206545",500
+fortaleza.osm.pbf,"avenida dom luis 500, aldeota, fortaleza","Avenida Dom Luís, 500, Aldeota, Fortaleza, Ceará, Brasil","-3.7336305,-38.4968134",500
+fortaleza.osm.pbf,"rua desembargador floriano benevides magalhaes 220, edson queiroz, fortaleza","Rua Desembargador Floriano Benevides de Magalhães, 220, Edson Queiroz, Fortaleza, Ceará, Brasil, 60811-690","-3.7732781,-38.4799522",500
+fortaleza.osm.pbf,"avenida bezerra de menezes 2450, presidente kennedy, fortaleza","Avenida Bezerra de Menezes, 2450, Presidente Kennedy, Fortaleza, Ceará, Brasil, 60325-000","-3.7350579,-38.5660305",500
+fortaleza.osm.pbf,"rua desembargador lauro nogueira 1500, papicu, fortaleza","Rua Desembargador Lauro Nogueira, 1500, Papicu, Fortaleza, Ceará, Brasil","-3.7418914,-38.470132",500
+fortaleza.osm.pbf,"avenida godofredo maciel 2900, maraponga, fortaleza","Avenida Godofredo Maciel, 2900, Maraponga, Fortaleza, Ceará, Brasil","-3.8000938,-38.5732462",500
+fortaleza.osm.pbf,"avenida presidente castelo branco 6417, barra do ceara, fortaleza","Avenida Presidente Castelo Branco, 6417, Barra do Ceará, Fortaleza, Ceará, Brasil","-3.7005764,-38.5869972",500
+fortaleza.osm.pbf,"avenida da universidade 2853, benfica, fortaleza","Avenida da Universidade, 2853, Benfica, Fortaleza, Ceará, Brasil","-3.7418088,-38.5390327",500
+fortaleza.osm.pbf,"avenida beira mar 3980, mucuripe, fortaleza","Avenida Beira Mar, 3980, Mucuripe, Fortaleza, Ceará, Brasil, 60165-121","-3.7233902,-38.4853796",500
+fortaleza.osm.pbf,"avenida santos dumont 3131, aldeota, fortaleza","Avenida Santos Dumont, 3131, Aldeota, Fortaleza, Ceará, Brasil","-3.736223,-38.49676",500
+fortaleza.osm.pbf,"avenida treze de maio 2081, benfica, fortaleza","Avenida 13 de Maio, 2081, Benfica, Fortaleza, Ceará, Brasil","-3.7443675,-38.5360525",500
+fortaleza.osm.pbf,"avenida monsenhor tabosa 1381, meireles, fortaleza","Avenida Monsenhor Tabosa, 1381, Meireles, Fortaleza, Ceará, Brasil","-3.7242756,-38.5057948",500
+fortaleza.osm.pbf,"avenida santos dumont 485, aldeota, fortaleza","Avenida Santos Dumont, 485, Aldeota, Fortaleza, Ceará, Brasil","-3.7292359,-38.5188667",500
+fortaleza.osm.pbf,"avenida treze de maio 200, fatima, fortaleza","Avenida 13 de Maio, 200, Fátima, Fortaleza, Ceará, Brasil","-3.7523768,-38.5264899",500
+fortaleza.osm.pbf,"rua sobral, centro, fortaleza","Rua Sobral, Centro, Fortaleza, Ceará, Brasil, 60030-030","-3.7248056,-38.5247589",500
+fortaleza.osm.pbf,ROD BR116 9690 FORTALEZA-CE,"Rodovia Santos Dumont, 9690, Aerolândia, Fortaleza, Ceará, Brasil","-3.829944,-38.505202",500
+fortaleza.osm.pbf,Fortaleza-CE Rua Vinte e Cinco de Março 139,"Rua 25 de Março, 139, Centro, Fortaleza, Ceará, Brasil, 60060-120","-3.7255054,-38.5211042",500
