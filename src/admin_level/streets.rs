@@ -23,9 +23,10 @@ pub(super) fn run(
   pool: &mut base_pool,
   mut progress: impl FnMut(progress_report),
 ) -> written {
-  let (_, exclude) = rules_of(level::street);
+  let (include, exclude) = rules_of(level::street);
+  let rules = [include, exclude].concat();
   let known = known_way_ids(pool, level::street);
-  let candidate_ids: Vec<u64> = crate::osm_way::repository::candidate_ids_by_tags(conn, exclude)
+  let candidate_ids: Vec<u64> = crate::osm_way::repository::candidate_ids_by_tags(conn, &rules)
     .into_iter()
     .filter(|id| !known.contains(id))
     .collect();

@@ -2,7 +2,7 @@ use rusqlite::Connection;
 
 use super::entity::osm_way_row;
 use super::filter::way_filter;
-use crate::osm_tag::value::{highway_value, leisure_value, location_value, place_value};
+use crate::osm_tag::value::{NOT_A_ROAD, place_value};
 use crate::osm_tag::{key, osm_tag, select};
 use crate::database::table;
 
@@ -59,39 +59,21 @@ fn filter_sql(filter: way_filter) -> String {
     way_filter::include_place_suburb => {
       select::equals(PAYLOAD, osm_tag::place, place_value::suburb.value())
     }
-    way_filter::include_highway_residential => {
-      select::equals(PAYLOAD, osm_tag::highway, highway_value::residential.value())
-    }
-    way_filter::include_highway_primary => {
-      select::equals(PAYLOAD, osm_tag::highway, highway_value::primary.value())
-    }
-    way_filter::include_highway_secondary => {
-      select::equals(PAYLOAD, osm_tag::highway, highway_value::secondary.value())
-    }
-    way_filter::include_highway_tertiary => {
-      select::equals(PAYLOAD, osm_tag::highway, highway_value::tertiary.value())
-    }
-    way_filter::include_highway_unclassified => {
-      select::equals(PAYLOAD, osm_tag::highway, highway_value::unclassified.value())
-    }
-    way_filter::include_highway_living_street => {
-      select::equals(PAYLOAD, osm_tag::highway, highway_value::living_street.value())
-    }
+    way_filter::include_highway_or_place_square => format!(
+      "({} OR {})",
+      select::is_not_null(PAYLOAD, osm_tag::highway),
+      select::equals(PAYLOAD, osm_tag::place, place_value::square.value())
+    ),
     way_filter::exclude_place_neighbourhood => {
       select::not_in(PAYLOAD, osm_tag::place, &[place_value::neighbourhood.value()])
     }
     way_filter::exclude_place_suburb => {
       select::not_in(PAYLOAD, osm_tag::place, &[place_value::suburb.value()])
     }
-    way_filter::exclude_leisure_park => {
-      select::not_in(PAYLOAD, osm_tag::leisure, &[leisure_value::park.value()])
+    way_filter::exclude_highway_not_a_road => {
+      select::not_in(PAYLOAD, osm_tag::highway, NOT_A_ROAD)
     }
     way_filter::exclude_building => select::is_null(PAYLOAD, osm_tag::building),
-    way_filter::exclude_waterway => select::is_null(PAYLOAD, osm_tag::waterway),
-    way_filter::exclude_boundary => select::is_null(PAYLOAD, osm_tag::boundary),
-    way_filter::exclude_location_underwater => {
-      select::not_in(PAYLOAD, osm_tag::location, &[location_value::underwater.value()])
-    }
   }
 }
 

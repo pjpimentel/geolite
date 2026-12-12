@@ -1436,7 +1436,7 @@ fn _03_05_an_out_of_range_coordinate_is_a_text_query_and_is_unavailable_without_
 #[test]
 #[ignore]
 fn _04_00_distant_coordinates_still_resolve_because_streets_have_no_distance_cap() {
-  let far = world().run(&["-24.14,-46.33"]);
+  let far = world().run(&["-24.103,-46.36"]);
   let distance = first(&far)["coordinates_distance_in_meters"]
     .as_u64()
     .expect("a coordinate match must report a distance");
@@ -1446,7 +1446,7 @@ fn _04_00_distant_coordinates_still_resolve_because_streets_have_no_distance_cap
     "expected a very distant way, got {distance} m"
   );
 
-  let filtered = world().run(&["-24.14,-46.33", "--min-quality", "0.5"]);
+  let filtered = world().run(&["-24.103,-46.36", "--min-quality", "0.5"]);
   assert!(
     matches(&filtered).is_empty(),
     "a quality floor must drop matches that far away"

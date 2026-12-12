@@ -49,7 +49,6 @@ and by the reference point, each one deep in a block, with ten other ways nearer
 | address | street |
 |---|---|
 | avenida washington soares 1321, fortaleza | 441 m away |
-| avenida bartolomeu de gusmao 192, santos | 250 m away |
 | rua oswaldo cruz 197, santos | 202 m away |
 
 ## licence

@@ -1,5 +1,9 @@
 # decisions
 
+## **2026-12-12**
+
+1. a street is only a named road or square, no longer every named way, for two reasons: the quality of the queries, where a stadium, a mall or a railway was answered as a street with a house number, and the places api to come, where those ways belong as places and not as streets.
+
 ## **2026-10-17**
 
 1. each country keeps its own database and its own search index to scale the application of the presets per country and one server answering many countries.

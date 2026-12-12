@@ -10,7 +10,7 @@
 1. ADDED a layer compatible with the google geocoding and places sdk (`/maps/api/geocode/json`, `/maps/api/place/*`), so a client of the sdk changes only the endpoint.
 1. ADDED a feasibility study of vector tiles built from the pbf and served at `/tiles/{z}/{x}/{y}.pbf`, so it is decided whether geolite serves the map besides the geocode.
 1. ADDED queries and the ledger counters to the tui, so the terminal answers what the api answers.
-1. ADDED a places api to `http-server` over the areas `/address` names: a place by its osm element, its children, a text search and an autocomplete, so a client browses places instead of only geocoding.
+1. ADDED a places api to `http-server` over the areas `/address` names and the named places a base does not hold yet (a stadium, a mall, a hospital, a station), extracted as places and never as streets: a place by its osm element, its children, a text search and an autocomplete, so a client browses places instead of only geocoding.
 1. ADDED location identifiers to every match of both services, a placepin code, a geohash and others, computed from the point and never stored (the placepin one through a rust crate of our own, to be published if none exists by then), so a point is said and typed as a short code.
 1. ADDED a study of the presets as toml files instead of rust consts, the readability gained against the crates and the binary size it costs, so the format of a preset is decided by numbers.
 1. ADDED the boundary of a country to its preset, the wkt of `boundaries/<iso>.wkt` carried by `<iso>.rs`, so a country is one file holding its outline and its policy.
@@ -23,6 +23,7 @@
 
 1. MODIFIED the text path to answer, for a number the street is too short for, the number the street holds at the end it ran past instead of the typed one, so a number past the street is never placed on it and both surfaces read one number at an end.
 1. MODIFIED the storage of a base to one file, `<iso>.geolite` in the data path holding the sqlite pages and the files of the search index, packed by `build` and read in place, so a base is one file to copy, publish and merge.
+1. MODIFIED the streets of a base to the named ways tagged `highway` or `place=square`, instead of every named way but a few, so a stadium, a mall or a railway is never answered as a street with a house number (a place is no longer found by its name).
 1. ADDED an e2e base of fortaleza, a partial pbf of the whole city, so the answers are measured on a second real city.
 1. ADDED `quality_parameters.csv`, the addresses fortaleza and santos must answer by name and within a radius of a point of another source, and the points that must answer their street, so an address is checked both ways by adding a row.
 1. ADDED a table of numbers and their words to the preset of a country and to the search index, 1 to 31 in portuguese for brazil, so `vinte e cinco de março` and `25 de março` find the same street.

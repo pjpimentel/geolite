@@ -30,8 +30,8 @@ const APARECIDA_POLYGON: &str = "POLYGON((-46.3110 -23.9830,-46.3090 -23.9830,-4
 // ~700 m east of the numbered point: it holds one street, and that street is not among the ten
 // nearest to the point
 const FAR_POLYGON: &str = "POLYGON((-46.3040 -23.9830,-46.3020 -23.9830,-46.3020 -23.9810,-46.3040 -23.9810,-46.3040 -23.9830))";
-const POST_CODED_STREET: &str = "Ateneu São Vicente";
-const POST_CODED_POINT: &str = "-23.96675,-46.37675";
+const POST_CODED_STREET: &str = "avenida monteiro lobato, 11380-500";
+const POST_CODED_POINT: &str = "-23.96121,-46.37009";
 // rua deputado emilio justo carries its own post code and the numbers 23 and 259; the point is
 // 23's, and the street ends 6 m past 259, where a number beyond every stored one lands as 265, the
 // number the street holds there
@@ -80,14 +80,14 @@ const SQL_SELECT_COUNTRY_ISO_CODE: &str = "
 fn post_coded_street_answer() -> Value {
   json!({
     "matches": [{
-      "id": "br.r59470.r298204.w756594045",
-      "friendly_name": "Ateneu São Vicente, São Paulo, Brasil, 11320-060",
+      "id": "br.r59470.r298204.w48458023",
+      "friendly_name": "Avenida Monteiro Lobato, São Paulo, Brasil, 11380-500",
       "admin_levels": [
         { "level": 2, "post_code": null },
         { "level": 4, "post_code": null },
-        { "level": 12, "post_code": "11320-060" },
+        { "level": 12, "post_code": "11380-500" },
       ],
-      "attributes": { "post_code": "11320-060" },
+      "attributes": { "post_code": "11380-500" },
     }]
   })
 }
@@ -254,7 +254,7 @@ fn _00_04_the_text_query_matches_are_exactly_these() {
         "id": "br.r59470.r298204.r298442.r4282882.w255710390",
         "latitude": -23.9694,
         "longitude": -46.3175,
-        "score": 110.037,
+        "score": 108.139,
         "similarity": 1.0,
       },
     ]),
@@ -1063,7 +1063,7 @@ fn _03_06_both_services_answer_the_street_post_code() {
   );
   assert_eq!(
     top["friendly_name"],
-    format!("Ateneu São Vicente, {number}, São Paulo, Brasil, 11320-060")
+    format!("Avenida Monteiro Lobato, {number}, São Paulo, Brasil, 11380-500")
   );
 }
 

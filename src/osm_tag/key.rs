@@ -3,14 +3,10 @@ pub enum osm_tag {
   name,
   place,
   highway,
-  leisure,
   building,
-  waterway,
   postal_code,
   addr_postcode,
   road_ref,
-  boundary,
-  location,
 }
 
 impl osm_tag {
@@ -19,14 +15,10 @@ impl osm_tag {
       osm_tag::name => "name",
       osm_tag::place => "place",
       osm_tag::highway => "highway",
-      osm_tag::leisure => "leisure",
       osm_tag::building => "building",
-      osm_tag::waterway => "waterway",
       osm_tag::postal_code => "postal_code",
       osm_tag::addr_postcode => "addr:postcode",
       osm_tag::road_ref => "ref",
-      osm_tag::boundary => "boundary",
-      osm_tag::location => "location",
     }
   }
 
