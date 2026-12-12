@@ -1,6 +1,6 @@
 use std::sync::OnceLock;
 
-use geo::{Centroid, CoordsIter, EuclideanDistance, Geometry, Point, Polygon};
+use geo::{Centroid, CoordsIter, Distance, Euclidean, Geometry, Point, Polygon};
 use rstar::{AABB, RTree};
 
 use super::geometry::parse_bounding_wkt;
@@ -23,7 +23,7 @@ impl country_entry {
     };
     polygons
       .iter()
-      .map(|polygon| point.euclidean_distance(polygon.exterior()))
+      .map(|polygon| Euclidean.distance(&point, polygon.exterior()))
       .fold(f64::MAX, f64::min)
   }
 }
@@ -90,7 +90,7 @@ impl country_index {
   fn inside(&self, [x, y]: [f64; 2]) -> Option<&'static str> {
     let mut on_edge: Option<&'static str> = None;
     let mut holding: Vec<&country_entry> = Vec::new();
-    for entry in self.tree.locate_in_envelope_intersecting(&AABB::from_point([x, y])) {
+    for entry in self.tree.locate_in_envelope_intersecting(AABB::from_point([x, y])) {
       let country = &self.entries[entry.idx];
       match classify_in_polygons(x, y, &country.polys) {
         point_class::inside => holding.push(country),
@@ -121,7 +121,7 @@ impl country_index {
     self
       .entries
       .iter()
-      .map(|country| (country.iso, point.euclidean_distance(&country.geometry)))
+      .map(|country| (country.iso, Euclidean.distance(&point, &country.geometry)))
       .min_by(|a, b| a.1.partial_cmp(&b.1).unwrap_or(std::cmp::Ordering::Equal))
       .map(|(iso, _)| iso)
   }

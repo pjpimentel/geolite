@@ -20,13 +20,13 @@ ureq = { version = "3", default-features = false, features = ["native-tls", "gzi
 md5 = "0.7"
 prost = "0.13"
 flate2 = "1"
-rusqlite = { version = "0.32", features = ["bundled"] }
-indicatif = "0.17"
-geo = "0.28"
+rusqlite = { version = "0.41", features = ["bundled", "fallible_uint"] }
+indicatif = "0.18"
+geo = "0.34"
 geozero = { version = "0.14", features = ["with-geo", "with-wkb"] }
-rstar = "0.12"
+rstar = "0.14"
 tiny_http = "0.12"
-tantivy = "0.26.1"
+tantivy = "0.27"
 sysinfo = "0.38.4"
 utoipa = "5.5.0"
 ratatui = "0.30.2"

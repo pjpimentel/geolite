@@ -1,4 +1,4 @@
-use geo::{Geometry, HaversineDistance, HaversineLength, LineString, Point};
+use geo::{Distance, Geometry, Haversine, Length, LineString, Point};
 
 use crate::admin_level::geometry::{outline_of, projected};
 
@@ -30,7 +30,7 @@ impl street_axis {
     let mut along = 0.0;
     for (index, vertex) in vertices.iter().enumerate() {
       if index > 0 {
-        along += vertices[index - 1].haversine_distance(vertex);
+        along += Haversine.distance(vertices[index - 1], *vertex);
       }
       chainages.push(along);
     }
@@ -51,7 +51,7 @@ impl street_axis {
     };
     for (index, pair) in self.vertices.windows(2).enumerate() {
       let fraction = fraction_along(pair[0], pair[1], point);
-      let off_axis_in_meters = point.haversine_distance(&between(pair[0], pair[1], fraction));
+      let off_axis_in_meters = Haversine.distance(*point, between(pair[0], pair[1], fraction));
       if off_axis_in_meters < nearest.off_axis_in_meters {
         let (from, to) = (self.chainages[index], self.chainages[index + 1]);
         nearest = chainage {
@@ -112,9 +112,9 @@ fn join(lines: &[&LineString<f64>]) -> Vec<Point<f64>> {
     lines.iter().map(|line| line.points().collect()).collect();
   let seed = (0..remaining.len())
     .max_by(|&a, &b| {
-      lines[a]
-        .haversine_length()
-        .total_cmp(&lines[b].haversine_length())
+      Haversine
+        .length(lines[a])
+        .total_cmp(&Haversine.length(lines[b]))
         .then(b.cmp(&a))
     })
     .unwrap_or(0);
@@ -149,14 +149,14 @@ fn tightest_joint(axis: &[Point<f64>], remaining: &[Vec<Point<f64>>]) -> Option<
           reversed,
           at_tail: true,
           turn: turn_between(heading_out(axis), heading_in(&oriented)),
-          gap: axis[axis.len() - 1].haversine_distance(&oriented[0]),
+          gap: Haversine.distance(axis[axis.len() - 1], oriented[0]),
         },
         joint {
           line: index,
           reversed,
           at_tail: false,
           turn: turn_between(heading_out(&oriented), heading_in(axis)),
-          gap: oriented[oriented.len() - 1].haversine_distance(&axis[0]),
+          gap: Haversine.distance(oriented[oriented.len() - 1], axis[0]),
         },
       ];
       for candidate in candidates {
@@ -178,7 +178,7 @@ fn heading_out(points: &[Point<f64>]) -> (f64, f64) {
   let mut walked = 0.0;
   let mut index = points.len() - 1;
   while index > 0 && walked < HEADING_SAMPLE_IN_METERS {
-    walked += points[index - 1].haversine_distance(&points[index]);
+    walked += Haversine.distance(points[index - 1], points[index]);
     index -= 1;
   }
   vector(points[index], points[points.len() - 1])
@@ -188,7 +188,7 @@ fn heading_in(points: &[Point<f64>]) -> (f64, f64) {
   let mut walked = 0.0;
   let mut index = 0;
   while index < points.len() - 1 && walked < HEADING_SAMPLE_IN_METERS {
-    walked += points[index].haversine_distance(&points[index + 1]);
+    walked += Haversine.distance(points[index], points[index + 1]);
     index += 1;
   }
   vector(points[0], points[index])

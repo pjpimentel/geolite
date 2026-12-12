@@ -7,8 +7,8 @@ use crate::common::query::{
 use crate::hierarchy::{REGENERATE, geometry_of, way};
 use crate::santos::world;
 use geo::{
-  EuclideanDistance, Geometry, HaversineDistance, HaversineLength, LineInterpolatePoint,
-  LineLocatePoint, LineString, Point,
+  Distance, Euclidean, Geometry, Haversine, InterpolateLine, Length, LineLocatePoint, LineString,
+  Point,
 };
 use geozero::{ToGeo, wkt::Wkt};
 use serde_json::{Value, json};
@@ -90,7 +90,7 @@ fn longest_line(id: i64) -> LineString<f64> {
     Geometry::MultiLineString(lines) => lines
       .0
       .into_iter()
-      .max_by(|a, b| a.haversine_length().total_cmp(&b.haversine_length()))
+      .max_by(|a, b| Haversine.length(a).total_cmp(&Haversine.length(b)))
       .unwrap_or_else(|| panic!("street {id} has no line; {REGENERATE}")),
     _ => panic!("street {id} is not made of lines; {REGENERATE}"),
   }
@@ -196,7 +196,7 @@ fn factor_of(references: &[(u32, f64)]) -> f64 {
 fn numbering_direction(line: &LineString<f64>, chainage: f64, value: u32, meters: f64) -> f64 {
   let as_metres = f64::from(value) * meters;
   let from_start = (chainage - as_metres).abs();
-  let from_end = ((line.haversine_length() - chainage) - as_metres).abs();
+  let from_end = ((Haversine.length(line) - chainage) - as_metres).abs();
   if from_start <= from_end { 1.0 } else { -1.0 }
 }
 
@@ -215,13 +215,11 @@ fn one_reference_axis(meters: f64) -> (LineString<f64>, f64, f64) {
 }
 
 fn point_at_metres(line: &LineString<f64>, metres: f64) -> Point<f64> {
-  let mut remaining = metres.clamp(0.0, line.haversine_length());
+  let mut remaining = metres.clamp(0.0, Haversine.length(line));
   for segment in line.lines() {
-    let length = segment.haversine_length();
+    let length = Haversine.length(&segment);
     if remaining <= length && length > 0.0 {
-      return segment
-        .line_interpolate_point(remaining / length)
-        .expect("a fraction of a segment is a point");
+      return Euclidean.point_at_ratio_from_start(&segment, remaining / length);
     }
     remaining -= length;
   }
@@ -233,11 +231,9 @@ fn metres_along(line: &LineString<f64>, point: Point<f64>) -> f64 {
   let mut nearest: Option<(f64, f64)> = None;
   for segment in line.lines() {
     let fraction = segment.line_locate_point(&point).unwrap_or(0.0);
-    let on_segment = segment
-      .line_interpolate_point(fraction)
-      .expect("a fraction of a segment is a point");
-    let distance = point.haversine_distance(&on_segment);
-    let length = segment.haversine_length();
+    let on_segment = Euclidean.point_at_ratio_from_start(&segment, fraction);
+    let distance = Haversine.distance(point, on_segment);
+    let length = Haversine.length(&segment);
     if nearest.is_none_or(|(best, _)| distance < best) {
       nearest = Some((distance, walked + fraction * length));
     }
@@ -389,9 +385,9 @@ fn assert_bare(m: &Value, context: &str) {
 
 fn assert_on_street<G>(point: Point<f64>, street: &G, context: &str)
 where
-  Point<f64>: EuclideanDistance<f64, G>,
+  Euclidean: for<'a> Distance<f64, &'a Point<f64>, &'a G>,
 {
-  let away = point.euclidean_distance(street);
+  let away = Euclidean.distance(&point, street);
   assert!(
     away < ON_STREET_TOLERANCE_IN_DEGREES,
     "{context}: the point is {away} degrees off the street"
@@ -400,7 +396,7 @@ where
 
 fn assert_placed_at(m: &Value, line: &LineString<f64>, metres: f64, context: &str) {
   let answered = answered_point(m);
-  let off = answered.haversine_distance(&point_at_metres(line, metres));
+  let off = Haversine.distance(answered, point_at_metres(line, metres));
   assert!(
     off <= PLACEMENT_TOLERANCE_IN_METERS,
     "{context}: the point is {off:.1} m from the {metres:.1} m mark"
@@ -543,7 +539,7 @@ fn _00_04_a_number_on_a_street_without_references_walks_from_the_start_of_the_li
 #[ignore]
 fn _00_05_a_number_past_the_street_answers_the_last_number_the_street_holds_at_that_end() {
   let numbered = street_line(NUMBERED_STREET_ID);
-  let numbered_length = numbered.haversine_length();
+  let numbered_length = Haversine.length(&numbered);
   let references = references_of(NUMBERED_STREET_ID, &numbered);
   let (anchor, anchor_at) = references
     .iter()
@@ -551,9 +547,9 @@ fn _00_05_a_number_past_the_street_answers_the_last_number_the_street_holds_at_t
     .max_by(|a, b| a.1.total_cmp(&b.1))
     .expect("a reference");
   let (one_reference, reference, direction) = one_reference_axis(BRAZIL_METERS_PER_NUMBER);
-  let one_reference_length = one_reference.haversine_length();
+  let one_reference_length = Haversine.length(&one_reference);
   let bare = street_line(BARE_STREET_ID);
-  let bare_length = bare.haversine_length();
+  let bare_length = Haversine.length(&bare);
   for (query, typed, street, kind, line, end, expected) in [
     (
       NUMBERED_STREET_QUERY,
@@ -697,7 +693,7 @@ fn _00_08_both_surfaces_answer_the_same_presumed_number() {
   let w = world();
   let s = w.start_server();
   let past_the_bare_street =
-    last_number(street_line(BARE_STREET_ID).haversine_length() / BRAZIL_METERS_PER_NUMBER);
+    last_number(Haversine.length(&street_line(BARE_STREET_ID)) / BRAZIL_METERS_PER_NUMBER);
   for (query, typed, answered, kind) in [
     (NUMBERED_STREET_QUERY, "210", "210", MULTIPLE_REFERENCES),
     (ONE_REFERENCE_STREET_QUERY, "400", "400", ONE_REFERENCE),
@@ -723,7 +719,7 @@ fn _00_08_both_surfaces_answer_the_same_presumed_number() {
 fn _00_09_a_number_past_a_square_without_references_answers_the_number_at_its_end() {
   let line = longest_line(SQUARE_ID);
   assert!(references_of(SQUARE_ID, &line).is_empty(), "{REGENERATE}");
-  let length = line.haversine_length();
+  let length = Haversine.length(&line);
   let last = last_number(length / BRAZIL_METERS_PER_NUMBER);
   assert_ne!(last, "300", "{REGENERATE}");
 

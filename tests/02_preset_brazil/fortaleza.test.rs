@@ -1,6 +1,6 @@
 use crate::common::harness::{scenario, world, world_cell};
 use crate::common::query::{first, point_of};
-use geo::{HaversineDistance, Point};
+use geo::{Distance, Haversine, Point};
 
 pub static SCENARIO: scenario = scenario {
   region: "02_preset_brazil",
@@ -233,8 +233,10 @@ fn miss_of(w: &world, expected: &landmark) -> Option<String> {
   let friendly_name = top["friendly_name"].as_str().unwrap_or_default();
   let (answered_lat, answered_lon) = point_of(top);
   let (reference_lat, reference_lon) = expected.reference;
-  let off = Point::new(answered_lon, answered_lat)
-    .haversine_distance(&Point::new(reference_lon, reference_lat));
+  let off = Haversine.distance(
+    Point::new(answered_lon, answered_lat),
+    Point::new(reference_lon, reference_lat),
+  );
   let on_the_street = friendly_name.starts_with(expected.street);
   let near_the_reference = off <= LANDMARK_TOLERANCE_IN_METERS;
   (!on_the_street || !near_the_reference).then(|| {

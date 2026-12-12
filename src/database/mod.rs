@@ -195,9 +195,12 @@ pub fn is_sealed(path: impl AsRef<Path>) -> bool {
 
 #[cfg(unix)]
 fn seal(path: &Path) {
-  use std::os::unix::fs::PermissionsExt;
-
-  std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o444))
+  std::fs::metadata(path)
+    .and_then(|metadata| {
+      let mut permissions = metadata.permissions();
+      permissions.set_readonly(true);
+      std::fs::set_permissions(path, permissions)
+    })
     .unwrap_or_else(|e| panic!("failed to seal {}: {e}", path.display()));
 }
 

@@ -1,4 +1,4 @@
-use geo::{Geometry, HaversineDistance, Point};
+use geo::{Distance, Geometry, Haversine, Point};
 
 use super::axis::street_axis;
 use super::policy::house_number_policy;
@@ -163,7 +163,7 @@ fn nearest(point: Point<f64>, known: &[stored_number]) -> Option<&stored_number>
   known
     .iter()
     .filter_map(|stored| {
-      let distance = point.haversine_distance(&stored.point);
+      let distance = Haversine.distance(point, stored.point);
       (distance <= NEAREST_MAX_DISTANCE_IN_METERS).then_some((stored, distance))
     })
     .min_by(|(_, a), (_, b)| a.total_cmp(b))

@@ -9,7 +9,7 @@ use crate::common::query::{
 use crate::house_number::{
   CONSTANTS, FROM_OSM_DATA, MULTIPLE_REFERENCES, PLACEMENT_TOLERANCE_IN_METERS, assert_numbered,
 };
-use geo::{EuclideanDistance, Geometry, HaversineDistance, Point};
+use geo::{Distance, Euclidean, Geometry, Haversine, Point};
 use geozero::{ToGeo, wkb::SpatiaLiteWkb, wkt::Wkt};
 use serde_json::{Value, json};
 
@@ -134,8 +134,10 @@ fn assert_boundary(relation_id: u64, level: u8, name: &str) {
 
 fn assert_at_the_end_of_the_street(m: &Value, (latitude, longitude): (f64, f64)) {
   let (answered_latitude, answered_longitude) = point_of(m);
-  let off = Point::new(answered_longitude, answered_latitude)
-    .haversine_distance(&Point::new(longitude, latitude));
+  let off = Haversine.distance(
+    Point::new(answered_longitude, answered_latitude),
+    Point::new(longitude, latitude),
+  );
   assert!(
     off <= PLACEMENT_TOLERANCE_IN_METERS,
     "the point is {off:.1} m from the end of the street"
@@ -563,7 +565,7 @@ fn _00_16_a_street_of_several_ways_answers_a_point_on_the_street() {
   .to_geo()
   .expect("the street geometry must be valid wkt");
   let (latitude, longitude) = point_of(top);
-  let distance = Point::new(longitude, latitude).euclidean_distance(&street);
+  let distance = Euclidean.distance(&Point::new(longitude, latitude), &street);
   assert!(
     distance < 0.00002,
     "the point is {distance} degrees away from the street"
