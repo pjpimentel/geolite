@@ -7,6 +7,7 @@ fn default_include(level: level) -> &'static [way_filter] {
       way_filter::include_place_neighbourhood,
       way_filter::include_place_suburb,
     ],
+    level::street => &[way_filter::include_highway_or_place_square],
     _ => &[],
   }
 }
@@ -16,11 +17,8 @@ fn default_exclude(level: level) -> &'static [way_filter] {
     level::street => &[
       way_filter::exclude_place_neighbourhood,
       way_filter::exclude_place_suburb,
-      way_filter::exclude_leisure_park,
+      way_filter::exclude_highway_not_a_road,
       way_filter::exclude_building,
-      way_filter::exclude_waterway,
-      way_filter::exclude_boundary,
-      way_filter::exclude_location_underwater,
     ],
     _ => &[],
   }

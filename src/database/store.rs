@@ -17,6 +17,7 @@ pub fn osm_data_path(data_path: &str) -> String {
 
 pub const BASE_FILE: &str = "data.sqlite3";
 pub const INDEX_DIR: &str = "index.tantivy";
+pub const PACKED_EXTENSION: &str = "geolite";
 
 pub fn base_path(data_path: &str, iso: &str) -> String {
   Path::new(data_path)
@@ -26,7 +27,23 @@ pub fn base_path(data_path: &str, iso: &str) -> String {
     .into_owned()
 }
 
+pub fn packed_path(data_path: &str, iso: &str) -> String {
+  Path::new(data_path)
+    .join(format!("{}.{PACKED_EXTENSION}", iso.to_ascii_lowercase()))
+    .to_string_lossy()
+    .into_owned()
+}
+
+pub fn is_packed_path(path: &str) -> bool {
+  Path::new(path)
+    .extension()
+    .is_some_and(|extension| extension == PACKED_EXTENSION)
+}
+
 pub fn index_path_of(base_path: &str) -> String {
+  if is_packed_path(base_path) {
+    return base_path.to_string();
+  }
   Path::new(base_path)
     .parent()
     .unwrap_or(Path::new(""))
@@ -65,24 +82,36 @@ impl base_files {
   pub fn is_sealed(&self) -> bool {
     super::is_sealed(&self.sqlite)
   }
+
+  pub fn is_packed(&self) -> bool {
+    is_packed_path(&self.sqlite)
+  }
 }
 
 pub fn label_of(path: &str) -> String {
-  let path = Path::new(path);
-  let name = file_name_of(&path.to_string_lossy());
-  match path.parent().and_then(iso_of_folder) {
+  let name = file_name_of(path);
+  if is_packed_path(path) {
+    return name;
+  }
+  match Path::new(path).parent().and_then(iso_of_folder) {
     Some(iso) => format!("{iso}/{name}"),
     None => name,
   }
 }
 
-fn iso_of_folder(folder: &Path) -> Option<String> {
-  let name = folder.file_name()?.to_str()?;
+fn iso_of_name(name: &str) -> Option<String> {
   let is_iso = name.len() == 2 && name.bytes().all(|b| b.is_ascii_lowercase());
   is_iso.then(|| name.to_string())
 }
 
+fn iso_of_folder(folder: &Path) -> Option<String> {
+  iso_of_name(folder.file_name()?.to_str()?)
+}
+
 pub fn iso_of_base(path: &str) -> Option<String> {
+  if is_packed_path(path) {
+    return iso_of_name(Path::new(path).file_stem()?.to_str()?);
+  }
   let path = Path::new(path);
   if path.file_name()?.to_str()? != BASE_FILE {
     return None;
@@ -97,7 +126,8 @@ pub fn bases(data_path: &str) -> Vec<base_files> {
   let mut found: Vec<base_files> = entries
     .flatten()
     .filter_map(|entry| {
-      let sqlite = entry.path().join(BASE_FILE);
+      let path = entry.path();
+      let sqlite = if path.is_dir() { path.join(BASE_FILE) } else { path };
       if !sqlite.is_file() {
         return None;
       }
@@ -109,7 +139,10 @@ pub fn bases(data_path: &str) -> Vec<base_files> {
       })
     })
     .collect();
-  found.sort_by(|a, b| a.iso.cmp(&b.iso));
+  // a build cut short between the pack and the removal of the folder leaves both shapes of one
+  // country: the packed one is the base, the folder is a leftover
+  found.sort_by(|a, b| a.iso.cmp(&b.iso).then(b.is_packed().cmp(&a.is_packed())));
+  found.dedup_by(|later, first| later.iso == first.iso);
   found
 }
 
@@ -188,17 +221,18 @@ pub fn detach_base(conn: &Connection) {
     .expect("failed to detach a base");
 }
 
-// the bases a build wrote, with their indexes, read-only at the os level from here on: a base
-// built once is final
+pub fn pack_base(data_path: &str, base: &base_files) -> (base_files, u64) {
+  let packed = packed_path(data_path, &base.iso);
+  let bytes = super::pack::pack(&base.sqlite, &base.index, &packed);
+  remove_base(base);
+  (base_files::of(&packed), bytes)
+}
+
 pub fn seal_bases(bases: &[base_files]) {
   let mut sealed: Vec<String> = Vec::new();
   for base in bases {
-    for path in [&base.sqlite, &base.index] {
-      if Path::new(path).exists() {
-        super::seal_path(path);
-        sealed.push(label_of(path));
-      }
-    }
+    super::seal_path(&base.sqlite);
+    sealed.push(base.label());
   }
   println!("\x1b[1;32msealed\x1b[0m {} — read-only", sealed.join(", "));
 }
@@ -217,6 +251,9 @@ pub fn remove_base(base: &base_files) {
     if Path::new(&p).exists() {
       std::fs::remove_file(&p).expect("failed to remove a base file");
     }
+  }
+  if base.is_packed() {
+    return;
   }
   if Path::new(&base.index).exists() {
     std::fs::remove_dir_all(&base.index).expect("failed to remove the index of a base");
@@ -299,7 +336,7 @@ impl<'a> base_pool<'a> {
     }
     if !self.open.contains_key(key) {
       let path = base_path(self.data_path, key);
-      if super::is_sealed(&path) {
+      if Path::new(&packed_path(self.data_path, key)).is_file() || super::is_sealed(&path) {
         self.sealed.push(key);
         return None;
       }

@@ -1,8 +1,6 @@
 use std::path::Path;
 
-use crate::common::harness::{
-  make_writable, open_scratch, open_sqlite_at, output, plain, query_at, world,
-};
+use crate::common::harness::{open_scratch, open_sqlite_at, output, plain, query_at, world};
 use crate::common::query::first;
 use crate::common::stub;
 use crate::extract::{REGENERATE, extracted, stage};
@@ -178,9 +176,7 @@ fn _00_the_ledger_row_of_a_local_build_has_a_local_path_origin() {
 fn _01_a_write_command_refuses_a_database_stamped_with_another_schema_version() {
   let w = world();
   let dir = w.scratch("foreign_version_write");
-  std::fs::create_dir_all(dir.join("br")).expect("failed to create the folder of the base");
-  std::fs::copy(&w.sqlite_path, dir.join("br/data.sqlite3")).expect("failed to copy the database");
-  make_writable(&dir.join("br/data.sqlite3"));
+  w.copy_base_into(&dir, "br");
   {
     let conn = rusqlite::Connection::open(dir.join("br/data.sqlite3")).expect("failed to open");
     conn
@@ -207,9 +203,7 @@ fn _01_a_write_command_refuses_a_database_stamped_with_another_schema_version() 
 fn _02_query_still_answers_on_a_database_stamped_with_another_schema_version() {
   let w = world();
   let dir = w.scratch("foreign_version_query");
-  std::fs::create_dir_all(dir.join("br")).expect("failed to create the folder of the base");
-  std::fs::copy(&w.sqlite_path, dir.join("br/data.sqlite3")).expect("failed to copy the database");
-  make_writable(&dir.join("br/data.sqlite3"));
+  w.copy_base_into(&dir, "br");
   {
     let conn = rusqlite::Connection::open(dir.join("br/data.sqlite3")).expect("failed to open");
     conn
@@ -222,7 +216,7 @@ fn _02_query_still_answers_on_a_database_stamped_with_another_schema_version() {
       "--sqlite-path",
       &dir.join("br/data.sqlite3").to_string_lossy(),
       "--index-path",
-      &w.index_path.to_string_lossy(),
+      &dir.join("br/index.tantivy").to_string_lossy(),
       "query",
       "rua",
     ],
@@ -568,7 +562,14 @@ fn _10_build_from_a_url_downloads_and_runs_every_stage() {
     );
   }
 
-  assert!(dir.join("br/index.tantivy").join("meta.json").exists());
+  assert!(
+    dir.join("br.geolite").is_file(),
+    "the build packs the base into one file"
+  );
+  assert!(
+    !dir.join("br").exists(),
+    "the folder of the base goes with the pack"
+  );
   assert!(
     !dir.join("osm_data.sqlite3").exists(),
     "the ledger goes with the osm_data at the end of the build"

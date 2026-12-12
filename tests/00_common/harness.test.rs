@@ -46,7 +46,6 @@ pub struct built {
   pub pbf: PathBuf,
   pub data_path: PathBuf,
   pub sqlite_path: PathBuf,
-  pub index_path: PathBuf,
   pub stdout: String,
   pub stderr: String,
   pub status: i32,
@@ -84,8 +83,7 @@ pub fn build(tag: &str, pbf_src: &Path) -> Result<built, String> {
     .map_err(|e| format!("failed to spawn {BIN}: {e}"))?;
 
   Ok(built {
-    sqlite_path: data_path.join("br/data.sqlite3"),
-    index_path: data_path.join("br/index.tantivy"),
+    sqlite_path: data_path.join("br.geolite"),
     stdout: String::from_utf8_lossy(&out.stdout).into_owned(),
     stderr: String::from_utf8_lossy(&out.stderr).into_owned(),
     status: out.status.code().unwrap_or(-1),
@@ -101,7 +99,6 @@ pub struct world {
   pub pbf: PathBuf,
   pub data_path: PathBuf,
   pub sqlite_path: PathBuf,
-  pub index_path: PathBuf,
   pub build_stdout: String,
   pub build_stderr: String,
   pub build_status: i32,
@@ -161,8 +158,7 @@ fn build_world(scenario: &'static scenario) -> Result<world, String> {
     return Ok(world {
       scenario,
       pbf: root.join("pbf").join(scenario.pbf),
-      sqlite_path: data_path.join("br/data.sqlite3"),
-      index_path: data_path.join("br/index.tantivy"),
+      sqlite_path: data_path.join("br.geolite"),
       build_stdout: read_or_empty(&root.join("build.stdout")),
       build_stderr: read_or_empty(&root.join("build.stderr")),
       build_status: read_or_empty(&root.join("build.status"))
@@ -194,7 +190,6 @@ fn build_world(scenario: &'static scenario) -> Result<world, String> {
     pbf: built.pbf,
     data_path: built.data_path,
     sqlite_path: built.sqlite_path,
-    index_path: built.index_path,
     build_stdout: built.stdout,
     build_stderr: built.stderr,
     build_status: built.status,
@@ -599,8 +594,9 @@ pub fn relabel_country(data_path: &Path, iso: Option<&str>) {
   relabel_base(&data_path.join("br/data.sqlite3"), iso);
 }
 
-// a scratch read as one database: its brazilian base, or the osm_data when no base was written
-// yet, with the osm_data attached and its ledger reachable as `osm_pbf_files`
+// a scratch read as one database: its brazilian base, packed by a build or still a folder, or
+// the osm_data when no base was written yet, with the osm_data attached and its ledger reachable
+// as `osm_pbf_files`
 pub fn open_scratch(dir: &Path) -> rusqlite::Connection {
   const SQL_LEDGER_VIEW: &str = "
     CREATE TEMP VIEW osm_pbf_files AS
@@ -608,6 +604,10 @@ pub fn open_scratch(dir: &Path) -> rusqlite::Connection {
     FROM osm_data.osm_pbf_files
   ";
 
+  let packed = dir.join("br.geolite");
+  if packed.exists() {
+    return open_sqlite_at(&packed);
+  }
   let base = dir.join("br/data.sqlite3");
   let osm_data = dir.join("osm_data.sqlite3");
   let main = if base.exists() { &base } else { &osm_data };
@@ -628,44 +628,81 @@ pub fn open_scratch(dir: &Path) -> rusqlite::Connection {
 }
 
 impl world {
-  // a copy of the world's base and index, to be relabelled or reindexed without touching the world
+  // the world's base unpacked into a scratch, `br/data.sqlite3` and `br/index.tantivy` writable
+  // again, to be relabelled or reindexed without touching the world
   pub fn world_copy(&self, name: &str) -> PathBuf {
     let dir = self.scratch(name);
     self.copy_base_into(&dir, "br");
     dir
   }
 
-  // the world's base copied beside a scratch's bases under another country, every row relabelled:
-  // the way a data path holds two countries
+  // the world's base unpacked beside a scratch's bases under another country, every row
+  // relabelled: the way a data path holds two countries
   pub fn copy_base_into(&self, dir: &Path, iso: &str) {
     let folder = dir.join(iso);
-    std::fs::create_dir_all(&folder)
-      .unwrap_or_else(|e| panic!("failed to create {}: {e}", folder.display()));
-    let sqlite = folder.join("data.sqlite3");
-    std::fs::copy(&self.sqlite_path, &sqlite)
-      .unwrap_or_else(|e| panic!("failed to copy the base: {e}"));
-    make_writable(&sqlite);
-    copy_dir(&self.index_path, &folder.join("index.tantivy"));
+    unpack_base(&self.sqlite_path, &folder);
     if iso != "br" {
-      relabel_base(&sqlite, Some(&iso.to_ascii_uppercase()));
+      relabel_base(
+        &folder.join("data.sqlite3"),
+        Some(&iso.to_ascii_uppercase()),
+      );
     }
   }
 }
 
-fn copy_dir(from: &Path, to: &Path) {
-  std::fs::create_dir_all(to).unwrap_or_else(|e| panic!("failed to create {}: {e}", to.display()));
-  for entry in
-    std::fs::read_dir(from).unwrap_or_else(|e| panic!("failed to read {}: {e}", from.display()))
-  {
-    let entry = entry.expect("failed to read a directory entry");
-    let target = to.join(entry.file_name());
-    if entry.path().is_dir() {
-      copy_dir(&entry.path(), &target);
-    } else {
-      std::fs::copy(entry.path(), &target)
-        .unwrap_or_else(|e| panic!("failed to copy {}: {e}", entry.path().display()));
-      make_writable(&target);
-    }
+// the table of contents a packed base carries after its pages: the name and the byte range of
+// every file of its index, read from the footer the build wrote
+fn packed_toc(packed: &Path) -> (Vec<u8>, Vec<(String, usize, usize)>) {
+  let bytes =
+    std::fs::read(packed).unwrap_or_else(|e| panic!("failed to read {}: {e}", packed.display()));
+  let end = bytes.len();
+  assert!(
+    end >= 24 && &bytes[end - 8..] == b"GEOLITE1",
+    "{} is not a packed base",
+    packed.display()
+  );
+  let toc_offset = u64::from_le_bytes(bytes[end - 24..end - 16].try_into().unwrap()) as usize;
+  let toc_len = u64::from_le_bytes(bytes[end - 16..end - 8].try_into().unwrap()) as usize;
+  let toc: Vec<serde_json::Value> =
+    serde_json::from_slice(&bytes[toc_offset..toc_offset + toc_len]).expect("a json toc");
+  let entries = toc
+    .iter()
+    .map(|entry| {
+      (
+        entry["name"].as_str().expect("a name").to_string(),
+        entry["offset"].as_u64().expect("an offset") as usize,
+        entry["len"].as_u64().expect("a length") as usize,
+      )
+    })
+    .collect();
+  (bytes, entries)
+}
+
+pub fn packed_entries(packed: &Path) -> Vec<String> {
+  packed_toc(packed)
+    .1
+    .into_iter()
+    .map(|(name, _, _)| name)
+    .collect()
+}
+
+// a packed base written back as the folder a build packs: the pages as `data.sqlite3`, every
+// file of the index under `index.tantivy`
+pub fn unpack_base(packed: &Path, folder: &Path) {
+  let (bytes, entries) = packed_toc(packed);
+  let index = folder.join("index.tantivy");
+  std::fs::create_dir_all(&index)
+    .unwrap_or_else(|e| panic!("failed to create {}: {e}", index.display()));
+  let pages = entries
+    .iter()
+    .map(|(_, offset, _)| *offset)
+    .min()
+    .unwrap_or(bytes.len());
+  std::fs::write(folder.join("data.sqlite3"), &bytes[..pages])
+    .expect("failed to write the pages of the base");
+  for (name, offset, len) in entries {
+    std::fs::write(index.join(&name), &bytes[offset..offset + len])
+      .unwrap_or_else(|e| panic!("failed to write {name}: {e}"));
   }
 }
 
@@ -692,13 +729,6 @@ pub fn remove_sealed_dir(path: &Path) {
 }
 
 // a copy of a file the build sealed is the test's to change
-pub fn make_writable(path: &Path) {
-  use std::os::unix::fs::PermissionsExt;
-
-  std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o644))
-    .unwrap_or_else(|e| panic!("failed to make {} writable: {e}", path.display()));
-}
-
 // the wkb column as it is stored: spatialite's blob layout
 pub fn decode_wkb(blob: &[u8]) -> geo::Geometry<f64> {
   use geozero::ToGeo;

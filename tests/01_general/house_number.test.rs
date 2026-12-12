@@ -5,7 +5,7 @@ use crate::common::harness::{decode_wkb, output, plain, query_at, relabel_countr
 use crate::common::query::{first, levels_of};
 use crate::extract::{REGENERATE, count, extracted, scratch, stage};
 use crate::general::world;
-use geo::{EuclideanDistance, Geometry};
+use geo::{Distance, Euclidean, Geometry};
 use serde_json::{Value, json};
 
 pub(crate) const HOUSE_NUMBERS: i64 = 473;
@@ -294,7 +294,7 @@ fn _00_04_every_stored_point_lies_on_its_street() {
       panic!("a house number is a point and a street is a line");
     };
     assert!(
-      point.euclidean_distance(&street) < 1e-9,
+      Euclidean.distance(&point, &street) < 1e-9,
       "the stored point must lie on its street"
     );
   }

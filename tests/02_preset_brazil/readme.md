@@ -1,34 +1,57 @@
-# the brazil fixture
+# the brazil fixtures
 
-`brazil.osm.pbf` is the map every e2e scenario runs on: santos, são vicente, guarujá and cubatão,
-cut from a geofabrik `brazil-latest.osm.pbf` by `brazil.build-fixture.sh`.
+real maps cut from geofabrik extracts by the local `<fixture>.build-fixture.sh` recipes (osmium-tool
+1.14+), with the boundaries of `<fixture>.boundary-ids.txt` added whole. the harness keys each world
+on the fixture's md5, so a regenerated file rebuilds on its own.
 
-## provenance
+| fixture | area | md5 |
+|---|---|---|
+| `brazil.osm.pbf` | santos, são vicente, guarujá, cubatão | `44ba55e5d242559e6709418427ae9168` |
+| `fortaleza.osm.pbf` | fortaleza, filtered to the tags the build reads | `c9c184f09f314c25c0f8d4b0ad87242e` |
 
-- source: the [geofabrik brazil extract](https://download.geofabrik.de/south-america/brazil.html),
-  itself a cut of the openstreetmap planet. the extract's replication timestamp is not kept: the
-  last step of the script rewrites the header with the fixed generator `geolite-e2e-fixture/1`, so
-  the header assertion of the suite is machine-independent.
-- cut: the bounding box `-46.45,-24.06,-46.16,-23.72` with complete ways, merged with the
-  administrative boundaries of `brazil.boundary-ids.txt` and everything they reference (a clipped
-  boundary never closes a ring and could not become an ancestor), sorted, and stripped of the edit
-  metadata (`version`, `timestamp`, `changeset`, `uid`, `user`) the build ignores anyway.
-- identity: md5 `44ba55e5d242559e6709418427ae9168`, 5,100,204 bytes; 683,313 nodes, 41,335 ways
-  and 1,274 relations; 12,714 admin levels before `optimize-merge-admin-levels` folds the ways of
-  each street, 7,252 after, and 473 house numbers, every row under the preset of the country whose
-  boundary holds it. the e2e harness keys its shared world on the fixture name and this md5, so a
-  regenerated file rebuilds the world on its own.
+a newer source moves what the scenarios pin; the assertions that can move carry a
+`REGENERATE` note.
 
-## regenerating
+## the quality parameters
 
-`./brazil.build-fixture.sh /path/to/brazil-latest.osm.pbf` (osmium-tool 1.14 or newer, about 4 GB
-of ram, about 10 minutes). a newer source changes the map, and with it the counts, ids and names
-the scenarios pin: every assertion that can move carries a `REGENERATE` note saying what to
-re-read.
+`quality_parameters.csv` holds one address per row, named by its line in the file: the
+`input_pbf_file` it is asked on, `skip_test` and `skip_reverse_test` (0 asks it, anything above 0
+skips it), the `input_query`, the `expected_first_friendly_name` the first match must answer whole,
+the `expected_first_coordinates` (`latitude,longitude`) of the reference point and the
+`coordinates_tolerance_radius_in_meters` the first match must be within of it.
+
+`quality_parameters.test.rs` asks the table both ways: the address, whose first match must be the
+expected one, and the reference point, which must answer the street of the address among its
+matches, within the tolerance. the number and the order are not asked of the point: it sits on the
+building, so another street can be nearer to it.
+
+each test reads the whole file and takes one base at a time: it fails if the pbf is missing, asks
+every row of the base on the cli and on the http api, which must answer the same, and fails after
+the last row with every miss of that base. to see the result of each row as it runs:
+
+```bash
+cargo test --test 02_preset_brazil quality_parameter -- --ignored --nocapture
+```
+
+the rows skipped today, by the address:
+
+| query | answer today | cause |
+|---|---|---|
+| avenida washington soares 1321, fortaleza | ~5.6 km away | osm holds the number on a building and the extraction reads only nodes; the avenue also carries two numberings, so the interpolation between 1280 and 1370 lands kilometres away |
+| avenida presidente castelo branco 255, fortaleza | ~5.9 km away | osm holds the number on a building and the extraction reads only nodes |
+| avenida ana costa 549, santos | 464 in vila matias, 2.9 km away | osm writes avenida anna costa in gonzaga and avenida ana costa in vila matias |
+| avenida bartolomeu de gusmao 15, santos | a homonym in guarujá | osm writes bartholomeu, so the strict query finds only the names without the h |
+| avenida bartolomeu de gusmao 192, santos | the convention centre | osm writes bartholomeu, and names avenida rei pelé the stretch that holds the number |
+| avenida doutor claudio luis da costa 50, santos | the street of the same name | osm writes luiz on the avenue and luís on the street |
+
+and by the reference point, each one deep in a block, with ten other ways nearer than its street:
+
+| address | street |
+|---|---|
+| avenida washington soares 1321, fortaleza | 441 m away |
+| rua oswaldo cruz 197, santos | 202 m away |
 
 ## licence
 
-the file is a derivative database of openstreetmap data,
-© [openstreetmap contributors](https://www.openstreetmap.org/copyright), distributed under the
-[open database license](https://opendatacommons.org/licenses/odbl/) (odbl 1.0) like every database
-geolite builds. it is here only to keep the assertions running over the same bytes.
+derivative databases of openstreetmap data, © [openstreetmap contributors](https://www.openstreetmap.org/copyright),
+under the [odbl 1.0](https://opendatacommons.org/licenses/odbl/).

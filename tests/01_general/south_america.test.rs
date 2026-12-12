@@ -1,4 +1,4 @@
-use crate::common::harness::{open_sqlite_at, plain, scenario, world, world_cell};
+use crate::common::harness::{open_sqlite_at, packed_entries, plain, scenario, world, world_cell};
 use crate::common::query::{countries_of, files_of, first, matches};
 use serde_json::Value;
 
@@ -45,8 +45,8 @@ fn assert_nothing(answer: &Value) {
 }
 
 // 00.00. a source holding one boundary and one street in each of the thirteen countries of south
-// america builds one base per country, each one holding its country and its street under its own
-// iso, sealed, with nothing else left in the data path
+// america builds one base per country, one packed file each holding its country and its street
+// under its own iso, sealed, with nothing else left in the data path
 #[test]
 #[ignore]
 fn _00_00_a_build_of_south_america_writes_one_base_per_country() {
@@ -61,22 +61,23 @@ fn _00_00_a_build_of_south_america_writes_one_base_per_country() {
   let w = world();
   assert_eq!(w.build_status, 0, "{}", w.build_stderr);
 
-  let mut folders: Vec<String> = std::fs::read_dir(&w.data_path)
+  let mut files: Vec<String> = std::fs::read_dir(&w.data_path)
     .expect("failed to list the data path")
     .flatten()
     .map(|entry| entry.file_name().to_string_lossy().into_owned())
     .collect();
-  folders.sort();
-  assert_eq!(folders, ISOS, "one folder per country and nothing else");
+  files.sort();
+  let bases: Vec<String> = ISOS.iter().map(|iso| format!("{iso}.geolite")).collect();
+  assert_eq!(files, bases, "one file per country and nothing else");
 
   for iso in ISOS {
-    let folder = w.data_path.join(iso);
-    assert!(folder.join("data.sqlite3").is_file(), "{iso} has no base");
+    let base = w.data_path.join(format!("{iso}.geolite"));
+    assert!(base.is_file(), "{iso} has no base");
     assert!(
-      folder.join("index.tantivy").join("meta.json").is_file(),
+      packed_entries(&base).iter().any(|name| name == "meta.json"),
       "{iso} has no index"
     );
-    let conn = open_sqlite_at(&folder.join("data.sqlite3"));
+    let conn = open_sqlite_at(&base);
     let rows: Vec<(u8, String)> = conn
       .prepare(SQL_SELECT_LEVELS)
       .expect("failed to prepare")
@@ -96,7 +97,7 @@ fn _00_00_a_build_of_south_america_writes_one_base_per_country() {
     "sealed {} — read-only",
     ISOS
       .iter()
-      .map(|iso| format!("{iso}/data.sqlite3, {iso}/index.tantivy"))
+      .map(|iso| format!("{iso}.geolite"))
       .collect::<Vec<_>>()
       .join(", ")
   );
@@ -159,7 +160,7 @@ fn _00_02_a_text_no_base_holds_exactly_is_answered_by_every_base_by_coverage() {
 fn _00_03_a_coordinate_is_answered_by_the_base_of_its_country_alone() {
   let w = world();
   let answer = w.run(&[ARGENTINA_STREET]);
-  assert_eq!(files_of(&answer), ["ar/data.sqlite3"]);
+  assert_eq!(files_of(&answer), ["ar.geolite"]);
   assert_only(&answer, "AR");
   assert!(
     first(&answer)["friendly_name"]

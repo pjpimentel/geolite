@@ -1,5 +1,5 @@
 use geo::{
-  BoundingRect, Closest, ClosestPoint, EuclideanDistance, Geometry, LineString, MultiLineString,
+  BoundingRect, Closest, ClosestPoint, Distance, Euclidean, Geometry, LineString, MultiLineString,
   Point,
 };
 use rstar::{AABB, PointDistance, RTree, RTreeObject};
@@ -54,7 +54,7 @@ impl RTreeObject for indexed_street {
 impl PointDistance for indexed_street {
   fn distance_2(&self, point: &[f64; 2]) -> f64 {
     let p = Point::new(point[0], point[1]);
-    let d = p.euclidean_distance(&self.data.geometry);
+    let d = Euclidean.distance(&p, &self.data.geometry);
     d * d
   }
 }
@@ -96,7 +96,7 @@ fn closest_point_on_geometry(geom: &MultiLineString<f64>, p: &Point<f64>) -> Opt
       continue;
     }
     if let Closest::SinglePoint(cp) | Closest::Intersection(cp) = ls.closest_point(p) {
-      let d = p.euclidean_distance(&cp);
+      let d = Euclidean.distance(p, &cp);
       if best.is_none_or(|(_, bd)| d < bd) {
         best = Some((cp, d));
       }
@@ -138,7 +138,7 @@ pub(super) fn link_tile(tile: tile_data) -> Vec<house_number_link> {
     {
       let mut min_d = f64::INFINITY;
       for s in matches {
-        let d = pt.euclidean_distance(&s.geometry);
+        let d = Euclidean.distance(&pt, &s.geometry);
         if d < min_d {
           min_d = d;
           best = Some(s.clone());
@@ -150,7 +150,7 @@ pub(super) fn link_tile(tile: tile_data) -> Vec<house_number_link> {
     }
 
     if best.is_none()
-      && let Some(nearest) = tree.nearest_neighbor(&[c.lon, c.lat])
+      && let Some(nearest) = tree.nearest_neighbor([c.lon, c.lat])
       && nearest.distance_2(&[c.lon, c.lat]) <= max_dist_sq
     {
       best = Some(nearest.data.clone());

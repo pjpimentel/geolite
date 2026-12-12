@@ -15,6 +15,7 @@ use tantivy::{
 
 use super::{paths, repository};
 use crate::admin_level::level;
+use crate::presets::index_addresses_preset;
 use crate::progress_report;
 
 const TOKENIZER_NAME: &str = "geolite_ascii";
@@ -196,10 +197,61 @@ pub fn run(
   index
 }
 
-type abbreviations = &'static [(&'static str, &'static str)];
+fn index_preset_of(iso: Option<&str>) -> index_addresses_preset {
+  crate::presets::for_country(iso).index_addresses
+}
 
-fn abbreviations_of(iso: Option<&str>) -> abbreviations {
-  crate::presets::for_country(iso).index_addresses.abbreviations
+fn with_level_alias(name: &str, admin_level: level, preset: &index_addresses_preset) -> String {
+  preset
+    .level_aliases
+    .iter()
+    .find(|(at, aliased, _)| *at == admin_level && aliased.eq_ignore_ascii_case(name))
+    .map_or_else(|| name.to_string(), |(_, _, alias)| format!("{name} {alias}"))
+}
+
+fn with_road_ref(name: &str, road_ref: Option<&str>) -> String {
+  let mut text = name.to_string();
+  for each_ref in road_ref.into_iter().flat_map(|refs| refs.split(';')).map(str::trim) {
+    if each_ref.is_empty() {
+      continue;
+    }
+    text.push(' ');
+    text.push_str(each_ref);
+    let compact: String = each_ref.chars().filter(char::is_ascii_alphanumeric).collect();
+    if compact != each_ref {
+      text.push(' ');
+      text.push_str(&compact);
+    }
+  }
+  text
+}
+
+// whole words only, unlike the abbreviations: a substring `1` would rewrite `1025` and `um` would
+// rewrite `cumbuco`. the table runs ascending and is read reversed, so a compound (`vinte e cinco`)
+// is replaced before its parts (`vinte`, `cinco`)
+fn expand_spelled_numbers(text: &str, spelled_numbers: &[(&str, &str)]) -> String {
+  let padded = format!(" {} ", text.to_lowercase());
+  let mut as_digits = padded.clone();
+  let mut as_words = padded.clone();
+  for (digits, words) in spelled_numbers.iter().rev() {
+    as_digits = as_digits.replace(&format!(" {words} "), &format!(" {digits} "));
+    as_words = as_words.replace(&format!(" {digits} "), &format!(" {words} "));
+  }
+  let mut joined = text.to_string();
+  for variant in [as_digits, as_words] {
+    if variant != padded {
+      joined.push(' ');
+      joined.push_str(variant.trim());
+    }
+  }
+  joined
+}
+
+fn folded_text(text: &str, preset: &index_addresses_preset) -> String {
+  expand_spelled_numbers(
+    &expand_abbreviations(text, preset.abbreviations),
+    preset.spelled_numbers,
+  )
 }
 
 pub fn build(conn: &Connection, index_path: &Path) -> tantivy_index {
@@ -228,18 +280,22 @@ pub fn build(conn: &Connection, index_path: &Path) -> tantivy_index {
   // giving ["01310", "100"], while the digits-only form stays one token
   let mut names_map: HashMap<i64, String> = HashMap::new();
   let mut levels_map: HashMap<i64, u64> = HashMap::new();
-  // the abbreviations of a row are its country's; a row written before the country reached every
+  // the index preset of a row is its country's; a row written before the country reached every
   // row borrows the one of the country on its path
-  let mut abbreviations_map: HashMap<i64, abbreviations> = HashMap::new();
-  let mut country_rows: HashMap<i64, abbreviations> = HashMap::new();
+  let mut presets_map: HashMap<i64, index_addresses_preset> = HashMap::new();
+  let mut country_rows: HashMap<i64, index_addresses_preset> = HashMap::new();
   for row in crate::admin_level::repository::load_all_names(conn) {
-    names_map.insert(row.id, build_entity_text(&row.name, row.post_code.as_deref()));
+    let preset = index_preset_of(row.country_iso_code.as_deref());
+    let name = with_road_ref(
+      &with_level_alias(&row.name, row.admin_level, &preset),
+      row.road_ref.as_deref(),
+    );
+    names_map.insert(row.id, build_entity_text(&name, row.post_code.as_deref()));
     levels_map.insert(row.id, row.admin_level.value() as u64);
-    if let Some(iso) = row.country_iso_code.as_deref() {
-      let abbreviations = abbreviations_of(Some(iso));
-      abbreviations_map.insert(row.id, abbreviations);
+    if row.country_iso_code.is_some() {
+      presets_map.insert(row.id, preset);
       if row.admin_level == level::country {
-        country_rows.insert(row.id, abbreviations);
+        country_rows.insert(row.id, preset);
       }
     }
   }
@@ -256,18 +312,18 @@ pub fn build(conn: &Connection, index_path: &Path) -> tantivy_index {
     let own_name = names_map.get(&id).cloned().unwrap_or_default();
     let admin_level = levels_map.get(&id).copied().unwrap_or(0);
     for (ordinal, path) in paths::paths_of(id, &edges).iter().enumerate() {
-      let abbreviations = abbreviations_map
+      let preset = presets_map
         .get(&id)
         .or_else(|| path.iter().find_map(|aid| country_rows.get(aid)))
         .copied()
-        .unwrap_or_else(|| abbreviations_of(None));
-      let own_name_folded = expand_abbreviations(&own_name, abbreviations);
+        .unwrap_or_else(|| index_preset_of(None));
+      let own_name_folded = folded_text(&own_name, &preset);
       let hier_text: String = path
         .iter()
         .filter_map(|aid| names_map.get(aid).cloned())
         .collect::<Vec<_>>()
         .join(" ");
-      let hier_text_folded = expand_abbreviations(&hier_text, abbreviations);
+      let hier_text_folded = folded_text(&hier_text, &preset);
       let mut doc = TantivyDocument::default();
       doc.add_u64(id_field, id as u64);
       doc.add_u64(ordinal_field, ordinal as u64);
@@ -303,10 +359,7 @@ pub fn build(conn: &Connection, index_path: &Path) -> tantivy_index {
 }
 
 pub fn load(index_path: &Path, boosts: tantivy_boosts) -> Option<tantivy_index> {
-  if !index_path.exists() {
-    return None;
-  }
-  let index = Index::open_in_dir(index_path).ok()?;
+  let index = open_index(index_path)?;
   register_tokenizers(&index);
   let reader = index.reader().ok()?;
   let schema = index.schema();
@@ -340,6 +393,14 @@ pub fn load(index_path: &Path, boosts: tantivy_boosts) -> Option<tantivy_index> 
     hier_lower_field,
     boosts,
   })
+}
+
+fn open_index(path: &Path) -> Option<Index> {
+  if path.is_dir() {
+    return Index::open_in_dir(path).ok();
+  }
+  let packed = crate::database::pack::packed_base::open(path)?;
+  Index::open(crate::database::packed_directory::packed_directory::new(packed)).ok()
 }
 
 pub fn coverage<'a>(

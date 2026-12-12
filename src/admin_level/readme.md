@@ -109,7 +109,7 @@ domain decides what a level is made of; the caller only watches:
 |---|---|---|
 | any other | `relations` | boundary relations tagged `admin_level=N`, assembled into areas |
 | 10 | `relations`, then `place_ways` | the same, then ways tagged `place=neighbourhood` or `suburb` |
-| 12 | `streets` | every named way the exclude rules let through |
+| 12 | `streets` | named ways tagged `highway` or `place=square` the exclude rules let through |
 
 `stages_of(level)` returns that list as `stage { level, source, ordinal, of }`, and `extract` runs
 it in order, emitting an `extract_event { stage, step }` at each step: `started`; `candidates`,
@@ -147,7 +147,7 @@ level is one the country keeps at all (`admin_levels`, the reason a brazilian `r
 `municipality` is never a row), and which name tag names the row (`name_priority`, `name:pt`
 before `name` in brazil); the loaders select every tag any country asks for (`presets::name_tags`)
 and the choice is made in rust, per element. the row then goes to the base of its country
-(`database::store::base_pool`, one `<iso>/data.sqlite3` per country in the data path), whatever the
+(`database::store::base_pool`, one `<iso>/data.sqlite3` per country in the data path, `<iso>.geolite` once built), whatever the
 source: a country, a continent, a local file and a url write every base they touch, but one a
 build sealed, which takes no row: its rows are dropped and counted (`dropped N street — the base of
 their country is sealed`). a resume subtracts from the candidates what the bases already hold at
@@ -178,10 +178,9 @@ elements without a `name`, because a nameless area cannot produce useful data.
 | any other, and 10 | relations tagged `admin_level=N` | the simplest selection; neighbourhood boundaries are mapped as relations too | | |
 | 10 | ways tagged `place=neighbourhood` | the simplest selection | | |
 | 10 | ways tagged `place=suburb` | in some regions suburbs are the de-facto neighbourhood unit when `place=neighbourhood` is not mapped | | |
-| 12 | every way | the simplest selection | ways tagged `place=neighbourhood` or `place=suburb` | already captured at level 10 |
-| 12 | | | ways tagged `leisure=park`, `building` or `waterway` | noise in street-level data |
-| 12 | | | ways tagged `boundary` | a border drawn on the map, named in the languages of both sides, never a street |
-| 12 | | | ways tagged `location=underwater` | a submarine cable or pipeline runs under the sea from one country to another, never a street |
+| 12 | ways tagged `highway`, whatever the value | a street is a way one can travel along; the name alone also let in parking lots, stadiums, railways and pipelines, one row in nine of south america | `highway` = `bus_stop`, `corridor`, `planned`, `platform`, `proposed`, `rest_area` or `services` | a stop, the inside of a building, a road that is only planned or a roadside stop, never a street |
+| 12 | ways tagged `place=square` | a square is an address of its own, and many have no road around them with their name | ways tagged `place=neighbourhood` or `place=suburb` | already captured at level 10, and the row of a way has one id |
+| 12 | | | ways tagged `building` | a kiosk or a gallery mapped with the path through it, named after itself |
 
 the filter vocabulary is `osm_way::way_filter`: `rules` selects with it, and only the way's
 repository knows what each variant means in sql. this table is the reference for those defaults:

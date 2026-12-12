@@ -1,3 +1,7 @@
+[files]
+# addresses in portuguese, data of the e2e tests
+extend-exclude = ["tests/**/*.csv"]
+
 [default.extend-words]
 # portuguese words flagged as english misspellings
 algoritmos = "algoritmos"

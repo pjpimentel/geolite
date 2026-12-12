@@ -16,7 +16,7 @@ immutable connection per base, so it writes nothing beside them and serves from 
 and sees a base rebuilt under it only when started again; `/geocode` asks them all, or the ones `countries=br,ar` names (a code without a
 base is a 400), and joins the answers as [`address`](../../address/readme.md) does; a text is a 503
 only when no base asked has its index. `/status` reports one entry per base, `file` the name of its
-sqlite (`br/data.sqlite3`), and `is_ok` is every service of every base; the answer of `/geocode`
+base (`br.geolite`, or `br/data.sqlite3` while it is still a folder), and `is_ok` is every service of every base; the answer of `/geocode`
 names the bases it asked in `databases`, one entry each in the same shape. `--sqlite-path` serves one base alone.
 
 no answer of `/geocode` carries the shape of a level: `/address?id=<id>` answers the record of

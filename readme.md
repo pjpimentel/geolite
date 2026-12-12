@@ -98,7 +98,7 @@ the dated tag keeps each build.
 
 ### execute all necessary steps
 ```bash
-$ geolite build brazil          # br/data.sqlite3 and br/index.tantivy, sealed
+$ geolite build brazil          # br.geolite
 $ geolite build south-america   # one base per country, thirteen in all
 # or with docker
 $ docker run --rm -t -v ./geolite-data:/.geolite pjpimentel/geolite:latest build brazil

@@ -127,5 +127,23 @@ pub fn command_handler_build(
   command_handler_optimize(data_path, &bases);
 
   println!();
+  let bases = pack_bases(data_path, &bases);
   store::seal_bases(&bases);
+}
+
+fn pack_bases(data_path: &str, bases: &[base_files]) -> Vec<base_files> {
+  bases
+    .iter()
+    .map(|base| {
+      let (packed, bytes) = store::pack_base(data_path, base);
+      println!(
+        "\x1b[1;32mpacked\x1b[0m {}, {} into {} ({})",
+        base.label(),
+        store::label_of(&base.index),
+        packed.label(),
+        crate::interfaces::cli::optimize::fmt_size(bytes)
+      );
+      packed
+    })
+    .collect()
 }

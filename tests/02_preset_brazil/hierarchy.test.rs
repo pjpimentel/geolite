@@ -1,10 +1,10 @@
 use geo::Geometry;
 use rusqlite::Connection;
 
+use crate::base::world;
 use crate::common::harness::{decode_wkb, merged_way_ids_of};
 use crate::common::leaf::{MAP_COLUMNS, assert_the_map_fits, leaf, leaf_of};
 use crate::common::query::{first, level_at, matches, name_at};
-use crate::santos::world;
 
 const BRASIL: i64 = 118_941;
 const SAO_PAULO: i64 = 596_409;
@@ -17,7 +17,7 @@ const MARAPE: i64 = 8_565_773;
 const RANGONI_ROAD: i64 = 63_176_392;
 const GUARUJA: i64 = 596_927;
 const MONTE_CABRAO: i64 = 2_446_148_556;
-const STREETS: i64 = 7_149;
+const STREETS: i64 = 6_318;
 const STATES: usize = 27;
 const PLACE_WAYS: usize = 22;
 
@@ -178,12 +178,8 @@ fn _00_00_every_street_is_a_line_or_a_fold_of_lines_even_when_the_way_is_a_ring(
     }
   }
   match geometry_of(&conn, way(92_741_038)) {
-    Geometry::MultiLineString(lines) => {
-      let ring = lines
-        .0
-        .iter()
-        .find(|line| line.0.len() == 31)
-        .unwrap_or_else(|| panic!("the ring of Praça da Paz is one of the lines; {REGENERATE}"));
+    Geometry::LineString(ring) => {
+      assert_eq!(ring.0.len(), 31, "the ring of Praça da Paz; {REGENERATE}");
       assert_eq!(
         ring.0.first(),
         ring.0.last(),
@@ -244,7 +240,7 @@ fn _00_02_a_street_keeps_the_post_code_of_its_way_and_its_label_ends_with_it() {
     &conn,
     "SELECT id FROM admin_levels WHERE admin_level = 12 AND post_code IS NOT NULL",
   );
-  assert!(with_post_code.len() > 100, "{REGENERATE}");
+  assert!(with_post_code.len() > 10, "{REGENERATE}");
 }
 
 // 00.03. the rows: every row comes from exactly one way or one relation, and its id packs that
@@ -583,7 +579,7 @@ fn _03_04_the_tui_lists_the_roots_and_the_folders_of_a_path_when_stdout_is_not_a
     rows.first(),
     Some(&(
       "city".to_string(),
-      "2326".to_string(),
+      "2056".to_string(),
       "no city".to_string()
     )),
     "the places lacking a city come first, in a folder of their own; {REGENERATE}"
@@ -593,7 +589,7 @@ fn _03_04_the_tui_lists_the_roots_and_the_folders_of_a_path_when_stdout_is_not_a
   assert!(
     rows
       .iter()
-      .any(|(_, inside, name)| name == "Santos" && inside == "265"),
+      .any(|(_, inside, name)| name == "Santos" && inside == "202"),
     "a city counts the places directly inside it; {REGENERATE}"
   );
 
@@ -604,7 +600,7 @@ fn _03_04_the_tui_lists_the_roots_and_the_folders_of_a_path_when_stdout_is_not_a
     rows.first(),
     Some(&(
       "neighborhood".to_string(),
-      "232".to_string(),
+      "169".to_string(),
       "no neighborhood".to_string()
     )),
     "the streets lacking a neighbourhood come first, in a folder of their own; {REGENERATE}"
@@ -625,7 +621,7 @@ fn _03_04_the_tui_lists_the_roots_and_the_folders_of_a_path_when_stdout_is_not_a
   let outside = w.geolite(&["tui", "Brasil/São Paulo/Santos/no neighborhood"]);
   assert_eq!(outside.status, 0, "stderr: {}", outside.stderr);
   let rows = listed(&outside.stdout);
-  assert_eq!(rows.len(), 232, "{REGENERATE}");
+  assert_eq!(rows.len(), 169, "{REGENERATE}");
   assert!(
     rows
       .iter()

@@ -9,7 +9,7 @@ use crate::general::world;
 const SANTOS_RELATION: u64 = 298_442;
 const SANTOS_ID: i64 = 596_885;
 const COUNTRY_STATE_CITY: i64 = 40;
-const EVERY_EDGE: i64 = 13_353;
+const EVERY_EDGE: i64 = 12_010;
 
 pub(crate) fn admin_levels_at(w: &world, dir: &Path, levels: &str, extra: &[&str]) -> output {
   let mut args = vec!["exec", "extract-osm-admin-levels", "--admin-level", levels];
@@ -315,34 +315,42 @@ fn _00_06_level_10_takes_exactly_the_named_place_neighbourhood_and_suburb_ways()
   }
 }
 
-// 00.07. the default exclude of level 12 leaves every named way but the place ways of level 10,
-// the parks, the buildings, the waterways, the border lines and the ways under water, and each
-// exclude bites on the fixture
+// 00.07. level 12 is the named ways that are a road or a square, whatever else they are tagged: the
+// ways that only have a name, and the highways that are no road, stay out, and each rule bites on the
+// fixture
 #[test]
 #[ignore]
-fn _00_07_level_12_takes_every_named_way_but_the_excluded_ones() {
-  const EXCLUDED: [&str; 6] = [
-    "JSON_EXTRACT(payload, '$.tags.place') IN ('neighbourhood', 'suburb')",
-    "JSON_EXTRACT(payload, '$.tags.leisure') = 'park'",
-    "JSON_EXTRACT(payload, '$.tags.building') IS NOT NULL",
-    "JSON_EXTRACT(payload, '$.tags.waterway') IS NOT NULL",
-    "JSON_EXTRACT(payload, '$.tags.boundary') IS NOT NULL",
-    "JSON_EXTRACT(payload, '$.tags.location') = 'underwater'",
-  ];
+fn _00_07_level_12_takes_the_named_roads_and_squares_only() {
+  const HIGHWAY: &str = "JSON_EXTRACT(payload, '$.tags.highway') IS NOT NULL";
+  const SQUARE: &str = "JSON_EXTRACT(payload, '$.tags.place') = 'square'";
+  const EXCLUDED: &str = "
+    JSON_EXTRACT(payload, '$.tags.highway') IN (
+      'bus_stop', 'corridor', 'planned', 'platform', 'proposed', 'rest_area', 'services'
+    )
+  ";
+  const NOT_A_STREET: &str = "
+    JSON_EXTRACT(payload, '$.tags.place') IN ('neighbourhood', 'suburb')
+    OR JSON_EXTRACT(payload, '$.tags.building') IS NOT NULL
+  ";
 
   let w = world();
   let s = extracted(w, "rules_level_twelve", "2", &[]);
   admin_levels_at(w, &s.dir, "12", &[]);
 
   let data = s.osm_data();
-  let kept = EXCLUDED
-    .map(|rule| format!("NOT COALESCE(({rule}), 0)"))
-    .join(" AND ");
+  let included = format!("({HIGHWAY} OR COALESCE({SQUARE}, 0))");
+  let excluded = format!("COALESCE(({EXCLUDED}), 0) OR COALESCE(({NOT_A_STREET}), 0)");
   assert_same_ways(
     &ways_at_level(&s.ledger(), 12),
-    &named_ways_where(&data, &kept),
+    &named_ways_where(&data, &format!("{included} AND NOT ({excluded})")),
   );
-  for rule in EXCLUDED {
+  for rule in [
+    HIGHWAY,
+    SQUARE,
+    EXCLUDED,
+    NOT_A_STREET,
+    &format!("NOT {included}"),
+  ] {
     assert!(
       !named_ways_where(&data, rule).is_empty(),
       "the fixture holds a named way where {rule}; {REGENERATE}"

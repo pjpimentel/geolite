@@ -20,6 +20,7 @@ pub struct piece {
   name: String,
   country_iso_code: Option<String>,
   post_code: Option<String>,
+  road_ref: Option<String>,
   members: Vec<i64>,
   parents: Vec<i64>,
   parents_changed: bool,
@@ -265,6 +266,10 @@ pub fn find(conn: &Connection, progress: impl Fn(progress_report)) -> Vec<piece>
             .iter()
             .find_map(|&member| codes[member])
             .map(str::to_owned),
+          road_ref: grown
+            .members
+            .iter()
+            .find_map(|&member| group[member].road_ref.clone()),
           parents_changed: grown.parents != parents[grown.members[0]],
           members: grown.members.iter().map(|&member| group[member].id).collect(),
           parents: grown.parents,
@@ -314,6 +319,7 @@ pub fn fold(conn: &Connection, pieces: &[piece], progress: impl Fn(progress_repo
           name: piece.name.clone(),
           country_iso_code: piece.country_iso_code.clone(),
           post_code: piece.post_code.clone(),
+          road_ref: piece.road_ref.clone(),
         },
         way_ids,
       ));

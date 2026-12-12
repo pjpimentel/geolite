@@ -23,7 +23,7 @@ admin_level/    a named administrative area — the `admin_levels` table
   extract           `admin_level::extract(level)`: the stages of a level and the events they emit
   relations         the stage that assembles boundary relations into areas
   place_ways        the stage that reads `place=neighbourhood|suburb` ways at level 10
-  streets           the stage that reads named ways at level 12
+  streets           the stage that reads the named roads and squares at level 12
 admin_level_hierarchy/  which area contains which — the `admin_levels_hierarchy` table
   entity            the row as it is written: one edge, child to parent
   paths             the paths of an area up to the roots, enumerated from the edges
@@ -67,7 +67,7 @@ osm_pbf_file/   a source `.osm.pbf` file — the `osm_pbf_files` table
   http_client       the one ureq agent the slice uses
 osm_tag/        the openstreetmap tag vocabulary — shared, and not a table
   key               the keys the code reasons about, their osm literal and their json path; what a valid key looks like
-  value             the keys whose values are a closed set: place, highway, leisure
+  value             the keys whose values are a closed set: place, and the highway values that are no road
   policy            which keys survive extraction: an include list, an ignore list, or neither
   select            the sql that reads a tag out of a stored payload, compares it or normalises it
 osm_node/       an openstreetmap node — the `osm_data.osm_nodes` table
@@ -131,6 +131,6 @@ take their persistence out of `src/database`, which owns no table any more.
 
 what stays outside the concept folders is what belongs to no concept in particular: the layout of
 the data path and the connection lifecycle with the `table` trait ([`database`](database/readme.md):
-`store` names the shared osm_data, its ledger inside, and the base of a country, and opens each),
+`store` names the shared osm_data, its ledger inside, and the base of a country, and opens each; `pack` writes the one file a built base becomes and maps it back for the readers),
 the presets, the `progress_report` every long pass emits — four lines in the crate root, beside the
 `debug!` macro — and the interfaces, the cli and the http server, grouped in `interfaces/`.

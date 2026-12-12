@@ -7,8 +7,8 @@ its own folder rather than a place inside `osm_pbf_file` because a tag carries m
 ## two boundaries, and they matter more than the contents
 
 **it owns the key and the shape of its value** — the osm literal and the json path of a key, what
-a valid key looks like, the closed value set where there is one (`value`: `place`, `highway`,
-`leisure`), and the sql that reads, compares, coalesces or normalises a tag (`select`). it does
+a valid key looks like, the closed value set where there is one (`value`: `place`, and the
+`highway` values that are no road), and the sql that reads, compares, coalesces or normalises a tag (`select`). it does
 **not** own what a *combination* of tags means. "a way with a `highway` tag and no `building` tag
 is a street" is `osm_way::way_filter`; which tags carry a house number is `house_number::policy`.
 blurring that would undo the split those slices were built on.
@@ -16,8 +16,8 @@ blurring that would undo the split those slices were built on.
 **it names the interpreted vocabulary, not the stored one.** `policy` is the filter the pipeline
 runs while decoding — an absent include list means "every tag" — and stays stringly-typed, because
 the pipeline stores keys nobody here has heard of. `key::osm_tag` is the closed, typed set of the
-keys the code reasons about (`name`, `place`, `highway`, `leisure`, `building`, `waterway`, the
-postcode and country aliases), so that a misspelled key is a compile error rather than a query that
+keys the code reasons about (`name`, `place`, `highway`, `building`, the postcode and
+ref aliases), so that a misspelled key is a compile error rather than a query that
 quietly returns nothing; a tag a preset names (`name_priority`) and the house-number tags stay
 strings and go through `each_of` or `coalesce_of`. one key is deliberately missing: `admin_level`. the relation
 repository filters on it through an expression index, and sqlite only takes such an index when the
