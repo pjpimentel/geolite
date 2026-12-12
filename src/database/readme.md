@@ -6,16 +6,19 @@ the layout of a data path and the connection lifecycle: `store` names every file
 <data-path>/
   <name>.osm.pbf             a source, downloaded or copied in; deleted at the end of the build
   osm_data.sqlite3           layers 1–3 of every source: the ledger, the chunks and the elements; one file per data path, deleted at the end of the build
-  br/                        one folder per country, named by its code
+  br/                        the workshop of a country while it is written, named by its code
     data.sqlite3             layers 4–5 of the country
     index.tantivy            its search index
+  br.geolite                 the country once built: the pages of its `data.sqlite3` followed by the files of its `index.tantivy`, the folder gone
 ```
 
-a base is a folder named by the iso 3166-1 alpha-2 code of its country in lower case, the name of
-its boundary file, holding `data.sqlite3` and `index.tantivy`; a message names a file of a base by
-its folder, `br/data.sqlite3` (`label_of`). `store` knows the paths (
-`osm_data_path`, `base_path`, `index_path_of`, `bases`, which lists the `??/data.sqlite3` of a data
-path) and the openings:
+a base is a country named by the iso 3166-1 alpha-2 code of its boundary file in lower case, in
+one of two shapes: the folder `br/` holding `data.sqlite3` and `index.tantivy` while a build or
+the `exec` stages write it, and the one file `br.geolite` once `build` packed it; a message names
+a base by its label, `br/data.sqlite3` or `br.geolite` (`label_of`). `store` knows the paths (
+`osm_data_path`, `base_path`, `packed_path`, `index_path_of`, which answers the packed file itself
+for a packed base, and `bases`, which lists both shapes of a data path, the packed one of a country
+ahead of a folder a build cut short left beside it) and the openings:
 `open_ledger`, the osm_data with its ledger alone; `open_osm_data`, the same with layers 2–3, and
 `open_osm_data_write`, the same after a probe connection took and released the write lock of the
 osm_data, so a second process writing it is refused aloud instead of meeting `database is locked`
@@ -25,7 +28,8 @@ of the run is writing, a resume subtracting what the base holds for instance: it
 `open_base_immutable`, behind `query`, `http-server` and the tui, opens the file as
 `file:<path>?mode=ro&immutable=1`: no lock and no wal-index, so no `-wal` or `-shm` ever appears
 beside a base and a base on read-only media opens; the price is that a base written while it is
-read is seen as it was, until the reader opens it again.
+read is seen as it was, until the reader opens it again. a packed base opens the same way: sqlite
+reads its pages and never looks past them.
 `base_pool` is what the extraction writes through: one connection per country, opened (its folder
 created) on the first row of that country, never attached, so the ten attachments sqlite allows are never in the way;
 `attach_base` lets the ledger count the rows of a file in one base at a time.
@@ -52,8 +56,32 @@ layers are built roughly bottom-up (back-references: `house_numbers → admin_le
 
 `compact` is the end of a build: `ANALYZE`, `PRAGMA optimize`, `wal_checkpoint(TRUNCATE)` and `VACUUM` on a base, answering with the bytes before and after; `remove_osm_data_files` deletes the `osm_data` with its `-wal` and `-shm` and answers with the bytes freed.
 
-`seal_bases` is the last line of a build: the bases it wrote and their indexes lose their write bits (`seal_path`, a file or a directory with everything in it, but tantivy's lock files, which it takes to read), and nothing ever lifts them: a base built once is final. `is_sealed` is the one test, and every writer asks it first — `base_pool` takes no row for a sealed country (dropped and counted), the house-number stage and `--recreate` leave a sealed base out, a write stage of `geolite exec` leaves a sealed base as it is and refuses one named — so `open_writable` meeting a sealed file is a programming error and panics.
-
 every writable connection runs in WAL mode; the schema is stamped via `PRAGMA user_version` (`SCHEMA_VERSION`) into the osm_data and into every base: a writable open refuses a file stamped with another version. `has_column` takes the schema so it can also ask an attached database; `admin_levels.merged_way_ids` is still added on open to a base that predates it.
 
 `jsonb.rs` is the generic codec behind every `payload` column: sqlite's jsonb binary format — headers, size classes, objects and arrays — with no knowledge of what is written; each element folder's `payload` module writes its own shape with it, once per element in the extraction's decoder threads, and every reader gets it back with `JSON(payload)`. `admin_levels.merged_way_ids` is the one json column that does not go through it: a short array written a few thousand times by the street merge, bound as json text under `JSONB(?n)`.
+
+## one file
+
+`pack_base` and `seal_bases` are the last lines of a build. `pack` (`pack.rs`) folds the journal of
+the base into its pages (`wal_checkpoint(TRUNCATE)`, then `journal_mode=DELETE`, so the one file
+opens anywhere without a `-wal` or a `-shm` beside it, and refuses a file that is more than its
+pages), copies the pages into `<iso>.geolite.part`, appends every file of the index but tantivy's
+locks, then a json table of contents (the name, offset and length of each) and a 24-byte footer (the
+offset and length of the table, the magic `GEOLITE1`), syncs it and renames it; the folder of the
+base goes with `remove_base`. sqlite reads the pages and never looks past them — the page count in
+the header bounds the database — so the file is a plain sqlite database to any tool that opens it
+read-only; a writer that allocates a page would write it over the index, which is why a packed base
+is never opened writable. `packed_base` is the read side: one mapping of the file and the table of
+contents; `packed_bytes` is a range of the mapping that tantivy reads without a copy, through
+`packed_directory`, the read-only tantivy `Directory` over a packed base: it holds tantivy's meta
+lock without a lock file, since nothing ever deletes a segment of a packed base, and refuses every
+write. a `.part` left by a build cut short is not a base, and the next pack overwrites it.
+
+`seal_bases` drops the write bits of every packed file (`seal_path`), and nothing ever lifts them:
+a base built once is final. `is_sealed` is the one test, true of a packed path by its extension and
+of a file without write bits, and every writer asks it first — `base_pool` takes no row for a
+country whose packed file exists or whose folder is sealed (dropped and counted), the house-number
+stage and `--recreate` leave a sealed base out, a write stage of `geolite exec` leaves a sealed
+base as it is and refuses one named — so `open_writable` meeting a sealed file is a programming
+error and panics. a base built stage by stage with `geolite exec` stays a folder, read all the
+same.

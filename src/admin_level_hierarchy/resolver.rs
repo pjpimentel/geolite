@@ -402,7 +402,7 @@ fn qualifying_candidates(
   entries: &[ancestor_entry],
 ) -> Vec<usize> {
   let mut candidates: Vec<usize> = tree
-    .locate_in_envelope_intersecting(&envelope_of(e))
+    .locate_in_envelope_intersecting(envelope_of(e))
     .map(|se| se.idx)
     .filter(|&idx| {
       let c = &entries[idx];

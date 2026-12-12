@@ -19,6 +19,8 @@ const SQL_CREATE: &str = "
     -- country_iso_code: ISO 3166-1 alpha-2 (2 chars, e.g. 'BR', 'US')
     country_iso_code VARCHAR(3),
     post_code VARCHAR(12),
+    -- road_ref: the osm `ref` of a street, its road number (e.g. 'BR-116'), NULL when it has none
+    road_ref VARCHAR(32),
     -- merged_way_ids: jsonb array where element i is the osm way of line i of wkb (NULL unless folded)
     merged_way_ids BLOB
   );
@@ -318,11 +320,12 @@ pub struct name_row {
   pub admin_level: level,
   pub country_iso_code: Option<String>,
   pub post_code: Option<String>,
+  pub road_ref: Option<String>,
 }
 
 pub fn load_all_names(conn: &Connection) -> Vec<name_row> {
   const SQL_LOAD_ALL_NAMES: &str = "
-    SELECT id, name, post_code, admin_level, country_iso_code
+    SELECT id, name, post_code, admin_level, country_iso_code, road_ref
     FROM admin_levels
   ";
 
@@ -335,12 +338,14 @@ pub fn load_all_names(conn: &Connection) -> Vec<name_row> {
       let name: String = row.get(1)?;
       let post_code: Option<String> = row.get(2)?;
       let country_iso_code: Option<String> = row.get(4)?;
+      let road_ref: Option<String> = row.get(5)?;
       Ok(level_of(id, row.get(3)?).map(|admin_level| name_row {
         id,
         name,
         admin_level,
         country_iso_code,
         post_code,
+        road_ref,
       }))
     })
     .expect("failed to query all names")
@@ -503,6 +508,7 @@ fn upsert<'a>(
       name,
       country_iso_code,
       post_code,
+      road_ref,
       wkb,
       merged_way_ids
     ) VALUES (
@@ -514,13 +520,15 @@ fn upsert<'a>(
       ?6,
       ?7,
       ?8,
-      JSONB(?9)
+      ?9,
+      JSONB(?10)
     )
     ON CONFLICT (id)
     DO UPDATE SET
       name             = excluded.name,
       country_iso_code = excluded.country_iso_code,
       post_code        = excluded.post_code,
+      road_ref         = excluded.road_ref,
       wkb              = excluded.wkb,
       merged_way_ids   = excluded.merged_way_ids
   ";
@@ -546,6 +554,7 @@ fn upsert<'a>(
           row.name,
           row.country_iso_code,
           row.post_code,
+          row.road_ref,
           row.wkb,
           way_ids,
         ])

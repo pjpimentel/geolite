@@ -42,7 +42,7 @@ fn dir_size(path: &str) -> u64 {
   total
 }
 
-fn fmt_size(bytes: u64) -> String {
+pub(super) fn fmt_size(bytes: u64) -> String {
   if bytes >= 1_073_741_824 {
     format!("{:.2} gb", bytes as f64 / 1_073_741_824.0)
   } else if bytes >= 1_048_576 {

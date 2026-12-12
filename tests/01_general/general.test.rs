@@ -1,7 +1,7 @@
 use crate::common::ask::ask;
 use crate::common::harness::{
-  assert_in_order, encode, get, plain, record_of, relabel_country, request, scenario, world,
-  world_cell,
+  assert_in_order, encode, get, packed_entries, plain, record_of, relabel_country, request,
+  scenario, world, world_cell,
 };
 use crate::common::query::{countries_of, files_of, first, id_of, kind_of, matches, number_of};
 use crate::extract::{REGENERATE, extracted};
@@ -93,16 +93,18 @@ fn _00_02_build_skips_the_download_stage_for_a_local_source() {
   );
 }
 
-// 00.03. pipeline integrity
+// 00.03. pipeline integrity: the base is one file, its sqlite pages followed by its tantivy index
 #[test]
 #[ignore]
-fn _00_03_sqlite_and_tantivy_artifacts_exist() {
+fn _00_03_the_packed_base_holds_the_sqlite_pages_and_the_tantivy_index() {
   let w = world();
-  let sqlite = std::fs::metadata(&w.sqlite_path).expect("the sqlite database must exist");
-  assert!(sqlite.len() > 0, "the sqlite database must not be empty");
+  let base = std::fs::metadata(&w.sqlite_path).expect("the base must exist");
+  assert!(base.len() > 0, "the base must not be empty");
   assert!(
-    w.index_path.join("meta.json").exists(),
-    "the tantivy index must have been committed"
+    packed_entries(&w.sqlite_path)
+      .iter()
+      .any(|name| name == "meta.json"),
+    "the tantivy index must have been committed into the base"
   );
 }
 
@@ -456,12 +458,9 @@ fn _01_10_status_reports_both_services_available() {
   assert_eq!(body["is_ok"], true);
   assert_eq!(body["databases"][0]["text_to_address"], true);
   assert_eq!(body["databases"][0]["coordinates_to_address"], true);
-  assert!(
-    body["databases"][0]["file"]
-      .as_str()
-      .expect("file must be a string")
-      .ends_with("br/data.sqlite3"),
-    "status must name the database it opened"
+  assert_eq!(
+    body["databases"][0]["file"], "br.geolite",
+    "status must name the base it opened"
   );
 }
 
@@ -1665,8 +1664,9 @@ fn _02_23_the_readers_leave_no_wal_or_shm_beside_the_bases() {
   );
 }
 
-// 02.24. what a build leaves behind is read-only at the os level: the base and its index carry no
-// write bit but tantivy's locks, nothing else is left beside them, and the build said so
+// 02.24. what a build leaves behind is one read-only file per country and nothing else: the base
+// carries no write bit, no folder, no osm_data and no catalog survive beside it, and the build
+// said so
 #[test]
 #[ignore]
 fn _02_24_the_build_seals_what_it_leaves_in_the_data_path() {
@@ -1674,32 +1674,24 @@ fn _02_24_the_build_seals_what_it_leaves_in_the_data_path() {
 
   let w = world();
   assert!(
-    plain(&w.build_stdout).contains("sealed br/data.sqlite3, br/index.tantivy — read-only"),
+    plain(&w.build_stdout).contains("sealed br.geolite — read-only"),
     "{}",
     w.build_stdout
   );
-  let mode_of = |path: &std::path::Path| {
-    std::fs::metadata(path)
-      .unwrap_or_else(|e| panic!("failed to stat {}: {e}", path.display()))
-      .permissions()
-      .mode()
-  };
-  let mut sealed: Vec<std::path::PathBuf> = vec![w.sqlite_path.clone(), w.index_path.clone()];
-  sealed.extend(
-    std::fs::read_dir(&w.index_path)
-      .expect("failed to list the index")
-      .flatten()
-      .map(|entry| entry.path())
-      .filter(|path| path.extension().is_none_or(|ext| ext != "lock")),
+  let mode = std::fs::metadata(&w.sqlite_path)
+    .unwrap_or_else(|e| panic!("failed to stat {}: {e}", w.sqlite_path.display()))
+    .permissions()
+    .mode();
+  assert_eq!(mode & 0o222, 0, "the base is writable: {mode:o}");
+  let mut left: Vec<String> = std::fs::read_dir(&w.data_path)
+    .expect("failed to list the data path")
+    .flatten()
+    .map(|entry| entry.file_name().to_string_lossy().into_owned())
+    .collect();
+  left.sort();
+  assert_eq!(
+    left,
+    ["br.geolite"],
+    "the build leaves one file per country and nothing else"
   );
-  for path in sealed {
-    let mode = mode_of(&path);
-    assert_eq!(mode & 0o222, 0, "{} is writable: {mode:o}", path.display());
-  }
-  for gone in ["catalog.sqlite3", "osm_data.sqlite3"] {
-    assert!(
-      !w.data_path.join(gone).exists(),
-      "{gone} must not survive the build"
-    );
-  }
 }

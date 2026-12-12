@@ -1,4 +1,4 @@
-use geo::{Geometry, HaversineDistance, Point};
+use geo::{Distance, Geometry, Haversine, Point};
 
 use super::axis::street_axis;
 use super::policy::house_number_policy;
@@ -45,6 +45,55 @@ struct reference {
   chainage: f64,
 }
 
+struct numbering<'a> {
+  references: &'a [reference],
+  axis_length: f64,
+  meters_per_number: f64,
+}
+
+impl numbering<'_> {
+  fn origin(&self) -> house_number_origin {
+    match self.references {
+      [] => house_number_origin::constants { meters_per_number: self.meters_per_number },
+      [only] => house_number_origin::reference {
+        node_id: only.node_id,
+        meters_per_number: self.meters_per_number,
+      },
+      _ => house_number_origin::references(node_ids_of(self.references)),
+    }
+  }
+
+  fn chainage_of(&self, value: u32) -> f64 {
+    let meters = self.meters_per_number;
+    match self.references {
+      [] => f64::from(value) * meters,
+      [only] => {
+        only.chainage
+          + direction_of(only, self.axis_length, meters)
+            * (f64::from(value) - f64::from(only.value))
+            * meters
+      }
+      _ => chainage_of_value(value, self.references),
+    }
+  }
+
+  fn value_at(&self, chainage: f64) -> f64 {
+    let meters = self.meters_per_number;
+    match self.references {
+      [] => chainage / meters,
+      [only] => {
+        f64::from(only.value)
+          + direction_of(only, self.axis_length, meters) * (chainage - only.chainage) / meters
+      }
+      _ => value_at_chainage(chainage, self.references),
+    }
+  }
+
+  fn number_at(&self, chainage: f64) -> house_number {
+    house_number::presumed(self.value_at(chainage).round().max(1.0) as u32)
+  }
+}
+
 pub fn place(
   wanted: &house_number,
   known: &[stored_number],
@@ -64,25 +113,20 @@ pub fn place(
   let value = wanted.leading_value()?;
   let axis = street_axis::of(geometry)?;
   let references = references(known, &axis);
-  let meters = policy.meters_per_number;
-  let (origin, chainage) = match references.as_slice() {
-    [] => (
-      house_number_origin::constants { meters_per_number: meters },
-      f64::from(value) * meters,
-    ),
-    [only] => (
-      house_number_origin::reference { node_id: only.node_id, meters_per_number: meters },
-      only.chainage
-        + direction_of(only, axis.length(), meters) * (f64::from(value) - f64::from(only.value)) * meters,
-    ),
-    _ => (
-      house_number_origin::references(node_ids_of(&references)),
-      chainage_of_value(value, &references),
-    ),
+  let numbering = numbering {
+    references: &references,
+    axis_length: axis.length(),
+    meters_per_number: policy.meters_per_number,
+  };
+  let chainage = numbering.chainage_of(value);
+  let number = if (0.0..=axis.length()).contains(&chainage) {
+    wanted.clone()
+  } else {
+    numbering.number_at(chainage.clamp(0.0, axis.length()))
   };
   Some(house_number_resolution {
-    number: wanted.clone(),
-    origin,
+    number,
+    origin: numbering.origin(),
     point: axis.point_at(chainage),
   })
 }
@@ -103,26 +147,14 @@ pub fn number_at(
   }
   let axis = street_axis::of(geometry)?;
   let references = references(known, &axis);
-  let chainage = axis.chainage_of(&on_street).along;
-  let meters = policy.meters_per_number;
-  let (origin, value) = match references.as_slice() {
-    [] => (
-      house_number_origin::constants { meters_per_number: meters },
-      chainage / meters,
-    ),
-    [only] => (
-      house_number_origin::reference { node_id: only.node_id, meters_per_number: meters },
-      f64::from(only.value)
-        + direction_of(only, axis.length(), meters) * (chainage - only.chainage) / meters,
-    ),
-    _ => (
-      house_number_origin::references(node_ids_of(&references)),
-      value_at_chainage(chainage, &references),
-    ),
+  let numbering = numbering {
+    references: &references,
+    axis_length: axis.length(),
+    meters_per_number: policy.meters_per_number,
   };
   Some(house_number_resolution {
-    number: house_number::presumed(value.round().max(1.0) as u32),
-    origin,
+    number: numbering.number_at(axis.chainage_of(&on_street).along),
+    origin: numbering.origin(),
     point: on_street,
   })
 }
@@ -131,7 +163,7 @@ fn nearest(point: Point<f64>, known: &[stored_number]) -> Option<&stored_number>
   known
     .iter()
     .filter_map(|stored| {
-      let distance = point.haversine_distance(&stored.point);
+      let distance = Haversine.distance(point, stored.point);
       (distance <= NEAREST_MAX_DISTANCE_IN_METERS).then_some((stored, distance))
     })
     .min_by(|(_, a), (_, b)| a.total_cmp(b))

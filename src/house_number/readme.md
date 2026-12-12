@@ -135,18 +135,29 @@ position on a line but a door nobody mapped, so the street answers bare; with tw
 references, the chainage in proportion between the nearest one below and the nearest one above,
 or beyond every reference from the nearest extreme at the factor of the street; with one, the
 reference's chainage plus the difference in numbers times the metres per number, in the direction
-read from it; with none, the number times the metres per number from the start of the axis. the
-chainage is clamped to the ends of the axis, so a number the street is too short for lands at the
-end its numbering grows to.
+read from it; with none, the number times the metres per number from the start of the axis. a
+chainage beyond either end of the axis is a door the street has no room for: the point is the end
+it ran past, and the number answered is not the typed one but the one the street holds there —
+that end read back into a number by the arithmetic `number_at` uses, rounded and never below one —
+in the scenario the chainage was computed in: 300 on a 69 m square with no numbers answers `69`
+from the constants, and 99999 on a street whose numbering grows towards its start answers the
+number at the start. a typed number within the axis is answered as typed, on its chainage, a
+suffixed one included; a stored number is never rewritten.
 
 `number_at` answers the coordinate path with a point: a stored number within 50 m of it
 (`NEAREST_MAX_DISTANCE_IN_METERS`, tighter than the 100 m of the street quality on purpose, since
 a number is a point and a street is a line) is read as it is; otherwise the chainage of the
-street's closest point becomes a number the same way round — in proportion between the two
-references around it, beyond them from the nearest one in chainage at the factor (the anchor's
-value when the factor is zero), from the one reference in its direction, or the metres from the
-start over the metres per number — rounded, never below one, and never in place of the street's
-own point: the coordinate path reads a number, it does not move a match.
+street's closest point becomes a number through the same arithmetic run backwards — in proportion
+between the two references around it, beyond them from the nearest one in chainage at the factor
+(the anchor's value when the factor is zero), from the one reference in its direction, or the
+metres from the start over the metres per number — rounded, never below one, and never in place of
+the street's own point: the coordinate path reads a number, it does not move a match.
+
+`numbering` is what the two paths share: the references of the street, the length of its axis and
+the metres per number of its country, read forward by `chainage_of` (a value into a chainage) and
+back by `value_at` (a chainage into a value), with `origin()` naming the data they read. the
+inverse arithmetic lives once, so the number `place` answers at an end of the axis is the number
+`number_at` reads at that point.
 
 what both answer is a `house_number_resolution`: the number, its point and its
 `house_number_origin`, the data the number was read from — `osm_node` the one stored node,

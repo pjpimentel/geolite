@@ -141,6 +141,7 @@ fn process_one_way(w: way_work, opts: &extract_opts) -> Option<admin_level> {
     name: identity.name,
     country_iso_code: Some(identity.iso.to_string()),
     post_code: w.meta.post_code,
+    road_ref: None,
     wkb: geom.into(),
   })
 }

@@ -1,5 +1,5 @@
 # presets
-> what varies by country: the levels an address names, the name tag, the house-number policy and the abbreviations; and the boundary of every country, which says which country a row is in
+> what varies by country: the levels an address names, the name tag, the house-number policy, the abbreviations, the aliases of a name at a level and the numbers spelled out; and the boundary of every country, which says which country a row is in
 
 ```
 mod.rs            the preset types, the list of the countries that have one, and the lookups `for_country`, `iso_key` and `name_tags`

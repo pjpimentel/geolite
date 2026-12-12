@@ -13,6 +13,7 @@ struct way_work {
   way_id: u64,
   names: Vec<Option<String>>,
   post_code: Option<String>,
+  road_ref: Option<String>,
   coords: Vec<Coord<f64>>,
 }
 
@@ -69,7 +70,7 @@ pub(super) fn run(
 fn load_chunk(conn: &Connection, chunk: &[u64], name_tags: &[&str]) -> Vec<way_work> {
   let raw_rows = crate::osm_way::repository::way_coords_chunk(conn, chunk, name_tags);
 
-  type way_name_tuple = (Vec<Option<String>>, Option<String>);
+  type way_name_tuple = (Vec<Option<String>>, Option<String>, Option<String>);
 
   let mut way_order: Vec<u64> = Vec::new();
   let mut way_names: std::collections::HashMap<u64, way_name_tuple> =
@@ -80,7 +81,7 @@ fn load_chunk(conn: &Connection, chunk: &[u64], name_tags: &[&str]) -> Vec<way_w
   for row in &raw_rows {
     if let std::collections::hash_map::Entry::Vacant(e) = way_names.entry(row.way_id) {
       way_order.push(row.way_id);
-      e.insert((row.names.clone(), row.post_code.clone()));
+      e.insert((row.names.clone(), row.post_code.clone(), row.road_ref.clone()));
       way_coords.insert(row.way_id, Vec::new());
     }
     way_coords.get_mut(&row.way_id).unwrap().push(Coord {
@@ -91,12 +92,13 @@ fn load_chunk(conn: &Connection, chunk: &[u64], name_tags: &[&str]) -> Vec<way_w
 
   let mut works = Vec::with_capacity(way_order.len());
   for way_id in way_order {
-    let (names, post_code) = way_names.remove(&way_id).unwrap();
+    let (names, post_code, road_ref) = way_names.remove(&way_id).unwrap();
     let coords = way_coords.remove(&way_id).unwrap();
     works.push(way_work {
       way_id,
       names,
       post_code,
+      road_ref,
       coords,
     });
   }
@@ -118,6 +120,7 @@ fn process_one_way(w: way_work, opts: &extract_opts) -> Option<admin_level> {
     name: identity.name,
     country_iso_code: Some(identity.iso.to_string()),
     post_code: w.post_code,
+    road_ref: w.road_ref,
     wkb: geom.into(),
   })
 }
