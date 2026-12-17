@@ -322,11 +322,10 @@ fn _00_05_a_link_by_name_names_the_street_the_node_names() {
        JOIN admin_levels a ON a.id = h.admin_level_id \
        JOIN osm_data.osm_nodes n ON n.id = h.node_id \
        WHERE h.strategy = 1 \
-         AND IIF( \
-           a.street_kind IS NULL, \
-           LOWER(n.payload->>'tags'->>'addr:street'), \
-           SUBSTR(LOWER(n.payload->>'tags'->>'addr:street'), -LENGTH(a.name) - 1) \
-         ) <> IIF(a.street_kind IS NULL, '', ' ') || LOWER(a.name)"
+         AND CASE \
+           WHEN a.street_kind IS NULL THEN LOWER(n.payload->>'tags'->>'addr:street') \
+           ELSE SUBSTR(LOWER(n.payload->>'tags'->>'addr:street'), -LENGTH(a.name) - 1) \
+         END <> CASE WHEN a.street_kind IS NULL THEN '' ELSE ' ' END || LOWER(a.name)"
     ),
     0,
     "a link by name must name the street the node names"
