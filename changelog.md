@@ -22,6 +22,7 @@
 ## **planned** - 0.0.20
 
 1. MODIFIED the geometries of a base to TWKB on the 1e-7 grid of osm and its hierarchy to a table without rowid (not backward compatible), so a base takes half the disk with no coordinate lost.
+1. MODIFIED the dependencies to rusqlite 0.44 (sqlite 3.55), geozero 0.15, prost 0.14, utoipa 6, sysinfo 0.40 and md5 0.8, each declared with only the features it uses, so the build runs on current crates and compiles none it does not need.
 
 ## **2026-12-12** - 0.0.19
 
