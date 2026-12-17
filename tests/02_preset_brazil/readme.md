@@ -18,7 +18,9 @@ a newer source moves what the scenarios pin; the assertions that can move carry 
 `input_pbf_file` it is asked on, `skip_test` and `skip_reverse_test` (0 asks it, anything above 0
 skips it), the `input_query`, the `expected_first_friendly_name` the first match must answer whole,
 the `expected_first_coordinates` (`latitude,longitude`) of the reference point and the
-`coordinates_tolerance_radius_in_meters` the first match must be within of it.
+`coordinates_tolerance_radius_in_meters` the first match must be within of it. the radius is the
+smallest multiple of 10 that holds the answer today in both directions, so a point that moves is
+caught: a change that moves one on purpose widens its radius in the same patch.
 
 `quality_parameters.test.rs` asks the table both ways: the address, whose first match must be the
 expected one, and the reference point, which must answer the street of the address among its
