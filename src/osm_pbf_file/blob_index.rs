@@ -18,8 +18,8 @@ impl rusqlite::types::FromSql for chunk_type {
 }
 
 impl rusqlite::types::ToSql for chunk_type {
-  fn to_sql(&self) -> rusqlite::Result<rusqlite::types::ToSqlOutput<'_>> {
-    Ok((*self as i8).into())
+  fn to_sql(&self, out: rusqlite::types::Assign<'_>) -> rusqlite::Result<()> {
+    out.assign_int(i64::from(*self as i8))
   }
 }
 

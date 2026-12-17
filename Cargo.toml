@@ -20,7 +20,6 @@ ureq = { version = "3", default-features = false, features = ["native-tls", "gzi
 md5 = "0.8"
 prost = "0.14"
 flate2 = "1"
-rusqlite = { version = "0.41", features = ["bundled", "fallible_uint"] }
 indicatif = "0.18"
 geo = "0.34"
 rstar = "0.14"
@@ -32,6 +31,7 @@ memmap2 = "0.9.12"
 stable_deref_trait = "1.2.1"
 geozero = { version = "0.15", default-features = false, features = ["with-geo", "with-geojson", "with-wkt"] }
 sysinfo = { version = "0.40", default-features = false, features = ["system"] }
+rusqlite = { version = "0.44", default-features = false, features = ["bundled", "cache", "fallible_uint"] }
 
 [profile.dev]
 opt-level = 0

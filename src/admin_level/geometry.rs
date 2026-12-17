@@ -3,7 +3,7 @@ use geo::{
 };
 use geozero::ToGeo;
 use rstar::{RTree, primitives::GeomWithData};
-use rusqlite::types::{FromSql, FromSqlError, FromSqlResult, ToSql, ToSqlOutput, ValueRef};
+use rusqlite::types::{Assign, FromSql, FromSqlError, FromSqlResult, ToSql, ValueRef};
 use std::collections::{BTreeSet, HashMap, HashSet};
 
 pub struct admin_geometry(pub Geometry<f64>);
@@ -25,8 +25,8 @@ impl From<Geometry<f64>> for admin_geometry {
 }
 
 impl ToSql for admin_geometry {
-  fn to_sql(&self) -> rusqlite::Result<ToSqlOutput<'_>> {
-    Ok(ToSqlOutput::from(super::twkb::encode(&self.0)))
+  fn to_sql(&self, out: Assign<'_>) -> rusqlite::Result<()> {
+    out.assign_transient_blob(super::twkb::encode(&self.0))
   }
 }
 
@@ -183,10 +183,10 @@ pub fn nearby_pairs(members: &[Vec<LineString<f64>>], reach_in_meters: f64) -> V
 pub struct merged_way_ids(pub Vec<u64>);
 
 impl ToSql for merged_way_ids {
-  fn to_sql(&self) -> rusqlite::Result<ToSqlOutput<'_>> {
-    serde_json::to_string(&self.0)
-      .map(ToSqlOutput::from)
-      .map_err(|e| rusqlite::Error::ToSqlConversionFailure(Box::new(e)))
+  fn to_sql(&self, out: Assign<'_>) -> rusqlite::Result<()> {
+    let text = serde_json::to_string(&self.0)
+      .map_err(|e| rusqlite::Error::ToSqlConversionFailure(Box::new(e)))?;
+    out.assign_transient_text(text)
   }
 }
 
