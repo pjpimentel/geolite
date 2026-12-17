@@ -180,7 +180,7 @@ fn compute_md5(dest: &Path) -> String {
     }
     ctx.consume(&buf[..n]);
   }
-  format!("{:x}", ctx.compute())
+  format!("{:x}", ctx.finalize())
 }
 
 fn verify_md5(url: &str, actual: &str) -> md5_status {

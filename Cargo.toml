@@ -26,12 +26,12 @@ geo = "0.34"
 rstar = "0.14"
 tiny_http = "0.12"
 tantivy = "0.27"
-sysinfo = "0.38.4"
 utoipa = "5.5.0"
 ratatui = "0.30.2"
 memmap2 = "0.9.12"
 stable_deref_trait = "1.2.1"
 geozero = { version = "0.15", default-features = false, features = ["with-geo", "with-geojson", "with-wkt"] }
+sysinfo = { version = "0.40", default-features = false, features = ["system"] }
 
 [profile.dev]
 opt-level = 0
