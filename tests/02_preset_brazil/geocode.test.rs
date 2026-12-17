@@ -9,7 +9,7 @@ use crate::house_number::{
   FROM_OSM_DATA, MULTIPLE_REFERENCES, PLACEMENT_TOLERANCE_IN_METERS, assert_numbered,
 };
 use geo::{Distance, Euclidean, Geometry, Haversine, Point};
-use geozero::{ToGeo, wkb::SpatiaLiteWkb, wkt::Wkt};
+use geozero::{ToGeo, wkt::Wkt};
 use serde_json::{Value, json};
 
 const TEXT_QUERY: &str = "rua castro alves, embare, santos, sao paulo";
@@ -109,10 +109,8 @@ fn assert_boundary(relation_id: u64, level: u8, name: &str) {
     stored_name, name,
     "relation {relation_id} has an unexpected name"
   );
-  // the blob is spatialite's own layout, not iso wkb; decode it the way the source does.
-  let geometry = SpatiaLiteWkb(wkb.as_slice())
-    .to_geo()
-    .unwrap_or_else(|e| panic!("relation {relation_id} ({name}) has an undecodable geometry: {e}"));
+  let geometry = crate::common::twkb::decode(&wkb)
+    .unwrap_or_else(|| panic!("relation {relation_id} ({name}) has an undecodable geometry"));
   assert!(
     matches!(geometry, Geometry::Polygon(_) | Geometry::MultiPolygon(_)),
     "relation {relation_id} ({name}) is not polygonal: its ring did not close"

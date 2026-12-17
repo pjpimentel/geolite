@@ -19,7 +19,11 @@
 1. ADDED `geolite address <id>` answering the record `/address` answers, so the shapes of an address are read without the server.
 1. ADDED a stored id to every address of a base, so an address is named by one key and not by its path.
 
-## **planned** - 0.0.19
+## **planned** - 0.0.20
+
+1. MODIFIED the geometries of a base to TWKB on the 1e-7 grid of osm and its hierarchy to a table without rowid (not backward compatible), so a base takes half the disk with no coordinate lost.
+
+## **2026-12-12** - 0.0.19
 
 1. MODIFIED the text path to answer, for a number the street is too short for, the number the street holds at the end it ran past instead of the typed one, so a number past the street is never placed on it and both surfaces read one number at an end.
 1. MODIFIED the storage of a base to one file, `<iso>.geolite` in the data path holding the sqlite pages and the files of the search index, packed by `build` and read in place, so a base is one file to copy, publish and merge.

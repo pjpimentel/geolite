@@ -25,9 +25,10 @@ of search and the unit of an answer, which is why the search index lives here an
 
 ## the edge points upward, the read goes down
 
-the table stores nothing but the edge. a root has one row with a `parent_id` of `NULL`, so an area
-that is resolved always has a row and `roots()` is a read of the index rather than a scan for
-absence. the index `admin_levels_hierarchy_search_by_parent` covers both directions of the walk:
+the table stores nothing but the edge, `WITHOUT ROWID`, so the primary key is the table and no
+rowid b-tree repeats it. a root has one row with a `parent_id` of `0`, an id no area has (a key of
+a `WITHOUT ROWID` table cannot be `NULL`), so an area that is resolved always has a row and
+`roots()` is a read of the index rather than a scan for absence. the index `admin_levels_hierarchy_search_by_parent` covers both directions of the walk:
 `children_of(id)` and `roots()` read it, for the tui that walks the tree like folders, `parents_of(id)` reads the primary key.
 
 everything longer than one step is derived. `paths::paths_of(id, edges)` enumerates the paths of

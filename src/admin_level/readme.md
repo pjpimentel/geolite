@@ -63,18 +63,20 @@ nothing over a read-only database that never got it, so a query keeps answering 
 
 ## the shape — `geometry`
 
-`admin_geometry` is the `wkb` column: spatialite's blob layout on the way in, decoded with
-`SpatiaLiteWkb` on the way out, because geozero's writer omits the byte-order byte and uses its own
-sub-geometry separator, which the ISO WKB reader rejects. a blob that cannot be read degrades to an
-empty geometry with a warning instead of failing the query. `mbr_center` reads the centre of the
-blob's MBR header without decoding the geometry, the shortcut the house-number stage snaps with.
+`admin_geometry` is the `wkb` column, written and read by `twkb`: the TWKB layout at precision 7,
+every coordinate a fixed-point integer of 1e-7 degree written as the zigzag varint of its delta to
+the previous one. 1e-7 is the grid of osm itself, so a coordinate of the source comes back as it
+went in, at about a quarter of the bytes of a blob of `f64` pairs; the blob carries no bounding
+box, and `envelope_of` takes it from the decoded geometry. `twkb` depends on `geo` alone, so the
+tests read the column with the same file. a blob that cannot be read degrades to an empty geometry
+with a warning instead of failing the query.
 `bounding_box` is the envelope the rtree indexes; it moved here from `query` because the
 persistence imported it, and a repository importing from the query layer is the wrong direction.
 `bounding_geometry` is the region of `--bounding-wkt` and of the http `bounding_wkt`: the polygon
 for the exact test, its `bounding_box` for the rtree and the `wkt` it was parsed from, the text
 the etag of an http answer is derived from. `parse_bounding_wkt` is its one parse, the cli
 `value_parser` and the http check alike, and it takes only a polygon or a multipolygon.
-`mbr_of` reads the box of a blob without decoding it. `nearby_pairs` finds which lines touch or come
+`nearby_pairs` finds which lines touch or come
 within a reach of each other, and `fold_lines` puts the lines of the members of a piece in one
 multi-line — always a multi-line, each line as its way has it, never stitched and never dropped —
 and answers the way of each line beside it: the two pieces of the street merge. a way the geometry

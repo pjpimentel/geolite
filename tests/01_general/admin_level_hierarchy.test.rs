@@ -5,8 +5,7 @@ use crate::common::harness::{open_sqlite_at, world};
 use crate::extract::{copy_fixture, stage};
 use crate::general::world;
 use crate::street_merge::{parents_of, way};
-use geo::{BoundingRect, Coord, Geometry, LineString, MultiPolygon, Polygon, coord};
-use geozero::{CoordDimensions, ToWkb};
+use geo::{Coord, Geometry, LineString, MultiPolygon, Polygon, coord};
 
 const COUNTRY: u64 = 1;
 
@@ -60,16 +59,7 @@ pub(crate) fn street(osm_id: u64, name: &'static str, points: &[[f64; 2]]) -> ro
 }
 
 fn wkb(geometry: &Geometry<f64>) -> Vec<u8> {
-  let bbox = geometry
-    .bounding_rect()
-    .expect("a synthetic geometry has a box");
-  geometry
-    .to_spatialite_wkb(
-      CoordDimensions::default(),
-      Some(4326),
-      vec![bbox.min().x, bbox.min().y, bbox.max().x, bbox.max().y],
-    )
-    .expect("failed to encode a synthetic geometry")
+  crate::common::twkb::encode(geometry)
 }
 
 // the chunk index is the cheapest stage that opens the database for writing, which is what creates

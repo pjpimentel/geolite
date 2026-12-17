@@ -294,8 +294,8 @@ fn _00_04_every_stored_point_lies_on_its_street() {
       panic!("a house number is a point and a street is a line");
     };
     assert!(
-      Euclidean.distance(&point, &street) < 1e-9,
-      "the stored point must lie on its street"
+      Euclidean.distance(&point, &street) < 1e-7,
+      "the stored point must lie on its street, within the 1e-7 degree grid it is stored on"
     );
   }
 }

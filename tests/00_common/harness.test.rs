@@ -729,12 +729,8 @@ pub fn remove_sealed_dir(path: &Path) {
 }
 
 // a copy of a file the build sealed is the test's to change
-// the wkb column as it is stored: spatialite's blob layout
 pub fn decode_wkb(blob: &[u8]) -> geo::Geometry<f64> {
-  use geozero::ToGeo;
-  geozero::wkb::SpatiaLiteWkb(blob)
-    .to_geo()
-    .unwrap_or_else(|e| panic!("undecodable geometry: {e}"))
+  crate::common::twkb::decode(blob).expect("undecodable geometry")
 }
 
 // the merged_way_ids column as it is stored: a jsonb array, read back as text

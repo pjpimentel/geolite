@@ -15,3 +15,7 @@ pub mod stub;
 
 #[path = "leaf.test.rs"]
 pub mod leaf;
+
+#[path = "../../src/admin_level/twkb.rs"]
+#[allow(dead_code)]
+pub mod twkb;

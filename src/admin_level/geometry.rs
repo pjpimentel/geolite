@@ -1,7 +1,7 @@
 use geo::{
   BoundingRect, Contains, Coord, Geometry, Line, LineString, MultiLineString, Point, Polygon,
 };
-use geozero::{CoordDimensions, ToGeo, ToWkb, wkb::SpatiaLiteWkb};
+use geozero::ToGeo;
 use rstar::{RTree, primitives::GeomWithData};
 use rusqlite::types::{FromSql, FromSqlError, FromSqlResult, ToSql, ToSqlOutput, ValueRef};
 use std::collections::{BTreeSet, HashMap, HashSet};
@@ -26,83 +26,36 @@ impl From<Geometry<f64>> for admin_geometry {
 
 impl ToSql for admin_geometry {
   fn to_sql(&self) -> rusqlite::Result<ToSqlOutput<'_>> {
-    let bbox = self.0.bounding_rect().ok_or_else(|| {
-      rusqlite::Error::ToSqlConversionFailure(Box::<dyn std::error::Error + Send + Sync>::from(
-        "admin_geometry has no bounding rect",
-      ))
-    })?;
-    let envelope = vec![bbox.min().x, bbox.min().y, bbox.max().x, bbox.max().y];
-    let blob = self
-      .0
-      .to_spatialite_wkb(CoordDimensions::default(), Some(4326), envelope)
-      .map_err(|e| rusqlite::Error::ToSqlConversionFailure(Box::new(e)))?;
-    Ok(ToSqlOutput::from(blob))
+    Ok(ToSqlOutput::from(super::twkb::encode(&self.0)))
   }
 }
 
 impl FromSql for admin_geometry {
   fn column_result(value: ValueRef<'_>) -> FromSqlResult<Self> {
     let blob = value.as_blob()?;
-    let empty = || {
-      admin_geometry(Geometry::GeometryCollection(geo::GeometryCollection(
-        vec![],
-      )))
-    };
-    if blob.len() <= 40 {
-      eprintln!(
-        "warn: admin_geometry: blob too short ({} bytes); returning empty sentinel",
-        blob.len()
-      );
-      return Ok(empty());
-    }
-    // geozero's to_spatialite_wkb omits the byte-order byte from the WKB body and uses 0x69 as
-    // the sub-geometry separator, so the ISO WKB reader cannot parse it; SpatiaLiteWkb can.
-    match SpatiaLiteWkb(blob).to_geo() {
-      Ok(geometry) => Ok(admin_geometry(geometry)),
-      Err(e) => {
+    match super::twkb::decode(blob) {
+      Some(geometry) => Ok(admin_geometry(geometry)),
+      None => {
         let preview: Vec<String> = blob.iter().take(16).map(|b| format!("{:02x}", b)).collect();
         eprintln!(
-          "warn: admin_geometry: WKB parse failed ({} bytes, head=[{}]): {:?}",
+          "warn: admin_geometry: TWKB decode failed ({} bytes, head=[{}]); empty sentinel",
           blob.len(),
-          preview.join(" "),
-          e
+          preview.join(" ")
         );
-        Ok(empty())
+        Ok(admin_geometry(Geometry::GeometryCollection(geo::GeometryCollection(vec![]))))
       }
     }
   }
 }
 
-// reads the MBR header of a spatialite blob without parsing the geometry: byte 0 is 0x00, byte 1
-// the endianness, bytes 2-5 the SRID, bytes 6-37 min_x, min_y, max_x, max_y as four f64
-pub fn mbr_of(blob: &[u8]) -> Option<bounding_box> {
-  if blob.len() < 38 || blob[0] != 0x00 {
-    return None;
-  }
-  let little_endian = blob[1] == 0x01;
-  let read = |offset: usize| -> f64 {
-    let mut buf = [0u8; 8];
-    buf.copy_from_slice(&blob[offset..offset + 8]);
-    if little_endian {
-      f64::from_le_bytes(buf)
-    } else {
-      f64::from_be_bytes(buf)
-    }
-  };
+pub fn envelope_of(geometry: &Geometry<f64>) -> Option<bounding_box> {
+  let rect = geometry.bounding_rect()?;
   Some(bounding_box {
-    min_lon: read(6),
-    min_lat: read(14),
-    max_lon: read(22),
-    max_lat: read(30),
+    min_lon: rect.min().x,
+    min_lat: rect.min().y,
+    max_lon: rect.max().x,
+    max_lat: rect.max().y,
   })
-}
-
-pub fn mbr_center(blob: &[u8]) -> Option<(f64, f64)> {
-  let mbr = mbr_of(blob)?;
-  Some((
-    (mbr.min_lon + mbr.max_lon) / 2.0,
-    (mbr.min_lat + mbr.max_lat) / 2.0,
-  ))
 }
 
 pub fn approx_eq(a: Coord<f64>, b: Coord<f64>) -> bool {

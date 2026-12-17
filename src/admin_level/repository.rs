@@ -3,7 +3,7 @@ use rusqlite::Connection;
 use super::entity::admin_level;
 use geozero::ToWkt;
 
-use super::geometry::{admin_geometry, bounding_box, mbr_center, mbr_of, merged_way_ids};
+use super::geometry::{admin_geometry, bounding_box, envelope_of, merged_way_ids};
 use super::id::osm_element_kind;
 use super::scale::level;
 use crate::database::table;
@@ -236,19 +236,19 @@ pub fn streets_with_centroid(conn: &Connection) -> Vec<street_centre_row> {
         row.get::<_, i64>(0)?,
         row.get::<_, String>(1)?,
         row.get::<_, Option<String>>(2)?,
-        row.get::<_, Vec<u8>>(3)?,
+        row.get::<_, admin_geometry>(3)?,
       ))
     })
     .expect("failed to query streets")
     .filter_map(|r| {
-      let (id, name, country_iso_code, blob) = r.expect("failed to read street row");
-      let (cx, cy) = mbr_center(&blob)?;
+      let (id, name, country_iso_code, wkb) = r.expect("failed to read street row");
+      let centre = envelope_of(wkb.geometry())?.center();
       Some(street_centre_row {
         id,
         name,
         country_iso_code,
-        cx,
-        cy,
+        cx: centre.x(),
+        cy: centre.y(),
       })
     })
     .collect()
@@ -290,21 +290,10 @@ pub fn boxes_by_ids(
   conn: &Connection,
   ids: &[i64],
 ) -> std::collections::HashMap<i64, bounding_box> {
-  const SQL_HEADERS_BY_IDS: &str = "
-    SELECT id, SUBSTR(wkb, 1, 38)
-    FROM admin_levels
-    WHERE wkb IS NOT NULL
-      AND id IN
-  ";
-
-  by_ids(conn, SQL_HEADERS_BY_IDS, ids, |row| {
-    let id: i64 = row.get(0)?;
-    let header: Vec<u8> = row.get(1)?;
-    Ok(mbr_of(&header).map(|mbr| (id, mbr)))
-  })
-  .into_iter()
-  .flatten()
-  .collect()
+  geometry_by_ids(conn, ids)
+    .into_iter()
+    .filter_map(|(id, wkb)| Some((id, envelope_of(wkb.geometry())?)))
+    .collect()
 }
 
 pub fn wkt_by_ids(conn: &Connection, ids: &[i64]) -> std::collections::HashMap<i64, String> {

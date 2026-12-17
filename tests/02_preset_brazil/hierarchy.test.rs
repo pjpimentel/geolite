@@ -56,7 +56,7 @@ fn parents_of(conn: &Connection, id: i64) -> Vec<i64> {
   conn
     .prepare(
       "SELECT parent_id FROM admin_levels_hierarchy \
-       WHERE admin_level_id = ?1 AND parent_id IS NOT NULL ORDER BY parent_id",
+       WHERE admin_level_id = ?1 AND parent_id <> 0 ORDER BY parent_id",
     )
     .expect("failed to prepare")
     .query_map([id], |r| r.get(0))
@@ -465,7 +465,7 @@ fn _03_02_the_country_is_the_only_root_and_an_area_lists_what_is_directly_inside
   assert_eq!(
     ids_where(
       &conn,
-      "SELECT admin_level_id FROM admin_levels_hierarchy WHERE parent_id IS NULL",
+      "SELECT admin_level_id FROM admin_levels_hierarchy WHERE parent_id = 0",
     ),
     vec![BRASIL]
   );

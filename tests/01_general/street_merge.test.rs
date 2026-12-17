@@ -139,7 +139,7 @@ pub(crate) fn parents_of(conn: &rusqlite::Connection, id: i64) -> Vec<i64> {
   conn
     .prepare(
       "SELECT parent_id FROM admin_levels_hierarchy \
-       WHERE admin_level_id = ?1 AND parent_id IS NOT NULL ORDER BY parent_id",
+       WHERE admin_level_id = ?1 AND parent_id <> 0 ORDER BY parent_id",
     )
     .expect("failed to prepare")
     .query_map([id], |r| r.get(0))
@@ -172,7 +172,7 @@ pub(crate) fn snapshot(conn: &rusqlite::Connection) -> (String, String, String) 
        (SELECT id, wkb, merged_way_ids FROM admin_levels ORDER BY id)",
     ),
     read(
-      "SELECT GROUP_CONCAT(admin_level_id || '>' || COALESCE(parent_id, '')) FROM \
+      "SELECT GROUP_CONCAT(admin_level_id || '>' || COALESCE(NULLIF(parent_id, 0), '')) FROM \
        (SELECT admin_level_id, parent_id FROM admin_levels_hierarchy ORDER BY admin_level_id, parent_id)",
     ),
     read(
@@ -888,7 +888,7 @@ fn _02_03_a_way_with_an_unreadable_geometry_is_left_alone_and_the_rest_fold() {
 
   let out = merged_at(w, &s.dir);
 
-  assert!(out.stderr.contains("blob too short"), "{}", out.stderr);
+  assert!(out.stderr.contains("TWKB decode failed"), "{}", out.stderr);
   let conn = s.ledger();
   assert_eq!(
     merged_way_ids_of(&conn, way(LOWER_WAY)),
