@@ -61,6 +61,22 @@ and a row a stage writes again loses the fold and its trace together. `add_merge
 column to a database built before it on the next writable open, and `merged_way_ids_by_ids` answers
 nothing over a read-only database that never got it, so a query keeps answering there.
 
+## the kind of a street — `street_kind`
+
+a street is stored without the word of its kind: `Rua São José` is the name `São José` and the
+kind `0`, the position of `rua` in the `street_kinds` of the preset of its `country_iso_code`. the
+upsert splits it (`stored`): the first word, in any case, names a kind when it is the kind's word
+or one of its abbreviations and a name is left after it, so `R. São José` is stored the same way.
+every read of `admin_levels` puts the word back (`read`), always the full one with a capital, so
+what a reader gets is `Rua São José` whatever was written, and nothing downstream (the street merge,
+the house-number linker, the search index, the answers) sees the split. a kind is found only at
+level 12, and only under a preset that lists kinds; the column is `NULL` everywhere else.
+
+the preset is the only place the kinds are named: a base holds the position and no table of the
+words, so the position is part of the format. a kind is only ever appended to the list; a reorder
+or a removal renames the streets of every base built before it, and a base relabelled to another
+country reads its kinds from that country's list.
+
 ## the shape — `geometry`
 
 `admin_geometry` is the `wkb` column, written and read by `twkb`: the TWKB layout at precision 7,

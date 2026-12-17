@@ -14,19 +14,16 @@ pub const PRESET: preset = preset {
     allow_hash_prefix: true,
     ..DEFAULT.house_numbers
   },
+  street_kinds: &[
+    ("carrera", &["cra.", "kra.", "cr."]),
+    ("calle", &["cl.", "cll."]),
+    ("avenida", &["av.", "avda."]),
+    ("diagonal", &["dg."]),
+    ("transversal", &["tv.", "trans."]),
+    ("urbanización", &["urb."]),
+  ],
   index_addresses: index_addresses_preset {
     abbreviations: &[
-      ("cra.", "carrera"),
-      ("kra.", "carrera"),
-      ("cr.", "carrera"),
-      ("cl.", "calle"),
-      ("cll.", "calle"),
-      ("av.", "avenida"),
-      ("avda.", "avenida"),
-      ("dg.", "diagonal"),
-      ("tv.", "transversal"),
-      ("trans.", "transversal"),
-      ("urb.", "urbanización"),
       ("gral.", "general"),
       ("pdte.", "presidente"),
       ("dr.", "doctor"),

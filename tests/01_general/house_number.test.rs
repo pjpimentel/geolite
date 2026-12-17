@@ -321,7 +321,12 @@ fn _00_05_a_link_by_name_names_the_street_the_node_names() {
       "SELECT COUNT(*) FROM house_numbers h \
        JOIN admin_levels a ON a.id = h.admin_level_id \
        JOIN osm_data.osm_nodes n ON n.id = h.node_id \
-       WHERE h.strategy = 1 AND LOWER(a.name) <> LOWER(n.payload->>'tags'->>'addr:street')"
+       WHERE h.strategy = 1 \
+         AND IIF( \
+           a.street_kind IS NULL, \
+           LOWER(n.payload->>'tags'->>'addr:street'), \
+           SUBSTR(LOWER(n.payload->>'tags'->>'addr:street'), -LENGTH(a.name) - 1) \
+         ) <> IIF(a.street_kind IS NULL, '', ' ') || LOWER(a.name)"
     ),
     0,
     "a link by name must name the street the node names"

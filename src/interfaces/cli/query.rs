@@ -70,7 +70,11 @@ fn open_at_once(
   crate::address::in_parallel(bases.iter().collect(), |files| {
     (
       crate::database::store::open_base_immutable(&files.sqlite),
-      crate::admin_level_hierarchy::search_index::load(Path::new(&files.index), boosts),
+      crate::admin_level_hierarchy::search_index::load(
+        Path::new(&files.index),
+        boosts,
+        &crate::presets::for_country(Some(&files.iso)),
+      ),
     )
   })
 }

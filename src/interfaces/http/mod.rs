@@ -75,8 +75,12 @@ pub fn serve(bound: bound_server, bases: Vec<base_files>, threads: u8) {
   let served: Vec<served_base> = bases
     .into_iter()
     .map(|files| {
-      let index = crate::admin_level_hierarchy::search_index::load(Path::new(&files.index), boosts)
-        .map(Arc::new);
+      let index = crate::admin_level_hierarchy::search_index::load(
+        Path::new(&files.index),
+        boosts,
+        &crate::presets::for_country(Some(&files.iso)),
+      )
+      .map(Arc::new);
       if index.is_none() {
         eprintln!(
           "\x1b[1;33mwarn\x1b[0m: tantivy index not found at {} — text_to_address disabled for {}; run `geolite exec index-addresses {}` to enable",

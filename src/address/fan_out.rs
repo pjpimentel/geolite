@@ -37,16 +37,19 @@ pub(super) fn by_text(bases: &mut [base], text: &str, opts: &query_opts) -> quer
       break;
     }
   }
-  let answering: Vec<(usize, &str, &mut Connection, &[search_hit])> = indexed
+  let answering: Vec<(usize, &str, &mut Connection, &tantivy_index, &[search_hit])> = indexed
     .iter_mut()
     .zip(&hits)
     .enumerate()
     .filter(|(_, (_, h))| !h.is_empty())
-    .map(|(i, (b, h))| (i, b.iso, &mut *b.conn, h.as_slice()))
+    .map(|(i, (b, h))| {
+      let index = b.index.expect("the base was kept for its index");
+      (i, b.iso, &mut *b.conn, index, h.as_slice())
+    })
     .collect();
   let answered = answering.len();
-  let answers = in_parallel(answering, |(i, iso, conn, hits)| {
-    (i, text::matches_of(conn, iso, text, hits, opts))
+  let answers = in_parallel(answering, |(i, iso, conn, index, hits)| {
+    (i, text::matches_of(conn, iso, text, &index.coverage_tokens(text), hits, opts))
   });
   let mut tagged = tag_by_base(answers.into_iter());
   if answered > 1 {

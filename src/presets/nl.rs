@@ -9,6 +9,7 @@ pub const PRESET: preset = preset {
     admin_levels: &[level::country, level::state, level::city, level::street],
   },
   house_numbers: DEFAULT.house_numbers,
+  street_kinds: DEFAULT.street_kinds,
   index_addresses: index_addresses_preset {
     abbreviations: &[
       ("str.", "straat"),

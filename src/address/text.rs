@@ -8,9 +8,7 @@ use super::house_number;
 use super::{filter, query_opts};
 use crate::admin_level::level;
 use crate::admin_level::repository::admin_area_row;
-use crate::admin_level_hierarchy::search_index::{
-  self, search_hit, search_tier, tantivy_index, tokenize,
-};
+use crate::admin_level_hierarchy::search_index::{self, search_hit, search_tier, tantivy_index};
 use crate::house_number::{house_number_resolution, house_number_scenario, policy, token};
 
 const MAX_FTS_HITS: u8 = 50;
@@ -53,10 +51,10 @@ pub(super) fn matches_of(
   conn: &Connection,
   iso: &str,
   text: &str,
+  query_tokens: &[String],
   hits: &[search_hit],
   opts: &query_opts,
 ) -> Vec<query_match> {
-  let query_tokens = tokenize(text);
   let mut ids: Vec<i64> = hits.iter().map(|hit| hit.admin_level_id).collect();
   ids.sort_unstable();
   ids.dedup();
@@ -84,7 +82,7 @@ pub(super) fn matches_of(
         );
         return None;
       };
-      build_match(record, &sources, &query_tokens, hit, path, numbers.get(&record.id), opts)
+      build_match(record, &sources, query_tokens, hit, path, numbers.get(&record.id), opts)
     })
     .collect();
 

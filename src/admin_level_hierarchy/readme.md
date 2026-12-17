@@ -144,10 +144,10 @@ complete, and it refuses otherwise.
 one tantivy document per hierarchy row: the area's own name with its post code in both forms
 (`01310-100` and `01310100`), and the names of every ancestor concatenated, each of the two in three
 field variants — folded (lower case, no diacritics), strict (as written) and lower (diacritics
-kept). the abbreviations of the country of each row — the one its `country_iso_code` names, or the
-country on its path for a row written before every row carried one — are expanded in both directions
-into the folded text, so `rua` finds `r.` and back. the same preset carries the rest of the folded
-text: its `spelled_numbers`, a table of numbers and their words (1 to 31 for brazil, the days of the
+kept). a street's kind is in its name as the full word, once (`admin_level`'s `street_kind`). the
+preset of the country of each row — the one its `country_iso_code` names, or the country on its
+path for a row written before every row carried one — carries the rest of the folded text: its
+`spelled_numbers`, a table of numbers and their words (1 to 31 for brazil, the days of the
 dates streets are named after), add a variant of every name with each whole number of the table in
 the other form, so `vinte e cinco de março` finds `Rua 25 de Março` and `13 de maio` finds `Treze de
 Maio`; its `level_aliases` add an alias to a row of the level they name whose name matches one
@@ -156,7 +156,16 @@ abbreviation, because a substring `ce` would rewrite `cecília`, and the level i
 name, since what a level means changes from country to country. the `road_ref` of a street
 (`BR-116`) joins its own name as written and without punctuation (`BR116`), the way a post code
 does, so `rod br116` finds the rodovia santos dumont the br-116 is named inside a city. none of
-these reach `coverage`, as the abbreviations do not.
+these reach `coverage`.
+
+the abbreviations are read on the query only, under the preset of the base (`load`), one token
+at a time and never in place of it: the token typed is always asked, and its other spellings beside
+it. the abbreviation of a street kind also asks for the kind's word (`r.` asks for `rua`), which is
+the one the phrase bonus reads, since the index holds only the word; every other abbreviation of
+the preset (`dr.`, `gral.`, `sta.`, titles a name may carry either way) asks for the other form in
+both directions. `al` asks for `alameda` and stays `al`, which is also alagoas. `coverage` reads the
+abbreviation of a kind as its word too (`coverage_tokens`), so `r. castro alves` is as similar to
+the rua castro alves as the spelled question.
 
 `search` runs one of three queries, the one `search_tier` names; the caller walks them in the
 order of `search_tier::WALK`, each one only when the one before answered nothing — `address`'s

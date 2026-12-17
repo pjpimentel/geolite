@@ -12,15 +12,16 @@ pub const PRESET: preset = preset {
     drop_values: &["s/n", "sn", "s/nº", "s/no", "s/n.", "s n"],
     ..DEFAULT.house_numbers
   },
+  street_kinds: &[
+    ("avenida", &["av.", "avda."]),
+    ("urbanización", &["urb."]),
+    ("esquina", &["esq."]),
+    ("residencias", &["res."]),
+    ("carretera", &["ctra."]),
+    ("bulevar", &["blvd."]),
+  ],
   index_addresses: index_addresses_preset {
     abbreviations: &[
-      ("av.", "avenida"),
-      ("avda.", "avenida"),
-      ("urb.", "urbanización"),
-      ("esq.", "esquina"),
-      ("res.", "residencias"),
-      ("ctra.", "carretera"),
-      ("blvd.", "bulevar"),
       ("gral.", "general"),
       ("pdte.", "presidente"),
       ("dr.", "doctor"),

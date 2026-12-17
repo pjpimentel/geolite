@@ -27,8 +27,8 @@ const EMBARE: i64 = 8_565_765;
 const GONZAGA: i64 = 8_565_769;
 const JOSE_MENINO: i64 = 8_565_771;
 pub(crate) const STREETS: i64 = 11_463;
-const STREETS_AFTER: i64 = 6_318;
-const PIECES: i64 = 1_906;
+const STREETS_AFTER: i64 = 6_317;
+const PIECES: i64 = 1_907;
 pub(crate) const NUMBERS_MOVED: usize = 262;
 pub(crate) const TEXT_QUERY: &str = "rua castro alves, embare, santos, sao paulo";
 const EUCLIDES_GONZAGA_QUERY: &str = "rua euclides da cunha, gonzaga, santos, sao paulo";
@@ -410,7 +410,7 @@ fn _00_02_the_same_name_under_another_chain_stays_apart() {
     .prepare(
       "SELECT h.parent_id, COUNT(*) FROM admin_levels_hierarchy h \
        JOIN admin_levels a ON a.id = h.admin_level_id \
-       WHERE a.name = 'Rua Castro Alves' GROUP BY h.parent_id ORDER BY h.parent_id",
+       WHERE a.name = 'Castro Alves' AND a.street_kind = 0 GROUP BY h.parent_id ORDER BY h.parent_id",
     )
     .expect("failed to prepare")
     .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))
@@ -633,7 +633,7 @@ fn _00_11_a_gap_wider_than_the_reach_keeps_two_pieces() {
   assert_eq!(
     count(
       &conn,
-      "SELECT COUNT(*) FROM admin_levels WHERE name = 'Rua Euclides da Cunha'"
+      "SELECT COUNT(*) FROM admin_levels WHERE name = 'Euclides da Cunha' AND street_kind = 0"
     ),
     2,
     "{REGENERATE}"

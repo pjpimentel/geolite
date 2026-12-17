@@ -2,7 +2,7 @@ use rusqlite::Connection;
 use std::collections::{HashMap, HashSet};
 
 use super::entity::{hierarchy_edges, node};
-use crate::admin_level::level;
+use crate::admin_level::{level, street_kind};
 use crate::database::table;
 
 const SQL_CREATE: &str = "
@@ -164,29 +164,31 @@ pub fn children_of(conn: &Connection, parent_id: i64) -> Vec<node> {
 
 fn nodes_under(conn: &Connection, parent_id: i64) -> Vec<node> {
   const SQL_NODES_UNDER: &str = "
-    SELECT al.id, al.admin_level, al.name
+    SELECT al.id, al.admin_level, al.name, al.street_kind, al.country_iso_code
     FROM admin_levels al
     WHERE al.id IN (
       SELECT admin_level_id
       FROM admin_levels_hierarchy
       WHERE parent_id = ?1
     )
-    ORDER BY al.admin_level ASC, al.name ASC, al.id ASC
   ";
 
   let mut stmt = conn
     .prepare(SQL_NODES_UNDER)
     .expect("failed to prepare nodes under a parent");
-  stmt
+  let mut nodes: Vec<node> = stmt
     .query_map([parent_id], |row| {
       let id: i64 = row.get(0)?;
       let raw: u8 = row.get(1)?;
-      let name: String = row.get(2)?;
+      let country_iso_code: Option<String> = row.get(4)?;
+      let name = street_kind::read(row.get(2)?, row.get(3)?, country_iso_code.as_deref());
       Ok(level::new(raw).map(|level| node { id, level, name }))
     })
     .expect("failed to query nodes under a parent")
     .filter_map(|r| r.expect("failed to read a node"))
-    .collect()
+    .collect();
+  nodes.sort_by(|a, b| (a.level.value(), &a.name, a.id).cmp(&(b.level.value(), &b.name, b.id)));
+  nodes
 }
 
 #[allow(dead_code)]

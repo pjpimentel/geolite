@@ -30,6 +30,9 @@ pub struct preset {
   pub iso_3166_1_alpha_2: Option<&'static str>,
   pub extract_osm_admin_levels: extract_osm_admin_levels_preset,
   pub house_numbers: crate::house_number::house_number_policy,
+  // the position of a kind in the list is the id `admin_levels.street_kind` stores: a kind is only
+  // ever appended, since a reorder or a removal renames the streets of every base built before it
+  pub street_kinds: &'static [(&'static str, &'static [&'static str])],
   pub index_addresses: index_addresses_preset,
 }
 

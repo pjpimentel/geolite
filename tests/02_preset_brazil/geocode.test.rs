@@ -1,6 +1,6 @@
 use crate::base::world;
 use crate::common::ask::ask;
-use crate::common::harness::{encode, get, query_at, record_of, relabel_country};
+use crate::common::harness::{encode, get, query_at, record_of};
 use crate::common::query::{
   distances, first, id_of, kind_of, leaves, level_at, levels_of, matches, name_at, names_at,
   number_of, point_of, street_way, way_ids, wkt_at,
@@ -252,7 +252,7 @@ fn _00_04_the_text_query_matches_are_exactly_these() {
         "id": "br.r59470.r298204.r298442.r4282882.w255710390",
         "latitude": -23.9694,
         "longitude": -46.3175,
-        "score": 108.139,
+        "score": 89.905,
         "similarity": 1.0,
       },
     ]),
@@ -1487,36 +1487,28 @@ fn _02_12_every_point_around_the_jose_menino_square_lands_on_the_same_square() {
   }
 }
 
-// 02.13. ambiguity: the abbreviations the index expands are the ones of the country of each row,
-// so the same base reindexed as swiss no longer lets `r.` through the strict query, and the
-// abbreviated question falls to the loose one, which answers every street sharing a word;
-// relabelled brazilian again, the strict query answers the one street the spelled question does
+// 02.13. ambiguity: the abbreviation of a street kind is read on the query, under the preset of
+// the base, and asks for the kind's word beside the token typed: `r.` answers what `rua` answers,
+// the street answers with the word in full, and the similarity counts `r.` as the word
 #[test]
 #[ignore]
-fn _02_13_the_index_expands_the_abbreviations_of_the_country_of_the_row() {
+fn _02_13_the_abbreviation_of_a_street_kind_answers_what_its_word_answers() {
   let w = world();
-  let copy = w.world_copy("abbreviations_of_the_country");
-  let reindexed = |iso: &str| {
-    relabel_country(&copy, Some(iso));
-    let out = w.geolite_in(&copy, &["exec", "index-addresses"]);
-    assert_eq!(out.status, 0, "reindex under {iso}:\n{}", out.stderr);
-    query_at(w, &copy, "r. castro alves, embare, santos")
-  };
-  let swiss = way_ids(&reindexed("CH"));
-  let brazilian = way_ids(&reindexed("BR"));
-  let spelled = way_ids(&query_at(w, &copy, "rua castro alves, embare, santos"));
+  let abbreviated = query_at(w, &w.data_path, "r. castro alves, embare, santos");
+  let spelled = query_at(w, &w.data_path, "rua castro alves, embare, santos");
+  assert!(!matches(&spelled).is_empty());
   assert_eq!(
-    brazilian, spelled,
-    "under brazil `r.` reads as `rua`, and the strict query answers the one street"
+    way_ids(&abbreviated),
+    way_ids(&spelled),
+    "`r.` reads as `rua`, and the strict query answers the one street"
   );
-  assert!(!brazilian.is_empty());
-  assert!(
-    swiss.len() > brazilian.len(),
-    "under switzerland `r.` is a token no document holds, and the loose query answers every \
-     street that shares a word: {swiss:?} against {brazilian:?}"
+  assert_eq!(
+    name_at(first(&abbreviated), 12).as_deref(),
+    Some("Rua Castro Alves")
   );
-  assert!(
-    brazilian.iter().all(|id| swiss.contains(id)),
-    "the street is still among the loose answers: {swiss:?} against {brazilian:?}"
+  assert_eq!(
+    first(&abbreviated)["similarity"],
+    first(&spelled)["similarity"],
+    "`r.` is covered by the `rua` of the name"
   );
 }

@@ -577,7 +577,21 @@ pub fn query_at(w: &world, data_path: &Path, text: &str) -> serde_json::Value {
 
 // the preset of a row is its country's: a base answers under another country, or under the
 // default preset, once every row is relabelled
+// the street kinds of the brazilian preset, in its order: a relabelled base reads its kinds from
+// the list of the new country, so the word goes back into the name first and the base keeps the
+// names it was built with
+const BRAZILIAN_STREET_KINDS: [&str; 7] = [
+  "Rua", "Avenida", "Praça", "Travessa", "Estrada", "Rodovia", "Alameda",
+];
+
 pub fn relabel_base(sqlite_path: &Path, iso: Option<&str>) {
+  const SQL_NAME_WITH_ITS_KIND: &str = "
+    UPDATE admin_levels
+    SET
+      name = ?1 || ' ' || name,
+      street_kind = NULL
+    WHERE street_kind = ?2
+  ";
   const SQL_RELABEL_COUNTRY: &str = "
     UPDATE admin_levels
     SET country_iso_code = ?1
@@ -585,6 +599,11 @@ pub fn relabel_base(sqlite_path: &Path, iso: Option<&str>) {
 
   let conn = rusqlite::Connection::open(sqlite_path)
     .unwrap_or_else(|e| panic!("failed to open {}: {e}", sqlite_path.display()));
+  for (id, word) in BRAZILIAN_STREET_KINDS.iter().enumerate() {
+    conn
+      .execute(SQL_NAME_WITH_ITS_KIND, rusqlite::params![word, id])
+      .expect("failed to put the street kind back into the name");
+  }
   conn
     .execute(SQL_RELABEL_COUNTRY, [iso])
     .expect("failed to relabel the country of every row");
