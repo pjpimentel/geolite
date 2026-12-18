@@ -18,12 +18,12 @@
 1. ADDED `geolite address <id>` answering the record `/address` answers, so the shapes of an address are read without the server.
 1. ADDED a stored id to every address of a base, so an address is named by one key and not by its path.
 
-## **planned** - 0.0.20
+## **2026-12-17** - 0.0.20
 
-1. MODIFIED the geometries of a base to TWKB on the 1e-7 grid of osm and its hierarchy to a table without rowid (not backward compatible), so a base takes half the disk with no coordinate lost.
-1. MODIFIED the dependencies to rusqlite 0.44 (sqlite 3.55), geozero 0.15, prost 0.14, utoipa 6, sysinfo 0.40 and md5 0.8, each declared with only the features it uses, so the build runs on current crates and compiles none it does not need.
-1. MODIFIED the kind of a street to an id of the preset's ordered `street_kinds` stored apart from its name and the abbreviations to be read on the query only, so `R. São José` answers as `Rua São José` and the index holds one token per word.
-1. ADDED the titles of brazil to its preset (`visc.`, `dr.`, `cel.`, `prof.` and others), read on the query only, so `visc. de mauá` finds the rua visconde de mauá.
+1. MODIFIED the geometries to TWKB on the osm grid and the hierarchy to a table without rowid (not backward compatible), so a base takes half the disk.
+1. MODIFIED the dependencies to rusqlite 0.44, geozero 0.15, prost 0.14, utoipa 6, sysinfo 0.40 and md5 0.8, with only the features used, so the build runs on current crates.
+1. MODIFIED the kind of a street to an id of the preset's `street_kinds`, stored apart from the name, and the abbreviations to the query only, so `R. São José` answers as `Rua São José`.
+1. ADDED the titles of brazil (`visc.`, `dr.`, `cel.`…) to its preset, so `visc. de mauá` finds the rua visconde de mauá.
 
 ## **2026-12-12** - 0.0.19
 
