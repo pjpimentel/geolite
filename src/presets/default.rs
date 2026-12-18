@@ -15,6 +15,7 @@ pub const DEFAULT: preset = preset {
     allow_hash_prefix: false,
     meters_per_number: 3.0,
   },
+  street_kinds: &[],
   index_addresses: index_addresses_preset {
     abbreviations: &[],
     level_aliases: &[],

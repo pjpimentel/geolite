@@ -2,15 +2,16 @@ use rusqlite::Connection;
 use std::collections::{HashMap, HashSet};
 
 use super::entity::{hierarchy_edges, node};
-use crate::admin_level::level;
+use crate::admin_level::{level, street_kind};
 use crate::database::table;
 
 const SQL_CREATE: &str = "
   CREATE TABLE IF NOT EXISTS admin_levels_hierarchy (
     admin_level_id INTEGER NOT NULL REFERENCES admin_levels(id) ON DELETE CASCADE,
-    parent_id INTEGER REFERENCES admin_levels(id) ON DELETE CASCADE,
+    -- parent_id: 0 for a root, an area under no other (no admin_levels row has id 0)
+    parent_id INTEGER NOT NULL,
     PRIMARY KEY (admin_level_id, parent_id)
-  );
+  ) WITHOUT ROWID;
 ";
 
 const SQL_CREATE_INDEXES: &str = "
@@ -19,6 +20,8 @@ const SQL_CREATE_INDEXES: &str = "
 ";
 
 const SQL_DROP: &str = "DROP TABLE IF EXISTS admin_levels_hierarchy;";
+
+const ROOT_PARENT: i64 = 0;
 
 const SQL_INSERT_EDGE: &str = "
   INSERT OR IGNORE INTO admin_levels_hierarchy (
@@ -126,7 +129,7 @@ pub fn parentless_street_ids(conn: &Connection) -> Vec<i64> {
         SELECT 1
         FROM admin_levels_hierarchy h
         WHERE h.admin_level_id = al.id
-          AND h.parent_id IS NOT NULL
+          AND h.parent_id <> 0
       )
     ORDER BY al.id ASC
   ";
@@ -138,7 +141,7 @@ pub fn children_count_by_parent(conn: &Connection) -> HashMap<i64, usize> {
   const SQL_CHILDREN_COUNT_BY_PARENT: &str = "
     SELECT parent_id, COUNT(*)
     FROM admin_levels_hierarchy
-    WHERE parent_id IS NOT NULL
+    WHERE parent_id <> 0
     GROUP BY parent_id
   ";
 
@@ -152,40 +155,40 @@ pub fn children_count_by_parent(conn: &Connection) -> HashMap<i64, usize> {
 }
 
 pub fn roots(conn: &Connection) -> Vec<node> {
-  nodes_under(conn, None)
+  nodes_under(conn, ROOT_PARENT)
 }
 
 pub fn children_of(conn: &Connection, parent_id: i64) -> Vec<node> {
-  nodes_under(conn, Some(parent_id))
+  nodes_under(conn, parent_id)
 }
 
-fn nodes_under(conn: &Connection, parent_id: Option<i64>) -> Vec<node> {
-  // `IS` answers the roots for a null parent and the children for a given one, through the index
-  // in both cases; `=` would never match a null
+fn nodes_under(conn: &Connection, parent_id: i64) -> Vec<node> {
   const SQL_NODES_UNDER: &str = "
-    SELECT al.id, al.admin_level, al.name
+    SELECT al.id, al.admin_level, al.name, al.street_kind, al.country_iso_code
     FROM admin_levels al
     WHERE al.id IN (
       SELECT admin_level_id
       FROM admin_levels_hierarchy
-      WHERE parent_id IS ?1
+      WHERE parent_id = ?1
     )
-    ORDER BY al.admin_level ASC, al.name ASC, al.id ASC
   ";
 
   let mut stmt = conn
     .prepare(SQL_NODES_UNDER)
     .expect("failed to prepare nodes under a parent");
-  stmt
+  let mut nodes: Vec<node> = stmt
     .query_map([parent_id], |row| {
       let id: i64 = row.get(0)?;
       let raw: u8 = row.get(1)?;
-      let name: String = row.get(2)?;
+      let country_iso_code: Option<String> = row.get(4)?;
+      let name = street_kind::read(row.get(2)?, row.get(3)?, country_iso_code.as_deref());
       Ok(level::new(raw).map(|level| node { id, level, name }))
     })
     .expect("failed to query nodes under a parent")
     .filter_map(|r| r.expect("failed to read a node"))
-    .collect()
+    .collect();
+  nodes.sort_by(|a, b| (a.level.value(), &a.name, a.id).cmp(&(b.level.value(), &b.name, b.id)));
+  nodes
 }
 
 #[allow(dead_code)]
@@ -194,7 +197,7 @@ pub fn parents_of(conn: &Connection, id: i64) -> Vec<i64> {
     SELECT parent_id
     FROM admin_levels_hierarchy
     WHERE admin_level_id = ?1
-      AND parent_id IS NOT NULL
+      AND parent_id <> 0
     ORDER BY parent_id ASC
   ";
 
@@ -229,14 +232,14 @@ pub fn ancestry_of(conn: &Connection, ids: &[i64]) -> HashMap<i64, Vec<i64>> {
       SQL_EDGES_OF.trim(),
       crate::database::placeholders_for(frontier.len())
     );
-    let rows: Vec<(i64, Option<i64>)> =
+    let rows: Vec<(i64, i64)> =
       crate::database::query_by_ids(conn, &sql, frontier.iter().copied(), |row| {
         Ok((row.get(0)?, row.get(1)?))
       });
     let mut next: Vec<i64> = Vec::new();
     for (child, parent) in rows {
       let parents = edges.entry(child).or_default();
-      if let Some(parent) = parent {
+      if parent != ROOT_PARENT {
         parents.push(parent);
         if !visited.contains(&parent) {
           next.push(parent);
@@ -265,12 +268,12 @@ pub fn load_all_edges(conn: &Connection) -> HashMap<i64, Vec<i64>> {
     .expect("failed to prepare load all edges");
   let mut edges: HashMap<i64, Vec<i64>> = HashMap::new();
   let rows = stmt
-    .query_map([], |row| Ok((row.get::<_, i64>(0)?, row.get::<_, Option<i64>>(1)?)))
+    .query_map([], |row| Ok((row.get::<_, i64>(0)?, row.get::<_, i64>(1)?)))
     .expect("failed to query all edges");
   for row in rows {
     let (child, parent) = row.expect("failed to read an edge");
     let parents = edges.entry(child).or_default();
-    if let Some(parent) = parent {
+    if parent != ROOT_PARENT {
       parents.push(parent);
     }
   }
@@ -278,14 +281,12 @@ pub fn load_all_edges(conn: &Connection) -> HashMap<i64, Vec<i64>> {
 }
 
 pub fn batch_insert(conn: &Connection, rows: &[hierarchy_edges]) {
-  // a null parent escapes the primary key, nulls never collide, so the root row is written only
-  // where the area has no row yet
   const SQL_INSERT_ROOT: &str = "
     INSERT INTO admin_levels_hierarchy (
       admin_level_id,
       parent_id
     )
-    SELECT ?1, NULL
+    SELECT ?1, 0
     WHERE NOT EXISTS (
       SELECT 1
       FROM admin_levels_hierarchy

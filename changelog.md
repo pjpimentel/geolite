@@ -3,7 +3,6 @@
 ## **planned** - 0.0.x
 
 1. REMOVED the web ui served at `/` by `http-server`, so the server serves only the api.
-1. MODIFIED the abbreviations of a preset to be replaced in the name when the row is written, `r.` stored as `rua`, instead of expanded as aliases on indexing and on query, so a name is persisted once in its full form and the index holds one token per word.
 1. MODIFIED the data of a base to a storage format of our own in place of the sqlite pages, read-only and compact, so a base takes less disk to keep, download and publish.
 1. ADDED a repository of prebuilt data per region and schema version, with a `geolite fetch <region>` that downloads instead of building, so a user queries without the build.
 1. ADDED a study of a geofabrik proxy that mirrors, caches and versions the extracts, so a build is reproducible and survives the origin being down.
@@ -19,7 +18,14 @@
 1. ADDED `geolite address <id>` answering the record `/address` answers, so the shapes of an address are read without the server.
 1. ADDED a stored id to every address of a base, so an address is named by one key and not by its path.
 
-## **planned** - 0.0.19
+## **2026-12-17** - 0.0.20
+
+1. MODIFIED the geometries to TWKB on the osm grid and the hierarchy to a table without rowid (not backward compatible), so a base takes half the disk.
+1. MODIFIED the dependencies to rusqlite 0.44, geozero 0.15, prost 0.14, utoipa 6, sysinfo 0.40 and md5 0.8, with only the features used, so the build runs on current crates.
+1. MODIFIED the kind of a street to an id of the preset's `street_kinds`, stored apart from the name, and the abbreviations to the query only, so `R. São José` answers as `Rua São José`.
+1. ADDED the titles of brazil (`visc.`, `dr.`, `cel.`…) to its preset, so `visc. de mauá` finds the rua visconde de mauá.
+
+## **2026-12-12** - 0.0.19
 
 1. MODIFIED the text path to answer, for a number the street is too short for, the number the street holds at the end it ran past instead of the typed one, so a number past the street is never placed on it and both surfaces read one number at an end.
 1. MODIFIED the storage of a base to one file, `<iso>.geolite` in the data path holding the sqlite pages and the files of the search index, packed by `build` and read in place, so a base is one file to copy, publish and merge.

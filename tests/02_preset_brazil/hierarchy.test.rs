@@ -17,7 +17,7 @@ const MARAPE: i64 = 8_565_773;
 const RANGONI_ROAD: i64 = 63_176_392;
 const GUARUJA: i64 = 596_927;
 const MONTE_CABRAO: i64 = 2_446_148_556;
-const STREETS: i64 = 6_318;
+const STREETS: i64 = 6_317;
 const STATES: usize = 27;
 const PLACE_WAYS: usize = 22;
 
@@ -56,7 +56,7 @@ fn parents_of(conn: &Connection, id: i64) -> Vec<i64> {
   conn
     .prepare(
       "SELECT parent_id FROM admin_levels_hierarchy \
-       WHERE admin_level_id = ?1 AND parent_id IS NOT NULL ORDER BY parent_id",
+       WHERE admin_level_id = ?1 AND parent_id <> 0 ORDER BY parent_id",
     )
     .expect("failed to prepare")
     .query_map([id], |r| r.get(0))
@@ -310,7 +310,7 @@ fn _01_02_homonyms_get_ancestries_that_tell_them_apart() {
   let conn = world().open_sqlite();
   let segments = ids_where(
     &conn,
-    "SELECT id FROM admin_levels WHERE name = 'Rua Castro Alves' ORDER BY id",
+    "SELECT id FROM admin_levels WHERE name = 'Castro Alves' AND street_kind = 0 ORDER BY id",
   );
   let mut ancestries: Vec<String> = segments
     .iter()
@@ -465,7 +465,7 @@ fn _03_02_the_country_is_the_only_root_and_an_area_lists_what_is_directly_inside
   assert_eq!(
     ids_where(
       &conn,
-      "SELECT admin_level_id FROM admin_levels_hierarchy WHERE parent_id IS NULL",
+      "SELECT admin_level_id FROM admin_levels_hierarchy WHERE parent_id = 0",
     ),
     vec![BRASIL]
   );
@@ -579,7 +579,7 @@ fn _03_04_the_tui_lists_the_roots_and_the_folders_of_a_path_when_stdout_is_not_a
     rows.first(),
     Some(&(
       "city".to_string(),
-      "2056".to_string(),
+      "2055".to_string(),
       "no city".to_string()
     )),
     "the places lacking a city come first, in a folder of their own; {REGENERATE}"

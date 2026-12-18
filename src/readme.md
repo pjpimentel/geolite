@@ -14,8 +14,9 @@ admin_level/    a named administrative area — the `admin_levels` table
   entity            the row as it is written: osm element, level, shape, name, codes
   scale             the closed set of levels, their names and their order
   id                stable identity, packed from the osm way or relation it came from
-  geometry          the wkb column codec, its mbr shortcut, the bounding box, the region of `--bounding-wkt` and its parse, the ring assembly, the folding of lines, and the outline of a shape
+  geometry          the wkb column codec, the envelope of a shape, the bounding box, the region of `--bounding-wkt` and its parse, the ring assembly, the folding of lines, and the outline of a shape
   repository        the ddl, the index, the reads every consumer of the table goes through, and the upsert
+  twkb              the TWKB encoding of a geometry, the bytes of the wkb column
   spatial_index     the rtree of every level's bounding box, the pass that fills it, and the nearest streets to a point
   point_in_polygon  the ring index and the point test the resolver and the country index share
   country_index     the boundary of every preset as polygons, and the preset whose boundary holds an element

@@ -153,30 +153,11 @@ pub struct tantivy_index {
   name_lower_field: Field,
   hier_lower_field: Field,
   boosts: tantivy_boosts,
+  spellings: query_spellings,
 }
 
 pub fn destroy(index_path: &Path) {
   let _ = std::fs::remove_dir_all(index_path);
-}
-
-// expands abbreviations bidirectionally so query and indexed doc may use either
-// form. e.g. with `("r.", "rua")`: a name containing "rua" gets "r." added; a
-// name containing "r." gets "rua" added. variants are concatenated into one
-// text so the tokenizer indexes both forms at the same position cost.
-fn expand_abbreviations(text: &str, abbreviations: &[(&str, &str)]) -> String {
-  if abbreviations.is_empty() {
-    return text.to_string();
-  }
-  let lower = text.to_lowercase();
-  let mut variants = vec![text.to_string()];
-  for (abbrev, expansion) in abbreviations {
-    if lower.contains(*expansion) {
-      variants.push(lower.replace(*expansion, abbrev));
-    } else if lower.contains(*abbrev) {
-      variants.push(lower.replace(*abbrev, expansion));
-    }
-  }
-  variants.join(" ")
 }
 
 pub fn run(
@@ -248,10 +229,54 @@ fn expand_spelled_numbers(text: &str, spelled_numbers: &[(&str, &str)]) -> Strin
 }
 
 fn folded_text(text: &str, preset: &index_addresses_preset) -> String {
-  expand_spelled_numbers(
-    &expand_abbreviations(text, preset.abbreviations),
-    preset.spelled_numbers,
-  )
+  expand_spelled_numbers(text, preset.spelled_numbers)
+}
+
+// the token typed is always asked as well, never replaced: `al` is alameda and also alagoas
+#[derive(Default)]
+struct query_spellings {
+  also: HashMap<String, Vec<String>>,
+  in_phrase: HashMap<String, String>,
+}
+
+impl query_spellings {
+  fn of(preset: &crate::presets::preset) -> Self {
+    let mut spellings = Self::default();
+    let single = |word: &str| -> Option<String> {
+      let mut tokens = tokenize(word);
+      (tokens.len() == 1).then(|| tokens.remove(0))
+    };
+    for (word, abbreviations) in preset.street_kinds {
+      let Some(full) = single(word) else { continue };
+      for short in abbreviations.iter().filter_map(|a| single(a)) {
+        spellings.in_phrase.insert(short.clone(), full.clone());
+        spellings.also.entry(short).or_default().push(full.clone());
+      }
+    }
+    for (abbreviation, word) in preset.index_addresses.abbreviations {
+      let (Some(short), Some(full)) = (single(abbreviation), single(word)) else { continue };
+      spellings.also.entry(short.clone()).or_default().push(full.clone());
+      spellings.also.entry(full).or_default().push(short);
+    }
+    spellings
+  }
+
+  fn of_token<'a>(&'a self, token: &'a str) -> impl Iterator<Item = &'a str> {
+    std::iter::once(token).chain(self.also.get(token).into_iter().flatten().map(String::as_str))
+  }
+
+  fn in_phrase<'a>(&'a self, token: &'a str) -> &'a str {
+    self.in_phrase.get(token).map_or(token, String::as_str)
+  }
+}
+
+impl tantivy_index {
+  pub fn coverage_tokens(&self, text: &str) -> Vec<String> {
+    tokenize(text)
+      .into_iter()
+      .map(|token| self.spellings.in_phrase(&token).to_string())
+      .collect()
+  }
 }
 
 pub fn build(conn: &Connection, index_path: &Path) -> tantivy_index {
@@ -355,10 +380,15 @@ pub fn build(conn: &Connection, index_path: &Path) -> tantivy_index {
     name_lower_field,
     hier_lower_field,
     boosts,
+    spellings: query_spellings::default(),
   }
 }
 
-pub fn load(index_path: &Path, boosts: tantivy_boosts) -> Option<tantivy_index> {
+pub fn load(
+  index_path: &Path,
+  boosts: tantivy_boosts,
+  preset: &crate::presets::preset,
+) -> Option<tantivy_index> {
   let index = open_index(index_path)?;
   register_tokenizers(&index);
   let reader = index.reader().ok()?;
@@ -392,6 +422,7 @@ pub fn load(index_path: &Path, boosts: tantivy_boosts) -> Option<tantivy_index> 
     name_lower_field,
     hier_lower_field,
     boosts,
+    spellings: query_spellings::of(preset),
   })
 }
 
@@ -574,18 +605,20 @@ impl tantivy_index {
     let mut clauses: Vec<clause> = tokens
       .iter()
       .map(|token| {
-        let exact_name = boosted(
-          TermQuery::new(Term::from_field_text(self.name_field, token), IndexRecordOption::WithFreqs),
-          self.boosts.name_exact,
-        );
-        let exact_hier = boosted(
-          TermQuery::new(Term::from_field_text(self.hier_field, token), IndexRecordOption::WithFreqs),
-          self.boosts.hier_exact,
-        );
-        let token_query = BooleanQuery::new(vec![
-          (Occur::Should, exact_name),
-          (Occur::Should, exact_hier),
-        ]);
+        let mut spelled: Vec<clause> = Vec::new();
+        for spelling in self.spellings.of_token(token) {
+          for (field, boost) in [
+            (self.name_field, self.boosts.name_exact),
+            (self.hier_field, self.boosts.hier_exact),
+          ] {
+            let term = TermQuery::new(
+              Term::from_field_text(field, spelling),
+              IndexRecordOption::WithFreqs,
+            );
+            spelled.push((Occur::Should, boosted(term, boost)));
+          }
+        }
+        let token_query = BooleanQuery::new(spelled);
         let occur = if optional.contains(token) {
           Occur::Should
         } else {
@@ -608,7 +641,7 @@ impl tantivy_index {
       ] {
         let terms: Vec<Term> = demanded
           .iter()
-          .map(|t| Term::from_field_text(field, t))
+          .map(|t| Term::from_field_text(field, self.spellings.in_phrase(t)))
           .collect();
         clauses.push((Occur::Should, boosted(PhraseQuery::new(terms), boost)));
       }
@@ -648,6 +681,13 @@ impl tantivy_index {
           Occur::Should,
           boosted(FuzzyTermQuery::new(term, distance, true), fuzzy_boost),
         ));
+        for spelling in self.spellings.of_token(token).skip(1) {
+          let term = TermQuery::new(
+            Term::from_field_text(field, spelling),
+            IndexRecordOption::WithFreqs,
+          );
+          clauses.push((Occur::Should, boosted(term, exact_boost)));
+        }
       }
     }
     clauses

@@ -11,6 +11,8 @@ pub mod rules;
 pub mod scale;
 pub mod spatial_index;
 mod streets;
+pub mod street_kind;
+pub mod twkb;
 
 pub use entity::admin_level;
 pub use extract::{extract_event, extract_opts, extract_step};

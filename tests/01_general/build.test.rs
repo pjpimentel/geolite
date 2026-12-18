@@ -25,7 +25,7 @@ fn signature(dir: &Path) -> (String, String, String) {
        (SELECT admin_level, COUNT(*) AS rows FROM admin_levels GROUP BY admin_level ORDER BY admin_level)",
     ),
     read(
-      "SELECT GROUP_CONCAT(admin_level_id || '>' || COALESCE(parent_id, '')) FROM \
+      "SELECT GROUP_CONCAT(admin_level_id || '>' || COALESCE(NULLIF(parent_id, 0), '')) FROM \
        (SELECT admin_level_id, parent_id FROM admin_levels_hierarchy ORDER BY admin_level_id, parent_id)",
     ),
     read("SELECT GROUP_CONCAT(node_id) FROM (SELECT node_id FROM house_numbers ORDER BY node_id)"),

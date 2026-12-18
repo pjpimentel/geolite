@@ -171,8 +171,8 @@ reads both into the response.
 `house_number_link::extract(conn, policy, on_progress)` is the one way rows get into the table. it
 reads every node of `osm_data.osm_nodes` that carries one of the policy's number tags, keeps the
 ones `normalize` accepts, and groups them into tiles of 2°; for every tile it loads the streets
-(level 12 rows with a geometry) whose mbr centre falls in the tile or its eight neighbours —
-`mbr_center` is the shortcut that reads the centre without decoding the blob — and hands the
+(level 12 rows with a geometry) whose envelope centre falls in the tile or its eight neighbours,
+and hands the
 tiles round-robin to as many threads as the machine has. `linker` is the work of one tile: an
 rtree over the streets' envelopes; for each candidate the street named by its `addr:street`, the
 nearest of them when several share the name, and otherwise the nearest street within 0.15°; the

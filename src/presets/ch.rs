@@ -9,15 +9,17 @@ pub const PRESET: preset = preset {
     ..DEFAULT.extract_osm_admin_levels
   },
   house_numbers: DEFAULT.house_numbers,
+  street_kinds: &[
+    ("avenue", &["av."]),
+    ("chemin", &["ch."]),
+    ("route", &["rte."]),
+    ("place", &["pl."]),
+    ("boulevard", &["bd."]),
+    ("impasse", &["imp."]),
+  ],
   index_addresses: index_addresses_preset {
     abbreviations: &[
       ("str.", "strasse"),
-      ("av.", "avenue"),
-      ("ch.", "chemin"),
-      ("rte.", "route"),
-      ("pl.", "place"),
-      ("bd.", "boulevard"),
-      ("imp.", "impasse"),
       ("st.", "sankt"),
     ],
     ..DEFAULT.index_addresses

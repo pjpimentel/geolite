@@ -9,7 +9,8 @@ use std::time::Instant;
 fn resolve_buffer_bytes(buffer_limit_in_mb: Option<u64>) -> usize {
   const MIB: u64 = 1024 * 1024;
   let mb = buffer_limit_in_mb.unwrap_or_else(|| {
-    let mut sys = sysinfo::System::new();
+    let mut sys = sysinfo::System::new()
+      .expect("failed to read the total ram: pass --buffer-limit-in-mb");
     sys.refresh_memory();
     let total_bytes = sys.total_memory();
     let target_bytes = total_bytes * 60 / 100;

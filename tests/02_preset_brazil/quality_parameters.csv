@@ -1,108 +1,115 @@
 input_pbf_file,skip_test,skip_reverse_test,input_query,expected_first_friendly_name,expected_first_coordinates,coordinates_tolerance_radius_in_meters
-fortaleza.osm.pbf,0,0,"rua sao jose 1, centro, fortaleza","Rua São José, 1, Centro, Fortaleza, Ceará, Brasil","-3.7252515,-38.5236484",500
-fortaleza.osm.pbf,0,0,"rua doutor thompson bulcao 830, engenheiro luciano cavalcante, fortaleza","Rua Doutor Thompson Bulcão, 830, Engenheiro Luciano Cavalcante, Fortaleza, Ceará, Brasil","-3.7681126,-38.4961203",500
-fortaleza.osm.pbf,0,0,"rua liberato barroso 525, centro, fortaleza","Rua Liberato Barroso, 525, Centro, Fortaleza, Ceará, Brasil, 60030-160","-3.7277159,-38.5316706",500
-fortaleza.osm.pbf,0,0,"avenida alberto nepomuceno 199, centro, fortaleza","Avenida Alberto Nepomuceno, 199, Centro, Fortaleza, Ceará, Brasil","-3.7234137,-38.5241365",500
-fortaleza.osm.pbf,0,0,"rua dragao do mar 81, praia de iracema, fortaleza","Rua Dragão do Mar, 81, Praia de Iracema, Fortaleza, Ceará, Brasil, 60060-390","-3.7211225,-38.5200885",500
-fortaleza.osm.pbf,0,0,"rua senador pompeu 350, centro, fortaleza","Rua Senador Pompeu, 350, Centro, Fortaleza, Ceará, Brasil","-3.7218928,-38.528635",500
-fortaleza.osm.pbf,0,0,"avenida barao de studart 505, meireles, fortaleza","Avenida Barão de Studart, 505, Meireles, Fortaleza, Ceará, Brasil, 60120-013","-3.72836,-38.5044512",500
-fortaleza.osm.pbf,0,0,"avenida desembargador moreira 2807, dionisio torres, fortaleza","Avenida Desembargador Moreira, 2807, Dionísio Torres, Fortaleza, Ceará, Brasil, 60170-173","-3.7505331,-38.5021556",500
-fortaleza.osm.pbf,0,0,"avenida alberto craveiro 2901, castelao, fortaleza","Avenida Alberto Craveiro, 2901, Boa Vista/Castelão, Fortaleza, Ceará, Brasil","-3.8072834,-38.5224331",500
-fortaleza.osm.pbf,0,0,"avenida washington soares 85, edson queiroz, fortaleza","Avenida Washington Soares, 85, Edson Queiroz, Fortaleza, Ceará, Brasil","-3.7552905,-38.4886231",500
-fortaleza.osm.pbf,1,1,"avenida washington soares 1321, edson queiroz, fortaleza","Avenida Washington Soares, 1321, Edson Queiroz, Fortaleza, Ceará, Brasil","-3.7687753,-38.478061",500
-fortaleza.osm.pbf,0,0,"avenida washington soares 999, edson queiroz, fortaleza","Avenida Washington Soares, 999, Edson Queiroz, Fortaleza, Ceará, Brasil","-3.7645871,-38.4811877",500
-fortaleza.osm.pbf,0,0,"avenida senador carlos jereissati 3000, serrinha, fortaleza","Avenida Senador Carlos Jereissati, 3000, Serrinha, Fortaleza, Ceará, Brasil","-3.7787914,-38.540554",500
-fortaleza.osm.pbf,0,0,"rua sao paulo 51, centro, fortaleza","Rua São Paulo, 51, Centro, Fortaleza, Ceará, Brasil","-3.7264702,-38.5266044",500
-fortaleza.osm.pbf,1,0,"avenida presidente castelo branco 255, moura brasil, fortaleza","Avenida Presidente Castelo Branco, 255, Moura Brasil, Fortaleza, Ceará, Brasil","-3.7228459,-38.5206545",500
-fortaleza.osm.pbf,0,0,"avenida dom luis 500, aldeota, fortaleza","Avenida Dom Luís, 500, Aldeota, Fortaleza, Ceará, Brasil","-3.7336305,-38.4968134",500
-fortaleza.osm.pbf,0,0,"rua desembargador floriano benevides magalhaes 220, edson queiroz, fortaleza","Rua Desembargador Floriano Benevides de Magalhães, 220, Edson Queiroz, Fortaleza, Ceará, Brasil, 60811-690","-3.7732781,-38.4799522",500
-fortaleza.osm.pbf,0,0,"avenida bezerra de menezes 2450, presidente kennedy, fortaleza","Avenida Bezerra de Menezes, 2450, Presidente Kennedy, Fortaleza, Ceará, Brasil, 60325-000","-3.7350579,-38.5660305",500
-fortaleza.osm.pbf,0,0,"rua desembargador lauro nogueira 1500, papicu, fortaleza","Rua Desembargador Lauro Nogueira, 1500, Papicu, Fortaleza, Ceará, Brasil","-3.7418914,-38.470132",500
-fortaleza.osm.pbf,0,0,"avenida godofredo maciel 2900, maraponga, fortaleza","Avenida Godofredo Maciel, 2900, Maraponga, Fortaleza, Ceará, Brasil","-3.8000938,-38.5732462",500
-fortaleza.osm.pbf,0,0,"avenida presidente castelo branco 6417, barra do ceara, fortaleza","Avenida Presidente Castelo Branco, 6417, Barra do Ceará, Fortaleza, Ceará, Brasil","-3.7005764,-38.5869972",500
-fortaleza.osm.pbf,0,0,"avenida da universidade 2853, benfica, fortaleza","Avenida da Universidade, 2853, Benfica, Fortaleza, Ceará, Brasil","-3.7418088,-38.5390327",500
-fortaleza.osm.pbf,0,0,"avenida beira mar 3980, mucuripe, fortaleza","Avenida Beira Mar, 3980, Mucuripe, Fortaleza, Ceará, Brasil, 60165-121","-3.7233902,-38.4853796",500
-fortaleza.osm.pbf,0,0,"avenida santos dumont 3131, aldeota, fortaleza","Avenida Santos Dumont, 3131, Aldeota, Fortaleza, Ceará, Brasil","-3.736223,-38.49676",500
-fortaleza.osm.pbf,0,0,"avenida treze de maio 2081, benfica, fortaleza","Avenida 13 de Maio, 2081, Benfica, Fortaleza, Ceará, Brasil","-3.7443675,-38.5360525",500
-fortaleza.osm.pbf,0,0,"avenida monsenhor tabosa 1381, meireles, fortaleza","Avenida Monsenhor Tabosa, 1381, Meireles, Fortaleza, Ceará, Brasil","-3.7242756,-38.5057948",500
-fortaleza.osm.pbf,0,0,"avenida santos dumont 485, aldeota, fortaleza","Avenida Santos Dumont, 485, Aldeota, Fortaleza, Ceará, Brasil","-3.7292359,-38.5188667",500
-fortaleza.osm.pbf,0,0,"avenida treze de maio 200, fatima, fortaleza","Avenida 13 de Maio, 200, Fátima, Fortaleza, Ceará, Brasil","-3.7523768,-38.5264899",500
-fortaleza.osm.pbf,0,0,"rua sobral, centro, fortaleza","Rua Sobral, Centro, Fortaleza, Ceará, Brasil, 60030-030","-3.7248056,-38.5247589",500
-fortaleza.osm.pbf,0,0,ROD BR116 9690 FORTALEZA-CE,"Rodovia Santos Dumont, 9690, Aerolândia, Fortaleza, Ceará, Brasil","-3.829944,-38.505202",500
-fortaleza.osm.pbf,0,0,Fortaleza-CE Rua Vinte e Cinco de Março 139,"Rua 25 de Março, 139, Centro, Fortaleza, Ceará, Brasil, 60060-120","-3.7255054,-38.5211042",500
-brazil.osm.pbf,0,0,"rua castro alves, embare, santos, sao paulo","Rua Castro Alves, Embaré, Santos, São Paulo, Brasil","-23.9696192,-46.3177494",500
-brazil.osm.pbf,0,0,rua castro alves embare santos,"Rua Castro Alves, Embaré, Santos, São Paulo, Brasil","-23.9696192,-46.3177494",500
-brazil.osm.pbf,0,0,"Rua Castro Alves, Embaré, Santos","Rua Castro Alves, Embaré, Santos, São Paulo, Brasil","-23.9696192,-46.3177494",500
-brazil.osm.pbf,0,0,RUA CASTRO ALVES EMBARE SANTOS,"Rua Castro Alves, Embaré, Santos, São Paulo, Brasil","-23.9696192,-46.3177494",500
-brazil.osm.pbf,0,0,"rua castro alves,embare,santos","Rua Castro Alves, Embaré, Santos, São Paulo, Brasil","-23.9696192,-46.3177494",500
-brazil.osm.pbf,0,0,rua castro alves - embare - santos,"Rua Castro Alves, Embaré, Santos, São Paulo, Brasil","-23.9696192,-46.3177494",500
-brazil.osm.pbf,0,0,rua  castro   alves    embare  santos,"Rua Castro Alves, Embaré, Santos, São Paulo, Brasil","-23.9696192,-46.3177494",500
-brazil.osm.pbf,0,0,castro alves embare santos,"Rua Castro Alves, Embaré, Santos, São Paulo, Brasil","-23.9696192,-46.3177494",500
-brazil.osm.pbf,0,0,"santos, embare, rua castro alves","Rua Castro Alves, Embaré, Santos, São Paulo, Brasil","-23.9696192,-46.3177494",500
-brazil.osm.pbf,0,0,"rua castro alves, embare, santos, sp","Rua Castro Alves, Embaré, Santos, São Paulo, Brasil","-23.9696192,-46.3177494",500
-brazil.osm.pbf,0,0,Rua Castro Alves - Embaré - Santos/SP,"Rua Castro Alves, Embaré, Santos, São Paulo, Brasil","-23.9696192,-46.3177494",500
-brazil.osm.pbf,0,0,praca doutor hipolito do rego embare santos,"Praça Doutor Hipólito do Rego, Embaré, Santos, São Paulo, Brasil","-23.9723215,-46.3204228",500
-brazil.osm.pbf,0,0,"Praça Doutor Hipólito do Rego, Embaré, Santos","Praça Doutor Hipólito do Rego, Embaré, Santos, São Paulo, Brasil","-23.9723215,-46.3204228",500
-brazil.osm.pbf,0,0,PRACA DOUTOR HIPOLITO DO REGO EMBARE SANTOS,"Praça Doutor Hipólito do Rego, Embaré, Santos, São Paulo, Brasil","-23.9723215,-46.3204228",500
-brazil.osm.pbf,0,0,"praca doutor hipolito do rego,embare,santos","Praça Doutor Hipólito do Rego, Embaré, Santos, São Paulo, Brasil","-23.9723215,-46.3204228",500
-brazil.osm.pbf,0,0,praca doutor hipolito do rego - embare - santos,"Praça Doutor Hipólito do Rego, Embaré, Santos, São Paulo, Brasil","-23.9723215,-46.3204228",500
-brazil.osm.pbf,0,0,pç. doutor hipolito do rego embare santos,"Praça Doutor Hipólito do Rego, Embaré, Santos, São Paulo, Brasil","-23.9723215,-46.3204228",500
-brazil.osm.pbf,0,0,pca. doutor hipolito do rego embare santos,"Praça Doutor Hipólito do Rego, Embaré, Santos, São Paulo, Brasil","-23.9723215,-46.3204228",500
-brazil.osm.pbf,0,0,praca dr. hipolito do rego embare santos,"Praça Doutor Hipólito do Rego, Embaré, Santos, São Paulo, Brasil","-23.9723215,-46.3204228",500
-brazil.osm.pbf,0,0,"santos, embare, praca doutor hipolito do rego","Praça Doutor Hipólito do Rego, Embaré, Santos, São Paulo, Brasil","-23.9723215,-46.3204228",500
-brazil.osm.pbf,0,0,Praça Doutor Hipólito do Rego - Embaré - Santos/SP,"Praça Doutor Hipólito do Rego, Embaré, Santos, São Paulo, Brasil","-23.9723215,-46.3204228",500
-brazil.osm.pbf,0,0,"rua doutor galeao carvalhal, 15 gonzaga santos","Rua Doutor Galeão Carvalhal, 15, Gonzaga, Santos, São Paulo, Brasil","-23.9678861,-46.3301219",500
-brazil.osm.pbf,0,0,"Rua Doutor Galeão Carvalhal, 15, Gonzaga, Santos","Rua Doutor Galeão Carvalhal, 15, Gonzaga, Santos, São Paulo, Brasil","-23.9678861,-46.3301219",500
-brazil.osm.pbf,0,0,RUA DOUTOR GALEAO CARVALHAL 15 GONZAGA SANTOS,"Rua Doutor Galeão Carvalhal, 15, Gonzaga, Santos, São Paulo, Brasil","-23.9678861,-46.3301219",500
-brazil.osm.pbf,0,0,rua doutor galeao carvalhal 15 - gonzaga - santos,"Rua Doutor Galeão Carvalhal, 15, Gonzaga, Santos, São Paulo, Brasil","-23.9678861,-46.3301219",500
-brazil.osm.pbf,0,0,"rua dr. galeao carvalhal, 15, gonzaga, santos","Rua Doutor Galeão Carvalhal, 15, Gonzaga, Santos, São Paulo, Brasil","-23.9678861,-46.3301219",500
-brazil.osm.pbf,0,0,"r. dr. galeao carvalhal, 15, gonzaga, santos","Rua Doutor Galeão Carvalhal, 15, Gonzaga, Santos, São Paulo, Brasil","-23.9678861,-46.3301219",500
-brazil.osm.pbf,0,0,"rua doutor galeao carvalhal, nº 15, gonzaga, santos","Rua Doutor Galeão Carvalhal, 15, Gonzaga, Santos, São Paulo, Brasil","-23.9678861,-46.3301219",500
-brazil.osm.pbf,0,0,15 rua doutor galeao carvalhal gonzaga santos,"Rua Doutor Galeão Carvalhal, 15, Gonzaga, Santos, São Paulo, Brasil","-23.9678861,-46.3301219",500
-brazil.osm.pbf,0,0,"santos, gonzaga, rua doutor galeao carvalhal, 15","Rua Doutor Galeão Carvalhal, 15, Gonzaga, Santos, São Paulo, Brasil","-23.9678861,-46.3301219",500
-brazil.osm.pbf,0,0,"Rua Doutor Galeão Carvalhal, 15 - Gonzaga - Santos/SP","Rua Doutor Galeão Carvalhal, 15, Gonzaga, Santos, São Paulo, Brasil","-23.9678861,-46.3301219",500
-brazil.osm.pbf,0,0,"praca visconde de maua, 29 centro santos","Rua Visconde de Mauá, 29, Centro, Santos, São Paulo, Brasil","-23.9332975,-46.3295504",500
-brazil.osm.pbf,0,0,"Praça Visconde de Mauá, 29, Centro, Santos","Rua Visconde de Mauá, 29, Centro, Santos, São Paulo, Brasil","-23.9332975,-46.3295504",500
-brazil.osm.pbf,0,0,PRACA VISCONDE DE MAUA 29 CENTRO SANTOS,"Rua Visconde de Mauá, 29, Centro, Santos, São Paulo, Brasil","-23.9332975,-46.3295504",500
-brazil.osm.pbf,0,0,praca visconde de maua 29 - centro - santos,"Rua Visconde de Mauá, 29, Centro, Santos, São Paulo, Brasil","-23.9332975,-46.3295504",500
-brazil.osm.pbf,0,0,"pç. visconde de maua, 29, centro, santos","Rua Visconde de Mauá, 29, Centro, Santos, São Paulo, Brasil","-23.9332975,-46.3295504",500
-brazil.osm.pbf,0,0,"pca. visconde de maua, 29, centro, santos","Rua Visconde de Mauá, 29, Centro, Santos, São Paulo, Brasil","-23.9332975,-46.3295504",500
-brazil.osm.pbf,0,0,"praca visc. de maua, 29, centro, santos","Rua Visconde de Mauá, 29, Centro, Santos, São Paulo, Brasil","-23.9332975,-46.3295504",500
-brazil.osm.pbf,0,0,"pç. visc. de maua, 29, centro, santos","Rua Visconde de Mauá, 29, Centro, Santos, São Paulo, Brasil","-23.9332975,-46.3295504",500
-brazil.osm.pbf,0,0,"praca visconde de maua, nº 29, centro, santos","Rua Visconde de Mauá, 29, Centro, Santos, São Paulo, Brasil","-23.9332975,-46.3295504",500
-brazil.osm.pbf,0,0,29 praca visconde de maua centro santos,"Rua Visconde de Mauá, 29, Centro, Santos, São Paulo, Brasil","-23.9332975,-46.3295504",500
-brazil.osm.pbf,0,0,"santos, centro, praca visconde de maua, 29","Rua Visconde de Mauá, 29, Centro, Santos, São Paulo, Brasil","-23.9332975,-46.3295504",500
-brazil.osm.pbf,0,0,"Praça Visconde de Mauá, 29 - Centro - Santos/SP","Rua Visconde de Mauá, 29, Centro, Santos, São Paulo, Brasil","-23.9332975,-46.3295504",500
-brazil.osm.pbf,0,0,praca washington jose menino santos,"Praça Washington, José Menino, Santos, São Paulo, Brasil","-23.9654495,-46.3491281",500
-brazil.osm.pbf,0,0,"Praça Washington, José Menino, Santos","Praça Washington, José Menino, Santos, São Paulo, Brasil","-23.9654495,-46.3491281",500
-brazil.osm.pbf,0,0,PRACA WASHINGTON JOSE MENINO SANTOS,"Praça Washington, José Menino, Santos, São Paulo, Brasil","-23.9654495,-46.3491281",500
-brazil.osm.pbf,0,0,"praca washington,jose menino,santos","Praça Washington, José Menino, Santos, São Paulo, Brasil","-23.9654495,-46.3491281",500
-brazil.osm.pbf,0,0,praca washington - jose menino - santos,"Praça Washington, José Menino, Santos, São Paulo, Brasil","-23.9654495,-46.3491281",500
-brazil.osm.pbf,0,0,praca  washington   jose  menino  santos,"Praça Washington, José Menino, Santos, São Paulo, Brasil","-23.9654495,-46.3491281",500
-brazil.osm.pbf,0,0,pç. washington jose menino santos,"Praça Washington, José Menino, Santos, São Paulo, Brasil","-23.9654495,-46.3491281",500
-brazil.osm.pbf,0,0,pca. washington jose menino santos,"Praça Washington, José Menino, Santos, São Paulo, Brasil","-23.9654495,-46.3491281",500
-brazil.osm.pbf,0,0,"santos, jose menino, praca washington","Praça Washington, José Menino, Santos, São Paulo, Brasil","-23.9654495,-46.3491281",500
-brazil.osm.pbf,0,0,"praça washington, josé menino, santos, são paulo","Praça Washington, José Menino, Santos, São Paulo, Brasil","-23.9654495,-46.3491281",500
-brazil.osm.pbf,0,0,rua guaruja 11 saboo santos,"Rua Guarujá, 11, Saboó, Santos, São Paulo, Brasil","-23.9314217,-46.3545272",500
-brazil.osm.pbf,0,0,"largo marques de monte alegre 1, valongo, santos","Largo Marquês de Monte Alegre, 1, Valongo, Santos, São Paulo, Brasil","-23.9312259,-46.3330148",500
-brazil.osm.pbf,0,0,"rua quinze de novembro 95, centro, santos","Rua Quinze de Novembro, 95, Centro, Santos, São Paulo, Brasil","-23.9325166,-46.3300954",500
-brazil.osm.pbf,0,0,"rua princesa isabel 77, vila belmiro, santos","Rua Princesa Isabel, 77, Vila Belmiro, Santos, São Paulo, Brasil","-23.951203,-46.3388022",500
-brazil.osm.pbf,1,0,"avenida bartolomeu de gusmao 192, ponta da praia, santos","Avenida Bartholomeu de Gusmão, 192, Ponta da Praia, Santos, São Paulo, Brasil","-23.9905235,-46.3060722",500
-brazil.osm.pbf,1,0,"avenida bartolomeu de gusmao 15, boqueirao, santos","Avenida Bartholomeu de Gusmão, 15, Boqueirão, Santos, São Paulo, Brasil","-23.9732609,-46.3222072",500
-brazil.osm.pbf,0,0,"rua amador bueno 237, centro, santos","Rua Amador Bueno, 237, Centro, Santos, São Paulo, Brasil","-23.936521,-46.3244832",500
-brazil.osm.pbf,1,0,"avenida doutor claudio luis da costa 50, jabaquara, santos","Avenida Doutor Cláudio Luiz da Costa, 50, Jabaquara, Santos, São Paulo, Brasil","-23.944524,-46.336435",500
-brazil.osm.pbf,0,0,"avenida senador pinheiro machado 48, vila mathias, santos","Avenida Senador Pinheiro Machado, 48, Vila Matias, Santos, São Paulo, Brasil","-23.9442396,-46.3326986",500
-brazil.osm.pbf,0,0,"praca dos andradas 100, centro, santos","Praça dos Andradas, 100, Centro, Santos, São Paulo, Brasil","-23.9349843,-46.3318308",500
-brazil.osm.pbf,0,0,"rua do comercio 96, valongo, santos","Rua do Comércio, 96, Valongo, Santos, São Paulo, Brasil","-23.9320115,-46.332233",500
-brazil.osm.pbf,0,0,"rua alexandre martins 80, aparecida, santos","Rua Alexandre Martins, 80, Aparecida, Santos, São Paulo, Brasil","-23.9768023,-46.3106122",500
-brazil.osm.pbf,1,0,"avenida ana costa 549, gonzaga, santos","Avenida Anna Costa, 549, Gonzaga, Santos, São Paulo, Brasil","-23.9689546,-46.3323939",500
-brazil.osm.pbf,0,0,"rua conselheiro ribas 136, aparecida, santos","Rua Conselheiro Ribas, 136, Aparecida, Santos, São Paulo, Brasil","-23.9757311,-46.3117249",500
-brazil.osm.pbf,0,0,"avenida conselheiro nebias 300, vila mathias, santos","Avenida Conselheiro Nébias, 300, Vila Matias, Santos, São Paulo, Brasil","-23.946622,-46.3221712",500
-brazil.osm.pbf,0,0,"rua silva jardim 136, vila mathias, santos","Rua Silva Jardim, 136, Vila Matias, Santos, São Paulo, Brasil","-23.947169,-46.3193528",500
-brazil.osm.pbf,0,0,"praca tenente mauro batista de miranda 1, centro, santos","Praça Tenente Mauro Batista de Miranda, 1, Centro, Santos, São Paulo, Brasil","-23.9383966,-46.3262615",500
-brazil.osm.pbf,0,0,"avenida bernardino de campos 47, vila belmiro, santos","Avenida Doutor Bernardino de Campos, 47, Vila Belmiro, Santos, São Paulo, Brasil","-23.949452,-46.3361692",500
-brazil.osm.pbf,0,1,"rua oswaldo cruz 197, boqueirao, santos","Rua Doutor Oswaldo Cruz, 197, Boqueirão, Santos, São Paulo, Brasil","-23.9632444,-46.3195957",500
-brazil.osm.pbf,0,0,"rua oswaldo cruz 277, boqueirao, santos","Rua Doutor Oswaldo Cruz, 277, Boqueirão, Santos, São Paulo, Brasil","-23.963992,-46.321454",500
-brazil.osm.pbf,0,0,"praca jose bonifacio, centro, santos","Praça Patriarca José Bonifácio, Centro, Santos, São Paulo, Brasil","-23.9368216,-46.3244084",500
-brazil.osm.pbf,0,0,"rua tiro onze 11, centro, santos","Rua Tiro 11, 11, Centro, Santos, São Paulo, Brasil","-23.9329266,-46.3231858",500
-brazil.osm.pbf,0,0,"praca barao do rio branco, centro, santos","Praça Barão do Rio Branco, Centro, Santos, São Paulo, Brasil","-23.9330137,-46.3272522",500
+fortaleza.osm.pbf,0,0,"rua sao jose 1, centro, fortaleza","Rua São José, 1, Centro, Fortaleza, Ceará, Brasil","-3.7252515,-38.5236484",20
+fortaleza.osm.pbf,0,0,"rua doutor thompson bulcao 830, engenheiro luciano cavalcante, fortaleza","Rua Doutor Thompson Bulcão, 830, Engenheiro Luciano Cavalcante, Fortaleza, Ceará, Brasil","-3.7681126,-38.4961203",150
+fortaleza.osm.pbf,0,0,"rua liberato barroso 525, centro, fortaleza","Rua Liberato Barroso, 525, Centro, Fortaleza, Ceará, Brasil, 60030-160","-3.7277159,-38.5316706",150
+fortaleza.osm.pbf,0,0,"avenida alberto nepomuceno 199, centro, fortaleza","Avenida Alberto Nepomuceno, 199, Centro, Fortaleza, Ceará, Brasil","-3.7234137,-38.5241365",30
+fortaleza.osm.pbf,0,0,"rua dragao do mar 81, praia de iracema, fortaleza","Rua Dragão do Mar, 81, Praia de Iracema, Fortaleza, Ceará, Brasil, 60060-390","-3.7211225,-38.5200885",120
+fortaleza.osm.pbf,0,0,"rua senador pompeu 350, centro, fortaleza","Rua Senador Pompeu, 350, Centro, Fortaleza, Ceará, Brasil","-3.7218928,-38.528635",60
+fortaleza.osm.pbf,0,0,"avenida barao de studart 505, meireles, fortaleza","Avenida Barão de Studart, 505, Meireles, Fortaleza, Ceará, Brasil, 60120-013","-3.72836,-38.5044512",20
+fortaleza.osm.pbf,0,0,"avenida desembargador moreira 2807, dionisio torres, fortaleza","Avenida Desembargador Moreira, 2807, Dionísio Torres, Fortaleza, Ceará, Brasil, 60170-173","-3.7505331,-38.5021556",90
+fortaleza.osm.pbf,0,0,"avenida alberto craveiro 2901, castelao, fortaleza","Avenida Alberto Craveiro, 2901, Boa Vista/Castelão, Fortaleza, Ceará, Brasil","-3.8072834,-38.5224331",240
+fortaleza.osm.pbf,0,0,"avenida washington soares 85, edson queiroz, fortaleza","Avenida Washington Soares, 85, Edson Queiroz, Fortaleza, Ceará, Brasil","-3.7552905,-38.4886231",340
+fortaleza.osm.pbf,1,1,"avenida washington soares 1321, edson queiroz, fortaleza","Avenida Washington Soares, 1321, Edson Queiroz, Fortaleza, Ceará, Brasil","-3.7687753,-38.478061",10
+fortaleza.osm.pbf,0,0,"avenida washington soares 999, edson queiroz, fortaleza","Avenida Washington Soares, 999, Edson Queiroz, Fortaleza, Ceará, Brasil","-3.7645871,-38.4811877",170
+fortaleza.osm.pbf,0,0,"avenida senador carlos jereissati 3000, serrinha, fortaleza","Avenida Senador Carlos Jereissati, 3000, Serrinha, Fortaleza, Ceará, Brasil","-3.7787914,-38.540554",310
+fortaleza.osm.pbf,0,0,"rua sao paulo 51, centro, fortaleza","Rua São Paulo, 51, Centro, Fortaleza, Ceará, Brasil","-3.7264702,-38.5266044",20
+fortaleza.osm.pbf,1,0,"avenida presidente castelo branco 255, moura brasil, fortaleza","Avenida Presidente Castelo Branco, 255, Moura Brasil, Fortaleza, Ceará, Brasil","-3.7228459,-38.5206545",50
+fortaleza.osm.pbf,0,0,"avenida dom luis 500, aldeota, fortaleza","Avenida Dom Luís, 500, Aldeota, Fortaleza, Ceará, Brasil","-3.7336305,-38.4968134",210
+fortaleza.osm.pbf,0,0,"rua desembargador floriano benevides magalhaes 220, edson queiroz, fortaleza","Rua Desembargador Floriano Benevides de Magalhães, 220, Edson Queiroz, Fortaleza, Ceará, Brasil, 60811-690","-3.7732781,-38.4799522",60
+fortaleza.osm.pbf,0,0,"avenida bezerra de menezes 2450, presidente kennedy, fortaleza","Avenida Bezerra de Menezes, 2450, Presidente Kennedy, Fortaleza, Ceará, Brasil, 60325-000","-3.7350579,-38.5660305",130
+fortaleza.osm.pbf,0,0,"rua desembargador lauro nogueira 1500, papicu, fortaleza","Rua Desembargador Lauro Nogueira, 1500, Papicu, Fortaleza, Ceará, Brasil","-3.7418914,-38.470132",130
+fortaleza.osm.pbf,0,0,"avenida godofredo maciel 2900, maraponga, fortaleza","Avenida Godofredo Maciel, 2900, Maraponga, Fortaleza, Ceará, Brasil","-3.8000938,-38.5732462",240
+fortaleza.osm.pbf,0,0,"avenida presidente castelo branco 6417, barra do ceara, fortaleza","Avenida Presidente Castelo Branco, 6417, Barra do Ceará, Fortaleza, Ceará, Brasil","-3.7005764,-38.5869972",50
+fortaleza.osm.pbf,0,0,"avenida da universidade 2853, benfica, fortaleza","Avenida da Universidade, 2853, Benfica, Fortaleza, Ceará, Brasil","-3.7418088,-38.5390327",90
+fortaleza.osm.pbf,0,0,"avenida beira mar 3980, mucuripe, fortaleza","Avenida Beira Mar, 3980, Mucuripe, Fortaleza, Ceará, Brasil, 60165-121","-3.7233902,-38.4853796",470
+fortaleza.osm.pbf,0,0,"avenida santos dumont 3131, aldeota, fortaleza","Avenida Santos Dumont, 3131, Aldeota, Fortaleza, Ceará, Brasil","-3.736223,-38.49676",70
+fortaleza.osm.pbf,0,0,"avenida treze de maio 2081, benfica, fortaleza","Avenida 13 de Maio, 2081, Benfica, Fortaleza, Ceará, Brasil","-3.7443675,-38.5360525",70
+fortaleza.osm.pbf,0,0,"avenida monsenhor tabosa 1381, meireles, fortaleza","Avenida Monsenhor Tabosa, 1381, Meireles, Fortaleza, Ceará, Brasil","-3.7242756,-38.5057948",120
+fortaleza.osm.pbf,0,0,"avenida santos dumont 485, aldeota, fortaleza","Avenida Santos Dumont, 485, Aldeota, Fortaleza, Ceará, Brasil","-3.7292359,-38.5188667",120
+fortaleza.osm.pbf,0,0,"avenida treze de maio 200, fatima, fortaleza","Avenida 13 de Maio, 200, Fátima, Fortaleza, Ceará, Brasil","-3.7523768,-38.5264899",450
+fortaleza.osm.pbf,0,0,"rua sobral, centro, fortaleza","Rua Sobral, Centro, Fortaleza, Ceará, Brasil, 60030-030","-3.7248056,-38.5247589",70
+fortaleza.osm.pbf,0,0,ROD BR116 9690 FORTALEZA-CE,"Rodovia Santos Dumont, 9690, Aerolândia, Fortaleza, Ceará, Brasil","-3.829944,-38.505202",100
+fortaleza.osm.pbf,0,0,Fortaleza-CE Rua Vinte e Cinco de Março 139,"Rua 25 de Março, 139, Centro, Fortaleza, Ceará, Brasil, 60060-120","-3.7255054,-38.5211042",30
+brazil.osm.pbf,0,0,"rua castro alves, embare, santos, sao paulo","Rua Castro Alves, Embaré, Santos, São Paulo, Brasil","-23.9696192,-46.3177494",40
+brazil.osm.pbf,0,0,rua castro alves embare santos,"Rua Castro Alves, Embaré, Santos, São Paulo, Brasil","-23.9696192,-46.3177494",40
+brazil.osm.pbf,0,0,"Rua Castro Alves, Embaré, Santos","Rua Castro Alves, Embaré, Santos, São Paulo, Brasil","-23.9696192,-46.3177494",40
+brazil.osm.pbf,0,0,RUA CASTRO ALVES EMBARE SANTOS,"Rua Castro Alves, Embaré, Santos, São Paulo, Brasil","-23.9696192,-46.3177494",40
+brazil.osm.pbf,0,0,"rua castro alves,embare,santos","Rua Castro Alves, Embaré, Santos, São Paulo, Brasil","-23.9696192,-46.3177494",40
+brazil.osm.pbf,0,0,rua castro alves - embare - santos,"Rua Castro Alves, Embaré, Santos, São Paulo, Brasil","-23.9696192,-46.3177494",40
+brazil.osm.pbf,0,0,rua  castro   alves    embare  santos,"Rua Castro Alves, Embaré, Santos, São Paulo, Brasil","-23.9696192,-46.3177494",40
+brazil.osm.pbf,0,0,castro alves embare santos,"Rua Castro Alves, Embaré, Santos, São Paulo, Brasil","-23.9696192,-46.3177494",40
+brazil.osm.pbf,0,0,"santos, embare, rua castro alves","Rua Castro Alves, Embaré, Santos, São Paulo, Brasil","-23.9696192,-46.3177494",40
+brazil.osm.pbf,0,0,"rua castro alves, embare, santos, sp","Rua Castro Alves, Embaré, Santos, São Paulo, Brasil","-23.9696192,-46.3177494",40
+brazil.osm.pbf,0,0,Rua Castro Alves - Embaré - Santos/SP,"Rua Castro Alves, Embaré, Santos, São Paulo, Brasil","-23.9696192,-46.3177494",40
+brazil.osm.pbf,0,0,praca doutor hipolito do rego embare santos,"Praça Doutor Hipólito do Rego, Embaré, Santos, São Paulo, Brasil","-23.9723215,-46.3204228",70
+brazil.osm.pbf,0,0,"Praça Doutor Hipólito do Rego, Embaré, Santos","Praça Doutor Hipólito do Rego, Embaré, Santos, São Paulo, Brasil","-23.9723215,-46.3204228",70
+brazil.osm.pbf,0,0,PRACA DOUTOR HIPOLITO DO REGO EMBARE SANTOS,"Praça Doutor Hipólito do Rego, Embaré, Santos, São Paulo, Brasil","-23.9723215,-46.3204228",70
+brazil.osm.pbf,0,0,"praca doutor hipolito do rego,embare,santos","Praça Doutor Hipólito do Rego, Embaré, Santos, São Paulo, Brasil","-23.9723215,-46.3204228",70
+brazil.osm.pbf,0,0,praca doutor hipolito do rego - embare - santos,"Praça Doutor Hipólito do Rego, Embaré, Santos, São Paulo, Brasil","-23.9723215,-46.3204228",70
+brazil.osm.pbf,0,0,pç. doutor hipolito do rego embare santos,"Praça Doutor Hipólito do Rego, Embaré, Santos, São Paulo, Brasil","-23.9723215,-46.3204228",70
+brazil.osm.pbf,0,0,pca. doutor hipolito do rego embare santos,"Praça Doutor Hipólito do Rego, Embaré, Santos, São Paulo, Brasil","-23.9723215,-46.3204228",70
+brazil.osm.pbf,0,0,praca dr. hipolito do rego embare santos,"Praça Doutor Hipólito do Rego, Embaré, Santos, São Paulo, Brasil","-23.9723215,-46.3204228",70
+brazil.osm.pbf,0,0,"santos, embare, praca doutor hipolito do rego","Praça Doutor Hipólito do Rego, Embaré, Santos, São Paulo, Brasil","-23.9723215,-46.3204228",70
+brazil.osm.pbf,0,0,Praça Doutor Hipólito do Rego - Embaré - Santos/SP,"Praça Doutor Hipólito do Rego, Embaré, Santos, São Paulo, Brasil","-23.9723215,-46.3204228",70
+brazil.osm.pbf,0,0,"rua doutor galeao carvalhal, 15 gonzaga santos","Rua Doutor Galeão Carvalhal, 15, Gonzaga, Santos, São Paulo, Brasil","-23.9678861,-46.3301219",20
+brazil.osm.pbf,0,0,"Rua Doutor Galeão Carvalhal, 15, Gonzaga, Santos","Rua Doutor Galeão Carvalhal, 15, Gonzaga, Santos, São Paulo, Brasil","-23.9678861,-46.3301219",20
+brazil.osm.pbf,0,0,RUA DOUTOR GALEAO CARVALHAL 15 GONZAGA SANTOS,"Rua Doutor Galeão Carvalhal, 15, Gonzaga, Santos, São Paulo, Brasil","-23.9678861,-46.3301219",20
+brazil.osm.pbf,0,0,rua doutor galeao carvalhal 15 - gonzaga - santos,"Rua Doutor Galeão Carvalhal, 15, Gonzaga, Santos, São Paulo, Brasil","-23.9678861,-46.3301219",20
+brazil.osm.pbf,0,0,"rua dr. galeao carvalhal, 15, gonzaga, santos","Rua Doutor Galeão Carvalhal, 15, Gonzaga, Santos, São Paulo, Brasil","-23.9678861,-46.3301219",20
+brazil.osm.pbf,0,0,"r. dr. galeao carvalhal, 15, gonzaga, santos","Rua Doutor Galeão Carvalhal, 15, Gonzaga, Santos, São Paulo, Brasil","-23.9678861,-46.3301219",20
+brazil.osm.pbf,0,0,"rua doutor galeao carvalhal, nº 15, gonzaga, santos","Rua Doutor Galeão Carvalhal, 15, Gonzaga, Santos, São Paulo, Brasil","-23.9678861,-46.3301219",20
+brazil.osm.pbf,0,0,15 rua doutor galeao carvalhal gonzaga santos,"Rua Doutor Galeão Carvalhal, 15, Gonzaga, Santos, São Paulo, Brasil","-23.9678861,-46.3301219",20
+brazil.osm.pbf,0,0,"santos, gonzaga, rua doutor galeao carvalhal, 15","Rua Doutor Galeão Carvalhal, 15, Gonzaga, Santos, São Paulo, Brasil","-23.9678861,-46.3301219",20
+brazil.osm.pbf,0,0,"Rua Doutor Galeão Carvalhal, 15 - Gonzaga - Santos/SP","Rua Doutor Galeão Carvalhal, 15, Gonzaga, Santos, São Paulo, Brasil","-23.9678861,-46.3301219",20
+brazil.osm.pbf,0,0,"praca visconde de maua, 29 centro santos","Rua Visconde de Mauá, 29, Centro, Santos, São Paulo, Brasil","-23.9332975,-46.3295504",40
+brazil.osm.pbf,0,0,"Praça Visconde de Mauá, 29, Centro, Santos","Rua Visconde de Mauá, 29, Centro, Santos, São Paulo, Brasil","-23.9332975,-46.3295504",40
+brazil.osm.pbf,0,0,PRACA VISCONDE DE MAUA 29 CENTRO SANTOS,"Rua Visconde de Mauá, 29, Centro, Santos, São Paulo, Brasil","-23.9332975,-46.3295504",40
+brazil.osm.pbf,0,0,praca visconde de maua 29 - centro - santos,"Rua Visconde de Mauá, 29, Centro, Santos, São Paulo, Brasil","-23.9332975,-46.3295504",40
+brazil.osm.pbf,0,0,"pç. visconde de maua, 29, centro, santos","Rua Visconde de Mauá, 29, Centro, Santos, São Paulo, Brasil","-23.9332975,-46.3295504",40
+brazil.osm.pbf,0,0,"pca. visconde de maua, 29, centro, santos","Rua Visconde de Mauá, 29, Centro, Santos, São Paulo, Brasil","-23.9332975,-46.3295504",40
+brazil.osm.pbf,0,0,"praca visc. de maua, 29, centro, santos","Rua Visconde de Mauá, 29, Centro, Santos, São Paulo, Brasil","-23.9332975,-46.3295504",40
+brazil.osm.pbf,0,0,"pç. visc. de maua, 29, centro, santos","Rua Visconde de Mauá, 29, Centro, Santos, São Paulo, Brasil","-23.9332975,-46.3295504",40
+brazil.osm.pbf,0,0,"praca visconde de maua, nº 29, centro, santos","Rua Visconde de Mauá, 29, Centro, Santos, São Paulo, Brasil","-23.9332975,-46.3295504",40
+brazil.osm.pbf,0,0,29 praca visconde de maua centro santos,"Rua Visconde de Mauá, 29, Centro, Santos, São Paulo, Brasil","-23.9332975,-46.3295504",40
+brazil.osm.pbf,0,0,"santos, centro, praca visconde de maua, 29","Rua Visconde de Mauá, 29, Centro, Santos, São Paulo, Brasil","-23.9332975,-46.3295504",40
+brazil.osm.pbf,0,0,"Praça Visconde de Mauá, 29 - Centro - Santos/SP","Rua Visconde de Mauá, 29, Centro, Santos, São Paulo, Brasil","-23.9332975,-46.3295504",40
+brazil.osm.pbf,0,0,praca washington jose menino santos,"Praça Washington, José Menino, Santos, São Paulo, Brasil","-23.9654495,-46.3491281",80
+brazil.osm.pbf,0,0,"Praça Washington, José Menino, Santos","Praça Washington, José Menino, Santos, São Paulo, Brasil","-23.9654495,-46.3491281",80
+brazil.osm.pbf,0,0,PRACA WASHINGTON JOSE MENINO SANTOS,"Praça Washington, José Menino, Santos, São Paulo, Brasil","-23.9654495,-46.3491281",80
+brazil.osm.pbf,0,0,"praca washington,jose menino,santos","Praça Washington, José Menino, Santos, São Paulo, Brasil","-23.9654495,-46.3491281",80
+brazil.osm.pbf,0,0,praca washington - jose menino - santos,"Praça Washington, José Menino, Santos, São Paulo, Brasil","-23.9654495,-46.3491281",80
+brazil.osm.pbf,0,0,praca  washington   jose  menino  santos,"Praça Washington, José Menino, Santos, São Paulo, Brasil","-23.9654495,-46.3491281",80
+brazil.osm.pbf,0,0,pç. washington jose menino santos,"Praça Washington, José Menino, Santos, São Paulo, Brasil","-23.9654495,-46.3491281",80
+brazil.osm.pbf,0,0,pca. washington jose menino santos,"Praça Washington, José Menino, Santos, São Paulo, Brasil","-23.9654495,-46.3491281",80
+brazil.osm.pbf,0,0,"santos, jose menino, praca washington","Praça Washington, José Menino, Santos, São Paulo, Brasil","-23.9654495,-46.3491281",80
+brazil.osm.pbf,0,0,"praça washington, josé menino, santos, são paulo","Praça Washington, José Menino, Santos, São Paulo, Brasil","-23.9654495,-46.3491281",80
+brazil.osm.pbf,0,0,rua guaruja 11 saboo santos,"Rua Guarujá, 11, Saboó, Santos, São Paulo, Brasil","-23.9314217,-46.3545272",40
+brazil.osm.pbf,0,0,"largo marques de monte alegre 1, valongo, santos","Largo Marquês de Monte Alegre, 1, Valongo, Santos, São Paulo, Brasil","-23.9312259,-46.3330148",50
+brazil.osm.pbf,0,0,"rua quinze de novembro 95, centro, santos","Rua Quinze de Novembro, 95, Centro, Santos, São Paulo, Brasil","-23.9325166,-46.3300954",20
+brazil.osm.pbf,0,0,"rua princesa isabel 77, vila belmiro, santos","Rua Princesa Isabel, 77, Vila Belmiro, Santos, São Paulo, Brasil","-23.951203,-46.3388022",310
+brazil.osm.pbf,1,0,"avenida bartolomeu de gusmao 192, ponta da praia, santos","Avenida Bartholomeu de Gusmão, 192, Ponta da Praia, Santos, São Paulo, Brasil","-23.9905235,-46.3060722",260
+brazil.osm.pbf,1,0,"avenida bartolomeu de gusmao 15, boqueirao, santos","Avenida Bartholomeu de Gusmão, 15, Boqueirão, Santos, São Paulo, Brasil","-23.9732609,-46.3222072",30
+brazil.osm.pbf,0,0,"rua amador bueno 237, centro, santos","Rua Amador Bueno, 237, Centro, Santos, São Paulo, Brasil","-23.936521,-46.3244832",350
+brazil.osm.pbf,1,0,"avenida doutor claudio luis da costa 50, jabaquara, santos","Avenida Doutor Cláudio Luiz da Costa, 50, Jabaquara, Santos, São Paulo, Brasil","-23.944524,-46.336435",130
+brazil.osm.pbf,0,0,"avenida senador pinheiro machado 48, vila mathias, santos","Avenida Senador Pinheiro Machado, 48, Vila Matias, Santos, São Paulo, Brasil","-23.9442396,-46.3326986",120
+brazil.osm.pbf,0,0,"praca dos andradas 100, centro, santos","Praça dos Andradas, 100, Centro, Santos, São Paulo, Brasil","-23.9349843,-46.3318308",70
+brazil.osm.pbf,0,0,"rua do comercio 96, valongo, santos","Rua do Comércio, 96, Valongo, Santos, São Paulo, Brasil","-23.9320115,-46.332233",140
+brazil.osm.pbf,0,0,"rua alexandre martins 80, aparecida, santos","Rua Alexandre Martins, 80, Aparecida, Santos, São Paulo, Brasil","-23.9768023,-46.3106122",80
+brazil.osm.pbf,1,0,"avenida ana costa 549, gonzaga, santos","Avenida Anna Costa, 549, Gonzaga, Santos, São Paulo, Brasil","-23.9689546,-46.3323939",60
+brazil.osm.pbf,0,0,"rua conselheiro ribas 136, aparecida, santos","Rua Conselheiro Ribas, 136, Aparecida, Santos, São Paulo, Brasil","-23.9757311,-46.3117249",90
+brazil.osm.pbf,0,0,"avenida conselheiro nebias 300, vila mathias, santos","Avenida Conselheiro Nébias, 300, Vila Matias, Santos, São Paulo, Brasil","-23.946622,-46.3221712",50
+brazil.osm.pbf,0,0,"rua silva jardim 136, vila mathias, santos","Rua Silva Jardim, 136, Vila Matias, Santos, São Paulo, Brasil","-23.947169,-46.3193528",410
+brazil.osm.pbf,0,0,"praca tenente mauro batista de miranda 1, centro, santos","Praça Tenente Mauro Batista de Miranda, 1, Centro, Santos, São Paulo, Brasil","-23.9383966,-46.3262615",30
+brazil.osm.pbf,0,0,"avenida bernardino de campos 47, vila belmiro, santos","Avenida Doutor Bernardino de Campos, 47, Vila Belmiro, Santos, São Paulo, Brasil","-23.949452,-46.3361692",430
+brazil.osm.pbf,0,1,"rua oswaldo cruz 197, boqueirao, santos","Rua Doutor Oswaldo Cruz, 197, Boqueirão, Santos, São Paulo, Brasil","-23.9632444,-46.3195957",400
+brazil.osm.pbf,0,0,"rua oswaldo cruz 277, boqueirao, santos","Rua Doutor Oswaldo Cruz, 277, Boqueirão, Santos, São Paulo, Brasil","-23.963992,-46.321454",350
+brazil.osm.pbf,0,0,"praca jose bonifacio, centro, santos","Praça Patriarca José Bonifácio, Centro, Santos, São Paulo, Brasil","-23.9368216,-46.3244084",120
+brazil.osm.pbf,0,0,"rua tiro onze 11, centro, santos","Rua Tiro 11, 11, Centro, Santos, São Paulo, Brasil","-23.9329266,-46.3231858",30
+brazil.osm.pbf,0,0,"praca barao do rio branco, centro, santos","Praça Barão do Rio Branco, Centro, Santos, São Paulo, Brasil","-23.9330137,-46.3272522",60
+brazil.osm.pbf,0,0,"r. mario ribeiro 240, guaruja","Rua Mário Ribeiro, 240, Guarujá, São Paulo, Brasil","-23.99464,-46.25444",10
+brazil.osm.pbf,0,0,"av. leomil 645, guaruja","Avenida Leomil, 645, Guarujá, São Paulo, Brasil","-23.99602,-46.2591",10
+brazil.osm.pbf,0,0,"pç. doutor bruno barbosa 150, castelo, santos","Praça Doutor Bruno Barbosa, 150, Castelo, Santos, São Paulo, Brasil","-23.94285,-46.37818",10
+brazil.osm.pbf,0,0,"trav. daniel matos da silva 63, guaruja","Travessa Daniel Matos da Silva, 63, Guarujá, São Paulo, Brasil","-23.96585,-46.25713",10
+brazil.osm.pbf,0,0,"estr. alexandre migues rodrigues 720, guaruja","Estrada Alexandre Migues Rodrigues, 720, Guarujá, São Paulo, Brasil","-24.01248,-46.27313",10
+brazil.osm.pbf,0,0,"rod. conego domenico rangoni, guaruja","Rodovia Cônego Domênico Rangoni, Guarujá, São Paulo, Brasil","-23.97061,-46.26981",10
+brazil.osm.pbf,0,0,"al. armenio mendes 66, aparecida, santos","Alameda Armênio Mendes, 66, Aparecida, Santos, São Paulo, Brasil","-23.97846,-46.30876",10

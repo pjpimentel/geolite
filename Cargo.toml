@@ -1,6 +1,6 @@
 [package]
 name = "geolite"
-version = "0.0.19"
+version = "0.0.20"
 edition = "2024"
 description = "open source geocode solution"
 license = "AGPL-3.0-only"
@@ -17,21 +17,21 @@ clap = { version = "4", features = ["derive"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 ureq = { version = "3", default-features = false, features = ["native-tls", "gzip"] }
-md5 = "0.7"
-prost = "0.13"
+md5 = "0.8"
+prost = "0.14"
 flate2 = "1"
-rusqlite = { version = "0.41", features = ["bundled", "fallible_uint"] }
 indicatif = "0.18"
 geo = "0.34"
-geozero = { version = "0.14", features = ["with-geo", "with-wkb"] }
 rstar = "0.14"
 tiny_http = "0.12"
 tantivy = "0.27"
-sysinfo = "0.38.4"
-utoipa = "5.5.0"
+utoipa = "6"
 ratatui = "0.30.2"
 memmap2 = "0.9.12"
 stable_deref_trait = "1.2.1"
+geozero = { version = "0.15", default-features = false, features = ["with-geo", "with-geojson", "with-wkt"] }
+sysinfo = { version = "0.40", default-features = false, features = ["system"] }
+rusqlite = { version = "0.44", default-features = false, features = ["bundled", "cache", "fallible_uint"] }
 
 [profile.dev]
 opt-level = 0

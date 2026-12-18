@@ -67,7 +67,7 @@ fn ledger_count(conn: &rusqlite::Connection) -> Option<i64> {
 fn hierarchy_rows(conn: &rusqlite::Connection) -> Vec<(i64, Option<i64>)> {
   conn
     .prepare(
-      "SELECT admin_level_id, parent_id \
+      "SELECT admin_level_id, NULLIF(parent_id, 0) \
        FROM admin_levels_hierarchy ORDER BY admin_level_id, parent_id",
     )
     .expect("failed to prepare")
@@ -471,8 +471,8 @@ fn _03_00_an_unreadable_geometry_warns_and_drops_the_row() {
   }
 
   for (query, unreadable, warning) in [
-    ("santos", "Santos", "blob too short"),
-    ("sao paulo", "São Paulo", "WKB parse failed"),
+    ("santos", "Santos", "TWKB decode failed"),
+    ("sao paulo", "São Paulo", "TWKB decode failed"),
   ] {
     let out = w.geolite_in(&s.dir, &["query", query]);
     assert_eq!(out.status, 0, "the query must answer: {}", out.stderr);

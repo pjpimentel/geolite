@@ -91,7 +91,7 @@ fn parentless(w: &world, name: &str) -> scratch {
   let s = resolved(w, name);
   let cut = writable(&s.dir)
     .execute(
-      "UPDATE admin_levels_hierarchy SET parent_id = NULL WHERE admin_level_id = ?1",
+      "UPDATE OR REPLACE admin_levels_hierarchy SET parent_id = 0 WHERE admin_level_id = ?1",
       [way(UPPER_WAY)],
     )
     .expect("failed to cut the street from its areas");

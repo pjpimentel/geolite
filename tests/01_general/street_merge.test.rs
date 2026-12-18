@@ -27,8 +27,8 @@ const EMBARE: i64 = 8_565_765;
 const GONZAGA: i64 = 8_565_769;
 const JOSE_MENINO: i64 = 8_565_771;
 pub(crate) const STREETS: i64 = 11_463;
-const STREETS_AFTER: i64 = 6_318;
-const PIECES: i64 = 1_906;
+const STREETS_AFTER: i64 = 6_317;
+const PIECES: i64 = 1_907;
 pub(crate) const NUMBERS_MOVED: usize = 262;
 pub(crate) const TEXT_QUERY: &str = "rua castro alves, embare, santos, sao paulo";
 const EUCLIDES_GONZAGA_QUERY: &str = "rua euclides da cunha, gonzaga, santos, sao paulo";
@@ -139,7 +139,7 @@ pub(crate) fn parents_of(conn: &rusqlite::Connection, id: i64) -> Vec<i64> {
   conn
     .prepare(
       "SELECT parent_id FROM admin_levels_hierarchy \
-       WHERE admin_level_id = ?1 AND parent_id IS NOT NULL ORDER BY parent_id",
+       WHERE admin_level_id = ?1 AND parent_id <> 0 ORDER BY parent_id",
     )
     .expect("failed to prepare")
     .query_map([id], |r| r.get(0))
@@ -172,7 +172,7 @@ pub(crate) fn snapshot(conn: &rusqlite::Connection) -> (String, String, String) 
        (SELECT id, wkb, merged_way_ids FROM admin_levels ORDER BY id)",
     ),
     read(
-      "SELECT GROUP_CONCAT(admin_level_id || '>' || COALESCE(parent_id, '')) FROM \
+      "SELECT GROUP_CONCAT(admin_level_id || '>' || COALESCE(NULLIF(parent_id, 0), '')) FROM \
        (SELECT admin_level_id, parent_id FROM admin_levels_hierarchy ORDER BY admin_level_id, parent_id)",
     ),
     read(
@@ -410,7 +410,7 @@ fn _00_02_the_same_name_under_another_chain_stays_apart() {
     .prepare(
       "SELECT h.parent_id, COUNT(*) FROM admin_levels_hierarchy h \
        JOIN admin_levels a ON a.id = h.admin_level_id \
-       WHERE a.name = 'Rua Castro Alves' GROUP BY h.parent_id ORDER BY h.parent_id",
+       WHERE a.name = 'Castro Alves' AND a.street_kind = 0 GROUP BY h.parent_id ORDER BY h.parent_id",
     )
     .expect("failed to prepare")
     .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))
@@ -633,7 +633,7 @@ fn _00_11_a_gap_wider_than_the_reach_keeps_two_pieces() {
   assert_eq!(
     count(
       &conn,
-      "SELECT COUNT(*) FROM admin_levels WHERE name = 'Rua Euclides da Cunha'"
+      "SELECT COUNT(*) FROM admin_levels WHERE name = 'Euclides da Cunha' AND street_kind = 0"
     ),
     2,
     "{REGENERATE}"
@@ -888,7 +888,7 @@ fn _02_03_a_way_with_an_unreadable_geometry_is_left_alone_and_the_rest_fold() {
 
   let out = merged_at(w, &s.dir);
 
-  assert!(out.stderr.contains("blob too short"), "{}", out.stderr);
+  assert!(out.stderr.contains("TWKB decode failed"), "{}", out.stderr);
   let conn = s.ledger();
   assert_eq!(
     merged_way_ids_of(&conn, way(LOWER_WAY)),

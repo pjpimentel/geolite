@@ -3,9 +3,10 @@ use rusqlite::Connection;
 use super::entity::admin_level;
 use geozero::ToWkt;
 
-use super::geometry::{admin_geometry, bounding_box, mbr_center, mbr_of, merged_way_ids};
+use super::geometry::{admin_geometry, bounding_box, envelope_of, merged_way_ids};
 use super::id::osm_element_kind;
 use super::scale::level;
+use super::street_kind;
 use crate::database::table;
 
 const SQL_CREATE: &str = "
@@ -22,7 +23,10 @@ const SQL_CREATE: &str = "
     -- road_ref: the osm `ref` of a street, its road number (e.g. 'BR-116'), NULL when it has none
     road_ref VARCHAR(32),
     -- merged_way_ids: jsonb array where element i is the osm way of line i of wkb (NULL unless folded)
-    merged_way_ids BLOB
+    merged_way_ids BLOB,
+    -- street_kind: position in the street_kinds of the preset of country_iso_code of the kind word
+    -- the name is stored without (NULL when the name starts with none)
+    street_kind INTEGER
   );
 ";
 
@@ -148,16 +152,22 @@ pub struct admin_area_row {
 
 pub fn load_full_by_ids(conn: &Connection, ids: &[i64]) -> Vec<admin_area_row> {
   const SQL_LOAD_FULL_BY_IDS: &str = "
-    SELECT id, name, admin_level, relation_id, way_id, wkb
+    SELECT id, name, admin_level, relation_id, way_id, wkb, street_kind, country_iso_code
     FROM admin_levels
     WHERE id IN
   ";
 
   by_ids(conn, SQL_LOAD_FULL_BY_IDS, ids, |row| {
     let id: i64 = row.get(0)?;
+    let country_iso_code: Option<String> = row.get(7)?;
+    let name = street_kind::read(
+      row.get(1).unwrap_or_default(),
+      row.get(6)?,
+      country_iso_code.as_deref(),
+    );
     Ok(level_of(id, row.get(2)?).map(|admin_level| admin_area_row {
       id,
-      name: row.get(1).unwrap_or_default(),
+      name,
       admin_level,
       relation_id: row.get(3).ok().flatten(),
       way_id: row.get(4).ok().flatten(),
@@ -184,7 +194,7 @@ pub fn load_metadata_by_ids(
   ids: &[i64],
 ) -> std::collections::HashMap<i64, admin_meta_row> {
   const SQL_LOAD_METADATA_BY_IDS: &str = "
-    SELECT id, name, admin_level, relation_id, way_id, country_iso_code, post_code
+    SELECT id, name, admin_level, relation_id, way_id, country_iso_code, post_code, street_kind
     FROM admin_levels
     WHERE id IN
   ";
@@ -194,13 +204,14 @@ pub fn load_metadata_by_ids(
     let Some(admin_level) = level_of(id, row.get(2)?) else {
       return Ok(None);
     };
+    let country_iso_code: Option<String> = row.get(5)?;
     Ok(Some(admin_meta_row {
       id,
-      name: row.get(1)?,
+      name: street_kind::read(row.get(1)?, row.get(7)?, country_iso_code.as_deref()),
       admin_level,
       relation_id: row.get(3)?,
       way_id: row.get(4)?,
-      country_iso_code: row.get(5)?,
+      country_iso_code,
       post_code: row.get(6)?,
     }))
   })
@@ -220,7 +231,7 @@ pub struct street_centre_row {
 
 pub fn streets_with_centroid(conn: &Connection) -> Vec<street_centre_row> {
   const SQL_STREETS_WITH_GEOMETRY: &str = "
-    SELECT id, name, country_iso_code, wkb
+    SELECT id, name, country_iso_code, wkb, street_kind
     FROM admin_levels
     WHERE admin_level = ?1
       AND wkb IS NOT NULL
@@ -232,23 +243,24 @@ pub fn streets_with_centroid(conn: &Connection) -> Vec<street_centre_row> {
     .expect("failed to prepare streets with geometry");
   stmt
     .query_map([level::street.value()], |row| {
+      let country_iso_code: Option<String> = row.get(2)?;
       Ok((
         row.get::<_, i64>(0)?,
-        row.get::<_, String>(1)?,
-        row.get::<_, Option<String>>(2)?,
-        row.get::<_, Vec<u8>>(3)?,
+        street_kind::read(row.get(1)?, row.get(4)?, country_iso_code.as_deref()),
+        country_iso_code,
+        row.get::<_, admin_geometry>(3)?,
       ))
     })
     .expect("failed to query streets")
     .filter_map(|r| {
-      let (id, name, country_iso_code, blob) = r.expect("failed to read street row");
-      let (cx, cy) = mbr_center(&blob)?;
+      let (id, name, country_iso_code, wkb) = r.expect("failed to read street row");
+      let centre = envelope_of(wkb.geometry())?.center();
       Some(street_centre_row {
         id,
         name,
         country_iso_code,
-        cx,
-        cy,
+        cx: centre.x(),
+        cy: centre.y(),
       })
     })
     .collect()
@@ -290,21 +302,10 @@ pub fn boxes_by_ids(
   conn: &Connection,
   ids: &[i64],
 ) -> std::collections::HashMap<i64, bounding_box> {
-  const SQL_HEADERS_BY_IDS: &str = "
-    SELECT id, SUBSTR(wkb, 1, 38)
-    FROM admin_levels
-    WHERE wkb IS NOT NULL
-      AND id IN
-  ";
-
-  by_ids(conn, SQL_HEADERS_BY_IDS, ids, |row| {
-    let id: i64 = row.get(0)?;
-    let header: Vec<u8> = row.get(1)?;
-    Ok(mbr_of(&header).map(|mbr| (id, mbr)))
-  })
-  .into_iter()
-  .flatten()
-  .collect()
+  geometry_by_ids(conn, ids)
+    .into_iter()
+    .filter_map(|(id, wkb)| Some((id, envelope_of(wkb.geometry())?)))
+    .collect()
 }
 
 pub fn wkt_by_ids(conn: &Connection, ids: &[i64]) -> std::collections::HashMap<i64, String> {
@@ -325,7 +326,7 @@ pub struct name_row {
 
 pub fn load_all_names(conn: &Connection) -> Vec<name_row> {
   const SQL_LOAD_ALL_NAMES: &str = "
-    SELECT id, name, post_code, admin_level, country_iso_code, road_ref
+    SELECT id, name, post_code, admin_level, country_iso_code, road_ref, street_kind
     FROM admin_levels
   ";
 
@@ -335,9 +336,9 @@ pub fn load_all_names(conn: &Connection) -> Vec<name_row> {
   stmt
     .query_map([], |row| {
       let id: i64 = row.get(0)?;
-      let name: String = row.get(1)?;
       let post_code: Option<String> = row.get(2)?;
       let country_iso_code: Option<String> = row.get(4)?;
+      let name = street_kind::read(row.get(1)?, row.get(6)?, country_iso_code.as_deref());
       let road_ref: Option<String> = row.get(5)?;
       Ok(level_of(id, row.get(3)?).map(|admin_level| name_row {
         id,
@@ -510,7 +511,8 @@ fn upsert<'a>(
       post_code,
       road_ref,
       wkb,
-      merged_way_ids
+      merged_way_ids,
+      street_kind
     ) VALUES (
       ?1,
       ?2,
@@ -521,7 +523,8 @@ fn upsert<'a>(
       ?7,
       ?8,
       ?9,
-      JSONB(?10)
+      JSONB(?10),
+      ?11
     )
     ON CONFLICT (id)
     DO UPDATE SET
@@ -530,7 +533,8 @@ fn upsert<'a>(
       post_code        = excluded.post_code,
       road_ref         = excluded.road_ref,
       wkb              = excluded.wkb,
-      merged_way_ids   = excluded.merged_way_ids
+      merged_way_ids   = excluded.merged_way_ids,
+      street_kind      = excluded.street_kind
   ";
 
   let tx = conn
@@ -545,18 +549,21 @@ fn upsert<'a>(
         osm_element_kind::relation => (osm_id, None),
         osm_element_kind::way => (None, osm_id),
       };
+      let (street_kind, name) =
+        street_kind::stored(&row.name, row.level, row.country_iso_code.as_deref());
       let changes = stmt
         .execute(rusqlite::params![
           row.id.raw(),
           relation_id,
           way_id,
           row.level.value(),
-          row.name,
+          name,
           row.country_iso_code,
           row.post_code,
           row.road_ref,
           row.wkb,
           way_ids,
+          street_kind,
         ])
         .expect("failed to upsert admin_level row");
       total_changes += changes as i64;

@@ -167,7 +167,7 @@ fn _00_the_ledger_row_of_a_local_build_has_a_local_path_origin() {
     1 + 27 + 12 + 63 + crate::street_merge::STREETS,
     "{REGENERATE}"
   );
-  assert_eq!(count(&conn, "PRAGMA user_version"), 4);
+  assert_eq!(count(&conn, "PRAGMA user_version"), 5);
 }
 
 // 01. schema version
@@ -191,7 +191,7 @@ fn _01_a_write_command_refuses_a_database_stamped_with_another_schema_version() 
   );
   assert!(
     out.stderr.contains("incompatible schema version")
-      && out.stderr.contains("found 1, expected 4"),
+      && out.stderr.contains("found 1, expected 5"),
     "stderr: {}",
     out.stderr
   );
