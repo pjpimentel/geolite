@@ -1,20 +1,14 @@
 # the countries
 
-one folder per country, named by its iso code, and one code that asks them all:
+one folder per country, named by its iso code, and one test that asks them all:
 
 | file | what it is |
 |---|---|
 | `<iso>/geocode-parameters.csv` | the addresses the country must answer |
 | `<iso>/<iso>.osm.pbf` | the map they are asked on |
+| `<iso>/readme.md` | the known cases of bad quality |
 | `<iso>/*.test.rs` | scenarios of that country alone, only brazil has them |
-| `quality.test.rs` | the list of the countries and the tests each one gets |
-
-to add a country:
-
-1. write `<iso>/geocode-parameters.csv`.
-2. cut `<iso>/<iso>.osm.pbf` around its addresses.
-3. add the iso code to `countries!` in `quality.test.rs`. a folder with parameters left out of the
-   list fails a test.
+| `quality.test.rs` | the list of the countries and the test each one gets |
 
 to run one country, or every one:
 
@@ -23,113 +17,36 @@ cargo test --test 02_countries quality::br:: -- --ignored --nocapture
 cargo test --test 02_countries quality:: -- --ignored --nocapture
 ```
 
-## the maps
+## csv format
 
-real maps cut from geofabrik extracts by local recipes (osmium-tool 1.14+), with the boundaries of
-`<fixture>.boundary-ids.txt` added whole. the harness keys each world on the fixture's md5, so a
-regenerated file rebuilds on its own.
+one address per row, commas between the columns, quotes around the three columns of text:
 
-| fixture | area | md5 |
+```csv
+input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
+"RUA BARAO DE ARACATI 341 s/n FORTALEZA-CE","Rua Barão de Aracati, 341, Meireles, Fortaleza, Ceará, Brasil, 60115-080","-3.7244,-38.50905",134,0,1,0,0,0,2,0,0
+```
+
+each row is asked twice: by the address, and by the coordinates of its place. the columns of the second
+one start with `reverse_`.
+
+| column | value | what it means |
 |---|---|---|
-| `br/br.osm.pbf` | santos, são vicente, guarujá, cubatão, the whole of fortaleza, and about 0.75 km around twenty addresses of the country | `a879f6555ead1efbae3d9977c5f7fc07` |
+| `input_query` | text | the address asked |
+| `expected_first_friendly_name` | text | the right name of the first answer: `street, number, neighbourhood, city, state, country, post code`, with no number, neighbourhood or post code when there is none |
+| `expected_first_coordinates` | `latitude,longitude` | the right place |
+| `quality_factor` | integer | how far the first answer is from the right place, in steps of 10 m: `1` is up to 10 m, `2` up to 20 m, and so on with no limit. the higher, the worse |
+| `compound_number` | `0` or `1` | the number expected has a hyphen, such as 5-75, and the answer has another one or none |
+| `wrong_area` | `0` or `1` | the neighbourhood, the state or the country is another one or is missing |
+| `wrong_city` | `0` or `1` | the city is another one or is missing |
+| `wrong_number` | `0` or `1` | the number is another one or is missing, or there is one where none is expected |
+| `wrong_street` | `0` or `1` | the street is another one or is missing |
+| `reverse_quality_factor` | integer | the same as `quality_factor`, for the nearest answer on the right street. `0` when the street is not answered |
+| `reverse_wrong_street` | `0` or `1` | the right street is not among the answers |
+| `not_covered` | `0` or `1` | the map does not hold the place: the row is not asked, the other numbers are `0`, and the name and the coordinates can be empty |
 
-`br/br.osm.pbf` is also the map of the scenarios of brazil, which pin its counts.
-santos with its neighbours and fortaleza are there whole, every named street and every number on a node.
-
-every map is cut from one source by `countries.build-fixture.sh` and holds only what the build reads:
-
-| kept | with the tags |
-|---|---|
-| the named streets, squares and neighbourhoods | name, `highway`, `place`, `building`, `ref` and the post code |
-| the nodes with a house number | `addr:housenumber` and `addr:street` |
-| the administrative boundaries of the addresses, whole | name, `admin_level`, `boundary`, `type`, the iso codes and the post code |
-
-the buildings, the unnamed ways and every other tag are left out. **the number of a house drawn as a
-building is not in the maps**, as the extraction reads only nodes: a change that reads buildings has to
-cut the maps again, with the list of `slim.py` in the recipe widened.
-
-the lines of the boundaries are thinned to 30 m. a boundary the thinning would break keeps more of its
-nodes, and the cities of brazil and the areas below them keep every one.
-
-a newer source moves what the scenarios pin; the assertions that can move carry a
-`REGENERATE` note.
-
-## the parameters
-
-one address per row, named by its line in the file:
-
-| column | what it holds |
-|---|---|
-| `input_query` | the address asked |
-| `expected_first_friendly_name` | the name the first match must answer whole |
-| `expected_first_coordinates` | `latitude,longitude` of the reference point |
-| `quality_factor` | how far the first match is from the point, in steps of 10 m rounded up, with no upper limit: the higher, the worse |
-| `reverse_quality_factor` | the same for the nearest match on the street of the address, asked by the reference point |
-| one column per cause below | `1` when the answer shows it today, `0` otherwise |
-
-a factor of `1`, the first 10 m, is the best there is and the quality wanted of every row. the
-factor written is the one of today, so it ranks the rows and holds them in place: the test fails
-when a row moves to another step, farther or nearer, and the new factor is written in the patch that
-moves it. it is `0` when there is nothing to measure, as the row is not asked or its street is not
-among the answers.
-
-each country is asked both ways: the address, whose first match must be the expected one, and the
-reference point, which must answer the street of the address among its matches. the number and the
-order are not asked of the point: it sits on the building, so another street can be nearer to it. the
-cli and the http api must answer the same.
-
-a row with any cause at `1` is a known miss. every cause is judged alone and checked against the file,
-so a row fails the test when it gains a cause or loses one. the factor is not a cause: a row with the
-right name is right however far it is. the causes:
-
-| cause | what happens |
-|---|---|
-| `compound_number` | a number such as 5-75 is dropped or cut |
-| `wrong_area` | the neighbourhood, the state or the country is another one or is missing |
-| `wrong_city` | the city is another one or is missing |
-| `wrong_number` | the number is another one or is missing, the street being too short for the one asked or cut in stretches |
-| `wrong_street` | another street, or an area with no street, answers first |
-| `reverse_wrong_street` | by the reference point, the street of the address is not among the answers |
-| `not_covered` | the map does not hold the place, so the row is not asked in either direction |
-
-the `not_covered` ones are in pernambuco outside recife, maranhão, aquiraz and maranguape. an empty name or
-point is one no source settled.
-
-### the country
-
-the last twenty rows are ten public offices (town halls, courts, ministries, police
-stations, embassies), five sights and five hotels, in this order. the name
-of the place is not in the row, only its address: a base does not hold places.
-
-the street, the number and the point are the ones openstreetmap writes on the place, the source of the
-base, so a row checks what geolite does with the data and not the data. the areas expected are the
-ones that hold the point.
-
-### fortaleza and santos
-
-what is behind their known misses and their two farthest rows, by the address:
-
-| query | answer today | cause |
-|---|---|---|
-| avenida washington soares 1321, fortaleza | ~5.6 km away | osm holds the number on a building and the extraction reads only nodes; the avenue also carries two numberings, so the interpolation between 1280 and 1370 lands kilometres away |
-| avenida presidente castelo branco 255, fortaleza | ~5.9 km away | osm holds the number on a building and the extraction reads only nodes |
-| avenida ana costa 549, santos | 464 in vila matias, 2.9 km away | osm writes avenida anna costa in gonzaga and avenida ana costa in vila matias |
-| avenida bartolomeu de gusmao 15, santos | a homonym in guarujá | osm writes bartholomeu, so the strict query finds only the names without the h |
-| avenida bartolomeu de gusmao 192, santos | the convention centre | osm writes bartholomeu, and names avenida rei pelé the stretch that holds the number |
-| avenida doutor claudio luis da costa 50, santos | the street of the same name | osm writes luiz on the avenue and luís on the street |
-| praca visconde de maua, centro, santos | the street of the same name | osm draws the square as a park, which the extraction does not read |
-| rod. conego domenico rangoni, cubatao | the stretch of the same road in guarujá | the map holds the road in cubatão but not the whole limit of the city, so the stretch has no city |
-| RUA BARAO DE ARACATI 341 s/n FORTALEZA-CE | the same number in aldeota, 1.3 km away | the number is interpolated on two stretches of the street, and the wrong one answers first |
-| RUA CONEGO DE CASTRO 5548 5548 FORTALEZA-CE | the same number in parangaba, 2 km away | osm writes rua on one stretch and avenida on the one that holds the number |
-| R FRANCISCA MARIA DA CNC 1545 360 FORTALEZA-CE | rua maria francisca, 14.3 km away | `CNC` is conceição, which the preset does not abbreviate |
-
-and by the reference point, the first two deep in a block, with ten other ways nearer than their street:
-
-| address | street |
-|---|---|
-| avenida washington soares 1321, fortaleza | 441 m away |
-| rua oswaldo cruz 197, santos | 202 m away |
-| praca visconde de maua, centro, santos | not in the base |
+the first three columns are what is right, and never change to fit an answer. the other ones are what
+geolite answers today: the test fails when any of them gets worse or better, and writes the new value to
+put in the file.
 
 ## licence
 
