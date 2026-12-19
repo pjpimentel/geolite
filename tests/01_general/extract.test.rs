@@ -6,10 +6,10 @@ use crate::common::harness::{open_scratch, open_sqlite_at, output, plain, world}
 use crate::general::world;
 use serde_json::{Value, json};
 
-pub(crate) const NODES: i64 = 683_313;
-const WAYS: i64 = 41_335;
-const RELATIONS: i64 = 1_274;
-const DATA_CHUNKS: i64 = 93;
+pub(crate) const NODES: i64 = 713_987;
+const WAYS: i64 = 54_376;
+const RELATIONS: i64 = 469;
+const DATA_CHUNKS: i64 = 98;
 const CHUNKS: i64 = DATA_CHUNKS + 1;
 
 const COUNTRY: u64 = 59_470;
@@ -36,11 +36,7 @@ impl scratch {
   }
 
   fn pbf(&self) -> String {
-    self
-      .dir
-      .join("brazil.osm.pbf")
-      .to_string_lossy()
-      .into_owned()
+    self.dir.join("br.osm.pbf").to_string_lossy().into_owned()
   }
 }
 
@@ -93,7 +89,7 @@ fn osm_data(w: &world, dir: &Path, threads: &str, data_args: &[&str], inputs: &[
 // the three stages of the file in a scratch of its own, keeping the osm-data stdout
 pub(crate) fn extracted(w: &world, name: &str, threads: &str, data_args: &[&str]) -> scratch {
   let dir = w.scratch(name);
-  let pbf = copy_fixture(w, &dir, "brazil.osm.pbf");
+  let pbf = copy_fixture(w, &dir, "br.osm.pbf");
   stage(w, &dir, &["exec", "extract-osm-pbf-blob-chunks", &pbf]);
   stage(w, &dir, &["exec", "extract-osm-pbf-header", &pbf]);
   let stdout = osm_data(w, &dir, threads, data_args, &[&pbf]).stdout;
@@ -169,7 +165,8 @@ fn ledger(conn: &rusqlite::Connection) -> Vec<ledger_row> {
 fn boundary(conn: &rusqlite::Connection, relation_id: u64) -> (u8, String, Option<String>) {
   conn
     .query_row(
-      "SELECT admin_level, name, country_iso_code FROM admin_levels WHERE relation_id = ?1",
+      "SELECT admin_level, name, country_iso_code FROM admin_levels, base_country \
+       WHERE id = ?1 * 2 + 1",
       [relation_id],
       |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
     )
@@ -209,8 +206,8 @@ fn _00_the_osm_data_stage_writes_the_fixture_exactly() {
   let s = extracted(w, "extract_exact", "2", &[]);
   assert_full_fixture(&s);
   for line in [
-    "done (94 chunks)",
-    "brazil.osm.pbf  nodes: 683.3K  ways: 41.3K  relations: 1.3K",
+    "done (99 chunks)",
+    "br.osm.pbf  nodes: 714.0K  ways: 54.4K  relations: 469",
     " osm_nodes in ",
   ] {
     assert!(
@@ -300,21 +297,21 @@ fn _02_known_elements_keep_their_tags_references_and_coordinates() {
   let tags = country["tags"]
     .as_object()
     .expect("the relation has a tags object");
-  assert_eq!(tags.len(), 501, "{REGENERATE}");
+  assert_eq!(tags.len(), 15, "{REGENERATE}");
   assert_eq!(tags["admin_level"], "2");
   assert_eq!(tags["ISO3166-1:alpha2"], "BR");
   let members = country["members"]
     .as_array()
     .expect("the relation has a members array");
-  assert_eq!(members.len(), 1_211, "{REGENERATE}");
+  assert_eq!(members.len(), 1_220, "{REGENERATE}");
   let of_type = |t: &str| members.iter().filter(|m| m["type"] == t).count();
-  assert_eq!((of_type("w"), of_type("n"), of_type("r")), (1_177, 2, 32));
+  assert_eq!((of_type("w"), of_type("n"), of_type("r")), (1_186, 2, 32));
   assert_eq!(
     members
       .iter()
       .filter(|m| m["type"] == "w" && m["role"] == "outer")
       .count(),
-    1_177,
+    1_186,
     "every way member of the country is an outer ring segment"
   );
 }
@@ -352,7 +349,7 @@ fn _03_a_tag_include_list_keeps_only_the_listed_keys() {
       &data,
       "SELECT COUNT(*) FROM osm_ways WHERE JSON_EXTRACT(payload, '$.tags.name') IS NOT NULL"
     ),
-    17_695,
+    50_290,
     "{REGENERATE}"
   );
   admin_levels(w, &s.dir, &[]);
@@ -422,16 +419,20 @@ fn _05_name_priority_falls_back_key_by_key() {
   );
 }
 
-// 18. every row is written with the country whose boundary holds it, the boundary the preset
+// 18. every row is written to the base of the country whose boundary holds it, the one the preset
 // carries and not the relation of the extract: the states, the cities and the streets of the
 // fixture are all brazilian, with no country relation extracted at all
 #[test]
 #[ignore]
-fn _18_every_row_carries_the_country_whose_boundary_holds_it() {
+fn _18_every_row_is_in_the_base_of_the_country_whose_boundary_holds_it() {
   const SQL_ROWS_OUTSIDE_BRAZIL: &str = "
     SELECT admin_level, COUNT(*)
     FROM admin_levels
-    WHERE COALESCE(country_iso_code, '') <> 'BR'
+    WHERE NOT EXISTS (
+      SELECT 1
+      FROM base_country
+      WHERE country_iso_code = 'BR'
+    )
     GROUP BY admin_level
   ";
   const SQL_ROWS_PER_LEVEL: &str = "
@@ -507,7 +508,7 @@ fn _19_a_way_tagged_boundary_is_not_a_street() {
 fn _06_the_stage_before_the_chunk_index_stamps_nothing() {
   let w = world();
   let dir = w.scratch("extract_without_chunks");
-  let pbf = copy_fixture(w, &dir, "brazil.osm.pbf");
+  let pbf = copy_fixture(w, &dir, "br.osm.pbf");
   let out = w.geolite_in(
     &dir,
     &["--threads", "2", "exec", "extract-osm-pbf-data", &pbf],
@@ -567,7 +568,7 @@ fn _08_a_one_megabyte_buffer_gives_the_same_result() {
   assert!(
     tight
       .stdout
-      .contains("brazil.osm.pbf  nodes: 683.3K  ways: 41.3K  relations: 1.3K"),
+      .contains("br.osm.pbf  nodes: 714.0K  ways: 54.4K  relations: 469"),
     "stdout: {}",
     tight.stdout
   );
@@ -580,7 +581,7 @@ fn _08_a_one_megabyte_buffer_gives_the_same_result() {
 fn _09_two_inputs_in_one_run_get_their_own_chunks_and_share_the_elements() {
   let w = world();
   let dir = w.scratch("extract_two_inputs");
-  let brazil = copy_fixture(w, &dir, "brazil.osm.pbf");
+  let brazil = copy_fixture(w, &dir, "br.osm.pbf");
   let alpha = copy_fixture(w, &dir, "alpha.osm.pbf");
   stage(
     w,
@@ -689,7 +690,7 @@ fn _12_recreate_rebuilds_the_element_tables_without_touching_the_chunk_index() {
   let s = extracted(w, "extract_recreate", "2", &[]);
   let out = osm_data(w, &s.dir, "2", &["--recreate"], &[&s.pbf()]);
   assert!(
-    out.stdout.contains("done (94 chunks)"),
+    out.stdout.contains("done (99 chunks)"),
     "the chunk index must survive --recreate:\n{}",
     out.stdout
   );
@@ -743,9 +744,9 @@ fn _14_level_10_runs_the_relation_and_the_way_stages() {
   );
   for line in [
     "stage 1/2: relations",
-    "41 neighborhood in",
+    "341 neighborhood in",
     "stage 2/2: ways (place=neighbourhood,suburb)",
-    "22 neighborhood ways in",
+    "45 neighborhood ways in",
   ] {
     assert!(
       out.stdout.contains(line),
@@ -761,17 +762,17 @@ fn _14_level_10_runs_the_relation_and_the_way_stages() {
   assert_eq!(
     count(
       &s.ledger(),
-      "SELECT COUNT(*) FROM admin_levels WHERE admin_level = 10 AND relation_id IS NOT NULL"
+      "SELECT COUNT(*) FROM admin_levels WHERE admin_level = 10 AND id & 1 = 1"
     ),
-    41,
+    341,
     "the neighbourhood boundaries of the fixture"
   );
   assert_eq!(
     count(
       &s.ledger(),
-      "SELECT COUNT(*) FROM admin_levels WHERE admin_level = 10 AND way_id IS NOT NULL"
+      "SELECT COUNT(*) FROM admin_levels WHERE admin_level = 10 AND id & 1 = 0"
     ),
-    22,
+    45,
     "the place ways of the fixture"
   );
 }
@@ -782,12 +783,12 @@ fn _14_level_10_runs_the_relation_and_the_way_stages() {
 fn _15_the_header_stage_refuses_to_run_before_the_chunk_index() {
   let w = world();
   let dir = w.scratch("extract_header_without_chunks");
-  let pbf = copy_fixture(w, &dir, "brazil.osm.pbf");
+  let pbf = copy_fixture(w, &dir, "br.osm.pbf");
   let out = w.geolite_in(&dir, &["exec", "extract-osm-pbf-header", &pbf]);
   assert_eq!(out.status, 1, "stderr: {}", out.stderr);
   assert!(
     out.stderr.contains(
-      "extract-osm-pbf-header requires extract-osm-pbf-blob-chunks — run `geolite exec extract-osm-pbf-blob-chunks brazil.osm.pbf` first"
+      "extract-osm-pbf-header requires extract-osm-pbf-blob-chunks — run `geolite exec extract-osm-pbf-blob-chunks br.osm.pbf` first"
     ),
     "stderr: {}",
     out.stderr
@@ -832,7 +833,7 @@ fn _17_a_pbf_a_stage_cannot_read_fails_aloud() {
   let w = world();
 
   let dir = w.scratch("extract_unsupported_compression");
-  let pbf = copy_fixture(w, &dir, "brazil.osm.pbf");
+  let pbf = copy_fixture(w, &dir, "br.osm.pbf");
   let mut bytes = std::fs::read(&pbf).expect("failed to read the copy");
   assert_eq!(
     bytes[19], 0x1a,
@@ -850,7 +851,7 @@ fn _17_a_pbf_a_stage_cannot_read_fails_aloud() {
   );
 
   let dir = w.scratch("extract_truncated_pbf");
-  let pbf = copy_fixture(w, &dir, "brazil.osm.pbf");
+  let pbf = copy_fixture(w, &dir, "br.osm.pbf");
   let mut bytes = std::fs::read(&pbf).expect("failed to read the copy");
   bytes.truncate(bytes.len() - 1_000);
   std::fs::write(&pbf, &bytes).expect("failed to write the copy");
@@ -867,7 +868,7 @@ fn _17_a_pbf_a_stage_cannot_read_fails_aloud() {
   );
 
   let dir = w.scratch("extract_missing_pbf");
-  let pbf = copy_fixture(w, &dir, "brazil.osm.pbf");
+  let pbf = copy_fixture(w, &dir, "br.osm.pbf");
   stage(w, &dir, &["exec", "extract-osm-pbf-blob-chunks", &pbf]);
   std::fs::remove_file(&pbf).expect("failed to delete the copy");
   let out = w.geolite_in(

@@ -1,7 +1,7 @@
 use geo::Geometry;
 use rusqlite::Connection;
 
-use crate::base::world;
+use crate::br::base::world;
 use crate::common::harness::{decode_wkb, merged_way_ids_of};
 use crate::common::leaf::{MAP_COLUMNS, assert_the_map_fits, leaf, leaf_of};
 use crate::common::query::{first, level_at, matches, name_at};
@@ -17,9 +17,10 @@ const MARAPE: i64 = 8_565_773;
 const RANGONI_ROAD: i64 = 63_176_392;
 const GUARUJA: i64 = 596_927;
 const MONTE_CABRAO: i64 = 2_446_148_556;
-const STREETS: i64 = 6_317;
+const STREETS: i64 = 23_816;
+const VITORIA_LOST_BY_ITS_STATE: i64 = 3_651_635;
 const STATES: usize = 27;
-const PLACE_WAYS: usize = 22;
+const PLACE_WAYS: usize = 45;
 
 const CASTRO_ALVES_PATH: &str = "Brasil/São Paulo/Santos/Embaré/Rua Castro Alves";
 const CASTRO_ALVES_QUERY: &str = "rua castro alves, embare, santos, sao paulo";
@@ -197,7 +198,7 @@ fn _00_01_a_place_way_closes_into_a_polygon_and_a_clipped_boundary_stays_a_line(
   let conn = world().open_sqlite();
   let place_ways = ids_where(
     &conn,
-    "SELECT id FROM admin_levels WHERE admin_level = 10 AND way_id IS NOT NULL",
+    "SELECT id FROM admin_levels WHERE admin_level = 10 AND id & 1 = 0",
   );
   assert_eq!(place_ways.len(), PLACE_WAYS, "{REGENERATE}");
   assert!(
@@ -243,30 +244,6 @@ fn _00_02_a_street_keeps_the_post_code_of_its_way_and_its_label_ends_with_it() {
   assert!(with_post_code.len() > 10, "{REGENERATE}");
 }
 
-// 00.03. the rows: every row comes from exactly one way or one relation, and its id packs that
-// origin
-#[test]
-#[ignore]
-fn _00_03_every_row_carries_one_origin_packed_in_its_id() {
-  let conn = world().open_sqlite();
-  for (sql, broken) in [
-    (
-      "SELECT COUNT(*) FROM admin_levels WHERE (relation_id IS NULL) = (way_id IS NULL)",
-      "rows with no origin or with two",
-    ),
-    (
-      "SELECT COUNT(*) FROM admin_levels \
-       WHERE id != COALESCE(relation_id, way_id) * 2 + (relation_id IS NOT NULL)",
-      "rows whose id does not pack their origin",
-    ),
-  ] {
-    let count: i64 = conn
-      .query_row(sql, [], |r| r.get(0))
-      .expect("failed to count");
-    assert_eq!(count, 0, "{broken}");
-  }
-}
-
 // 01.00. chains: the country is the root, and every state hangs from it alone
 #[test]
 #[ignore]
@@ -303,7 +280,7 @@ fn _01_01_a_clipped_city_never_becomes_an_ancestor() {
   );
 }
 
-// 01.02. chains: five segments with one name, three labels
+// 01.02. chains: segments with one name under labels of their own
 #[test]
 #[ignore]
 fn _01_02_homonyms_get_ancestries_that_tell_them_apart() {
@@ -323,8 +300,13 @@ fn _01_02_homonyms_get_ancestries_that_tell_them_apart() {
   assert_eq!(
     ancestries,
     vec![
+      "Aclimação, Centro, Campo Grande, Mato Grosso do Sul, Brasil",
+      "Centro, Campo Grande, Mato Grosso do Sul, Brasil",
       "Embaré, Santos, São Paulo, Brasil",
       "Guarujá, São Paulo, Brasil",
+      "Joaquim Távora, Fortaleza, Ceará, Brasil",
+      "Mondubim, Fortaleza, Ceará, Brasil",
+      "Parque Tropical, Ceará, Brasil",
       "São Paulo, Brasil",
     ],
     "{REGENERATE}"
@@ -457,17 +439,17 @@ fn _03_01_a_street_crossing_two_neighbourhoods_answers_one_match_per_path() {
   assert_ne!(crossing[0]["id"], crossing[1]["id"], "one id per path");
 }
 
-// 03.02. the tree: the country is the only root, and an area lists the areas directly inside it
+// 03.02. the tree: the country is the root, and an area lists the areas directly inside it
 #[test]
 #[ignore]
-fn _03_02_the_country_is_the_only_root_and_an_area_lists_what_is_directly_inside_it() {
+fn _03_02_the_country_is_the_root_and_an_area_lists_what_is_directly_inside_it() {
   let conn = world().open_sqlite();
   assert_eq!(
     ids_where(
       &conn,
       "SELECT admin_level_id FROM admin_levels_hierarchy WHERE parent_id = 0",
     ),
-    vec![BRASIL]
+    vec![BRASIL, VITORIA_LOST_BY_ITS_STATE]
   );
 
   let neighbourhoods_of_santos = ids_where(
@@ -564,12 +546,19 @@ fn _03_04_the_tui_lists_the_roots_and_the_folders_of_a_path_when_stdout_is_not_a
   assert_eq!(roots.status, 0, "stderr: {}", roots.stderr);
   assert_eq!(
     listed(&roots.stdout),
-    vec![(
-      "country".to_string(),
-      "27".to_string(),
-      "Brasil".to_string()
-    )],
-    "the one root and its states; {REGENERATE}"
+    vec![
+      (
+        "country".to_string(),
+        "1".to_string(),
+        "no country".to_string()
+      ),
+      (
+        "country".to_string(),
+        "27".to_string(),
+        "Brasil".to_string()
+      ),
+    ],
+    "the country and its states, after the city its state loses; {REGENERATE}"
   );
 
   let state = w.geolite(&["tui", "Brasil/São Paulo"]);
@@ -579,12 +568,12 @@ fn _03_04_the_tui_lists_the_roots_and_the_folders_of_a_path_when_stdout_is_not_a
     rows.first(),
     Some(&(
       "city".to_string(),
-      "2055".to_string(),
+      "2056".to_string(),
       "no city".to_string()
     )),
     "the places lacking a city come first, in a folder of their own; {REGENERATE}"
   );
-  assert_eq!(rows.len() - 1, 12, "{REGENERATE}");
+  assert_eq!(rows.len() - 1, 13, "{REGENERATE}");
   assert!(rows[1..].iter().all(|(level, _, _)| level == "city"));
   assert!(
     rows

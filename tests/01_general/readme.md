@@ -4,7 +4,7 @@
 each of the thirteen countries of south america it holds one closed level-2 boundary, a square of
 four corners 0.01° around a point well inside the compiled outline of the country, and one
 two-node street through its centre. nothing else: the scenario over it asserts that `build`
-writes one base per country, and needs no more. the brazil fixture of `02_preset_brazil` remains
+writes one base per country, and needs no more. the brazil fixture of `02_countries/br` remains
 the map every other scenario of this target runs on.
 
 ## layout

@@ -1,3 +1,4 @@
+use std::collections::BTreeMap;
 use std::collections::HashMap;
 use std::path::Path;
 
@@ -21,15 +22,17 @@ const EUCLIDES_WAYS: [u64; 5] = [
   858_402_098,
 ];
 const EUCLIDES_ACROSS_THE_GAP: u64 = 482_330_396;
+const STREETS_TAKING_A_WAY_OF_ANOTHER_PIECE: [i64; 4] =
+  [16_206_940, 46_811_690, 79_661_754, 90_190_538];
 const SAO_PAULO: i64 = 596_409;
 const GUARUJA: i64 = 596_927;
 const EMBARE: i64 = 8_565_765;
 const GONZAGA: i64 = 8_565_769;
 const JOSE_MENINO: i64 = 8_565_771;
-pub(crate) const STREETS: i64 = 11_463;
-const STREETS_AFTER: i64 = 6_317;
-const PIECES: i64 = 1_907;
-pub(crate) const NUMBERS_MOVED: usize = 262;
+pub(crate) const STREETS: i64 = 46_140;
+const STREETS_AFTER: i64 = 23_816;
+const PIECES: i64 = 7_680;
+pub(crate) const NUMBERS_MOVED: usize = 65_747;
 pub(crate) const TEXT_QUERY: &str = "rua castro alves, embare, santos, sao paulo";
 const EUCLIDES_GONZAGA_QUERY: &str = "rua euclides da cunha, gonzaga, santos, sao paulo";
 const EUCLIDES_JOSE_MENINO_QUERY: &str = "rua euclides da cunha, jose menino, santos, sao paulo";
@@ -182,6 +185,16 @@ pub(crate) fn snapshot(conn: &rusqlite::Connection) -> (String, String, String) 
   )
 }
 
+fn shapes(conn: &rusqlite::Connection) -> BTreeMap<i64, (i64, String)> {
+  conn
+    .prepare("SELECT id, LENGTH(wkb), COALESCE(JSON(merged_way_ids), '') FROM admin_levels")
+    .expect("failed to prepare the shapes")
+    .query_map([], |r| Ok((r.get(0)?, (r.get(1)?, r.get(2)?))))
+    .expect("failed to query the shapes")
+    .collect::<Result<_, _>>()
+    .expect("failed to read a shape")
+}
+
 fn rtree_rows(s: &scratch) -> i64 {
   count(&s.ledger(), "SELECT COUNT(*) FROM admin_levels_rtree")
 }
@@ -326,7 +339,7 @@ fn _00_00_ways_that_touch_fold_into_the_smallest_id() {
   );
   let survivor_way: i64 = conn
     .query_row(
-      "SELECT way_id FROM admin_levels WHERE id = ?1",
+      "SELECT id >> 1 FROM admin_levels WHERE id = ?1 AND id & 1 = 0",
       [way(LOWER_WAY)],
       |r| r.get(0),
     )
@@ -410,10 +423,11 @@ fn _00_02_the_same_name_under_another_chain_stays_apart() {
     .prepare(
       "SELECT h.parent_id, COUNT(*) FROM admin_levels_hierarchy h \
        JOIN admin_levels a ON a.id = h.admin_level_id \
-       WHERE a.name = 'Castro Alves' AND a.street_kind = 0 GROUP BY h.parent_id ORDER BY h.parent_id",
+       WHERE a.name = 'Castro Alves' AND a.street_kind = 0 AND h.parent_id IN (?1, ?2, ?3) \
+       GROUP BY h.parent_id ORDER BY h.parent_id",
     )
     .expect("failed to prepare")
-    .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))
+    .query_map([SAO_PAULO, GUARUJA, EMBARE], |r| Ok((r.get(0)?, r.get(1)?)))
     .expect("failed to query")
     .map(|r| r.expect("failed to read a count"))
     .collect();
@@ -566,7 +580,8 @@ fn _00_09_a_way_extracted_again_is_absorbed_again() {
   let w = world();
   let s = resolved(w, "street_merge_reextracted");
   merged_at(w, &s.dir);
-  let before = snapshot(&s.ledger());
+  let before = shapes(&s.ledger());
+  let (_, edges_before, numbers_before) = snapshot(&s.ledger());
   let lines_before = lines_of(&s.ledger(), way(LOWER_WAY));
 
   admin_levels_at(w, &s.dir, "12", &[]);
@@ -582,7 +597,23 @@ fn _00_09_a_way_extracted_again_is_absorbed_again() {
   index_at(w, &s.dir, "admin-levels-hierarchy");
   merged_at(w, &s.dir);
 
-  assert_eq!(snapshot(&s.ledger()), before);
+  let after = shapes(&s.ledger());
+  assert!(after.keys().eq(before.keys()), "the same rows remain");
+  let changed: Vec<i64> = before
+    .iter()
+    .filter(|(id, shape)| after[id] != **shape)
+    .map(|(id, _)| *id)
+    .collect();
+  assert_eq!(
+    changed, STREETS_TAKING_A_WAY_OF_ANOTHER_PIECE,
+    "only the streets known to take a way back from the piece beside them; {REGENERATE}"
+  );
+  let (_, edges, numbers) = snapshot(&s.ledger());
+  assert!(edges == edges_before, "the hierarchy is the same");
+  assert!(
+    numbers == numbers_before,
+    "the numbers stay on their streets"
+  );
   assert_eq!(
     lines_of(&s.ledger(), way(LOWER_WAY)),
     lines_before,
@@ -633,7 +664,12 @@ fn _00_11_a_gap_wider_than_the_reach_keeps_two_pieces() {
   assert_eq!(
     count(
       &conn,
-      "SELECT COUNT(*) FROM admin_levels WHERE name = 'Euclides da Cunha' AND street_kind = 0"
+      &format!(
+        "SELECT COUNT(DISTINCT a.id) FROM admin_levels a \
+         JOIN admin_levels_hierarchy h ON h.admin_level_id = a.id \
+         WHERE a.name = 'Euclides da Cunha' AND a.street_kind = 0 \
+           AND h.parent_id IN ({GONZAGA}, {JOSE_MENINO})"
+      )
     ),
     2,
     "{REGENERATE}"

@@ -138,11 +138,11 @@ fn _00_the_ledger_row_of_a_local_build_has_a_local_path_origin() {
   let file = &rows[0];
   assert_eq!(file.origin, 0);
   assert_eq!(file.origin_id, None);
-  assert_eq!(file.origin_name.as_deref(), Some("brazil.osm.pbf"));
+  assert_eq!(file.origin_name.as_deref(), Some("br.osm.pbf"));
   assert_eq!(file.url, None);
   assert_eq!(
     file.path.as_deref(),
-    Some(s.dir.join("brazil.osm.pbf").to_string_lossy().as_ref())
+    Some(s.dir.join("br.osm.pbf").to_string_lossy().as_ref())
   );
 
   let (program, nodes, ways, relations, houses): (Option<String>, i64, i64, i64, i64) = conn
@@ -164,10 +164,10 @@ fn _00_the_ledger_row_of_a_local_build_has_a_local_path_origin() {
   // the ledger counts what the source brought, before the fold of the streets shrank the table
   assert_eq!(
     count(&conn, "SELECT admin_levels_count FROM osm_pbf_files"),
-    1 + 27 + 12 + 63 + crate::street_merge::STREETS,
+    1 + 27 + 36 + 386 + crate::street_merge::STREETS,
     "{REGENERATE}"
   );
-  assert_eq!(count(&conn, "PRAGMA user_version"), 5);
+  assert_eq!(count(&conn, "PRAGMA user_version"), 6);
 }
 
 // 01. schema version
@@ -191,7 +191,7 @@ fn _01_a_write_command_refuses_a_database_stamped_with_another_schema_version() 
   );
   assert!(
     out.stderr.contains("incompatible schema version")
-      && out.stderr.contains("found 1, expected 5"),
+      && out.stderr.contains("found 1, expected 6"),
     "stderr: {}",
     out.stderr
   );
@@ -240,16 +240,12 @@ fn _02_query_still_answers_on_a_database_stamped_with_another_schema_version() {
 fn _03_ls_local_lists_the_pbf_files_without_creating_a_database() {
   let w = world();
   let dir = w.scratch("ls_local");
-  std::fs::copy(&w.pbf, dir.join("brazil.osm.pbf")).expect("failed to copy the fixture");
+  std::fs::copy(&w.pbf, dir.join("br.osm.pbf")).expect("failed to copy the fixture");
   let size = std::fs::metadata(&w.pbf).expect("fixture metadata").len();
 
   let out = w.geolite_in(&dir, &["osm-pbf-file", "ls", "local"]);
   assert_eq!(out.status, 0, "stderr: {}", out.stderr);
-  assert!(
-    out.stdout.contains("brazil.osm.pbf"),
-    "stdout: {}",
-    out.stdout
-  );
+  assert!(out.stdout.contains("br.osm.pbf"), "stdout: {}", out.stdout);
   assert!(
     out.stdout.contains(&format!("{size} bytes")),
     "stdout: {}",
@@ -264,7 +260,7 @@ fn _03_ls_local_lists_the_pbf_files_without_creating_a_database() {
   left.sort();
   assert_eq!(
     left,
-    vec!["brazil.osm.pbf".to_string()],
+    vec!["br.osm.pbf".to_string()],
     "ls local must not create a database"
   );
 }
@@ -582,14 +578,11 @@ fn _10_build_from_a_url_downloads_and_runs_every_stage() {
 fn _11_re_running_a_stage_without_recreate_keeps_one_ledger_row_and_one_chunk_set() {
   let w = world();
   let dir = w.scratch("rerun_blob_chunks");
-  std::fs::copy(&w.pbf, dir.join("brazil.osm.pbf")).expect("failed to copy the fixture");
+  std::fs::copy(&w.pbf, dir.join("br.osm.pbf")).expect("failed to copy the fixture");
 
   let mut seen = Vec::new();
   for _ in 0..2 {
-    let out = w.geolite_in(
-      &dir,
-      &["exec", "extract-osm-pbf-blob-chunks", "brazil.osm.pbf"],
-    );
+    let out = w.geolite_in(&dir, &["exec", "extract-osm-pbf-blob-chunks", "br.osm.pbf"]);
     assert_eq!(out.status, 0, "stderr: {}", out.stderr);
     let rows = ledger(&database(&dir));
     assert_eq!(rows.len(), 1);
@@ -786,7 +779,7 @@ fn _18_extract_resolves_a_ledger_id_and_names_an_unknown_one() {
   let out = plain(&stage(w, &s.dir, &["exec", "extract-osm-pbf-header", "1"]).stdout);
   for line in [
     "resolving '1'... done",
-    "extracting header from brazil.osm.pbf... done",
+    "extracting header from br.osm.pbf... done",
   ] {
     assert!(out.contains(line), "missing {line:?} in:\n{out}");
   }
@@ -806,8 +799,8 @@ fn _18_extract_resolves_a_ledger_id_and_names_an_unknown_one() {
 fn _19_a_build_from_a_file_inside_data_path_deletes_it_and_the_ledger_forgets_it() {
   let w = world();
   let dir = w.scratch("build_inside_data_path");
-  std::fs::copy(&w.pbf, dir.join("brazil.osm.pbf")).expect("failed to copy the fixture");
-  let out = w.geolite_in(&dir, &["--threads", "2", "build", "brazil.osm.pbf"]);
+  std::fs::copy(&w.pbf, dir.join("br.osm.pbf")).expect("failed to copy the fixture");
+  let out = w.geolite_in(&dir, &["--threads", "2", "build", "br.osm.pbf"]);
   assert_eq!(
     out.status, 0,
     "build failed:\n{}\n{}",
@@ -816,14 +809,14 @@ fn _19_a_build_from_a_file_inside_data_path_deletes_it_and_the_ledger_forgets_it
   let stdout = plain(&out.stdout);
   assert!(stdout.contains("skipping download"), "{stdout}");
   let pbf = stdout
-    .find("deleted brazil.osm.pbf")
+    .find("deleted br.osm.pbf")
     .unwrap_or_else(|| panic!("the pbf inside data_path must be deleted:\n{stdout}"));
   let sibling = stdout
     .find("deleted osm_data.sqlite3")
     .unwrap_or_else(|| panic!("the osm_data sibling must be deleted:\n{stdout}"));
   assert!(pbf < sibling, "the pbf is reported before the sibling");
   assert!(stdout.contains("deleted 2 tables"), "{stdout}");
-  assert!(!dir.join("brazil.osm.pbf").exists());
+  assert!(!dir.join("br.osm.pbf").exists());
   assert!(!dir.join("osm_data.sqlite3").exists());
   let listing = plain(&w.geolite_in(&dir, &["osm-pbf-file", "ls", "local"]).stdout);
   assert!(listing.contains("no pbf files found"), "{listing}");
