@@ -1,0 +1,410 @@
+use crate::common::ask::ask;
+use crate::common::harness::{get, scenario, server, world, world_cell};
+use crate::common::query::{matches, name_at, number_of, point_of};
+use geo::{Distance, Haversine, Point};
+use serde::Deserialize;
+use serde_json::Value;
+use std::collections::BTreeSet;
+use std::path::Path;
+
+macro_rules! countries {
+  ($($iso:ident),* $(,)?) => {
+    static COUNTRIES: [country; [$(stringify!($iso)),*].len()] = [$(country {
+      iso: stringify!($iso),
+      scenario: scenario {
+        region: "02_countries",
+        fixture_dir: concat!("02_countries/", stringify!($iso)),
+        pbf: concat!(stringify!($iso), ".osm.pbf"),
+      },
+      world: world_cell::new(),
+      parameters: include_str!(concat!(stringify!($iso), "/geocode-parameters.csv")),
+    }),*];
+
+    $(mod $iso {
+      use super::{ADDRESS, REFERENCE_POINT, assert_every_parameter, country_of};
+
+      #[test]
+      #[ignore]
+      fn _00_00_every_address_answers_its_friendly_name_near_the_reference_point() {
+        assert_every_parameter(country_of(stringify!($iso)), &ADDRESS);
+      }
+
+      #[test]
+      #[ignore]
+      fn _00_01_every_reference_point_answers_the_street_of_its_address() {
+        assert_every_parameter(country_of(stringify!($iso)), &REFERENCE_POINT);
+      }
+    })*
+  };
+}
+
+countries!(br);
+
+pub(crate) struct country {
+  iso: &'static str,
+  scenario: scenario,
+  world: world_cell,
+  parameters: &'static str,
+}
+
+pub(crate) fn country_of(iso: &str) -> &'static country {
+  COUNTRIES
+    .iter()
+    .find(|country| country.iso == iso)
+    .unwrap_or_else(|| panic!("{iso} is not in `countries!`"))
+}
+
+impl country {
+  pub(crate) fn world(&'static self) -> &'static world {
+    self.world.get(&self.scenario)
+  }
+
+  fn file(&self) -> String {
+    format!("{}/geocode-parameters.csv", self.iso)
+  }
+
+  fn parameters(&self) -> Vec<(u64, parameter)> {
+    let file = self.file();
+    let mut reader = csv::Reader::from_reader(self.parameters.as_bytes());
+    let headers = reader
+      .headers()
+      .unwrap_or_else(|e| panic!("the header of {file}: {e}"))
+      .clone();
+    reader
+      .records()
+      .map(|record| {
+        let record = record.unwrap_or_else(|e| panic!("{file}: {e}"));
+        let line = record.position().expect("a row read has a line").line();
+        let row = record
+          .deserialize(Some(&headers))
+          .unwrap_or_else(|e| panic!("{file}:{line}: {e}"));
+        (line, row)
+      })
+      .collect()
+  }
+}
+
+#[derive(Clone, Copy, Deserialize, PartialEq)]
+#[serde(try_from = "u8")]
+enum checkbox {
+  unchecked,
+  checked,
+}
+
+impl TryFrom<u8> for checkbox {
+  type Error = String;
+
+  fn try_from(value: u8) -> Result<Self, String> {
+    match value {
+      0 => Ok(checkbox::unchecked),
+      1 => Ok(checkbox::checked),
+      other => Err(format!("a cause is 0 or 1, not {other}")),
+    }
+  }
+}
+
+impl From<bool> for checkbox {
+  fn from(value: bool) -> Self {
+    if value {
+      checkbox::checked
+    } else {
+      checkbox::unchecked
+    }
+  }
+}
+
+type column = (&'static str, u32);
+
+const METERS_PER_QUALITY_FACTOR: f64 = 10.0;
+const NOT_MEASURED: u32 = 0;
+
+fn quality_factor_of(meters: f64) -> u32 {
+  (meters / METERS_PER_QUALITY_FACTOR).ceil().max(1.0) as u32
+}
+
+#[derive(Deserialize)]
+struct parameter {
+  input_query: String,
+  expected_first_friendly_name: String,
+  expected_first_coordinates: String,
+  quality_factor: u32,
+  compound_number: checkbox,
+  wrong_area: checkbox,
+  wrong_city: checkbox,
+  wrong_number: checkbox,
+  wrong_street: checkbox,
+  reverse_quality_factor: u32,
+  reverse_wrong_street: checkbox,
+  not_covered: checkbox,
+}
+
+struct expected_name<'a> {
+  street: &'a str,
+  number: Option<&'a str>,
+  areas: Vec<&'a str>,
+  city: Option<&'a str>,
+  state: Option<&'a str>,
+  country: Option<&'a str>,
+}
+
+fn starts_with_a_digit(part: &str) -> bool {
+  part.starts_with(|c: char| c.is_ascii_digit())
+}
+
+impl<'a> expected_name<'a> {
+  fn read(friendly_name: &'a str) -> Self {
+    let mut parts = friendly_name.split(", ");
+    let street = parts.next().unwrap_or_default();
+    let mut areas: Vec<&str> = parts.collect();
+    let number = areas
+      .first()
+      .is_some_and(|part| starts_with_a_digit(part))
+      .then(|| areas.remove(0));
+    areas.pop_if(|part| starts_with_a_digit(part));
+    let country = areas.pop();
+    let state = areas.pop();
+    let city = areas.pop();
+    expected_name {
+      street,
+      number,
+      areas,
+      city,
+      state,
+      country,
+    }
+  }
+}
+
+impl parameter {
+  fn point(&self) -> Point<f64> {
+    let (latitude, longitude) = self
+      .expected_first_coordinates
+      .split_once(',')
+      .and_then(|(latitude, longitude)| Some((latitude.parse().ok()?, longitude.parse().ok()?)))
+      .unwrap_or_else(|| panic!("{:?} has no `latitude,longitude`", self.input_query));
+    Point::new(longitude, latitude)
+  }
+
+  fn columns_of_the_address(&self) -> Vec<column> {
+    vec![
+      ("quality_factor", self.quality_factor),
+      ("compound_number", self.compound_number as u32),
+      ("wrong_area", self.wrong_area as u32),
+      ("wrong_city", self.wrong_city as u32),
+      ("wrong_number", self.wrong_number as u32),
+      ("wrong_street", self.wrong_street as u32),
+    ]
+  }
+
+  fn columns_of_the_reference_point(&self) -> Vec<column> {
+    vec![
+      ("reverse_quality_factor", self.reverse_quality_factor),
+      ("reverse_wrong_street", self.reverse_wrong_street as u32),
+    ]
+  }
+}
+
+fn answer_of(w: &world, s: &server, query: &str) -> Result<Value, String> {
+  let ask = ask(query);
+  let args = ask.cli_args();
+  let cli = w.geolite(&args.iter().map(String::as_str).collect::<Vec<_>>());
+  if cli.status != 0 {
+    return Err(format!("exited {} on the cli: {}", cli.status, cli.stderr));
+  }
+  let http = get(s.port, &ask.http_path());
+  if http.status != 200 {
+    return Err(format!(
+      "returned {} on the http api: {}",
+      http.status,
+      http.text()
+    ));
+  }
+  let from_cli: Value = serde_json::from_str(&cli.stdout)
+    .map_err(|e| format!("printed invalid json on the cli: {e}"))?;
+  if from_cli != http.json() {
+    return Err("answered differently on the cli and on the http api".to_string());
+  }
+  Ok(from_cli)
+}
+
+fn distance_to_the_reference(m: &Value, expected: &parameter) -> f64 {
+  let (latitude, longitude) = point_of(m);
+  Haversine.distance(Point::new(longitude, latitude), expected.point())
+}
+
+fn friendly_name_of(m: &Value) -> &str {
+  m["friendly_name"].as_str().unwrap_or_default()
+}
+
+fn street_of(friendly_name: &str) -> &str {
+  friendly_name.split(',').next().unwrap_or_default()
+}
+
+fn observed_by_the_address(expected: &parameter, answer: &Value) -> Vec<column> {
+  let top = matches(answer).first().unwrap_or(&Value::Null);
+  let name = expected_name::read(&expected.expected_first_friendly_name);
+  let level = |level: u64| name_at(top, level);
+  let areas: Vec<String> = (9..12).filter_map(level).collect();
+  let number_differs = number_of(top) != name.number;
+  let is_compound = name.number.is_some_and(|number| number.contains('-'));
+  let wrong_area =
+    areas != name.areas || level(4).as_deref() != name.state || level(2).as_deref() != name.country;
+  let factor = if top.is_null() {
+    NOT_MEASURED
+  } else {
+    quality_factor_of(distance_to_the_reference(top, expected))
+  };
+  let flag = |observed: bool| checkbox::from(observed) as u32;
+  vec![
+    ("quality_factor", factor),
+    ("compound_number", flag(number_differs && is_compound)),
+    ("wrong_area", flag(wrong_area)),
+    ("wrong_city", flag(level(8).as_deref() != name.city)),
+    ("wrong_number", flag(number_differs && !is_compound)),
+    (
+      "wrong_street",
+      flag(level(12).as_deref() != Some(name.street)),
+    ),
+  ]
+}
+
+fn observed_by_the_reference_point(expected: &parameter, answer: &Value) -> Vec<column> {
+  let street = street_of(&expected.expected_first_friendly_name);
+  let nearest = matches(answer)
+    .iter()
+    .filter(|m| street_of(friendly_name_of(m)) == street)
+    .map(|m| distance_to_the_reference(m, expected))
+    .min_by(f64::total_cmp);
+  vec![
+    (
+      "reverse_quality_factor",
+      nearest.map_or(NOT_MEASURED, quality_factor_of),
+    ),
+    (
+      "reverse_wrong_street",
+      checkbox::from(nearest.is_none()) as u32,
+    ),
+  ]
+}
+
+fn differences(written: &[column], observed: &[column]) -> Vec<String> {
+  written
+    .iter()
+    .zip(observed)
+    .filter(|(written, observed)| written != observed)
+    .map(|((column, written), (_, observed))| {
+      format!("`{column}` is {written} in the file and {observed} today")
+    })
+    .collect()
+}
+
+fn describe(columns: &[column]) -> String {
+  columns
+    .iter()
+    .filter(|(_, value)| *value != 0)
+    .map(|(column, value)| format!("{column} {value}"))
+    .collect::<Vec<_>>()
+    .join(", ")
+}
+
+struct direction {
+  input: fn(&parameter) -> &str,
+  written: fn(&parameter) -> Vec<column>,
+  observed: fn(&parameter, &Value) -> Vec<column>,
+  answers_the_whole_name: bool,
+}
+
+const ADDRESS: direction = direction {
+  input: |p| &p.input_query,
+  written: parameter::columns_of_the_address,
+  observed: observed_by_the_address,
+  answers_the_whole_name: true,
+};
+
+const REFERENCE_POINT: direction = direction {
+  input: |p| &p.expected_first_coordinates,
+  written: parameter::columns_of_the_reference_point,
+  observed: observed_by_the_reference_point,
+  answers_the_whole_name: false,
+};
+
+fn assert_every_parameter(country: &'static country, direction: &direction) {
+  let file = country.file();
+  let parameters = country.parameters();
+  let w = country.world();
+  assert_eq!(
+    w.build_status, 0,
+    "the build of {} failed: {}",
+    country.scenario.pbf, w.build_stderr
+  );
+  let s = w.start_server();
+
+  let mut right = 0;
+  let mut within_the_first_step = 0;
+  let mut known_misses = 0;
+  let mut surprises: Vec<String> = Vec::new();
+  for (line, expected) in &parameters {
+    let input = (direction.input)(expected);
+    let row = format!("{file}:{line} {input:?}");
+    if expected.not_covered == checkbox::checked {
+      known_misses += 1;
+      println!("{row} ... not covered by the map");
+      continue;
+    }
+    let answer = answer_of(w, &s, input).unwrap_or_else(|e| panic!("{row} {e}"));
+    let written = (direction.written)(expected);
+    let observed = (direction.observed)(expected, &answer);
+    let (factor, causes) = observed.split_first().expect("the factor comes first");
+    let no_cause = causes.iter().all(|(_, value)| *value == 0);
+    let mut problems = differences(&written, &observed);
+    let top = matches(&answer).first().map_or("nothing", friendly_name_of);
+    if direction.answers_the_whole_name && no_cause && top != expected.expected_first_friendly_name
+    {
+      problems.push("no column tells the two names apart".to_string());
+    }
+    if !problems.is_empty() {
+      println!("{row} ... FAILED");
+      surprises.push(format!("{row} answered {top:?}: {}", problems.join(", ")));
+      continue;
+    }
+    let described = describe(&observed);
+    if no_cause {
+      right += 1;
+      within_the_first_step += usize::from(factor.1 == 1);
+      println!("{row} ... ok, {described}");
+    } else {
+      known_misses += 1;
+      println!("{row} ... known miss, {described}");
+    }
+  }
+
+  let summary = format!(
+    "{file}: {right} of {} right, {within_the_first_step} of them within \
+     {METERS_PER_QUALITY_FACTOR} m, {known_misses} known misses, {} surprises",
+    parameters.len(),
+    surprises.len()
+  );
+  println!("{summary}");
+  assert!(
+    surprises.is_empty(),
+    "{summary}\n  {}",
+    surprises.join("\n  ")
+  );
+}
+
+#[test]
+#[ignore]
+fn _00_02_every_country_folder_is_in_the_list() {
+  let folders: BTreeSet<String> =
+    std::fs::read_dir(Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/02_countries"))
+      .expect("the folder of the countries")
+      .map(|entry| entry.expect("an entry of the folder"))
+      .filter(|entry| entry.path().join("geocode-parameters.csv").is_file())
+      .map(|entry| entry.file_name().to_string_lossy().into_owned())
+      .collect();
+  let listed: BTreeSet<String> = COUNTRIES.iter().map(|c| c.iso.to_string()).collect();
+  assert_eq!(
+    folders, listed,
+    "every folder of a country goes in `countries!`"
+  );
+}
