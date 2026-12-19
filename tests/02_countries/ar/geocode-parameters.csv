@@ -1,0 +1,21 @@
+input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
+"avenida san martin 1160, laprida, argentina","Avenida San Martín, 1160, Laprida, Partido de Laprida, Buenos Aires, Argentina","-37.5448889,-60.8003673",4,0,0,0,0,0,4,0,0
+"buenos aires 711, rosario, argentina","Buenos Aires, 711, Rosario Centro, Rosario, Departamento Rosario, Santa Fe, Argentina, S2000","-32.9471289,-60.6322023",5,0,0,0,0,0,5,0,0
+"bolivar 1, ciudad autonoma de buenos aires, argentina","Bolívar, 1, Comuna 1, Ciudad Autónoma de Buenos Aires, Argentina","-34.6082069,-58.3739642",5,0,0,0,0,0,4,0,0
+"alsina 65, bahia blanca, argentina","Alsina, 65, Bahía Blanca, Partido de Bahía Blanca, Buenos Aires, Argentina","-38.7184419,-62.2639018",4,0,0,0,0,0,4,0,0
+"general paz 48, bell ville, argentina","General Paz, 48, Bell Ville, Departamento Unión, Córdoba, Argentina, X2550","-32.6303378,-62.6898139",2,0,0,0,0,0,2,0,0
+"hipolito yrigoyen 379, cipolletti, argentina","Hipólito Yrigoyen, 379, Cipolletti, Departamento General Roca, Río Negro, Argentina, R8324","-38.9380938,-67.9965786",2,0,0,0,0,0,2,0,0
+"avenida doctor luis federico leloir 370, neuquen, argentina","Avenida Doctor Luis Federico Leloir, 370, Neuquén, Departamento Confluencia, Neuquén, Argentina","-38.9417523,-68.0539029",4,0,0,0,0,0,3,0,0
+"lavalle 363, san antonio de areco, argentina","Lavalle, 363, San Antonio de Areco, Partido de San Antonio de Areco, Buenos Aires, Argentina","-34.2428911,-59.4740129",18,0,0,0,0,0,3,0,0
+"aaron castellanos 1543, esperanza, argentina","Aarón Castellanos, 1543, Esperanza, Departamento Las Colonias, Santa Fe, Argentina","-31.4498689,-60.9312009",4,0,0,0,0,0,3,0,0
+"25 de mayo 518, paso de la patria, argentina","25 de Mayo, 518, Barrio Centro, Municipio de Paso de la Patria, Departamento San Cosme, Corrientes, Argentina","-27.317126,-58.5783953",52445,0,1,1,0,0,1,0,0
+"25 de mayo 1470, santa fe, argentina","25 de Mayo, 1470, Santa Fe, Departamento La Capital, Santa Fe, Argentina, S3000","-31.6586069,-60.708689",5,0,0,0,0,0,5,0,0
+"miguel lillo 251, san miguel de tucuman, argentina","Miguel Lillo, 251, San Miguel de Tucumán, Departamento Capital, Tucumán, Argentina, T4000","-26.8315818,-65.2220697",10,0,0,1,0,0,10,0,0
+"montevideo 919, ciudad autonoma de buenos aires, argentina","Montevideo, 919, Comuna 2, Ciudad Autónoma de Buenos Aires, Argentina","-34.5980366,-58.3895532",2,0,1,1,0,0,2,0,0
+"necochea 456, resistencia, argentina","Necochea, 456, Resistencia, Departamento San Fernando, Chaco, Argentina","-27.4522216,-58.9933229",3,0,0,0,0,0,3,0,0
+"maipu 13, rio gallegos, argentina","Maipú, 13, Río Gallegos, Güer Aike, Santa Cruz, Argentina","-51.6240391,-69.2175328",8,0,0,0,0,0,8,0,0
+"aime paine 1130, ciudad autonoma de buenos aires, argentina","Aimé Painé, 1130, Comuna 1, Ciudad Autónoma de Buenos Aires, Argentina","-34.6105793,-58.3615872",4,0,1,1,0,0,4,0,0
+"tucuman 535, buenos aires, argentina","Tucumán, 535, Comuna 1, Ciudad Autónoma de Buenos Aires, Argentina","-34.600781,-58.3745171",3,0,1,1,0,0,3,0,0
+"20 de junio 20, rio grande, argentina","20 de Junio, 20, Municipio de Río Grande, Departamento Río Grande, Tierra del Fuego, Argentina","-53.7721893,-67.7034501",61,0,0,1,0,0,2,0,0
+"avenida patricio peralta ramos 2657, mar del plata, argentina","Avenida Patricio Peralta Ramos, 2657, Mar del Plata, Partido de General Pueyrredón, Buenos Aires, Argentina","-38.0079087,-57.5402263",5,0,0,0,0,0,5,0,0
+"miguel azcuenaga 100, chilecito, argentina","Miguel Azcuénaga, 100, Departamento Chilecito, La Rioja, Argentina, F5360","-29.1848787,-67.4768834",1,0,0,0,0,0,1,0,0

@@ -8,7 +8,9 @@ use std::collections::BTreeSet;
 use std::path::Path;
 
 macro_rules! countries {
-  ($($iso:ident { city_level: $city_level:literal }),* $(,)?) => {
+  ($($iso:ident {
+    city_level: $city_level:literal $(, district_level: $district_level:literal)?
+  }),* $(,)?) => {
     static COUNTRIES: [country; [$(stringify!($iso)),*].len()] = [$(country {
       iso: stringify!($iso),
       scenario: scenario {
@@ -18,6 +20,7 @@ macro_rules! countries {
       },
       world: world_cell::new(),
       city_level: $city_level,
+      district_levels: &[$($district_level)?],
       parameters: include_str!(concat!(stringify!($iso), "/geocode-parameters.csv")),
     }),*];
 
@@ -39,13 +42,21 @@ macro_rules! countries {
   };
 }
 
-countries!(br { city_level: 8 }, co { city_level: 6 });
+countries!(
+  ar {
+    city_level: 8,
+    district_level: 5
+  },
+  br { city_level: 8 },
+  co { city_level: 6 },
+);
 
 pub(crate) struct country {
   iso: &'static str,
   scenario: scenario,
   world: world_cell,
   city_level: u64,
+  district_levels: &'static [u64],
   parameters: &'static str,
 }
 
@@ -149,12 +160,17 @@ struct expected_name<'a> {
   number: Option<&'a str>,
   areas: Vec<&'a str>,
   city: Option<&'a str>,
+  districts: Vec<&'a str>,
   state: Option<&'a str>,
   country: Option<&'a str>,
 }
 
 fn starts_with_a_digit(part: &str) -> bool {
   part.starts_with(|c: char| c.is_ascii_digit())
+}
+
+fn has_a_digit(part: &str) -> bool {
+  part.contains(|c: char| c.is_ascii_digit())
 }
 
 fn parts_of(friendly_name: &str) -> Vec<&str> {
@@ -169,22 +185,24 @@ fn parts_of(friendly_name: &str) -> Vec<&str> {
 }
 
 impl<'a> expected_name<'a> {
-  fn read(friendly_name: &'a str) -> Self {
+  fn read(friendly_name: &'a str, district_levels: &[u64]) -> Self {
     let mut areas = parts_of(friendly_name);
     let street = areas.remove(0);
     let number = areas
       .first()
       .is_some_and(|part| starts_with_a_digit(part))
       .then(|| areas.remove(0));
-    areas.pop_if(|part| starts_with_a_digit(part));
+    areas.pop_if(|part| has_a_digit(part));
     let country = areas.pop();
     let state = areas.pop();
+    let districts = areas.split_off(areas.len().saturating_sub(district_levels.len()));
     let city = areas.pop();
     expected_name {
       street,
       number,
       areas,
       city,
+      districts,
       state,
       country,
     }
@@ -258,14 +276,24 @@ fn street_of(friendly_name: &str) -> &str {
 
 fn observed_by_the_address(country: &country, expected: &parameter, answer: &Value) -> Vec<column> {
   let top = matches(answer).first().unwrap_or(&Value::Null);
-  let name = expected_name::read(&expected.expected_first_friendly_name);
+  let name = expected_name::read(
+    &expected.expected_first_friendly_name,
+    country.district_levels,
+  );
   let level = |level: u64| name_at(top, level);
   let areas: Vec<String> = (country.city_level + 1..STREET_LEVEL)
+    .filter_map(level)
+    .collect();
+  let districts: Vec<String> = country
+    .district_levels
+    .iter()
+    .copied()
     .filter_map(level)
     .collect();
   let number_differs = number_of(top) != name.number;
   let is_compound = name.number.is_some_and(|number| number.contains('-'));
   let wrong_area = areas != name.areas
+    || districts != name.districts
     || level(STATE_LEVEL).as_deref() != name.state
     || level(COUNTRY_LEVEL).as_deref() != name.country;
   let factor = if top.is_null() {
