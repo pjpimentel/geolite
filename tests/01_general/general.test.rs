@@ -12,8 +12,8 @@ use serde_json::{Value, json};
 
 pub static SCENARIO: scenario = scenario {
   region: "01_general",
-  fixture_dir: "02_preset_brazil",
-  pbf: "brazil.osm.pbf",
+  fixture_dir: "02_countries/br",
+  pbf: "br.osm.pbf",
 };
 
 pub(crate) static WORLD: world_cell = world_cell::new();
@@ -239,7 +239,7 @@ fn _00_09_fixture_counts_stay_within_expected_bounds() {
   let house_numbers: i64 = conn
     .query_row("SELECT COUNT(*) FROM house_numbers", [], |r| r.get(0))
     .expect("failed to count house numbers");
-  let (lo, hi) = (100, 2_000);
+  let (lo, hi) = (100_000, 300_000);
   assert!(
     (lo..hi).contains(&house_numbers),
     "house number count {house_numbers} left its expected band {lo}..{hi}"
@@ -1063,7 +1063,7 @@ fn _01_29_the_response_schema_documents_the_origin_of_a_house_number() {
 #[ignore]
 fn _02_00_a_nonsense_query_returns_no_matches() {
   let w = world();
-  let out = w.geolite(&["query", "zzzz qqqq wwww"]);
+  let out = w.geolite(&["query", "xyzzyqwv plughfrobnitz"]);
   assert_eq!(out.status, 0, "an empty result is not an error");
   let result: Value = serde_json::from_str(&out.stdout).expect("stdout must be json");
   assert!(matches(&result).is_empty());

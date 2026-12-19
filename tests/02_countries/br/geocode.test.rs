@@ -1,12 +1,12 @@
-use crate::base::world;
+use crate::br::base::world;
+use crate::br::house_number::{
+  FROM_OSM_DATA, MULTIPLE_REFERENCES, PLACEMENT_TOLERANCE_IN_METERS, assert_numbered,
+};
 use crate::common::ask::ask;
 use crate::common::harness::{encode, get, query_at, record_of};
 use crate::common::query::{
   distances, first, id_of, kind_of, leaves, level_at, levels_of, matches, name_at, names_at,
   number_of, point_of, street_way, way_ids, wkt_at,
-};
-use crate::house_number::{
-  FROM_OSM_DATA, MULTIPLE_REFERENCES, PLACEMENT_TOLERANCE_IN_METERS, assert_numbered,
 };
 use geo::{Distance, Euclidean, Geometry, Haversine, Point};
 use geozero::{ToGeo, wkt::Wkt};
@@ -68,13 +68,12 @@ const TEMPTED_STREET_ANSWER: &str = "Rua Guarujá, 11, Saboó, Santos, São Paul
 const SQL_SELECT_BOUNDARY: &str = "
   SELECT admin_level, name, wkb
   FROM admin_levels
-  WHERE relation_id = ?1
+  WHERE id = ?1 * 2 + 1
 ";
 
 const SQL_SELECT_COUNTRY_ISO_CODE: &str = "
   SELECT country_iso_code
-  FROM admin_levels
-  WHERE relation_id = 59470
+  FROM base_country
 ";
 
 fn post_coded_street_answer() -> Value {
@@ -252,7 +251,7 @@ fn _00_04_the_text_query_matches_are_exactly_these() {
         "id": "br.r59470.r298204.r298442.r4282882.w255710390",
         "latitude": -23.9694,
         "longitude": -46.3175,
-        "score": 89.905,
+        "score": 102.673,
         "similarity": 1.0,
       },
     ]),
@@ -880,15 +879,15 @@ fn _03_00_boundary_relations_are_polygonal_not_linestrings() {
   }
 }
 
-// 03.01. regression guard: the iso code only resolves when the level 2 ring closed
+// 03.01. regression guard: the base is written with the country whose boundary holds its rows
 #[test]
 #[ignore]
-fn _03_01_the_country_relation_carries_its_iso_code() {
+fn _03_01_the_base_carries_the_iso_code_of_its_country() {
   let w = world();
   let conn = w.open_sqlite();
   let stored: Option<String> = conn
     .query_row(SQL_SELECT_COUNTRY_ISO_CODE, [], |r| r.get(0))
-    .expect("the brazil relation must be in admin_levels");
+    .expect("the country must be in the base");
   assert_eq!(stored.as_deref(), Some("BR"));
 }
 
@@ -1300,12 +1299,12 @@ fn _06_00_a_typo_falls_back_to_the_loose_query() {
 #[test]
 #[ignore]
 fn _06_01_a_typo_beside_a_number_still_resolves_the_number() {
-  let result = world().run(&["rua castro alvez, 35, embare"]);
+  let result = world().run(&["rua januario dos santoz, 197, santos"]);
   let street = matches(&result)
     .iter()
-    .find(|m| name_at(m, 12).as_deref() == Some("Rua Castro Alves"))
+    .find(|m| name_at(m, 12).as_deref() == Some(NUMBERED_STREET_NAME))
     .expect("the fuzzy fallback must still find the street");
-  assert_numbered(street, "35", FROM_OSM_DATA, "35 beside a typo");
+  assert_numbered(street, "197", FROM_OSM_DATA, "197 beside a typo");
 }
 ///////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////

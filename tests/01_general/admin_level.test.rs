@@ -6,10 +6,9 @@ use crate::common::query::{first, levels_of, matches, name_at};
 use crate::extract::{REGENERATE, count, extracted, scratch, stage};
 use crate::general::world;
 
-const SANTOS_RELATION: u64 = 298_442;
 const SANTOS_ID: i64 = 596_885;
-const COUNTRY_STATE_CITY: i64 = 40;
-const EVERY_EDGE: i64 = 12_010;
+const COUNTRY_STATE_CITY: i64 = 64;
+const EVERY_EDGE: i64 = 50_385;
 
 pub(crate) fn admin_levels_at(w: &world, dir: &Path, levels: &str, extra: &[&str]) -> output {
   let mut args = vec!["exec", "extract-osm-admin-levels", "--admin-level", levels];
@@ -97,10 +96,10 @@ fn way_ids(conn: &rusqlite::Connection, sql: &str, params: impl rusqlite::Params
 
 fn ways_at_level(conn: &rusqlite::Connection, level: u8) -> BTreeSet<i64> {
   const SQL_WAYS_AT_LEVEL: &str = "
-    SELECT way_id
+    SELECT id >> 1
     FROM admin_levels
     WHERE admin_level = ?1
-      AND way_id IS NOT NULL
+      AND id & 1 = 0
   ";
 
   way_ids(conn, SQL_WAYS_AT_LEVEL, [level])
@@ -174,7 +173,7 @@ fn _00_01_levels_add_up_across_runs_and_the_ledger_follows() {
   let country_and_states = ids(&s.ledger(), "2,4");
 
   admin_levels_at(w, &s.dir, "8", &[]);
-  assert_eq!(level_counts(&s.ledger()), vec![(2, 1), (4, 27), (8, 12)]);
+  assert_eq!(level_counts(&s.ledger()), vec![(2, 1), (4, 27), (8, 36)]);
   assert_eq!(ledger_count(&s.ledger()), Some(COUNTRY_STATE_CITY));
   assert_eq!(
     ids(&s.ledger(), "2,4"),
@@ -192,8 +191,8 @@ fn _00_02_recreate_keeps_only_the_levels_of_the_run() {
   admin_levels_at(w, &s.dir, "2,4,8", &[]);
 
   admin_levels_at(w, &s.dir, "8", &["--recreate"]);
-  assert_eq!(level_counts(&s.ledger()), vec![(8, 12)], "{REGENERATE}");
-  assert_eq!(ledger_count(&s.ledger()), Some(12));
+  assert_eq!(level_counts(&s.ledger()), vec![(8, 36)], "{REGENERATE}");
+  assert_eq!(ledger_count(&s.ledger()), Some(36));
 }
 
 // 00.03. --recreate takes the derived tables down with the areas
@@ -215,7 +214,7 @@ fn _00_03_recreate_empties_the_hierarchy_and_the_rtree() {
     "the hierarchy is derived from the areas"
   );
   assert_eq!(rtree_count(&s), 0, "the rtree is derived from the areas");
-  assert_eq!(count(&s.ledger(), "SELECT COUNT(*) FROM admin_levels"), 12);
+  assert_eq!(count(&s.ledger(), "SELECT COUNT(*) FROM admin_levels"), 36);
 }
 
 // 00.04. the stage names every level it runs by its place on the scale
@@ -252,7 +251,7 @@ fn _00_04_the_stage_names_every_level_of_the_scale() {
     positions.windows(2).all(|p| p[0] < p[1]),
     "the levels run in the order given"
   );
-  for line in ["1 country in", "27 state in", "12 city in"] {
+  for line in ["1 country in", "27 state in", "36 city in"] {
     assert!(
       out.contains(line),
       "missing {line:?} in:\n{out}\n{REGENERATE}"
@@ -272,8 +271,8 @@ fn _00_05_a_row_outside_the_scale_is_skipped_with_a_warning() {
       .expect("failed to open the scratch database for writing");
     let changed = conn
       .execute(
-        "UPDATE admin_levels SET admin_level = 11 WHERE relation_id = ?1",
-        [SANTOS_RELATION],
+        "UPDATE admin_levels SET admin_level = 11 WHERE id = ?1",
+        [SANTOS_ID],
       )
       .expect("failed to write the level outside the scale");
     assert_eq!(changed, 1, "{REGENERATE}");
@@ -470,9 +469,9 @@ fn _03_00_an_unreadable_geometry_warns_and_drops_the_row() {
       .expect("failed to scramble the blob");
   }
 
-  for (query, unreadable, warning) in [
-    ("santos", "Santos", "TWKB decode failed"),
-    ("sao paulo", "São Paulo", "TWKB decode failed"),
+  for (query, level, unreadable, warning) in [
+    ("santos", 8, "Santos", "TWKB decode failed"),
+    ("sao paulo", 4, "São Paulo", "TWKB decode failed"),
   ] {
     let out = w.geolite_in(&s.dir, &["query", query]);
     assert_eq!(out.status, 0, "the query must answer: {}", out.stderr);
@@ -486,8 +485,8 @@ fn _03_00_an_unreadable_geometry_warns_and_drops_the_row() {
     for m in matches(&answer) {
       let leaf = levels_of(m).last().copied().unwrap_or_default();
       assert_ne!(
-        name_at(m, leaf).as_deref(),
-        Some(unreadable),
+        (leaf, name_at(m, leaf).as_deref()),
+        (level, Some(unreadable)),
         "an area without a readable geometry cannot be a match"
       );
     }

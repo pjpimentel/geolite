@@ -15,8 +15,6 @@ pub(crate) fn relation(osm_id: u64) -> i64 {
 
 pub(crate) struct row {
   id: i64,
-  relation_id: Option<i64>,
-  way_id: Option<i64>,
   level: u8,
   name: &'static str,
   geometry: Geometry<f64>,
@@ -38,8 +36,6 @@ pub(crate) fn area(
   ]);
   row {
     id: relation(osm_id),
-    relation_id: Some(osm_id as i64),
-    way_id: None,
     level,
     name,
     geometry: Geometry::MultiPolygon(MultiPolygon(vec![Polygon::new(ring, vec![])])),
@@ -50,8 +46,6 @@ pub(crate) fn street(osm_id: u64, name: &'static str, points: &[[f64; 2]]) -> ro
   let line: Vec<Coord<f64>> = points.iter().map(|p| coord! { x: p[0], y: p[1] }).collect();
   row {
     id: way(osm_id),
-    relation_id: None,
-    way_id: Some(osm_id as i64),
     level: 12,
     name,
     geometry: Geometry::LineString(LineString(line)),
@@ -68,8 +62,6 @@ pub(crate) fn resolved_at(w: &world, name: &str, rows: &[row]) -> PathBuf {
   const SQL_INSERT: &str = "
     INSERT INTO admin_levels (
       id,
-      relation_id,
-      way_id,
       admin_level,
       wkb,
       name
@@ -77,15 +69,13 @@ pub(crate) fn resolved_at(w: &world, name: &str, rows: &[row]) -> PathBuf {
       ?1,
       ?2,
       ?3,
-      ?4,
-      ?5,
-      ?6
+      ?4
     )
   ";
 
   // the base and its schema come from the extraction of the cheapest level, emptied afterwards
   let dir = w.scratch(name);
-  let pbf = copy_fixture(w, &dir, "brazil.osm.pbf");
+  let pbf = copy_fixture(w, &dir, "br.osm.pbf");
   stage(w, &dir, &["exec", "extract-osm-pbf-blob-chunks", &pbf]);
   stage(w, &dir, &["exec", "extract-osm-pbf-header", &pbf]);
   stage(
@@ -108,14 +98,7 @@ pub(crate) fn resolved_at(w: &world, name: &str, rows: &[row]) -> PathBuf {
       conn
         .execute(
           SQL_INSERT,
-          rusqlite::params![
-            row.id,
-            row.relation_id,
-            row.way_id,
-            row.level,
-            wkb(&row.geometry),
-            row.name
-          ],
+          rusqlite::params![row.id, row.level, wkb(&row.geometry), row.name],
         )
         .expect("failed to insert a synthetic row");
     }

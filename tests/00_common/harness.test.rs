@@ -127,16 +127,15 @@ fn build_world(scenario: &'static scenario) -> Result<world, String> {
   let pbf_src = scenario.pbf_path();
   if !pbf_src.exists() {
     return Err(format!(
-      "fixture not found at {}; regenerate it with tests/{}/{}.build-fixture.sh",
+      "fixture not found at {}; regenerate it with the local build-fixture recipe of tests/{}",
       pbf_src.display(),
-      scenario.fixture_dir,
-      scenario.city()
+      scenario.region
     ));
   }
 
   let bytes = std::fs::read(&pbf_src).map_err(|e| format!("failed to read the fixture: {e}"))?;
   let digest = format!("{:x}", md5::compute(&bytes));
-  // keyed on the fixture name + content, not on the target: 01_general and 02_preset_brazil build
+  // keyed on the fixture name + content, not on the target: 01_general and 02_countries build
   // the same brazil extract, and must share one workspace.
   let tag = format!("{}-{}", scenario.city(), &digest[..8]);
   drop(bytes);
@@ -575,8 +574,8 @@ pub fn query_at(w: &world, data_path: &Path, text: &str) -> serde_json::Value {
   serde_json::from_str(&out.stdout).expect("the query must print json")
 }
 
-// the preset of a row is its country's: a base answers under another country, or under the
-// default preset, once every row is relabelled
+// the preset of a base is its country's: a base answers under another country, or under the
+// default preset, once it is relabelled
 // the street kinds of the brazilian preset, in its order: a relabelled base reads its kinds from
 // the list of the new country, so the word goes back into the name first and the base keeps the
 // names it was built with
@@ -593,7 +592,7 @@ pub fn relabel_base(sqlite_path: &Path, iso: Option<&str>) {
     WHERE street_kind = ?2
   ";
   const SQL_RELABEL_COUNTRY: &str = "
-    UPDATE admin_levels
+    UPDATE base_country
     SET country_iso_code = ?1
   ";
 
@@ -606,7 +605,7 @@ pub fn relabel_base(sqlite_path: &Path, iso: Option<&str>) {
   }
   conn
     .execute(SQL_RELABEL_COUNTRY, [iso])
-    .expect("failed to relabel the country of every row");
+    .expect("failed to relabel the country of the base");
 }
 
 pub fn relabel_country(data_path: &Path, iso: Option<&str>) {
@@ -655,7 +654,7 @@ impl world {
     dir
   }
 
-  // the world's base unpacked beside a scratch's bases under another country, every row
+  // the world's base unpacked beside a scratch's bases under another country,
   // relabelled: the way a data path holds two countries
   pub fn copy_base_into(&self, dir: &Path, iso: &str) {
     let folder = dir.join(iso);

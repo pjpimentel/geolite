@@ -39,7 +39,14 @@ fn _00_00_the_deepest_level_of_a_base_without_streets_is_the_one_opened() {
   let leaf = opened(w, &dir, "Country/City");
   assert_eq!(
     leaf.own_names(),
-    ["name", "label", "point", "osm relation", "id"]
+    [
+      "name",
+      "label",
+      "country code",
+      "point",
+      "osm relation",
+      "id"
+    ]
   );
   assert_eq!(leaf.field("name"), Some("City"));
   assert_eq!(leaf.field("label"), Some("City, Country"));
@@ -130,7 +137,7 @@ fn _00_02_a_place_with_no_area_above_it_is_framed_on_itself() {
 
   assert_eq!(
     leaf.own_names(),
-    ["name", "label", "point", "osm way", "id"]
+    ["name", "label", "country code", "point", "osm way", "id"]
   );
   assert_eq!(leaf.field("label"), Some("Street"));
   assert_eq!(leaf.levels_held(), [("12 (street)", "Street (way 10)")]);
@@ -188,7 +195,7 @@ fn _00_04_a_data_path_of_several_bases_lists_a_folder_per_base() {
     .skip(2)
     .map(|line| line.split_whitespace().collect())
     .collect();
-  assert_eq!(rows, [vec!["base", "1", "AR"], vec!["base", "1", "BR"]]);
+  assert_eq!(rows, [vec!["base", "2", "AR"], vec!["base", "2", "BR"]]);
 
   let entered = w.geolite_in(&dir, &["tui", "AR"]);
   assert_eq!(entered.status, 0, "stderr: {}", entered.stderr);

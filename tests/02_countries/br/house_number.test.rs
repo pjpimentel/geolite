@@ -1,11 +1,11 @@
-use crate::base::world;
+use crate::br::base::world;
+use crate::br::hierarchy::{REGENERATE, geometry_of, way};
 use crate::common::ask::ask;
 use crate::common::harness::{decode_wkb, query_at, record_of, relabel_country};
 use crate::common::query::{
   distances, first, id_of, kind_of, levels_of, matches, meters_per_number, name_at, number_of,
   osm_node_ids, point_of, street_way, wkt_at,
 };
-use crate::hierarchy::{REGENERATE, geometry_of, way};
 use geo::{
   Distance, Euclidean, Geometry, Haversine, InterpolateLine, Length, LineLocatePoint, LineString,
   Point,

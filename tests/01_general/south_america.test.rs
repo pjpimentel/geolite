@@ -54,7 +54,7 @@ fn _00_00_a_build_of_south_america_writes_one_base_per_country() {
     SELECT
       admin_level,
       country_iso_code
-    FROM admin_levels
+    FROM admin_levels, base_country
     ORDER BY admin_level
   ";
 

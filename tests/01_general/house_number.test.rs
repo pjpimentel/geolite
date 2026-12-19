@@ -8,9 +8,10 @@ use crate::general::world;
 use geo::{Distance, Euclidean, Geometry};
 use serde_json::{Value, json};
 
-pub(crate) const HOUSE_NUMBERS: i64 = 473;
-const BY_PROXIMITY: i64 = 33;
-const BY_NAME: i64 = 440;
+pub(crate) const HOUSE_NUMBERS: i64 = 191_933;
+const BY_PROXIMITY: i64 = 11_234;
+const BY_NAME: i64 = 180_699;
+const NON_VALUES: i64 = 4;
 const SUFFIXED: &str = "40A";
 const BRAZIL_DROPS: &str = "'s/n', 'sn', 's/nº', 's/no', 's/n.', 's n'";
 const NUMBERED_STREET: &str = "rua januario dos santos, santos";
@@ -263,7 +264,7 @@ fn _00_03_stored_numbers_are_canonical() {
       &conn,
       &format!("SELECT COUNT(*) FROM house_numbers WHERE number = '{SUFFIXED}'")
     ),
-    1,
+    2,
     "{REGENERATE}"
   );
 }
@@ -332,22 +333,40 @@ fn _00_05_a_link_by_name_names_the_street_the_node_names() {
   );
 }
 
-// 00.06. the rows land in node id order, whatever the machine's thread count
+// 00.06. a number already in the base under another street is not linked a second time: the key of
+// the table is the street and the node, so the node alone is kept unique by the extraction
 #[test]
 #[ignore]
-fn _00_06_the_rows_are_inserted_in_node_id_order() {
-  let w = world();
-  let (s, _) = linked(w, "house_number_order");
-  let conn = s.ledger();
-  let by_rowid: String = conn
-    .query_row(
-      "SELECT COALESCE(GROUP_CONCAT(node_id, ','), '') \
-       FROM (SELECT node_id FROM house_numbers ORDER BY id)",
-      [],
-      |r| r.get(0),
+fn _00_06_a_node_moved_to_another_street_is_not_linked_again() {
+  const SQL_MOVE_TO_THE_LAST_STREET: &str = "
+    UPDATE house_numbers
+    SET admin_level_id = (
+      SELECT MAX(admin_level_id)
+      FROM house_numbers
     )
-    .expect("failed to list the node ids by rowid");
-  assert_eq!(by_rowid, node_ids(&conn), "{REGENERATE}");
+  ";
+
+  let w = world();
+  let (s, _) = linked(w, "house_number_moved");
+  let before = node_ids(&s.ledger());
+  {
+    let conn = rusqlite::Connection::open(s.dir.join("br/data.sqlite3"))
+      .expect("failed to open the scratch database for writing");
+    conn
+      .execute(SQL_MOVE_TO_THE_LAST_STREET, [])
+      .expect("failed to move the numbers");
+  }
+  let again = house_numbers_at(w, &s.dir, &[]);
+  assert!(
+    extracted_line(&again.stdout, 0),
+    "every node is already in the base:\n{}",
+    again.stdout
+  );
+  assert_eq!(
+    node_ids(&s.ledger()),
+    before,
+    "no node may be in the base under two streets"
+  );
 }
 
 // 00.07. a stage with no candidate at all reports zero and writes nothing
@@ -544,7 +563,10 @@ fn _01_02_the_stage_keeps_drops_and_canonizes_the_shapes_the_fixture_never_bring
   );
   let under_default = stored(|shape| shape.2);
   assert!(
-    extracted_line(&out.stdout, HOUSE_NUMBERS + under_default.len() as i64),
+    extracted_line(
+      &out.stdout,
+      HOUSE_NUMBERS + NON_VALUES + under_default.len() as i64
+    ),
     "stdout: {}",
     out.stdout
   );
