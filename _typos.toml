@@ -40,6 +40,9 @@ variantes = "variantes"
 calle = "calle"
 cll = "cll"
 
+# spanish title carried by the argentina preset abbreviations
+profesor = "profesor"
+
 # typos splits on digits, so `flate2` crate name becomes `flate` + `2`
 flate = "flate"
 
