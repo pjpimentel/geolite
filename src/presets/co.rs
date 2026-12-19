@@ -15,11 +15,11 @@ pub const PRESET: preset = preset {
     ..DEFAULT.house_numbers
   },
   street_kinds: &[
-    ("carrera", &["cra.", "kra.", "cr."]),
+    ("carrera", &["cra.", "kra.", "kr.", "cr."]),
     ("calle", &["cl.", "cll."]),
     ("avenida", &["av.", "avda."]),
-    ("diagonal", &["dg."]),
-    ("transversal", &["tv.", "trans."]),
+    ("diagonal", &["dg.", "diag."]),
+    ("transversal", &["tv.", "trv.", "trans.", "transv."]),
     ("urbanización", &["urb."]),
   ],
   index_addresses: index_addresses_preset {
@@ -29,7 +29,11 @@ pub const PRESET: preset = preset {
       ("dr.", "doctor"),
       ("sta.", "santa"),
       ("sto.", "santo"),
+      ("ac.", "calle"),
+      ("ak.", "carrera"),
+      ("oe.", "oeste"),
     ],
+    level_aliases: &[(level::state, "Bogotá, Distrito Capital", "DC")],
     ..DEFAULT.index_addresses
   },
 };

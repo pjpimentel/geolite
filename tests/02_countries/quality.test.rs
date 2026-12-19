@@ -8,7 +8,7 @@ use std::collections::BTreeSet;
 use std::path::Path;
 
 macro_rules! countries {
-  ($($iso:ident),* $(,)?) => {
+  ($($iso:ident { city_level: $city_level:literal }),* $(,)?) => {
     static COUNTRIES: [country; [$(stringify!($iso)),*].len()] = [$(country {
       iso: stringify!($iso),
       scenario: scenario {
@@ -17,6 +17,7 @@ macro_rules! countries {
         pbf: concat!(stringify!($iso), ".osm.pbf"),
       },
       world: world_cell::new(),
+      city_level: $city_level,
       parameters: include_str!(concat!(stringify!($iso), "/geocode-parameters.csv")),
     }),*];
 
@@ -38,12 +39,13 @@ macro_rules! countries {
   };
 }
 
-countries!(br);
+countries!(br { city_level: 8 }, co { city_level: 6 });
 
 pub(crate) struct country {
   iso: &'static str,
   scenario: scenario,
   world: world_cell,
+  city_level: u64,
   parameters: &'static str,
 }
 
@@ -117,6 +119,10 @@ type column = (&'static str, u32);
 
 const METERS_PER_QUALITY_FACTOR: f64 = 10.0;
 const NOT_MEASURED: u32 = 0;
+const COUNTRY_LEVEL: u64 = 2;
+const STATE_LEVEL: u64 = 4;
+const STREET_LEVEL: u64 = 12;
+const NAMES_WITH_A_COMMA: [&str; 1] = ["Bogotá, Distrito Capital"];
 
 fn quality_factor_of(meters: f64) -> u32 {
   (meters / METERS_PER_QUALITY_FACTOR).ceil().max(1.0) as u32
@@ -151,11 +157,21 @@ fn starts_with_a_digit(part: &str) -> bool {
   part.starts_with(|c: char| c.is_ascii_digit())
 }
 
+fn parts_of(friendly_name: &str) -> Vec<&str> {
+  let parts = |text| str::split(text, ", ").filter(|part| !part.is_empty());
+  NAMES_WITH_A_COMMA
+    .iter()
+    .find_map(|name| {
+      let (before, after) = friendly_name.split_once(name)?;
+      Some(parts(before).chain([*name]).chain(parts(after)).collect())
+    })
+    .unwrap_or_else(|| parts(friendly_name).collect())
+}
+
 impl<'a> expected_name<'a> {
   fn read(friendly_name: &'a str) -> Self {
-    let mut parts = friendly_name.split(", ");
-    let street = parts.next().unwrap_or_default();
-    let mut areas: Vec<&str> = parts.collect();
+    let mut areas = parts_of(friendly_name);
+    let street = areas.remove(0);
     let number = areas
       .first()
       .is_some_and(|part| starts_with_a_digit(part))
@@ -240,15 +256,18 @@ fn street_of(friendly_name: &str) -> &str {
   friendly_name.split(',').next().unwrap_or_default()
 }
 
-fn observed_by_the_address(expected: &parameter, answer: &Value) -> Vec<column> {
+fn observed_by_the_address(country: &country, expected: &parameter, answer: &Value) -> Vec<column> {
   let top = matches(answer).first().unwrap_or(&Value::Null);
   let name = expected_name::read(&expected.expected_first_friendly_name);
   let level = |level: u64| name_at(top, level);
-  let areas: Vec<String> = (9..12).filter_map(level).collect();
+  let areas: Vec<String> = (country.city_level + 1..STREET_LEVEL)
+    .filter_map(level)
+    .collect();
   let number_differs = number_of(top) != name.number;
   let is_compound = name.number.is_some_and(|number| number.contains('-'));
-  let wrong_area =
-    areas != name.areas || level(4).as_deref() != name.state || level(2).as_deref() != name.country;
+  let wrong_area = areas != name.areas
+    || level(STATE_LEVEL).as_deref() != name.state
+    || level(COUNTRY_LEVEL).as_deref() != name.country;
   let factor = if top.is_null() {
     NOT_MEASURED
   } else {
@@ -259,16 +278,23 @@ fn observed_by_the_address(expected: &parameter, answer: &Value) -> Vec<column> 
     ("quality_factor", factor),
     ("compound_number", flag(number_differs && is_compound)),
     ("wrong_area", flag(wrong_area)),
-    ("wrong_city", flag(level(8).as_deref() != name.city)),
+    (
+      "wrong_city",
+      flag(level(country.city_level).as_deref() != name.city),
+    ),
     ("wrong_number", flag(number_differs && !is_compound)),
     (
       "wrong_street",
-      flag(level(12).as_deref() != Some(name.street)),
+      flag(level(STREET_LEVEL).as_deref() != Some(name.street)),
     ),
   ]
 }
 
-fn observed_by_the_reference_point(expected: &parameter, answer: &Value) -> Vec<column> {
+fn observed_by_the_reference_point(
+  _: &country,
+  expected: &parameter,
+  answer: &Value,
+) -> Vec<column> {
   let street = street_of(&expected.expected_first_friendly_name);
   let nearest = matches(answer)
     .iter()
@@ -310,7 +336,7 @@ fn describe(columns: &[column]) -> String {
 struct direction {
   input: fn(&parameter) -> &str,
   written: fn(&parameter) -> Vec<column>,
-  observed: fn(&parameter, &Value) -> Vec<column>,
+  observed: fn(&country, &parameter, &Value) -> Vec<column>,
   answers_the_whole_name: bool,
 }
 
@@ -353,7 +379,7 @@ fn assert_every_parameter(country: &'static country, direction: &direction) {
     }
     let answer = answer_of(w, &s, input).unwrap_or_else(|e| panic!("{row} {e}"));
     let written = (direction.written)(expected);
-    let observed = (direction.observed)(expected, &answer);
+    let observed = (direction.observed)(country, expected, &answer);
     let (factor, causes) = observed.split_first().expect("the factor comes first");
     let no_cause = causes.iter().all(|(_, value)| *value == 0);
     let mut problems = differences(&written, &observed);
