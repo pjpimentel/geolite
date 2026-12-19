@@ -1,6 +1,6 @@
 use crate::common::ask::ask;
 use crate::common::harness::{get, scenario, server, world, world_cell};
-use crate::common::query::{matches, point_of};
+use crate::common::query::{matches, name_at, number_of, point_of};
 use geo::{Distance, Haversine, Point};
 use serde::Deserialize;
 use serde_json::Value;
@@ -84,15 +84,42 @@ impl country {
   }
 }
 
-#[derive(Clone, Copy, Debug, Deserialize, PartialEq)]
-enum miss {
-  compound_number,
-  far_from_the_point,
-  not_covered,
-  wrong_area,
-  wrong_city,
-  wrong_number,
-  wrong_street,
+#[derive(Clone, Copy, Deserialize, PartialEq)]
+#[serde(try_from = "u8")]
+enum checkbox {
+  unchecked,
+  checked,
+}
+
+impl TryFrom<u8> for checkbox {
+  type Error = String;
+
+  fn try_from(value: u8) -> Result<Self, String> {
+    match value {
+      0 => Ok(checkbox::unchecked),
+      1 => Ok(checkbox::checked),
+      other => Err(format!("a cause is 0 or 1, not {other}")),
+    }
+  }
+}
+
+impl From<bool> for checkbox {
+  fn from(value: bool) -> Self {
+    if value {
+      checkbox::checked
+    } else {
+      checkbox::unchecked
+    }
+  }
+}
+
+type column = (&'static str, u32);
+
+const METERS_PER_QUALITY_FACTOR: f64 = 10.0;
+const NOT_MEASURED: u32 = 0;
+
+fn quality_factor_of(meters: f64) -> u32 {
+  (meters / METERS_PER_QUALITY_FACTOR).ceil().max(1.0) as u32
 }
 
 #[derive(Deserialize)]
@@ -100,9 +127,52 @@ struct parameter {
   input_query: String,
   expected_first_friendly_name: String,
   expected_first_coordinates: String,
-  coordinates_tolerance_radius_in_meters: f64,
-  known_miss: Option<miss>,
-  known_reverse_miss: Option<miss>,
+  quality_factor: u32,
+  compound_number: checkbox,
+  wrong_area: checkbox,
+  wrong_city: checkbox,
+  wrong_number: checkbox,
+  wrong_street: checkbox,
+  reverse_quality_factor: u32,
+  reverse_wrong_street: checkbox,
+  not_covered: checkbox,
+}
+
+struct expected_name<'a> {
+  street: &'a str,
+  number: Option<&'a str>,
+  areas: Vec<&'a str>,
+  city: Option<&'a str>,
+  state: Option<&'a str>,
+  country: Option<&'a str>,
+}
+
+fn starts_with_a_digit(part: &str) -> bool {
+  part.starts_with(|c: char| c.is_ascii_digit())
+}
+
+impl<'a> expected_name<'a> {
+  fn read(friendly_name: &'a str) -> Self {
+    let mut parts = friendly_name.split(", ");
+    let street = parts.next().unwrap_or_default();
+    let mut areas: Vec<&str> = parts.collect();
+    let number = areas
+      .first()
+      .is_some_and(|part| starts_with_a_digit(part))
+      .then(|| areas.remove(0));
+    areas.pop_if(|part| starts_with_a_digit(part));
+    let country = areas.pop();
+    let state = areas.pop();
+    let city = areas.pop();
+    expected_name {
+      street,
+      number,
+      areas,
+      city,
+      state,
+      country,
+    }
+  }
 }
 
 impl parameter {
@@ -113,6 +183,24 @@ impl parameter {
       .and_then(|(latitude, longitude)| Some((latitude.parse().ok()?, longitude.parse().ok()?)))
       .unwrap_or_else(|| panic!("{:?} has no `latitude,longitude`", self.input_query));
     Point::new(longitude, latitude)
+  }
+
+  fn columns_of_the_address(&self) -> Vec<column> {
+    vec![
+      ("quality_factor", self.quality_factor),
+      ("compound_number", self.compound_number as u32),
+      ("wrong_area", self.wrong_area as u32),
+      ("wrong_city", self.wrong_city as u32),
+      ("wrong_number", self.wrong_number as u32),
+      ("wrong_street", self.wrong_street as u32),
+    ]
+  }
+
+  fn columns_of_the_reference_point(&self) -> Vec<column> {
+    vec![
+      ("reverse_quality_factor", self.reverse_quality_factor),
+      ("reverse_wrong_street", self.reverse_wrong_street as u32),
+    ]
   }
 }
 
@@ -152,49 +240,92 @@ fn street_of(friendly_name: &str) -> &str {
   friendly_name.split(',').next().unwrap_or_default()
 }
 
-fn check_coordinates_of_the_address(expected: &parameter, answer: &Value) -> Result<(), String> {
-  let top = matches(answer).first().ok_or("answered nothing")?;
-  let friendly_name = friendly_name_of(top);
-  let off = distance_to_the_reference(top, expected);
-  let named_as_expected = friendly_name == expected.expected_first_friendly_name;
-  let near_the_reference = off <= expected.coordinates_tolerance_radius_in_meters;
-  if named_as_expected && near_the_reference {
-    return Ok(());
-  }
-  Err(format!(
-    "answered {friendly_name:?}, {off:.0} m from the reference point"
-  ))
+fn observed_by_the_address(expected: &parameter, answer: &Value) -> Vec<column> {
+  let top = matches(answer).first().unwrap_or(&Value::Null);
+  let name = expected_name::read(&expected.expected_first_friendly_name);
+  let level = |level: u64| name_at(top, level);
+  let areas: Vec<String> = (9..12).filter_map(level).collect();
+  let number_differs = number_of(top) != name.number;
+  let is_compound = name.number.is_some_and(|number| number.contains('-'));
+  let wrong_area =
+    areas != name.areas || level(4).as_deref() != name.state || level(2).as_deref() != name.country;
+  let factor = if top.is_null() {
+    NOT_MEASURED
+  } else {
+    quality_factor_of(distance_to_the_reference(top, expected))
+  };
+  let flag = |observed: bool| checkbox::from(observed) as u32;
+  vec![
+    ("quality_factor", factor),
+    ("compound_number", flag(number_differs && is_compound)),
+    ("wrong_area", flag(wrong_area)),
+    ("wrong_city", flag(level(8).as_deref() != name.city)),
+    ("wrong_number", flag(number_differs && !is_compound)),
+    (
+      "wrong_street",
+      flag(level(12).as_deref() != Some(name.street)),
+    ),
+  ]
 }
 
-fn check_street_of_the_coordinates(expected: &parameter, answer: &Value) -> Result<(), String> {
+fn observed_by_the_reference_point(expected: &parameter, answer: &Value) -> Vec<column> {
   let street = street_of(&expected.expected_first_friendly_name);
-  let answered = matches(answer).iter().any(|m| {
-    street_of(friendly_name_of(m)) == street
-      && distance_to_the_reference(m, expected) <= expected.coordinates_tolerance_radius_in_meters
-  });
-  if answered {
-    return Ok(());
-  }
-  let names: Vec<&str> = matches(answer).iter().map(friendly_name_of).collect();
-  Err(format!("answered no {street:?}, but {names:?}"))
+  let nearest = matches(answer)
+    .iter()
+    .filter(|m| street_of(friendly_name_of(m)) == street)
+    .map(|m| distance_to_the_reference(m, expected))
+    .min_by(f64::total_cmp);
+  vec![
+    (
+      "reverse_quality_factor",
+      nearest.map_or(NOT_MEASURED, quality_factor_of),
+    ),
+    (
+      "reverse_wrong_street",
+      checkbox::from(nearest.is_none()) as u32,
+    ),
+  ]
+}
+
+fn differences(written: &[column], observed: &[column]) -> Vec<String> {
+  written
+    .iter()
+    .zip(observed)
+    .filter(|(written, observed)| written != observed)
+    .map(|((column, written), (_, observed))| {
+      format!("`{column}` is {written} in the file and {observed} today")
+    })
+    .collect()
+}
+
+fn describe(columns: &[column]) -> String {
+  columns
+    .iter()
+    .filter(|(_, value)| *value != 0)
+    .map(|(column, value)| format!("{column} {value}"))
+    .collect::<Vec<_>>()
+    .join(", ")
 }
 
 struct direction {
   input: fn(&parameter) -> &str,
-  known_miss: fn(&parameter) -> Option<miss>,
-  check: fn(&parameter, &Value) -> Result<(), String>,
+  written: fn(&parameter) -> Vec<column>,
+  observed: fn(&parameter, &Value) -> Vec<column>,
+  answers_the_whole_name: bool,
 }
 
 const ADDRESS: direction = direction {
   input: |p| &p.input_query,
-  known_miss: |p| p.known_miss,
-  check: check_coordinates_of_the_address,
+  written: parameter::columns_of_the_address,
+  observed: observed_by_the_address,
+  answers_the_whole_name: true,
 };
 
 const REFERENCE_POINT: direction = direction {
   input: |p| &p.expected_first_coordinates,
-  known_miss: |p| p.known_reverse_miss,
-  check: check_street_of_the_coordinates,
+  written: parameter::columns_of_the_reference_point,
+  observed: observed_by_the_reference_point,
+  answers_the_whole_name: false,
 };
 
 fn assert_every_parameter(country: &'static country, direction: &direction) {
@@ -209,42 +340,47 @@ fn assert_every_parameter(country: &'static country, direction: &direction) {
   let s = w.start_server();
 
   let mut right = 0;
+  let mut within_the_first_step = 0;
   let mut known_misses = 0;
   let mut surprises: Vec<String> = Vec::new();
   for (line, expected) in &parameters {
     let input = (direction.input)(expected);
     let row = format!("{file}:{line} {input:?}");
-    let known_miss = (direction.known_miss)(expected);
-    if known_miss == Some(miss::not_covered) {
+    if expected.not_covered == checkbox::checked {
       known_misses += 1;
       println!("{row} ... not covered by the map");
       continue;
     }
     let answer = answer_of(w, &s, input).unwrap_or_else(|e| panic!("{row} {e}"));
-    match ((direction.check)(expected, &answer), known_miss) {
-      (Ok(()), None) => {
-        right += 1;
-        println!("{row} ... ok");
-      }
-      (Err(_), Some(cause)) => {
-        known_misses += 1;
-        println!("{row} ... known miss, {cause:?}");
-      }
-      (Err(missed), None) => {
-        println!("{row} ... FAILED");
-        surprises.push(format!("{row} {missed}"));
-      }
-      (Ok(()), Some(cause)) => {
-        println!("{row} ... FAILED");
-        surprises.push(format!(
-          "{row} is right now, so clear its known miss, {cause:?}"
-        ));
-      }
+    let written = (direction.written)(expected);
+    let observed = (direction.observed)(expected, &answer);
+    let (factor, causes) = observed.split_first().expect("the factor comes first");
+    let no_cause = causes.iter().all(|(_, value)| *value == 0);
+    let mut problems = differences(&written, &observed);
+    let top = matches(&answer).first().map_or("nothing", friendly_name_of);
+    if direction.answers_the_whole_name && no_cause && top != expected.expected_first_friendly_name
+    {
+      problems.push("no column tells the two names apart".to_string());
+    }
+    if !problems.is_empty() {
+      println!("{row} ... FAILED");
+      surprises.push(format!("{row} answered {top:?}: {}", problems.join(", ")));
+      continue;
+    }
+    let described = describe(&observed);
+    if no_cause {
+      right += 1;
+      within_the_first_step += usize::from(factor.1 == 1);
+      println!("{row} ... ok, {described}");
+    } else {
+      known_misses += 1;
+      println!("{row} ... known miss, {described}");
     }
   }
 
   let summary = format!(
-    "{file}: {right} of {} right, {known_misses} known misses, {} surprises",
+    "{file}: {right} of {} right, {within_the_first_step} of them within \
+     {METERS_PER_QUALITY_FACTOR} m, {known_misses} known misses, {} surprises",
     parameters.len(),
     surprises.len()
   );

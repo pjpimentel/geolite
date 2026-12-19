@@ -63,30 +63,34 @@ one address per row, named by its line in the file:
 | `input_query` | the address asked |
 | `expected_first_friendly_name` | the name the first match must answer whole |
 | `expected_first_coordinates` | `latitude,longitude` of the reference point |
-| `coordinates_tolerance_radius_in_meters` | how far from the point the first match may be |
-| `known_miss` | why the address is not answered right today, empty when it is |
-| `known_reverse_miss` | the same for the reference point |
+| `quality_factor` | how far the first match is from the point, in steps of 10 m rounded up, with no upper limit: the higher, the worse |
+| `reverse_quality_factor` | the same for the nearest match on the street of the address, asked by the reference point |
+| one column per cause below | `1` when the answer shows it today, `0` otherwise |
 
-the radius is the smallest multiple of 10 that holds the answer today in both directions, so a point
-that moves is caught: a change that moves one on purpose widens its radius in the same patch.
+a factor of `1`, the first 10 m, is the best there is and the quality wanted of every row. the
+factor written is the one of today, so it ranks the rows and holds them in place: the test fails
+when a row moves to another step, farther or nearer, and the new factor is written in the patch that
+moves it. it is `0` when there is nothing to measure, as the row is not asked or its street is not
+among the answers.
 
 each country is asked both ways: the address, whose first match must be the expected one, and the
-reference point, which must answer the street of the address among its matches, within the
-tolerance. the number and the order are not asked of the point: it sits on the building, so another
-street can be nearer to it. the cli and the http api must answer the same.
+reference point, which must answer the street of the address among its matches. the number and the
+order are not asked of the point: it sits on the building, so another street can be nearer to it. the
+cli and the http api must answer the same.
 
-a known miss is asked too, and fails the test once it is answered right, so the mark is cleared in the
-patch that fixes it. its causes:
+a row with any cause at `1` is a known miss. every cause is judged alone and checked against the file,
+so a row fails the test when it gains a cause or loses one. the factor is not a cause: a row with the
+right name is right however far it is. the causes:
 
 | cause | what happens |
 |---|---|
 | `compound_number` | a number such as 5-75 is dropped or cut |
-| `wrong_number` | the street is right and answers another number, being too short for the one asked or cut in stretches |
-| `wrong_area` | the street and the number are right, under other areas |
-| `wrong_street` | another street, or an area, of the same city answers first |
-| `wrong_city` | another city answers first |
-| `far_from_the_point` | the name is right and the point is too far; by the reference point, its street is not among the answers |
-| `not_covered` | the map does not hold the place, so the row is not asked |
+| `wrong_area` | the neighbourhood, the state or the country is another one or is missing |
+| `wrong_city` | the city is another one or is missing |
+| `wrong_number` | the number is another one or is missing, the street being too short for the one asked or cut in stretches |
+| `wrong_street` | another street, or an area with no street, answers first |
+| `reverse_wrong_street` | by the reference point, the street of the address is not among the answers |
+| `not_covered` | the map does not hold the place, so the row is not asked in either direction |
 
 the `not_covered` ones are in pernambuco outside recife, maranhão, aquiraz and maranguape. an empty name or
 point is one no source settled.
@@ -103,7 +107,7 @@ ones that hold the point.
 
 ### fortaleza and santos
 
-what is behind their known misses, by the address:
+what is behind their known misses and their two farthest rows, by the address:
 
 | query | answer today | cause |
 |---|---|---|
@@ -113,16 +117,19 @@ what is behind their known misses, by the address:
 | avenida bartolomeu de gusmao 15, santos | a homonym in guarujá | osm writes bartholomeu, so the strict query finds only the names without the h |
 | avenida bartolomeu de gusmao 192, santos | the convention centre | osm writes bartholomeu, and names avenida rei pelé the stretch that holds the number |
 | avenida doutor claudio luis da costa 50, santos | the street of the same name | osm writes luiz on the avenue and luís on the street |
+| praca visconde de maua, centro, santos | the street of the same name | osm draws the square as a park, which the extraction does not read |
+| rod. conego domenico rangoni, cubatao | the stretch of the same road in guarujá | the map holds the road in cubatão but not the whole limit of the city, so the stretch has no city |
 | RUA BARAO DE ARACATI 341 s/n FORTALEZA-CE | the same number in aldeota, 1.3 km away | the number is interpolated on two stretches of the street, and the wrong one answers first |
 | RUA CONEGO DE CASTRO 5548 5548 FORTALEZA-CE | the same number in parangaba, 2 km away | osm writes rua on one stretch and avenida on the one that holds the number |
 | R FRANCISCA MARIA DA CNC 1545 360 FORTALEZA-CE | rua maria francisca, 14.3 km away | `CNC` is conceição, which the preset does not abbreviate |
 
-and by the reference point, each one deep in a block, with ten other ways nearer than its street:
+and by the reference point, the first two deep in a block, with ten other ways nearer than their street:
 
 | address | street |
 |---|---|
 | avenida washington soares 1321, fortaleza | 441 m away |
 | rua oswaldo cruz 197, santos | 202 m away |
+| praca visconde de maua, centro, santos | not in the base |
 
 ## licence
 
