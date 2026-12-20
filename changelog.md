@@ -3,6 +3,7 @@
 ## **planned** - 0.0.x
 
 1. REMOVED the web ui served at `/` by `http-server`, so the server serves only the api.
+1. REMOVED `brazil.osm.pbf` from the general tests, which run on the `br.osm.pbf` of the country tests instead, so brazil has one map in the repository.
 1. MODIFIED the data of a base to a storage format of our own in place of the sqlite pages, read-only and compact, so a base takes less disk to keep, download and publish.
 1. ADDED a repository of prebuilt data per region and schema version, with a `geolite fetch <region>` that downloads instead of building, so a user queries without the build.
 1. ADDED a study of a geofabrik proxy that mirrors, caches and versions the extracts, so a build is reproducible and survives the origin being down.

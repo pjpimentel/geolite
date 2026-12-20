@@ -12,7 +12,7 @@ use serde_json::{Value, json};
 
 pub static SCENARIO: scenario = scenario {
   region: "01_general",
-  fixture_dir: "02_preset_brazil",
+  fixture_dir: "01_general",
   pbf: "brazil.osm.pbf",
 };
 
