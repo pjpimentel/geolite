@@ -55,6 +55,10 @@ countries!(
   pe { city_level: 8 },
   py { city_level: 8 },
   uy { city_level: 8 },
+  ve {
+    city_level: 8,
+    district_level: 6
+  },
 );
 
 pub(crate) struct country {

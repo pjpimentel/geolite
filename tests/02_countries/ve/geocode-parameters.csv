@@ -1,0 +1,21 @@
+input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
+"av. 4 29, independencia, venezuela","Avenida 4, 29, Municipio Independencia, Estado Yaracuy, Venezuela","10.3287834,-68.7461165",45,0,0,0,0,0,3,0,0
+"avenida sorocaima 1, caracas, venezuela","Avenida Sorocaima, 1, Caracas, Municipio Chacao, Estado Miranda, Venezuela","10.490282,-66.8609187",2,0,1,0,0,0,2,0,0
+"calle los guayos 8448, valencia, venezuela","Calle Los Guayos, 8448, Municipio Valencia, Estado Carabobo, Venezuela","10.2179141,-67.994402",2,0,0,0,0,0,2,0,0
+"calle 11 18 - 25, san cristobal, venezuela","Calle 11, 18 - 25, Municipio San Cristóbal, Estado Táchira, Venezuela","7.770526,-72.2221996",81,1,0,0,0,0,3,0,0
+"av. fuerzas armadas 3001, barcelona, venezuela","Avenida Fuerzas Armadas, 3001, Barcelona, Municipio Simón Bolívar, Estado Anzoátegui, Venezuela","10.1532846,-64.685913",17,0,0,0,1,0,4,0,0
+"avenida fernandez de zerpa 12, cumana, venezuela","Avenida Fernández de Zerpa, 12, Cumaná, Municipio Sucre, Estado Sucre, Venezuela","10.4734744,-64.1738048",14,0,0,0,0,0,4,0,0
+"avenida libertad 201, carupano, venezuela","Avenida Libertad, 201, Carúpano, Municipio Bermúdez, Estado Sucre, Venezuela","10.6614777,-63.2542302",73,0,0,0,0,0,3,0,0
+"calle 2 bolivar, ciudad guayana, venezuela","Calle 2 Bolívar, Ciudad Guayana, Municipio Caroní, Estado Bolívar, Venezuela, 8050;8051","8.3700348,-62.6646631",6,0,0,0,0,0,4,0,0
+"calle igualdad, ciudad bolivar, venezuela","Calle Igualdad, Ciudad Bolívar, Municipio Heres, Estado Bolívar, Venezuela","8.14236,-63.5510373",10,0,0,0,0,0,1,0,0
+"calle 23, barquisimeto, venezuela","Calle 23, Municipio Iribarren, Estado Lara, Venezuela","10.0663818,-69.3140863",66,0,0,0,1,0,2,0,0
+"avenida oeste 9 3, caracas, venezuela","Avenida Oeste 9, 3, Caracas, Municipio Libertador, Distrito Capital, Venezuela","10.5136452,-66.9166872",24,0,0,0,0,0,2,0,0
+"calle juncal, barcelona, venezuela","Calle Juncal, Barcelona, Municipio Simón Bolívar, Estado Anzoátegui, Venezuela","10.1339029,-64.6839725",28,0,0,0,0,0,2,0,0
+"avenida germania, ciudad bolivar, venezuela","Avenida Germania, Ciudad Bolívar, Municipio Heres, Estado Bolívar, Venezuela","8.1321794,-63.5370304",65,0,0,0,0,0,8,0,0
+"carrera 13, san cristobal, venezuela","Carrera 13, Municipio San Cristóbal, Estado Táchira, Venezuela","7.7711855,-72.2268979",58,0,0,0,1,0,2,0,0
+"avenida miranda, maracay, venezuela","Avenida Miranda, Municipio Girardot, Estado Aragua, Venezuela","10.2506817,-67.6022028",29,0,0,0,0,0,1,0,0
+"av.1 hoyada de milla 33, merida, venezuela","Av.1 Hoyada de Milla, 33, Municipio Libertador, Estado Mérida, Venezuela","8.6199048,-71.131076",92,0,0,0,0,0,4,0,0
+"calle tunez 29, ciudad guayana, venezuela","Calle Túnez, 29, Ciudad Guayana, Municipio Caroní, Estado Bolívar, Venezuela, 8050;8051","8.27989,-62.7188101",6,0,0,0,0,0,3,0,0
+"avenida este 2 155, caracas, venezuela","Avenida Este 2, 155, Caracas, Municipio Libertador, Distrito Capital, Venezuela","10.5021202,-66.8989605",2,0,0,0,0,0,2,0,0
+"avenida la paz 2, puerto cabello, venezuela","Avenida La Paz, 2, Puerto Cabello, Municipio Puerto Cabello, Estado Carabobo, Venezuela","10.4724439,-68.0421162",10,0,0,0,0,0,10,0,0
+"avenida espana 10, el tigre, venezuela","Avenida España, 10, El Tigre, Municipio Simón Rodríguez, Estado Anzoátegui, Venezuela","8.8861163,-64.260916",2,0,0,0,0,0,2,0,0
