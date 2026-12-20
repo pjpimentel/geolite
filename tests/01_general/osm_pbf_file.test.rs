@@ -1,8 +1,9 @@
 use std::path::Path;
+use std::time::{Duration, Instant};
 
 use crate::common::harness::{open_scratch, open_sqlite_at, output, plain, query_at, world};
 use crate::common::query::first;
-use crate::common::stub;
+use crate::common::stub::{self, failure};
 use crate::extract::{REGENERATE, extracted, stage};
 use crate::general::world;
 
@@ -905,4 +906,101 @@ fn _20_the_header_stage_stores_the_features_as_json_and_leaves_the_absent_fields
       && header.base_url.is_none(),
     "the fixture header carries no bbox, source or osmosis fields; {REGENERATE}"
   );
+}
+
+// 21. a request that fails is tried again
+#[test]
+#[ignore]
+fn _21_the_index_is_fetched_at_the_third_attempt_after_a_growing_wait() {
+  let w = world();
+  let dir = w.scratch("index_retry");
+  let s = stub::start_failing(
+    INDEX,
+    vec![],
+    vec![
+      ("GET index.json", failure::closed),
+      ("GET index.json", failure::status("503 Service Unavailable")),
+    ],
+  );
+  let started = Instant::now();
+  let out = ls(w, &dir, &s.url("/index.json"));
+  assert!(out.stdout.contains("alpha"), "stdout: {}", out.stdout);
+  assert_eq!(s.requests("GET index.json"), 3);
+  assert!(
+    started.elapsed() >= Duration::from_secs(6),
+    "waited only {:?}",
+    started.elapsed()
+  );
+}
+
+// 22. a request that fails is tried again
+#[test]
+#[ignore]
+fn _22_a_download_cut_in_half_resumes_and_ends_with_the_whole_file() {
+  let w = world();
+  let dir = w.scratch("download_retry");
+  let bytes = fixture_bytes(w);
+  let s = stub::start_failing(
+    INDEX,
+    vec![("alpha.osm.pbf", bytes.clone())],
+    vec![
+      (
+        "HEAD alpha.osm.pbf",
+        failure::status("503 Service Unavailable"),
+      ),
+      ("GET alpha.osm.pbf", failure::cut_in_half),
+      ("GET alpha.osm.pbf.md5", failure::closed),
+    ],
+  );
+  download(w, &dir, &s.url("/index.json"), "alpha");
+  let saved = std::fs::read(dir.join("alpha.osm.pbf")).expect("the download must exist");
+  assert!(
+    saved == bytes,
+    "{} bytes saved of {}",
+    saved.len(),
+    bytes.len()
+  );
+  for request in [
+    "HEAD alpha.osm.pbf",
+    "GET alpha.osm.pbf",
+    "GET alpha.osm.pbf.md5",
+  ] {
+    assert_eq!(s.requests(request), 2, "{request}");
+  }
+}
+
+// 23. a request that fails is tried again
+#[test]
+#[ignore]
+fn _23_the_index_gives_up_after_three_attempts_and_at_once_when_it_is_not_found() {
+  let w = world();
+  for (name, status, attempts) in [
+    ("index_gives_up", "503 Service Unavailable", 3),
+    ("index_not_found", "404 Not Found", 1),
+  ] {
+    let dir = w.scratch(name);
+    let s = stub::start_failing(
+      INDEX,
+      vec![],
+      vec![("GET index.json", failure::status(status)); 4],
+    );
+    let endpoint = s.url("/index.json");
+    let out = w.geolite_in(
+      &dir,
+      &[
+        "osm-pbf-file",
+        "--ls-endpoint",
+        &endpoint,
+        "ls",
+        "geofabrik",
+      ],
+    );
+    assert_ne!(out.status, 0, "{status} must fail");
+    assert!(
+      out.stderr.contains("failed to fetch geofabrik index"),
+      "stderr: {}",
+      out.stderr
+    );
+    assert_eq!(s.requests("GET index.json"), attempts, "{status}");
+  }
 }
