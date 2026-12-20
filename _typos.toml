@@ -57,6 +57,10 @@ mena = "mena"
 # a town named by the ecuador preset
 pilar = "pilar"
 
+# places named by the suriname preset
+nationaal = "nationaal"
+smal = "smal"
+
 # french title carried by the french guiana preset
 sergent = "sergent"
 
