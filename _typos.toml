@@ -57,6 +57,9 @@ mena = "mena"
 # a town named by the ecuador preset
 pilar = "pilar"
 
+# french title carried by the french guiana preset
+sergent = "sergent"
+
 # typos splits on digits, so `flate2` crate name becomes `flate` + `2`
 flate = "flate"
 
