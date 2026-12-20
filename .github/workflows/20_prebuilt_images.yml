@@ -14,7 +14,11 @@ on:
         type: choice
         options:
           - south-america
+          - central-america
+          - canada
+          - mexico
           - portugal
+          - spain
           - netherlands
           - switzerland
   schedule:
@@ -42,7 +46,7 @@ jobs:
           if [ -n "$REGION" ]; then
             echo "regions=[\"$REGION\"]" >> "$GITHUB_OUTPUT"
           else
-            echo 'regions=["south-america","portugal","netherlands","switzerland"]' >> "$GITHUB_OUTPUT"
+            echo 'regions=["south-america","central-america","canada","mexico","portugal","spain","netherlands","switzerland"]' >> "$GITHUB_OUTPUT"
           fi
           echo "version=${VERSION:-latest}" >> "$GITHUB_OUTPUT"
 
