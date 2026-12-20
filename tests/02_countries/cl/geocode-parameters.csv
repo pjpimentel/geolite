@@ -1,0 +1,21 @@
+input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
+"arturo prat 200, tiltil, chile","Arturo Prat, 200, Tiltil, Región Metropolitana de Santiago, Chile","-33.085269,-70.9296792",102,0,0,0,1,0,6,0,0
+"avenida independencia 3499, conchali, chile","Avenida Independencia, 3499, Conchalí, Región Metropolitana de Santiago, Chile","-33.3962887,-70.6708976",4,0,0,0,0,0,3,0,0
+"nueva york 52, santiago, chile","Nueva York, 52, Santiago, Región Metropolitana de Santiago, Chile","-33.4424104,-70.6511716",2,0,0,0,0,0,2,0,0
+"avenida americo vespucio sur 100, las condes, chile","Avenida Américo Vespucio Sur, 100, Las Condes, Región Metropolitana de Santiago, Chile","-33.4153152,-70.5833818",5,0,0,0,0,0,5,0,0
+"avenida andres bello 1895, providencia, chile","Avenida Andrés Bello, 1895, Providencia, Región Metropolitana de Santiago, Chile","-33.4227551,-70.6162406",3,0,0,0,0,0,3,0,0
+"ramon cruz montt 1176, nunoa, chile","Ramón Cruz Montt, 1176, Ñuñoa, Región Metropolitana de Santiago, Chile","-33.4653208,-70.5805923",10,0,0,0,0,0,8,0,0
+"plaza sotomayor 233, valparaiso, chile","Plaza Sotomayor, 233, Valparaíso, Región de Valparaíso, Chile","-33.039163,-71.6287921",9,0,1,0,1,0,3,0,0
+"miraflores 899, temuco, chile","Miraflores, 899, Temuco, Región de la Araucanía, Chile","-38.7341487,-72.588323",4,0,0,0,0,0,4,0,0
+"chacabuco 121, curico, chile","Chacabuco, 121, Curicó, Región del Maule, Chile","-34.9895247,-71.2356258",4,0,0,0,0,0,3,0,0
+"av 18 de septiembre 1000, arica, chile","18 de Septiembre, 1000, Arica, Región de Arica y Parinacota, Chile","-18.4828104,-70.3125091",2,0,0,0,0,0,2,0,0
+"sangra 315, arica, chile","Sangra, 315, Arica, Región de Arica y Parinacota, Chile","-18.4792472,-70.3193352",1,0,0,0,0,0,1,0,0
+"huerfanos 2919, santiago, chile","Huérfanos, 2919, Santiago, Región Metropolitana de Santiago, Chile","-33.4421898,-70.6758062",11,0,0,0,1,1,2,0,0
+"ricardo de ferrari 488, valparaiso, chile","Ricardo de Ferrari, 488, Valparaíso, Región de Valparaíso, Chile","-33.051876,-71.6220641",1,0,0,1,0,0,1,0,0
+"san jose 1053, independencia, chile","San José, 1053, Independencia, Región Metropolitana de Santiago, Chile","-33.4143977,-70.6534896",8,0,0,0,0,0,8,0,0
+"avenida juan mackenna 555, osorno, chile","Avenida Juan Mackenna, 555, Osorno, Región de Los Lagos, Chile","-40.5747636,-73.1409949",5,0,0,0,0,0,5,0,0
+"avenida presidente kennedy 4601, las condes, chile","Avenida Presidente Kennedy, 4601, Las Condes, Región Metropolitana de Santiago, Chile","-33.4038931,-70.5828709",13,0,0,0,0,0,12,0,0
+"ejercito 395, osorno, chile","Ejército, 395, Osorno, Región de Los Lagos, Chile","-40.5755615,-73.145248",17,0,0,0,0,0,15,0,0
+"avenida libertador bernardo o'higgins 632, santiago, chile","Avenida Libertador Bernardo O'Higgins, 632, Santiago, Región Metropolitana de Santiago, Chile","-33.4429414,-70.645226",3,0,0,0,0,0,3,0,0
+"higuera 133, valparaiso, chile","Higuera, 133, Valparaíso, Región de Valparaíso, Chile","-33.0406733,-71.6306422",2,0,1,0,0,0,2,0,0
+"tinquilco 3, pucon, chile","Pasaje Tinquilco, 3, Pucón, Región de la Araucanía, Chile","-39.2707347,-71.9700747",2,0,0,0,0,0,2,0,0
