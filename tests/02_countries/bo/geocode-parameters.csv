@@ -1,0 +1,21 @@
+input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
+"avenida jose ballivian 0517, cochabamba, bolivia","Avenida José Ballivián, 0517, Cochabamba, Cochabamba, Bolivia","-17.3875777,-66.1562862",3,0,0,0,0,0,3,0,0
+"avenida 6 de agosto 2827, la paz, bolivia","Avenida 6 de Agosto, 2827, Municipio Nuestra Señora de La Paz, La Paz, Bolivia","-16.513941,-68.1212663",2,0,0,0,0,0,2,0,0
+"calle urcullo 49, sucre, bolivia","Calle Urcullo, 49, Municipio Sucre, Chuquisaca, Bolivia","-19.0391176,-65.2633381",117,0,0,0,0,0,1,0,0
+"calle lazaro de ribera 190, trinidad, bolivia","Calle Lázaro de Ribera, 190, Santísima Trinidad, Beni, Bolivia","-14.8448433,-64.9056142",2,0,0,0,0,0,2,0,0
+"calle civica 47, cobija, bolivia","Calle Cívica, 47, Cobija, Pando, Bolivia","-11.0226702,-68.7585826",7,0,0,0,0,0,7,0,0
+"avenida sargento flores 5, oruro, bolivia","Avenida Sargento Flores, 5, Municipio Oruro, Oruro, Bolivia","-17.9582443,-67.1065357",2,0,0,0,0,0,2,0,0
+"calle dr. victor pinto 84, santa cruz de la sierra, bolivia","Calle Doctor Víctor Pinto, 84, Municipio Santa Cruz de la Sierra, Santa Cruz, Bolivia","-17.7605767,-63.1952123",2,0,0,0,0,0,2,0,0
+"avenida del maestro 310, potosi, bolivia","Avenida del Maestro, 310, Municipio Potosí, Potosí, Bolivia","-19.5827261,-65.7575417",2,0,0,0,0,0,2,0,0
+"calle ballivian 699, tarija, bolivia","Calle Ballivián, 699, Municipio Tarija, Tarija, Bolivia","-21.5311878,-64.7366445",47,0,0,0,1,0,2,0,0
+"calle mejillones 391, quillacollo, bolivia","Calle Mejillones, 391, Quillacollo, Cochabamba, Bolivia","-17.3905486,-66.2761686",3,0,0,0,0,0,3,0,0
+"plaza 25 de mayo 59, sucre, bolivia","Plaza 25 de Mayo, 59, Municipio Sucre, Chuquisaca, Bolivia","-19.0471186,-65.2594814",2,0,0,0,0,0,2,0,0
+"calle jaime mendoza 1074, la paz, bolivia","Calle Jaime Mendoza, 1074, Municipio Nuestra Señora de La Paz, La Paz, Bolivia","-16.5433741,-68.0803831",1,0,0,0,0,0,1,0,0
+"calle florida 224, santa cruz de la sierra, bolivia","Calle Florida, 224, Municipio Santa Cruz de la Sierra, Santa Cruz, Bolivia","-17.781847,-63.1841912",1,0,0,0,0,0,1,0,0
+"calle sucre 66, santiago de andamarca, bolivia","Calle Sucre, 66, Municipio Santiago de Andamarca, Oruro, Bolivia","-18.7786858,-67.5057573",3,0,0,0,0,0,3,0,0
+"calle colon 641, tarija, bolivia","Calle Colón, 641, Municipio Tarija, Tarija, Bolivia","-21.534073,-64.7321548",3,0,0,0,0,0,2,0,0
+"calle apolinar jaen 710, la paz, bolivia","Calle Apolinar Jaen, 710, Municipio Nuestra Señora de La Paz, La Paz, Bolivia","-16.4926097,-68.1360369",1,0,0,0,0,0,1,0,0
+"calle 6 de octubre 6144, oruro, bolivia","Calle 6 de Octubre, 6144, Municipio Oruro, Oruro, Bolivia","-17.970742,-67.1127379",227,0,0,0,1,0,1,0,0
+"calle comercio 51, atocha, bolivia","Calle Comercio, 51, Municipio Atocha, Potosí, Bolivia","-20.9365659,-66.221805",1,0,0,0,0,0,1,0,0
+"avenida ferroviaria 60, uyuni, bolivia","Avenida Ferroviaria, 60, Uyuni, Potosí, Bolivia","-20.4653201,-66.8251393",45,0,0,0,0,0,2,0,0
+"calle 25 de mayo 329, cochabamba, bolivia","Calle 25 de Mayo, 329, Cochabamba, Cochabamba, Bolivia","-17.3895588,-66.1561891",2,0,0,0,0,0,2,0,0
