@@ -196,3 +196,23 @@ jobs:
             --tag pjpimentel/geolite:latest \
             ghcr.io/pjpimentel/geolite:$VERSION-amd64 \
             ghcr.io/pjpimentel/geolite:$VERSION-arm64
+
+  trigger_prebuilt:
+    name: trigger prebuilt images
+    needs:
+      - resolve
+      - publish
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: trigger prebuilt images
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ needs.resolve.outputs.version }}
+        run: |
+          gh workflow run 20_prebuilt_images.yml \
+            --repo "$GITHUB_REPOSITORY" \
+            --ref "$GITHUB_REF_NAME" \
+            -f version="$VERSION" \
+            -f region=all

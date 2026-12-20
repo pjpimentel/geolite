@@ -9,12 +9,18 @@ on:
         default: latest
         type: string
       region:
-        description: region to build, a continent or a country of the geofabrik index
+        description: region to build, a continent or a country of the geofabrik index, or all of them
         required: true
+        default: all
         type: choice
         options:
+          - all
           - south-america
+          - central-america
+          - canada
+          - mexico
           - portugal
+          - spain
           - netherlands
           - switzerland
   schedule:
@@ -36,13 +42,13 @@ jobs:
       - name: resolve regions and version
         id: matrix
         env:
-          REGION: ${{ inputs.region }}
+          REGION: ${{ inputs.region || 'all' }}
           VERSION: ${{ inputs.version }}
         run: |
-          if [ -n "$REGION" ]; then
+          if [ "$REGION" != "all" ]; then
             echo "regions=[\"$REGION\"]" >> "$GITHUB_OUTPUT"
           else
-            echo 'regions=["south-america","portugal","netherlands","switzerland"]' >> "$GITHUB_OUTPUT"
+            echo 'regions=["south-america","central-america","canada","mexico","portugal","spain","netherlands","switzerland"]' >> "$GITHUB_OUTPUT"
           fi
           echo "version=${VERSION:-latest}" >> "$GITHUB_OUTPUT"
 

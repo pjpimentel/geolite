@@ -88,9 +88,13 @@ the dated tag keeps each build.
 | # | region | docker cmd |
 |---|--------|------------|
 | 1 | [south-america](https://hub.docker.com/layers/pjpimentel/geolite/prebuilt-south-america) | `docker run -p 8080:8080 pjpimentel/geolite:prebuilt-south-america` |
-| 2 | [portugal](https://hub.docker.com/layers/pjpimentel/geolite/prebuilt-portugal) | `docker run -p 8080:8080 pjpimentel/geolite:prebuilt-portugal` |
-| 3 | [netherlands](https://hub.docker.com/layers/pjpimentel/geolite/prebuilt-netherlands) | `docker run -p 8080:8080 pjpimentel/geolite:prebuilt-netherlands` |
-| 4 | [switzerland](https://hub.docker.com/layers/pjpimentel/geolite/prebuilt-switzerland) | `docker run -p 8080:8080 pjpimentel/geolite:prebuilt-switzerland` |
+| 2 | [central-america](https://hub.docker.com/layers/pjpimentel/geolite/prebuilt-central-america) | `docker run -p 8080:8080 pjpimentel/geolite:prebuilt-central-america` |
+| 3 | [canada](https://hub.docker.com/layers/pjpimentel/geolite/prebuilt-canada) | `docker run -p 8080:8080 pjpimentel/geolite:prebuilt-canada` |
+| 4 | [mexico](https://hub.docker.com/layers/pjpimentel/geolite/prebuilt-mexico) | `docker run -p 8080:8080 pjpimentel/geolite:prebuilt-mexico` |
+| 5 | [portugal](https://hub.docker.com/layers/pjpimentel/geolite/prebuilt-portugal) | `docker run -p 8080:8080 pjpimentel/geolite:prebuilt-portugal` |
+| 6 | [spain](https://hub.docker.com/layers/pjpimentel/geolite/prebuilt-spain) | `docker run -p 8080:8080 pjpimentel/geolite:prebuilt-spain` |
+| 7 | [netherlands](https://hub.docker.com/layers/pjpimentel/geolite/prebuilt-netherlands) | `docker run -p 8080:8080 pjpimentel/geolite:prebuilt-netherlands` |
+| 8 | [switzerland](https://hub.docker.com/layers/pjpimentel/geolite/prebuilt-switzerland) | `docker run -p 8080:8080 pjpimentel/geolite:prebuilt-switzerland` |
 
 ---
 

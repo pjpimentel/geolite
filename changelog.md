@@ -3,6 +3,7 @@
 ## **planned** - 0.0.x
 
 1. REMOVED the web ui served at `/` by `http-server`, so the server serves only the api.
+1. REMOVED `brazil.osm.pbf` from the general tests, which run on the `br.osm.pbf` of the country tests instead, so brazil has one map in the repository.
 1. MODIFIED the data of a base to a storage format of our own in place of the sqlite pages, read-only and compact, so a base takes less disk to keep, download and publish.
 1. ADDED a repository of prebuilt data per region and schema version, with a `geolite fetch <region>` that downloads instead of building, so a user queries without the build.
 1. ADDED a study of a geofabrik proxy that mirrors, caches and versions the extracts, so a build is reproducible and survives the origin being down.
@@ -12,11 +13,20 @@
 1. ADDED a places api to `http-server` over the areas `/address` names and the named places a base does not hold yet (a stadium, a mall, a hospital, a station), extracted as places and never as streets: a place by its osm element, its children, a text search and an autocomplete, so a client browses places instead of only geocoding.
 1. ADDED location identifiers to every match of both services, a placepin code, a geohash and others, computed from the point and never stored (the placepin one through a rust crate of our own, to be published if none exists by then), so a point is said and typed as a short code.
 1. ADDED a study of the presets as toml files instead of rust consts, the readability gained against the crates and the binary size it costs, so the format of a preset is decided by numbers.
-1. ADDED the boundary of a country to its preset, the wkt of `boundaries/<iso>.wkt` carried by `<iso>.rs`, so a country is one file holding its outline and its policy.
+1. ADDED the boundary of a country to its preset, as `boundary_wkt: Some(include_str!("boundaries/<iso>.wkt"))`, once every country with a boundary has a preset of its own (16 of 181 today), so one list holds the outline and the policy of each country.
 1. ADDED a `--preset` override to `extract-osm-admin-levels`, `index-addresses`, `query` and `http-server`, every row read under the named preset instead of its country's, so a base is built and answered under one policy when the boundaries are not the ones wanted.
-1. ADDED e2e scenarios over south america asking the landmarks and the official addresses of each of its countries, on real data cut around each one, so the answers over a continent are checked on the places a user actually types.
 1. ADDED `geolite address <id>` answering the record `/address` answers, so the shapes of an address are read without the server.
 1. ADDED a stored id to every address of a base, so an address is named by one key and not by its path.
+1. ADDED the united states to the prebuilt images, so north america is run without a build.
+
+## **2026-12-20** - 0.0.21
+
+1. MODIFIED the presets of south america, their street kinds, abbreviations, aliases, spelled numbers, levels and house-number rules, so an address is found and named the way each country writes it.
+1. MODIFIED the downloads to try a failed request three times, so a brief network failure does not end a build.
+1. MODIFIED the release to rebuild every prebuilt image once the docker image is published, so a prebuilt image runs the released version.
+1. ADDED a preset of french guiana, so its addresses follow its own rules.
+1. ADDED e2e tests per country of south america, so each one is checked on real addresses.
+1. ADDED prebuilt images of central america, canada, mexico and spain, so their countries are run without a build and their presets are reviewed on real bases.
 
 ## **2026-12-17** - 0.0.20
 

@@ -101,13 +101,14 @@ pub(super) fn geofabrik(
         .collect();
     }
   }
-  let body = http_client::agent()
-    .get(endpoint)
-    .call()
-    .expect("failed to fetch geofabrik index")
-    .into_body()
-    .read_to_string()
-    .expect("failed to read response body");
+  let body = http_client::with_retry(|| {
+    http_client::agent()
+      .get(endpoint)
+      .call()?
+      .into_body()
+      .read_to_string()
+  })
+  .expect("failed to fetch geofabrik index");
   let index: geofabrik_index =
     serde_json::from_str(&body).expect("failed to parse geofabrik index");
   let tx = conn

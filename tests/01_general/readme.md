@@ -1,11 +1,18 @@
+# the fixtures
+
+`brazil.osm.pbf` is the map every scenario of this target but one runs on: santos, são vicente,
+guarujá and cubatão, cut from a geofabrik extract by the local `brazil.build-fixture.sh` recipe, md5
+`44ba55e5d242559e6709418427ae9168`. it is a derivative database of openstreetmap data, ©
+[openstreetmap contributors](https://www.openstreetmap.org/copyright), under the
+[odbl 1.0](https://opendatacommons.org/licenses/odbl/).
+
 # the south-america fixture
 
 `south-america.osm.pbf` is a synthetic map, written by hand and not cut from openstreetmap: for
 each of the thirteen countries of south america it holds one closed level-2 boundary, a square of
 four corners 0.01° around a point well inside the compiled outline of the country, and one
 two-node street through its centre. nothing else: the scenario over it asserts that `build`
-writes one base per country, and needs no more. the brazil fixture of `02_preset_brazil` remains
-the map every other scenario of this target runs on.
+writes one base per country, and needs no more.
 
 ## layout
 

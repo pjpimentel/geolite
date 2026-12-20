@@ -5,6 +5,8 @@ use std::{
   sync::Arc,
 };
 
+use super::http_client;
+
 pub enum download_event<'a> {
   download_start {
     total: u64,
@@ -68,9 +70,7 @@ pub fn run(
 
   fs::create_dir_all(data_path).expect("failed to create data dir");
 
-  let head = super::http_client::agent()
-    .head(url)
-    .call()
+  let head = http_client::with_retry(|| http_client::agent().head(url).call())
     .expect("head request failed");
   let total: u64 = head
     .headers()
@@ -129,23 +129,29 @@ fn download_range(
   part_path: &Path,
   on_event: &(dyn Fn(download_event) + Send + Sync),
 ) {
-  let range = format!("bytes={start}-{end}");
-  let response = super::http_client::agent()
-    .get(url)
-    .header("range", &range)
-    .call()
-    .expect("range request failed");
-  let mut reader = response.into_body().into_reader();
   let mut file = fs::File::create(part_path).expect("failed to create part file");
   let mut buf = [0u8; 64 * 1024];
-  loop {
-    let n = reader.read(&mut buf).expect("failed to read chunk");
-    if n == 0 {
-      break;
+  let mut next = start;
+  http_client::with_retry(|| {
+    if next > end {
+      return Ok(());
     }
-    file.write_all(&buf[..n]).expect("failed to write part");
-    on_event(download_event::download_progress { delta: n as u64 });
-  }
+    let response = http_client::agent()
+      .get(url)
+      .header("range", format!("bytes={next}-{end}"))
+      .call()?;
+    let mut reader = response.into_body().into_reader();
+    loop {
+      let n = reader.read(&mut buf)?;
+      if n == 0 {
+        return Ok(());
+      }
+      file.write_all(&buf[..n]).expect("failed to write part");
+      next += n as u64;
+      on_event(download_event::download_progress { delta: n as u64 });
+    }
+  })
+  .expect("range request failed");
 }
 
 fn merge_parts(dest: &Path, parallel: u8, on_event: &(dyn Fn(download_event) + Send + Sync)) {
@@ -185,10 +191,14 @@ fn compute_md5(dest: &Path) -> String {
 
 fn verify_md5(url: &str, actual: &str) -> md5_status {
   let md5_url = format!("{url}.md5");
-  let Ok(response) = super::http_client::agent().get(&md5_url).call() else {
-    return md5_status::unavailable;
-  };
-  let Ok(body) = response.into_body().read_to_string() else {
+  let fetched = http_client::with_retry(|| {
+    http_client::agent()
+      .get(&md5_url)
+      .call()?
+      .into_body()
+      .read_to_string()
+  });
+  let Ok(body) = fetched else {
     return md5_status::unavailable;
   };
   let expected = body.split_whitespace().next().unwrap_or("").to_string();
