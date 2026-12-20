@@ -43,6 +43,11 @@ cll = "cll"
 # spanish title carried by the argentina preset abbreviations
 profesor = "profesor"
 
+# spanish words and an abbreviation carried by the chile preset
+oriente = "oriente"
+presidenta = "presidenta"
+stte = "stte"
+
 # typos splits on digits, so `flate2` crate name becomes `flate` + `2`
 flate = "flate"
 

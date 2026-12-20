@@ -48,6 +48,7 @@ countries!(
     district_level: 5
   },
   br { city_level: 8 },
+  cl { city_level: 8 },
   co { city_level: 6 },
 );
 
