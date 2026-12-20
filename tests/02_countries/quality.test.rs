@@ -50,6 +50,7 @@ countries!(
   br { city_level: 8 },
   cl { city_level: 8 },
   co { city_level: 6 },
+  ec { city_level: 6 },
   pe { city_level: 8 },
   py { city_level: 8 },
   uy { city_level: 8 },

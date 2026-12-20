@@ -54,6 +54,9 @@ carret = "carret"
 # a town named by the paraguay preset
 mena = "mena"
 
+# a town named by the ecuador preset
+pilar = "pilar"
+
 # typos splits on digits, so `flate2` crate name becomes `flate` + `2`
 flate = "flate"
 
