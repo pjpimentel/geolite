@@ -47,9 +47,21 @@ countries!(
     city_level: 8,
     district_level: 5
   },
+  bo { city_level: 8 },
   br { city_level: 8 },
   cl { city_level: 8 },
   co { city_level: 6 },
+  ec { city_level: 6 },
+  gf { city_level: 8 },
+  gy { city_level: 6 },
+  pe { city_level: 8 },
+  py { city_level: 8 },
+  sr { city_level: 6 },
+  uy { city_level: 8 },
+  ve {
+    city_level: 8,
+    district_level: 6
+  },
 );
 
 pub(crate) struct country {
@@ -291,9 +303,14 @@ fn observed_by_the_address(country: &country, expected: &parameter, answer: &Val
     .copied()
     .filter_map(level)
     .collect();
+  let repeats_the_city = top["admin_levels"].as_array().is_some_and(|levels| {
+    let cities = levels.iter().filter(|a| a["level"] == country.city_level);
+    cities.count() > 1
+  });
   let number_differs = number_of(top) != name.number;
   let is_compound = name.number.is_some_and(|number| number.contains('-'));
-  let wrong_area = areas != name.areas
+  let wrong_area = repeats_the_city
+    || areas != name.areas
     || districts != name.districts
     || level(STATE_LEVEL).as_deref() != name.state
     || level(COUNTRY_LEVEL).as_deref() != name.country;

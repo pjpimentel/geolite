@@ -1,0 +1,21 @@
+input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
+"dr. j.f. nassylaan 23, paramaribo, suriname","Dr. J.F. Nassylaan, 23, Centrum, Paramaribo, Suriname","5.8307018,-55.1614088",3,0,0,0,0,0,3,0,0
+"kleine combeweg 2-4, paramaribo, suriname","Kleine Combéweg, 2-4, Rainville, Paramaribo, Suriname","5.8265294,-55.1492188",6,1,0,0,0,0,6,0,0
+"grote combeweg 2, paramaribo, suriname","Grote Combéweg, 2, Rainville, Paramaribo, Suriname","5.8274085,-55.1515629",7,0,0,0,1,0,3,0,0
+"cederstraat 5, nieuw nickerie, suriname","Cederstraat, 5, Nieuw Nickerie, Nickerie, Suriname","5.9393553,-56.9883473",1,0,0,0,0,0,1,0,0
+"indira gandhiweg 503, de nieuwe grond, suriname","Indira Gandhiweg, 503, De Nieuwe Grond, Wanica, Suriname","5.7545659,-55.2085829",6,0,0,0,0,0,6,0,0
+"wilhelminastraat 45, nieuw amsterdam, suriname","Wilhelminastraat, 45, Nieuw Amsterdam, Commewijne, Suriname","5.8886395,-55.092331",10,0,0,0,0,0,10,0,0
+"indira gandhiweg 839, lelydorp, suriname","Indira Gandhiweg, 839, Lelydorp, Wanica, Suriname","5.7035976,-55.2159633",3,0,0,0,0,0,3,0,0
+"kwattaweg 618, wanica, suriname","Kwattaweg, 618, Kwatta, Wanica, Suriname","5.8465834,-55.230777",12,0,0,0,0,0,2,0,0
+"oostkanaalstraat 5, nieuw nickerie, suriname","Oostkanaalstraat, 5, Nieuw Nickerie, Nickerie, Suriname","5.9447754,-56.9921609",2,0,0,0,0,0,2,0,0
+"g.g. maynardstraat 34, nieuw nickerie, suriname","G. G. Maynardstraat, 34, Nieuw Nickerie, Nickerie, Suriname","5.9475344,-56.995151",1,0,0,0,0,0,1,0,0
+"henck arronstraat 22-24, paramaribo, suriname","Henck Arronstraat, 22-24, Rainville, Paramaribo, Suriname","5.8287263,-55.1539404",47,1,0,0,0,0,6,0,0
+"prinsessestraat 43, paramaribo, suriname","Prinsessestraat, 43, Rainville, Paramaribo, Suriname","5.8334186,-55.1574203",1,0,0,0,0,0,1,0,0
+"commewijnestraat 18, paramaribo, suriname","Commewijnestraat, 18, Beekhuizen, Paramaribo, Suriname","5.8130355,-55.1835507",13,0,0,0,0,0,4,0,0
+"keizerstraat 83, paramaribo, suriname","Keizerstraat, 83, Centrum, Paramaribo, Suriname","5.8288986,-55.1611358",3,0,0,0,0,0,3,0,0
+"wilhelminastraat, nieuw amsterdam, suriname","Wilhelminastraat, Nieuw Amsterdam, Commewijne, Suriname","5.8873094,-55.0922428",23,0,0,0,0,0,1,0,0
+"kleine waterstraat 15, paramaribo, suriname","Kleine Waterstraat, 15, Rainville, Paramaribo, Suriname","5.8285767,-55.147242",5,0,0,0,0,0,4,0,0
+"lalla rookhweg 25, paramaribo, suriname","Lalla Rookhweg, 25, Flora, Paramaribo, Suriname","5.8249766,-55.202738",89,0,0,1,0,0,2,0,0
+"r.p. bharosstraat 84, nieuw nickerie, suriname","R.P. Bharosstraat, 84, Nieuw Nickerie, Nickerie, Suriname","5.9456433,-56.9927219",5,0,0,0,0,0,4,0,0
+"adolf elias cairoweg 25, republiek, suriname","Adolf Elias Cairoweg, 25, Zuid, Para, Suriname","5.5062082,-55.2065717",1,0,0,0,0,0,1,0,0
+"betelpalmlaan 27, meerzorg, suriname","Betelpalmlaan, 27, Nieuw Amsterdam, Commewijne, Suriname","5.8494724,-55.0851861",3,0,0,0,0,0,3,0,0

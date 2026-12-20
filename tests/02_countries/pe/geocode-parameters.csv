@@ -1,0 +1,21 @@
+input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
+"avenida victor andres belaunde 332, lima, peru","Avenida Víctor Andrés Belaúnde, 332, San Isidro, Lima, Perú","-12.0954896,-77.0384551",30,0,0,0,0,0,3,0,0
+"avenida jose larco 1301, miraflores, peru","Avenida José Larco, 1301, Miraflores, Lima, Perú","-12.1311519,-77.0297749",2,0,0,0,0,0,1,0,0
+"avenida arequipa 298, lima, peru","Avenida Arequipa, 298, Lima, Lima, Perú","-12.066833,-77.0374022",76364,0,1,1,1,1,3,0,0
+"avenida el sol 239, cusco, peru","Avenida El Sol, 239, Distrito de Cusco, Cusco, Perú","-13.5187734,-71.9775927",4,0,0,0,0,0,3,0,0
+"portal de la municipalidad 100, arequipa, peru","Portal de la Municipalidad, 100, Arequipa, Arequipa, Perú","-16.3994308,-71.5370146",2,0,0,0,0,0,2,0,0
+"avenida belisario suarez 1075, san juan de miraflores, peru","Avenida Belisario Suárez, 1075, San Juan de Miraflores, Lima, Perú","-12.1632388,-76.9635794",43,0,0,0,0,0,4,0,0
+"avenida brasil 3501, magdalena del mar, peru","Avenida Brasil, 3501, Magdalena del Mar, Lima, Perú","-12.0916342,-77.0670845",2,0,0,0,0,0,2,0,0
+"jiron coronel francisco bolognesi 275, santiago de surco, peru","Jirón Coronel Francisco Bolognesi, 275, Santiago de Surco, Lima, Perú","-12.1451534,-77.0050318",2,0,0,0,0,0,2,0,0
+"el sardinero 100, santa maria del mar, peru","Calle El Sardinero, 100, Santa María del Mar, Lima, Perú","-12.4016275,-76.7734648",2,0,0,0,0,0,2,0,0
+"leon velarde 230, puerto maldonado, peru","Avenida León Velarde, 230, Tambopata, Madre de Dios, Perú","-12.5936528,-69.1768664",5,0,0,0,0,1,2,0,0
+"avenida nicolas de pierola 1222, lima, peru","Avenida Nicolás de Piérola, 1222, Lima, Lima, Perú","-12.054372,-77.0320582",111,0,0,0,0,1,4,0,0
+"avenida alfonso ugarte 650, lima, peru","Avenida Alfonso Ugarte, 650, Lima, Lima, Perú","-12.0479085,-77.0431177",6,0,0,0,0,0,4,0,0
+"avenida simon bolivar 1515, pueblo libre, peru","Avenida Simón Bolivar, 1515, Pueblo Libre, Lima, Perú","-12.0727825,-77.070908",9,0,0,0,0,0,9,0,0
+"ancash 1271, lima, peru","Jirón Áncash, 1271, Lima, Lima, Perú","-12.0461117,-77.0159134",131,0,0,0,1,1,3,0,0
+"retiro 160, miraflores, peru","Calle Retiro, 160, Miraflores, Lima, Perú","-12.1140615,-77.0407663",3,0,0,0,0,0,3,0,0
+"avenida la paz 1049, miraflores, peru","Avenida La Paz, 1049, Miraflores, Lima, Perú","-12.1286338,-77.0264777",4,0,0,0,0,0,4,0,0
+"avenida la marina 2153, iquitos, peru","Avenida La Marina, 2153, Punchana, Loreto, Perú","-3.715176,-73.2456425",4,0,0,0,0,0,4,0,0
+"jiron de la union 958, lima, peru","Jirón de la Unión, 958, Lima, Lima, Perú","-12.0507226,-77.0354817",8,0,0,0,0,0,8,0,0
+"san martin 200, pucallpa, peru","Avenida San Martín, 200, Callería, Ucayali, Perú","-8.3822524,-74.529949",40,0,0,0,0,1,3,0,0
+"calle los eucaliptos 590, san isidro, peru","Calle Los Eucaliptos, 590, San Isidro, Lima, Perú","-12.0979731,-77.0489108",11,0,0,0,0,0,11,0,0

@@ -1,0 +1,21 @@
+input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
+"rue de remire 1, cayenne, guyane","Rue de Rémire, 1, Cayenne, Guyane, France, 97300","4.9382194,-52.3350551",5,0,0,0,0,0,3,0,0
+"avenue leopold heder 27, cayenne, guyane","Avenue Léopold Héder, 27, Cayenne, Guyane, France, 97300","4.9417246,-52.3315507",5,0,0,0,0,0,3,0,0
+"place gaston monnerville 17, kourou, guyane","Place Gaston Monnerville, 17, Kourou, Guyane, France, 97310","5.1694227,-52.6513855",1,0,0,0,0,0,1,0,0
+"impasse menard 4, matoury, guyane","Impasse Ménard, 4, Matoury, Guyane, France, 97351","4.8493395,-52.331867",2,0,0,0,0,0,2,0,0
+"avenue de la marne 21, saint-laurent du maroni, guyane","Avenue de la Marne, 21, Saint-Laurent-du-Maroni, Guyane, France, 97320","5.4953658,-54.0338798",2,0,0,0,0,0,2,0,0
+"avenue des jardins-de-saint-agathe 1, macouria, guyane","Avenue des Jardins-de-Saint-Agathe, 1, Macouria, Guyane, France, 97355","5.0071549,-52.466959",23,0,0,0,0,0,4,0,0
+"rue georges gueril 25, saint-laurent-du-maroni, guyane","Rue Georges Guéril, 25, Saint-Laurent-du-Maroni, Guyane, France, 97320","5.5061537,-54.0253292",4,0,0,0,0,0,4,0,0
+"rue raymond cresson 1, kourou, guyane","Rue Raymond Cresson, 1, Kourou, Guyane, France, 97310","5.1527838,-52.6463011",2,0,0,0,0,0,2,0,0
+"rue paul-emile bienvenu 20, matoury, guyane","Rue Paul-Émile Bienvenu, 20, Matoury, Guyane, France, 97351","4.8496017,-52.330868",5,0,0,0,0,0,4,0,0
+"rue des freres farlot 5, remire-montjoly, guyane","Rue des Frères Farlot, 5, Remire-Montjoly, Guyane, France, 97354","4.8881379,-52.2780589",4,0,0,0,0,0,4,0,0
+"rue madame paye 78, cayenne, guyane","Rue Madame Payé, 78, Cayenne, Guyane, France, 97300","4.9414509,-52.3283632",3,0,0,0,0,0,3,0,0
+"rue simon 1, saint-laurent-du-maroni, guyane","Rue Simon, 1, Saint-Laurent-du-Maroni, Guyane, France, 97320","5.5007174,-54.0331694",1,0,0,0,0,0,1,0,0
+"avenue du general de gaulle 1, cayenne, guyane","Avenue du Général de Gaulle, 1, Cayenne, Guyane, France, 97300","4.9382912,-52.3344262",2,0,0,0,0,0,2,0,0
+"rue madame paye 50, cayenne, guyane","Rue Madame Payé, 50, Cayenne, Guyane, France, 97300","4.9412119,-52.3297881",1,0,0,0,0,0,1,0,0
+"route de montabo 292, cayenne, guyane","Route de Montabo, 292, Cayenne, Guyane, France, 97300","4.9440449,-52.3158486",7,0,0,0,0,0,7,0,0
+"rue du docteur herve floch 56, kourou, guyane","Rue du Docteur Hervé Floch, 56, Kourou, Guyane, France, 97310","5.1541081,-52.64512",4,0,0,0,0,0,4,0,0
+"rue du bac 25, saint-laurent-du-maroni, guyane","Rue du Bac, 25, Saint-Laurent-du-Maroni, Guyane, France, 97320","5.4914298,-54.0328997",3,0,0,0,0,0,2,0,0
+"rue martial amet 1, kourou, guyane","Rue Martial Amet, 1, Kourou, Guyane, France, 97310","5.1725769,-52.646195",2,0,0,0,0,0,2,0,0
+"rue de l'amiral d'estrees 56, kourou, guyane","Rue de l'Amiral d'Estrées, 56, Kourou, Guyane, France, 97310","5.1620626,-52.6403057",2,0,0,0,0,0,2,0,0
+"rue edjide duchesne 10, kourou, guyane","Rue Edjide Duchesne, 10, Kourou, Guyane, France, 97310","5.1506727,-52.644517",5,0,0,0,0,0,5,0,0

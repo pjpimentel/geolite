@@ -1,0 +1,21 @@
+input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
+"brummel place 66, georgetown, guyana","Brummel Place, 66, City of Georgetown, Demerara-Mahaica, Guyana","6.806065,-58.1574843",9,0,0,0,0,0,3,0,0
+"sendall place 11, city of georgetown, guyana","Sendall Place, 11, City of Georgetown, Demerara-Mahaica, Guyana","6.8088078,-58.1635047",2,0,0,0,0,0,2,0,0
+"ferry street 8, new amsterdam, guyana","Ferry Street, 8, Queenstown - Fort Ordance - Smythfield, New Amsterdam, East Berbice-Corentyne, Guyana","6.2536954,-57.5172782",5,0,0,0,0,0,3,0,0
+"public road 3, georgetown, guyana","Public Road, 3, City of Georgetown, Demerara-Mahaica, Guyana","6.8247136,-58.1375573",45,0,0,0,0,0,9,0,0
+"main street 44, georgetown, guyana","Main Street, 44, City of Georgetown, Demerara-Mahaica, Guyana","6.818841,-58.1641057",32,0,0,0,0,0,4,0,0
+"duke street 100, georgetown, guyana","Duke Street, 100, City of Georgetown, Demerara-Mahaica, Guyana","6.8231294,-58.1610636",25,0,0,0,0,0,3,0,0
+"new garden street 54, georgetown, guyana","New Garden Street, 54, City of Georgetown, Demerara-Mahaica, Guyana","6.8147763,-58.149169",60,0,0,0,0,0,3,0,0
+"south road 229, georgetown, guyana","South Road, 229, City of Georgetown, Demerara-Mahaica, Guyana","6.8089627,-58.1615646",53,0,0,0,0,0,2,0,0
+"camp street 205, georgetown, guyana","Camp Street, 205, City of Georgetown, Demerara-Mahaica, Guyana","6.8161696,-58.1594537",32,0,0,0,0,0,3,0,0
+"thomas street 296, georgetown, guyana","Thomas Street, 296, City of Georgetown, Demerara-Mahaica, Guyana","6.8129486,-58.1579962",2,0,0,0,0,0,2,0,0
+"new haven street, georgetown, guyana","New Haven Street, City of Georgetown, Demerara-Mahaica, Guyana","6.8209123,-58.1281382",8,0,0,0,0,0,2,0,0
+"saint george's roundabout, georgetown, guyana","Saint George's Roundabout, City of Georgetown, Demerara-Mahaica, Guyana","6.8126651,-58.1636429",4,0,0,0,0,0,4,0,0
+"north road, georgetown, guyana","North Road, City of Georgetown, Demerara-Mahaica, Guyana","6.8134432,-58.1657305",6,0,0,0,0,0,3,0,0
+"mandela avenue, georgetown, guyana","Mandela Avenue, City of Georgetown, Demerara-Mahaica, Guyana","6.8025639,-58.1399605",19,0,0,0,0,0,7,0,0
+"main street, georgetown, guyana","Main Street, City of Georgetown, Demerara-Mahaica, Guyana","6.8170761,-58.1640282",4,0,0,0,0,0,1,0,0
+"forshaw street 244, georgetown, guyana","Forshaw Street, 244, City of Georgetown, Demerara-Mahaica, Guyana","6.8115115,-58.1519573",1,0,0,0,0,0,1,0,0
+"oronoque street 89, georgetown, guyana","Oronoque Street, 89, City of Georgetown, Demerara-Mahaica, Guyana","6.8087086,-58.1522532",2,0,0,0,0,0,2,0,0
+"pike street 89-90, georgetown, guyana","Pike Street, 89-90, City of Georgetown, Demerara-Mahaica, Guyana","6.8183144,-58.1320143",95,1,0,0,0,0,2,0,0
+"commerce street 6, georgetown, guyana","Commerce Street, 6, City of Georgetown, Demerara-Mahaica, Guyana","6.8107492,-58.1662656",24,0,0,0,0,0,4,0,0
+"barima avenue, georgetown, guyana","Barima Avenue, City of Georgetown, Demerara-Mahaica, Guyana","6.8098846,-58.1424789",15,0,0,0,0,0,2,0,0
