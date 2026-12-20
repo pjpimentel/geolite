@@ -23,6 +23,7 @@
 
 1. MODIFIED the presets of south america, their street kinds, abbreviations, aliases, spelled numbers, levels and house-number rules, so an address is found and named the way each country writes it.
 1. MODIFIED the downloads to try a failed request three times, so a brief network failure does not end a build.
+1. MODIFIED the release to rebuild every prebuilt image once the docker image is published, so a prebuilt image runs the released version.
 1. ADDED a preset of french guiana, so its addresses follow its own rules.
 1. ADDED e2e tests per country of south america, so each one is checked on real addresses.
 1. ADDED prebuilt images of central america, canada, mexico and spain, so their countries are run without a build and their presets are reviewed on real bases.
