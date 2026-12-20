@@ -36,7 +36,7 @@ one start with `reverse_`.
 | `expected_first_coordinates` | `latitude,longitude` | the right place |
 | `quality_factor` | integer | how far the first answer is from the right place, in steps of 10 m: `1` is up to 10 m, `2` up to 20 m, and so on with no limit. the higher, the worse |
 | `compound_number` | `0` or `1` | the number expected has a hyphen, such as 5-75, and the answer has another one or none |
-| `wrong_area` | `0` or `1` | the neighbourhood, the district, the state or the country is another one or is missing |
+| `wrong_area` | `0` or `1` | the neighbourhood, the district, the state or the country is another one or is missing, or the city is written twice |
 | `wrong_city` | `0` or `1` | the city is another one or is missing |
 | `wrong_number` | `0` or `1` | the number is another one or is missing, or there is one where none is expected |
 | `wrong_street` | `0` or `1` | the street is another one or is missing |

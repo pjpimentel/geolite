@@ -51,6 +51,9 @@ stte = "stte"
 # spanish abbreviation carried by the peru preset
 carret = "carret"
 
+# a town named by the paraguay preset
+mena = "mena"
+
 # typos splits on digits, so `flate2` crate name becomes `flate` + `2`
 flate = "flate"
 
