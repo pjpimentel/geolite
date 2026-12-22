@@ -7,6 +7,7 @@ mod br;
 mod ch;
 mod cl;
 mod co;
+mod cr;
 mod ec;
 mod gf;
 mod gy;
@@ -58,6 +59,7 @@ pub const COUNTRY_PRESETS: &[&preset] = &[
   &ch::PRESET,
   &cl::PRESET,
   &co::PRESET,
+  &cr::PRESET,
   &ec::PRESET,
   &gf::PRESET,
   &gy::PRESET,

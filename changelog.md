@@ -19,6 +19,11 @@
 1. ADDED a stored id to every address of a base, so an address is named by one key and not by its path.
 1. ADDED the united states to the prebuilt images, so north america is run without a build.
 
+## **2026-12-21** - 0.0.22
+
+1. ADDED a preset of costa rica, so its addresses answer province, canton and district without the metropolitan area and the neighbourhoods.
+1. ADDED e2e tests of costa rica, so it is checked on real addresses.
+
 ## **2026-12-20** - 0.0.21
 
 1. MODIFIED the presets of south america, their street kinds, abbreviations, aliases, spelled numbers, levels and house-number rules, so an address is found and named the way each country writes it.
