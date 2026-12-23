@@ -55,6 +55,7 @@ countries!(
   ec { city_level: 6 },
   gf { city_level: 8 },
   gy { city_level: 6 },
+  pa { city_level: 6 },
   pe { city_level: 8 },
   py { city_level: 8 },
   sr { city_level: 6 },
@@ -296,6 +297,7 @@ fn observed_by_the_address(country: &country, expected: &parameter, answer: &Val
   );
   let level = |level: u64| name_at(top, level);
   let areas: Vec<String> = (country.city_level + 1..STREET_LEVEL)
+    .rev()
     .filter_map(level)
     .collect();
   let districts: Vec<String> = country

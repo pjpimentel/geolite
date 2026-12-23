@@ -1,0 +1,29 @@
+input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
+"calle 50 10, panama","Avenida Nicanor de Obarrio, 10, Obarrio, Bella Vista, Distrito de Panamá, Provincia de Panamá, Panamá","8.98214,-79.520027",30,0,1,0,0,1,2,0,0
+"calle belen, san francisco, panama","Calle Belén, San Francisco, Distrito de Panamá, Provincia de Panamá, Panamá","8.99072,-79.51172",17,0,0,0,0,0,2,0,0
+"avenida balboa, paitilla, panama","Avenida Balboa, San Francisco, Distrito de Panamá, Provincia de Panamá, Panamá","8.97869,-79.51632",8,0,0,0,0,0,8,0,0
+"avenida cincuentenario, san francisco, panama","Avenida Cincuentenario, San Francisco, Distrito de Panamá, Provincia de Panamá, Panamá","8.99527,-79.49941",81,0,0,0,0,0,3,0,0
+"via españa, rio abajo, panama","Vía España, Río Abajo, Distrito de Panamá, Provincia de Panamá, Panamá","9.02399,-79.48784",48,0,0,0,0,0,7,0,0
+"avenida justo arosemena, calidonia, panama","Avenida Justo Arosemena, Calidonia, Distrito de Panamá, Provincia de Panamá, Panamá","8.96951,-79.53449",8,0,0,0,0,0,2,0,0
+"avenida cuba, calidonia, panama","Avenida Cuba, Calidonia, Distrito de Panamá, Provincia de Panamá, Panamá","8.968822,-79.536461",3,0,0,0,0,0,2,0,0
+"calle 82 este, parque lefevre, panama","Calle 82 Este, Parque Lefevre, Distrito de Panamá, Provincia de Panamá, Panamá","9.00861,-79.50636",19,0,0,0,0,0,3,0,0
+"via españa, bella vista, panama","Avenida Central España, El Cangrejo, Bella Vista, Distrito de Panamá, Provincia de Panamá, Panamá","8.98366,-79.5268",27,0,1,0,0,0,6,0,0
+"via españa, pueblo nuevo, panama","Avenida Central España, Pueblo Nuevo, Distrito de Panamá, Provincia de Panamá, Panamá","9.00278,-79.51651",120,0,0,0,0,1,6,0,0
+"transistmica, bella vista, panama","Avenida Simón Bolívar, Bella Vista, Distrito de Panamá, Provincia de Panamá, Panamá","8.99574,-79.52749",137,0,0,0,0,0,5,0,0
+"via ricardo j alfaro, bethania, panama","Vía Ricardo Joaquín Alfaro, Las Mercedes, Bethania, Distrito de Panamá, Provincia de Panamá, Panamá","9.00702,-79.53398",57,0,1,0,0,0,3,0,0
+"avenida central, santa ana, panama","Avenida Central, Santa Ana, Distrito de Panamá, Provincia de Panamá, Panamá","8.95858,-79.541",17,0,0,0,0,0,2,0,0
+"via porras, san francisco, panama","Avenida Doctor Belisario Porras, San Francisco, Distrito de Panamá, Provincia de Panamá, Panamá","8.996537,-79.511901",143,0,0,0,0,0,4,0,0
+"avenida jose maria torrijos, pedregal, panama","Avenida José María Torrijos, Pedregal, Distrito de Panamá, Provincia de Panamá, Panamá","9.0693,-79.42185",61,0,0,0,0,0,8,0,0
+"calle manuel zarate, brisas del golf, panama","Avenida Manuel Fernando Zárate, Rufina Alfaro, San Miguelito, Provincia de Panamá, Panamá","9.05332,-79.46059",171,0,1,0,0,0,5,0,0
+"avenida domingo diaz, don bosco, panama","Avenida Domingo Díaz, Don Bosco, Distrito de Panamá, Provincia de Panamá, Panamá","9.06308,-79.41907",110,0,0,0,0,0,4,0,0
+"calle 13, colon, panama","Calle 13, Barrio Sur, Colón, Colón, Panamá","9.354698,-79.897716",61,0,1,0,1,0,1,0,0
+"calle 9, colon, panama","Calle 9, Barrio Norte, Colón, Colón, Panamá","9.357977,-79.901876",91,0,0,0,1,0,4,0,0
+"avenida interamericana, aguadulce, panama","Carretera Panamericana, Aguadulce, Coclé, Panamá","8.24491,-80.56682",162,0,0,0,0,0,7,0,0
+"via interamericana, penonome, panama","Carretera Panamericana, Penonomé, Penonomé, Coclé, Panamá","8.51391,-80.34915",98,0,0,0,0,0,5,0,0
+"carretera panamericana, santiago de veraguas, panama","Carretera Panamericana, Nuevo Santiago, Santiago, Veraguas, Panamá","8.10201,-80.96812",55,0,1,0,0,0,4,0,0
+"calle f sur, david, panama","Calle Miguel Ángel Brenes C., San Mateo, David Sur, David, Chiriquí, Panamá","8.42614,-82.43507",37,0,1,0,0,0,3,0,0
+"via interamericana, david, panama","Carretera Panamericana, Santa Cruz, David, David, Chiriquí, Panamá","8.446677,-82.42791",71,0,1,0,0,0,3,0,0
+"avenida 17 de abril, changuinola, panama","Avenida 17 de Abril, Swiche 4, Changuinola, Changuinola, Bocas del Toro, Panamá","9.44971,-82.51919",16,0,0,0,0,0,1,0,0
+"avenida roberto eisenman, coronado, panama","Avenida Roberto Eisenmann, Chame, Panamá Oeste, Panamá","8.54257,-79.91403",108,0,0,0,0,0,2,0,0
+"avenida demetrio basilio lakas 783, clayton, panama","Avenida Demetrio B. Lakas, 783, Ancón, Distrito de Panamá, Provincia de Panamá, Panamá","8.9982633,-79.5614684",97,0,0,0,1,0,25,0,0
+"calle alberto tejada 102, ciudad del saber, panama","Calle Alberto Oriol Tejada, 102, Ancón, Distrito de Panamá, Provincia de Panamá, Panamá","9.0003292,-79.5835977",105,0,0,0,0,0,3,0,0

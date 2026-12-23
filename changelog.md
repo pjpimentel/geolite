@@ -19,10 +19,12 @@
 1. ADDED a stored id to every address of a base, so an address is named by one key and not by its path.
 1. ADDED the united states to the prebuilt images, so north america is run without a build.
 
-## **2026-12-21** - 0.0.22
+## **2026-XX-XX** - 0.0.22
 
 1. ADDED a preset of costa rica, so its addresses answer province, canton and district without the metropolitan area and the neighbourhoods.
 1. ADDED e2e tests of costa rica, so it is checked on real addresses.
+1. ADDED a preset of panama, so a street is found by its popular name, such as `transistmica` or `via porras`, and not only by the official one.
+1. ADDED e2e tests of panama, so it is checked on real addresses.
 
 ## **2026-12-20** - 0.0.21
 
