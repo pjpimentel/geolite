@@ -1,0 +1,29 @@
+input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
+"6a avenida 10-56, zona 1, ciudad de guatemala","6a Avenida, 10-56, Zona 1, Ciudad de Guatemala, Departamento de Guatemala, Guatemala, 01001","14.638625,-90.514488",473,1,1,0,0,0,2,0,0
+"9a avenida 7-81, zona 1, ciudad de guatemala","9a Avenida, 7-81, Zona 1, Ciudad de Guatemala, Departamento de Guatemala, Guatemala, 01001","14.640866,-90.510773",54,1,0,0,0,0,1,0,0
+"11 avenida 9-37, zona 1, ciudad de guatemala","11 Avenida, 9-37, Zona 1, Ciudad de Guatemala, Departamento de Guatemala, Guatemala, 01001","14.638957,-90.508225",594,1,1,0,0,1,4,0,0
+"avenida bolivar 32-62, zona 3, guatemala","Avenida Bolívar, 32-62, Zona 3, Ciudad de Guatemala, Departamento de Guatemala, Guatemala, 01003","14.618694,-90.52858",96,1,0,0,0,0,3,0,0
+"7a avenida 1-34, zona 4, ciudad de guatemala","7a Avenida, 1-34, Zona 4, Ciudad de Guatemala, Departamento de Guatemala, Guatemala, 01004","14.62404,-90.515516",60,1,0,0,0,0,6,0,0
+"diagonal 14 22-27, zona 5, ciudad de guatemala","Boulevard La Asunción, 22-27, Zona 5, Ciudad de Guatemala, Departamento de Guatemala, Guatemala, 01005","14.626097,-90.496435",121,1,0,0,0,0,3,0,0
+"calle marti 14-23, zona 6, ciudad de guatemala","Calzada José Milla y Vidaurre, 14-23, Zona 6, Ciudad de Guatemala, Departamento de Guatemala, Guatemala, 01006","14.651044,-90.500252",27,1,0,0,0,1,4,0,0
+"7a. ave. 14-00, zona 9, ciudad de guatemala","7a Avenida, 14-00, Zona 9, Ciudad de Guatemala, Departamento de Guatemala, Guatemala, 01009","14.598169,-90.519284",73,1,0,0,0,0,1,0,0
+"7a avenida 3-33, zona 9, ciudad de guatemala","7a Avenida, 3-33, Zona 9, Ciudad de Guatemala, Departamento de Guatemala, Guatemala, 01009","14.611133,-90.516716",2,0,0,0,0,0,2,0,0
+"6a calle 6-48, zona 9, ciudad de guatemala","6a Calle, 6-48, Zona 9, Ciudad de Guatemala, Departamento de Guatemala, Guatemala, 01009","14.608878,-90.518236",3,0,0,0,0,0,3,0,0
+"6a. ave. 8-34, zona 10, guatemala","6a Avenida, 8-34, Zona 10, Ciudad de Guatemala, Departamento de Guatemala, Guatemala, 01010","14.604714,-90.510637",233,1,1,0,0,0,3,0,0
+"2 avenida 12-74, zona 10, ciudad de guatemala","2a Avenida, 12-74, Zona 10, Ciudad de Guatemala, Departamento de Guatemala, Guatemala, 01010","14.599799,-90.514616",287,1,1,0,0,1,1,0,0
+"18 calle 25-42, zona 10, ciudad de guatemala","Boulevard Los Próceres, 25-42, Zona 10, Ciudad de Guatemala, Departamento de Guatemala, Guatemala, 01010","14.580938,-90.495965",7,1,0,0,0,1,6,0,0
+"calz. aguilar batres 44-22, zona 11, ciudad de guatemala","Calzada Raúl Aguilar Batres, 44-22, Zona 11, Ciudad de Guatemala, Departamento de Guatemala, Guatemala, 01011","14.5812,-90.568099",228,1,0,0,0,0,4,0,0
+"calz. roosevelt 31-55, zona 11, ciudad de guatemala","Calzada Roosevelt, 31-55, Zona 11, Ciudad de Guatemala, Departamento de Guatemala, Guatemala, 01011","14.627286,-90.560531",6,1,0,0,0,0,4,0,0
+"avenida petapa 31-89, zona 12, ciudad de guatemala","Avenida Petapa, 31-89, Zona 12, Ciudad de Guatemala, Departamento de Guatemala, Guatemala, 01012","14.588534,-90.544936",279,1,0,0,0,0,3,0,0
+"boulevard vista hermosa 20-88, zona 15, ciudad de guatemala","Boulevard Vista Hermosa, 20-88, Zona 15, Ciudad de Guatemala, Departamento de Guatemala, Guatemala, 01015","14.588559,-90.490684",10,1,0,0,0,0,4,0,0
+"calz. san juan 16-91, zona 4 de mixco, guatemala","Calzada San Juan, 16-91, Mixco, Departamento de Guatemala, Guatemala","14.640608,-90.566051",109,1,0,0,0,0,7,0,0
+"4a. avenida 5-28, zona 1, villa nueva, guatemala","4a Avenida, 5-28, Zona 1 de Villa Nueva, Villa Nueva, Departamento de Guatemala, Guatemala","14.526704,-90.588727",9,1,0,0,0,0,1,0,0
+"4a calle poniente no. 21, antigua guatemala","4a Calle Poniente, 21, Antigua Guatemala, Sacatepéquez, Guatemala","14.557216,-90.737081",36,0,0,0,0,1,1,0,0
+"1a. ave. 4-12, zona 4, escuintla, guatemala","1a Avenida Zona 1, 4-12, Escuintla, Escuintla, Guatemala","14.304846,-90.788168",66,1,0,0,0,1,4,0,0
+"4a. calle 17-12, zona 3, quetzaltenango, guatemala","4a Calle, 17-12, Quetzaltenango, Quetzaltenango, Guatemala","14.844725,-91.521575",159,1,0,0,0,0,4,0,0
+"7a avenida 7-39, zona 2, quetzaltenango, guatemala","7a Avenida, 7-39, Quetzaltenango, Quetzaltenango, Guatemala","14.839068,-91.507462",58,1,0,0,0,1,6,0,0
+"1a ave. 4-46, zona 1, mazatenango, suchitepequez","1a Avenida Zona 1, 4-46, Mazatenango, Suchitepéquez, Guatemala","14.535874,-91.505861",67,1,0,0,0,1,1,0,0
+"5a avenida a, zona 5, retalhuleu, guatemala","5a Avenida A, Retalhuleu, Retalhuleu, Guatemala","14.533019,-91.681325",6,0,0,0,1,1,3,0,0
+"1a. calle 15-12, zona 2, coban, alta verapaz","1a Calle, 15-12, Zona 2, Cobán, Alta Verapaz, Guatemala","15.470618,-90.384961",22,1,0,0,0,1,3,0,0
+"6a avenida 0-91, zona 1, jalapa, guatemala","6a Avenida, 0-91, Jalapa, Jalapa, Guatemala","14.634849,-89.981289",2,0,0,0,0,0,2,0,0
+"2a avenida 20-22, zona 4, santa cruz del quiche","2a Avenida, 20-22, Santa Cruz del Quiché, Quiché, Guatemala","15.019024,-91.149501",0,0,0,0,0,0,0,0,1

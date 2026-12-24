@@ -25,6 +25,8 @@
 1. ADDED e2e tests of costa rica, so it is checked on real addresses.
 1. ADDED a preset of panama, so a street is found by its popular name, such as `transistmica` or `via porras`, and not only by the official one.
 1. ADDED e2e tests of panama, so it is checked on real addresses.
+1. ADDED a preset of guatemala, so a compound number such as `7a avenida 3-33` is read as one and an ordinal, a zone or a popular street name no longer hides the street.
+1. ADDED e2e tests of guatemala, so it is checked on real addresses.
 
 ## **2026-12-20** - 0.0.21
 

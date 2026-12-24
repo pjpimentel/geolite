@@ -75,3 +75,7 @@ ratatui = "ratatui"
 # their wkt files
 ba = "ba"
 fo = "fo"
+
+# spanish words carried by the panama and guatemala presets
+residencial = "residencial"
+sur = "sur"
