@@ -1,0 +1,27 @@
+input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
+"3 north ring road, embassy square, belmopan","North Ring Road, 3, Belmopan, Cayo, Belize","17.25293,-88.774957",117,0,0,0,0,0,1,0,0
+"12 floral park avenue, belmopan","Floral Park Avenue, 12, Belmopan, Cayo, Belize","17.257326,-88.771302",61,0,0,0,0,0,2,0,0
+"17 orchid garden street, belmopan","Orchid Garden Street, 17, Belmopan, Cayo, Belize","17.254027,-88.773336",3,0,0,0,0,0,3,0,0
+"7299 george price boulevard, belmopan","George Price Boulevard, 7299, Belmopan, Cayo, Belize","17.256465,-88.763119",5,0,0,0,0,0,5,0,0
+"bliss parade, city of belmopan, cayo district","Bliss Parade, Belmopan, Cayo, Belize","17.248703,-88.773223",6,0,0,0,0,0,4,0,0
+"1 hydes lane, belize city","Hydes Lane, 1, Belize City, Belize District, Belize","17.497314,-88.187055",1,0,0,0,0,0,1,0,0
+"4 basra street, belize city","Basra Street, 4, Belize City, Belize District, Belize","17.491487,-88.191022",10,0,0,0,0,0,1,0,0
+"64 regent street, belize city","Dr. Dame Minita Gordon Drive, 64, Belize City, Belize District, Belize","17.490947,-88.187138",25,0,0,0,0,0,1,0,0
+"106 princess margaret drive, belize city","Princess Margaret Drive, 106, Belize City, Belize District, Belize","17.506486,-88.196767",14,0,0,0,0,0,5,0,0
+"120 north front street, belize city","North Front Street, 120, Belize City, Belize District, Belize","17.497606,-88.188687",2,0,0,0,0,0,2,0,0
+"gabourel lane, belize city","Gabourel Lane, Belize City, Belize District, Belize","17.49826,-88.183585",15,0,0,0,0,0,2,0,0
+"4A albert street, belize city","Albert Street, 4A, Belize City, Belize District, Belize","17.493177,-88.187442",21,0,0,0,0,0,1,0,0
+"north park street, belize city","Taiwan Street, Belize City, Belize District, Belize","17.495587,-88.181671",12,0,0,0,0,0,4,0,0
+"2 1/2 miles northern highway, belize city","Philip Goldson Highway, Belize City, Belize District, Belize","17.510046,-88.209596",78,0,0,0,1,0,3,0,0
+"5 park street, orange walk town","Park Street, 5, Orange Walk Town, Orange Walk, Belize","18.080143,-88.560164",13,0,0,0,0,0,1,0,0
+"47 progress street, orange walk town, orange walk district","Progress Street, 47, Orange Walk Town, Orange Walk, Belize","18.0796457,-88.5630388",2,0,0,0,0,0,2,0,0
+"corner 5th avenue and 1st street north, corozal town","5th Avenue, Corozal Town, Corozal, Belize","18.392467,-88.386735",56,0,0,0,0,1,4,0,0
+"corner 4th avenue & 3rd street north, corozal town","4th Avenue, Corozal Town, Corozal, Belize","18.393256,-88.384005",81,0,0,0,0,1,3,0,0
+"50 west street, punta gorda town, toledo district","West Street, 50, Punta Gorda Town, Toledo, Belize","16.100658,-88.806154",75,0,0,0,0,0,4,0,0
+"2 coconut drive, san pedro town, ambergris caye","Coconut Drive, 2, San Pedro Town, Belize District, Belize","17.9179946,-87.9643076",5,0,0,0,0,0,3,0,0
+"1072 ecumenical drive, dangriga town, stann creek district","Ecumenical Drive, 1072, Dangriga Town, Stann Creek, Belize","16.9648567,-88.2257937",39,0,0,0,1,0,1,0,0
+"10 st. vincent street, dangriga","Saint Vincent Street, 10, Dangriga Town, Stann Creek, Belize","16.967885,-88.22159",4,0,0,0,0,0,1,0,0
+"21 burns avenue, san ignacio","Burns Avenue, 21, San Ignacio, San Ignacio & Santa Elena, Cayo, Belize","17.158584,-89.070095",4,0,0,0,0,0,1,0,0
+"33 church hill street, benque viejo del carmen","Churchill Street, 33, Benque Viejo del Carmen, Cayo, Belize","17.075827,-89.139233",68,0,0,0,0,1,2,0,0
+"avenida langosta, caye caulker","Avenida Langosta, Caye Caulker Village, Belize District, Belize","17.744011,-88.02485",14,0,0,0,0,0,1,0,0
+"placencia road, placencia, stann creek district","Placencia Road, Placencia, Stann Creek, Belize","16.522823,-88.37032",41,0,0,0,0,0,4,0,0

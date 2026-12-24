@@ -9,7 +9,7 @@ use std::path::Path;
 
 macro_rules! countries {
   ($($iso:ident {
-    city_level: $city_level:literal $(, district_level: $district_level:literal)?
+    city_level: $city_level:literal $(| $other_city_level:literal)* $(, district_level: $district_level:literal)?
   }),* $(,)?) => {
     static COUNTRIES: [country; [$(stringify!($iso)),*].len()] = [$(country {
       iso: stringify!($iso),
@@ -19,7 +19,7 @@ macro_rules! countries {
         pbf: concat!(stringify!($iso), ".osm.pbf"),
       },
       world: world_cell::new(),
-      city_level: $city_level,
+      city_levels: &[$city_level $(, $other_city_level)*],
       district_levels: &[$($district_level)?],
       parameters: include_str!(concat!(stringify!($iso), "/geocode-parameters.csv")),
     }),*];
@@ -49,6 +49,9 @@ countries!(
   },
   bo { city_level: 8 },
   br { city_level: 8 },
+  bz {
+    city_level: 7 | 8 | 9
+  },
   cl { city_level: 8 },
   co { city_level: 6 },
   cr { city_level: 6 },
@@ -72,7 +75,7 @@ pub(crate) struct country {
   iso: &'static str,
   scenario: scenario,
   world: world_cell,
-  city_level: u64,
+  city_levels: &'static [u64],
   district_levels: &'static [u64],
   parameters: &'static str,
 }
@@ -298,7 +301,13 @@ fn observed_by_the_address(country: &country, expected: &parameter, answer: &Val
     country.district_levels,
   );
   let level = |level: u64| name_at(top, level);
-  let areas: Vec<String> = (country.city_level + 1..STREET_LEVEL)
+  let city_level = country
+    .city_levels
+    .iter()
+    .copied()
+    .find(|&city_level| level(city_level).is_some())
+    .unwrap_or(country.city_levels[0]);
+  let areas: Vec<String> = (city_level + 1..STREET_LEVEL)
     .rev()
     .filter_map(level)
     .collect();
@@ -309,7 +318,7 @@ fn observed_by_the_address(country: &country, expected: &parameter, answer: &Val
     .filter_map(level)
     .collect();
   let repeats_the_city = top["admin_levels"].as_array().is_some_and(|levels| {
-    let cities = levels.iter().filter(|a| a["level"] == country.city_level);
+    let cities = levels.iter().filter(|a| a["level"] == city_level);
     cities.count() > 1
   });
   let number_differs = number_of(top) != name.number;
@@ -331,7 +340,7 @@ fn observed_by_the_address(country: &country, expected: &parameter, answer: &Val
     ("wrong_area", flag(wrong_area)),
     (
       "wrong_city",
-      flag(level(country.city_level).as_deref() != name.city),
+      flag(level(city_level).as_deref() != name.city),
     ),
     ("wrong_number", flag(number_differs && !is_compound)),
     (
