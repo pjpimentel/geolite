@@ -60,6 +60,7 @@ countries!(
   pe { city_level: 8 },
   py { city_level: 8 },
   sr { city_level: 6 },
+  sv { city_level: 6 },
   uy { city_level: 8 },
   ve {
     city_level: 8,

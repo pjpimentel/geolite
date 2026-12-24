@@ -27,6 +27,8 @@
 1. ADDED e2e tests of panama, so it is checked on real addresses.
 1. ADDED a preset of guatemala, so a compound number such as `7a avenida 3-33` is read as one and an ordinal, a zone or a popular street name no longer hides the street.
 1. ADDED e2e tests of guatemala, so it is checked on real addresses.
+1. ADDED a preset of el salvador, so an ordinal written `1a`, `1ª` or `1` and the words of an address that are in no map, such as `barrio`, `no.` or `final`, no longer hide the street.
+1. ADDED e2e tests of el salvador, so it is checked on real addresses.
 
 ## **2026-12-20** - 0.0.21
 
