@@ -1,0 +1,32 @@
+input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
+"paseo naciones unidas, managua","Paseo Naciones Unidas, Sector Plaza España, Managua, Managua, Nicaragua, 10000, 12084","12.13453,-86.281589",72,0,1,0,0,0,5,0,0
+"km 12 carretera a masaya, managua","Carretera Managua - Masaya, Managua, Managua, Nicaragua, 10000","12.072844,-86.21912",72,0,1,1,1,0,4,0,0
+"paseo de la union europea, metrocentro, managua","Paseo de la Unión Europea, Lomas De Guadalupe, Managua, Managua, Nicaragua, 10000, 14101","12.126142,-86.265825",6,0,1,0,0,0,4,0,0
+"pista larreynaga, bello horizonte, managua","Pista Larreynaga, Bello Horizonte 1, Managua, Managua, Nicaragua, 10000, 11144","12.146225,-86.235004",11,0,0,0,0,0,2,0,0
+"km 7.5 carretera sur, managua","Carretera Panamericana Sur, Managua, Managua, Nicaragua, 10000","12.120281,-86.313784",15387,0,1,1,0,1,4,0,0
+"pista de la solidaridad, managua","Pista de la Solidaridad, Sector Hospital Manolo Morales, Managua, Managua, Nicaragua, 10000, 14024","12.12071,-86.246732",56,0,1,0,0,0,5,0,0
+"14 calle sureste, managua","14a Calle S.E., Largaespada, Managua, Managua, Nicaragua, 10000, 11117","12.140277,-86.266266",1924,0,1,1,1,1,1,0,0
+"14a avenida se, managua","14a Avenida S.E., Largaespada, Managua, Managua, Nicaragua, 10000, 11117","12.141736,-86.263167",94,0,1,0,0,0,2,0,0
+"s/n 18 av. suroeste, managua","18a Avenida S.O., Javier Cuadra, Managua, Managua, Nicaragua, 10000, 12038","12.148329,-86.289044",83,0,1,0,1,1,2,0,0
+"1a avenida sureste, tipitapa","1a Avenida SE, Tipitapa, Tipitapa, Managua, Nicaragua, 15100, 15100","12.194666,-86.094957",3,0,0,0,0,0,2,0,0
+"calle ruben dario, leon","Calle Rubén Darío, León, León, León, Nicaragua, 21000, 21000","12.435374,-86.878123",35,0,0,0,0,0,1,0,0
+"av. pedro arauz palacios, leon","Avenida Pedro Arauz Palacios, León, León, León, Nicaragua, 21000, 21000","12.451956,-86.870024",39,0,0,0,0,0,3,0,0
+"carretera a corinto, chinandega","Carretera Chinandega - Corinto, Chinandega, Chinandega, Chinandega, Nicaragua, 25000, 25000","12.622639,-87.121022",8,0,0,0,0,0,5,0,0
+"panamericana norte, esteli","Carretera Panamericana Norte, Villas de la Riviera, Estelí, Estelí, Nicaragua, 31000","13.106626,-86.356386",106,0,1,0,0,0,4,0,0
+"avenida 4 noreste, esteli","Avenida 4 NE, Jaime Úbeda, Estelí, Estelí, Estelí, Nicaragua, 31000","13.098342,-86.353431",1,0,0,0,0,0,1,0,0
+"calle 5 sur, somoto, madriz","Calle 5 Sur, Somoto, Somoto, Madriz, Nicaragua, 34000, 34000","13.478683,-86.585223",18,0,0,0,0,0,1,0,0
+"calle bosawas, ocotal, nueva segovia","Calle Bosawás, Ocotal, Ocotal, Nueva Segovia, Nicaragua, 37000, 37000","13.630571,-86.478396",29,0,0,0,0,0,1,0,0
+"1ra avenida suroeste, jinotega","1a Avenida SO, Barrio Mauricio Altamirano, Jinotega, Jinotega, Jinotega, Nicaragua, 65000, 65000","13.091224,-86.003469",12,0,0,0,0,0,3,0,0
+"calle francisco arauz blandon, matagalpa","Calle Francisco Aráuz Blandón, Matagalpa, Matagalpa, Nicaragua, 61000","12.928225,-85.92111",67,0,0,0,0,0,2,0,0
+"avenida modesto duarte, boaco","Avenida Modesto Duarte, Boaco, Boaco, Boaco, Nicaragua, 51000, 51000","12.474058,-85.659119",35,0,0,0,0,0,3,0,0
+"carretera al rama, juigalpa, chontales","Carretera al Rama, Juigalpa, Juigalpa, Chontales, Nicaragua, 55000, 55000","12.097712,-85.364542",40,0,0,0,0,0,2,0,0
+"calle san miguel, masaya","Calle San Miguel, Masaya, Masaya, Masaya, Nicaragua, 41000","11.975579,-86.082254",32,0,0,0,0,0,2,0,0
+"calle real xalteva, granada","Calle Real Xalteva, Granada, Granada, Granada, Nicaragua, 43000","11.929378,-85.954033",50,0,0,0,0,0,1,0,0
+"calle corral 212, granada","Calle Corral, 212, Granada, Granada, Granada, Nicaragua, 43000","11.932551,-85.952919",11,0,0,0,0,0,1,0,0
+"5ta. calle se, diriamba","5a Calle SE, Diriamba, Diriamba, Carazo, Nicaragua, 46300, 46300","11.855261,-86.236841",7,0,0,0,0,0,1,0,0
+"6ta avenida oeste, jinotepe, carazo","6a Avenida Oeste, Jinotepe, Jinotepe, Carazo, Nicaragua, 45000, 41000","11.842612,-86.201639",6,0,0,0,0,0,4,0,0
+"calle los millonarios, rivas","Calle Los Millonarios, Rivas, Rivas, Rivas, Nicaragua, 47000, 47000","11.439013,-85.82942",21,0,0,0,0,0,1,0,0
+"c. central, nueva guinea","Calle Central, Nueva Guinea, Nueva Guinea, Costa Caribe Sur, Nicaragua, 82500, 82500","11.688897,-84.454754",20,0,0,0,0,0,1,0,0
+"calle central, el rama","Calle Central, El Rama, El Rama, Costa Caribe Sur, Nicaragua, 82300, 82300","12.158514,-84.219529",27,0,0,0,0,0,2,0,0
+"avenida hospital, bluefields","Avenida Hospital, Bluefields, Bluefields, Costa Caribe Sur, Nicaragua, 81000, 81000","12.013547,-83.766745",17,0,0,0,0,0,1,0,0
+"1era avenida ne, bilwi, puerto cabezas","1era Avenida NE, Bilwi, Puerto Cabezas, Costa Caribe Norte, Nicaragua, 71000, 71000","14.032108,-83.379324",21,0,0,0,0,0,2,0,0

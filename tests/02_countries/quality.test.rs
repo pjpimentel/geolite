@@ -59,6 +59,7 @@ countries!(
   gf { city_level: 8 },
   gt { city_level: 6 },
   gy { city_level: 6 },
+  ni { city_level: 6 },
   pa { city_level: 6 },
   pe { city_level: 8 },
   py { city_level: 8 },
@@ -212,7 +213,7 @@ impl<'a> expected_name<'a> {
       .first()
       .is_some_and(|part| starts_with_a_digit(part))
       .then(|| areas.remove(0));
-    areas.pop_if(|part| has_a_digit(part));
+    while areas.pop_if(|part| has_a_digit(part)).is_some() {}
     let country = areas.pop();
     let state = areas.pop();
     let districts = areas.split_off(areas.len().saturating_sub(district_levels.len()));
@@ -307,9 +308,11 @@ fn observed_by_the_address(country: &country, expected: &parameter, answer: &Val
     .copied()
     .find(|&city_level| level(city_level).is_some())
     .unwrap_or(country.city_levels[0]);
-  let areas: Vec<String> = (city_level + 1..STREET_LEVEL)
+  let answered: &[Value] = top["admin_levels"].as_array().map_or(&[], Vec::as_slice);
+  let areas: Vec<&str> = (city_level + 1..STREET_LEVEL)
     .rev()
-    .filter_map(level)
+    .flat_map(|level| answered.iter().filter(move |a| a["level"] == level))
+    .filter_map(|a| a["name"].as_str())
     .collect();
   let districts: Vec<String> = country
     .district_levels
@@ -317,10 +320,8 @@ fn observed_by_the_address(country: &country, expected: &parameter, answer: &Val
     .copied()
     .filter_map(level)
     .collect();
-  let repeats_the_city = top["admin_levels"].as_array().is_some_and(|levels| {
-    let cities = levels.iter().filter(|a| a["level"] == city_level);
-    cities.count() > 1
-  });
+  let cities = answered.iter().filter(|a| a["level"] == city_level);
+  let repeats_the_city = cities.count() > 1;
   let number_differs = number_of(top) != name.number;
   let is_compound = name.number.is_some_and(|number| number.contains('-'));
   let wrong_area = repeats_the_city
