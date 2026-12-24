@@ -59,6 +59,7 @@ countries!(
   gf { city_level: 8 },
   gt { city_level: 6 },
   gy { city_level: 6 },
+  hn { city_level: 6 },
   ni { city_level: 6 },
   pa { city_level: 6 },
   pe { city_level: 8 },

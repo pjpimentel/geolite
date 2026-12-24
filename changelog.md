@@ -29,6 +29,8 @@
 1. ADDED e2e tests of guatemala, so it is checked on real addresses.
 1. ADDED a preset of el salvador, so an ordinal written `1a`, `1ª` or `1` and the words of an address that are in no map, such as `barrio`, `no.` or `final`, no longer hide the street.
 1. ADDED e2e tests of el salvador, so it is checked on real addresses.
+1. ADDED a preset of honduras, so an ordinal written `1a`, `1ra` or `primera` and the words of an address that are in no map, such as `barrio` or `colonia`, no longer hide the street.
+1. ADDED e2e tests of honduras, so it is checked on real addresses.
 1. ADDED a preset of belize, so a street is found by its former name, such as `regent street` or `northern highway`, and the words `town`, `district` or `corner` no longer hide the street.
 1. ADDED e2e tests of belize, so it is checked on real addresses.
 1. ADDED a preset of nicaragua, so a quadrant written `se`, `s.e.` or `sureste`, an ordinal written `1a`, `1ª` or `1` and the words of an address that are in no map, such as `barrio`, `km` or `casa no.`, no longer hide the street.

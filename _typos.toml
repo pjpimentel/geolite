@@ -76,6 +76,7 @@ ratatui = "ratatui"
 ba = "ba"
 fo = "fo"
 
-# spanish words carried by the panama and guatemala presets
+# spanish words carried by the presets and the addresses of central america
+internacional = "internacional"
 residencial = "residencial"
 sur = "sur"
