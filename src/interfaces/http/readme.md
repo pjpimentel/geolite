@@ -11,6 +11,23 @@ geolite http-server
 `--port 0` lets the os choose a free port; the `listening` line names the one it took and the bases
 it serves.
 
+a connection is kept open until its client closes it, however long it stays idle. a request with
+1024 others waiting for a worker is a 503 `too many requests waiting`, and a url over 64 kb, which
+only a long `bounding_wkt` reaches, is a 414.
+
+on linux and macos, `--socket-path` also listens on a unix socket, beside the tcp port or, under
+`--no-tcp`, instead of it:
+
+```sh
+geolite http-server --socket-path /run/geolite/geolite.sock --no-tcp
+curl --unix-socket /run/geolite/geolite.sock 'http://localhost/status'
+```
+
+both listeners share the same `--threads` workers, and the process exits with an error when either
+stops accepting. a socket left behind by a crash is replaced; one in use, or a file that is no
+socket, is refused. the permission of the socket is the umask of the process, and a client needs
+write permission on it to connect.
+
 the server opens every base of the data path, one tantivy index per base and, in each worker, one
 immutable connection per base, so it writes nothing beside them and serves from read-only media,
 and sees a base rebuilt under it only when started again; `/geocode` asks them all, or the ones `countries=br,ar` names (a code without a

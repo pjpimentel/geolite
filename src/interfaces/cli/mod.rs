@@ -106,6 +106,12 @@ enum commands {
     host: String,
     #[arg(long, default_value_t = 8080)]
     port: u16,
+    #[cfg(unix)]
+    #[arg(long, help = "also listens on a unix socket created at this path")]
+    socket_path: Option<std::path::PathBuf>,
+    #[cfg(unix)]
+    #[arg(long, requires = "socket_path", help = "listens on the unix socket alone")]
+    no_tcp: bool,
   },
   build {
     #[arg(value_name = "id_or_url", num_args(1..))]
@@ -259,12 +265,26 @@ pub fn run() {
         last_admin_levels,
       },
     ),
-    commands::http_server { host, port } => http_server::command_handler_http_server(
-      &args.data_path,
-      single.as_ref(),
-      crate::interfaces::http::bind(&format!("{host}:{port}")),
-      args.threads,
-    ),
+    commands::http_server {
+      host,
+      port,
+      #[cfg(unix)]
+      socket_path,
+      #[cfg(unix)]
+      no_tcp,
+    } => {
+      let on_tcp = || crate::interfaces::http::listener::on_tcp(&format!("{host}:{port}"));
+      #[cfg(not(unix))]
+      let listeners = vec![on_tcp()];
+      #[cfg(unix)]
+      let listeners = http_server::listeners(on_tcp, socket_path.as_deref(), no_tcp);
+      http_server::command_handler_http_server(
+        &args.data_path,
+        single.as_ref(),
+        listeners,
+        args.threads,
+      )
+    }
     commands::build { sources } => build::command_handler_build(
       &args.data_path,
       &args.threads,

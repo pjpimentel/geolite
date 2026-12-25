@@ -36,6 +36,12 @@ mod tui;
 #[path = "etag.test.rs"]
 mod etag;
 
+#[path = "http_connections.test.rs"]
+mod http_connections;
+
+#[path = "unix_socket.test.rs"]
+mod unix_socket;
+
 #[path = "address.test.rs"]
 mod address;
 

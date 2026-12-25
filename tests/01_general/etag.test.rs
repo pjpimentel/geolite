@@ -64,7 +64,7 @@ fn _00_01_if_none_match_with_the_etag_answers_not_modified() {
   assert!(r.body.is_empty());
   assert_eq!(r.header("etag"), Some(etag.as_str()));
   assert_eq!(r.header("content-type"), None);
-  assert_eq!(r.header("content-length"), Some("0"));
+  assert_eq!(r.header("content-length"), None);
 }
 
 // 00.02. etag: another tag is a 200 again; a list, a weak tag and a star are a 304

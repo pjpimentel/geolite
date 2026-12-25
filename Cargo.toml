@@ -23,7 +23,6 @@ flate2 = "1"
 indicatif = "0.18"
 geo = "0.34"
 rstar = "0.14"
-tiny_http = "0.12"
 tantivy = "0.27"
 utoipa = "6"
 ratatui = "0.30.2"
@@ -32,6 +31,10 @@ stable_deref_trait = "1.2.1"
 geozero = { version = "0.15", default-features = false, features = ["with-geo", "with-geojson", "with-wkt"] }
 sysinfo = { version = "0.40", default-features = false, features = ["system"] }
 rusqlite = { version = "0.44", default-features = false, features = ["bundled", "cache", "fallible_uint"] }
+hyper = { version = "1.13.1", default-features = false, features = ["http1", "server"] }
+hyper-util = { version = "0.1.22", default-features = false, features = ["tokio", "server-graceful", "http1"] }
+http-body-util = "0.1.5"
+tokio = { version = "1.55.0", default-features = false, features = ["rt", "net", "sync", "time"] }
 
 [profile.dev]
 opt-level = 0

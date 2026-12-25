@@ -21,20 +21,8 @@
 
 ## **2026-XX-XX** - 0.0.22
 
-1. ADDED a preset of costa rica, so its addresses answer province, canton and district without the metropolitan area and the neighbourhoods.
-1. ADDED e2e tests of costa rica, so it is checked on real addresses.
-1. ADDED a preset of panama, so a street is found by its popular name, such as `transistmica` or `via porras`, and not only by the official one.
-1. ADDED e2e tests of panama, so it is checked on real addresses.
-1. ADDED a preset of guatemala, so a compound number such as `7a avenida 3-33` is read as one and an ordinal, a zone or a popular street name no longer hides the street.
-1. ADDED e2e tests of guatemala, so it is checked on real addresses.
-1. ADDED a preset of el salvador, so an ordinal written `1a`, `1ª` or `1` and the words of an address that are in no map, such as `barrio`, `no.` or `final`, no longer hide the street.
-1. ADDED e2e tests of el salvador, so it is checked on real addresses.
-1. ADDED a preset of honduras, so an ordinal written `1a`, `1ra` or `primera` and the words of an address that are in no map, such as `barrio` or `colonia`, no longer hide the street.
-1. ADDED e2e tests of honduras, so it is checked on real addresses.
-1. ADDED a preset of belize, so a street is found by its former name, such as `regent street` or `northern highway`, and the words `town`, `district` or `corner` no longer hide the street.
-1. ADDED e2e tests of belize, so it is checked on real addresses.
-1. ADDED a preset of nicaragua, so a quadrant written `se`, `s.e.` or `sureste`, an ordinal written `1a`, `1ª` or `1` and the words of an address that are in no map, such as `barrio`, `km` or `casa no.`, no longer hide the street.
-1. ADDED e2e tests of nicaragua, so it is checked on real addresses.
+1. MODIFIED the http server from tiny_http to hyper, with an optional unix socket (`--socket-path`, `--no-tcp`), so simultaneous and kept-alive connections are answered without waiting.
+1. ADDED presets of belize, costa rica, el salvador, guatemala, honduras, nicaragua and panama, with e2e tests of each, so an address of central america is found the way each country writes it.
 
 ## **2026-12-20** - 0.0.21
 
