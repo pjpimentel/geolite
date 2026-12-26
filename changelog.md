@@ -24,21 +24,7 @@
 
 ## **2026-XX-XX** - 0.0.23
 
-1. ADDED a preset of cuba, with e2e tests on real addresses of every province, so an address of cuba is found the way the country writes it.
-1. ADDED a preset of canada, with e2e tests on real addresses of every province and territory, so an address is found in english and in french.
-1. ADDED a preset of puerto rico, with e2e tests on real addresses of 23 municipalities, so an address is found with its road number, its post code and `PR` in it.
-1. ADDED a preset of the bahamas, with e2e tests on real addresses of nine districts, so an address is found by its town or its island, as `Nassau` or `Eleuthera`.
-1. ADDED a preset of jamaica, with e2e tests on real addresses of the 14 parishes, so an address is found by its town, as `Montego Bay`, or with its postal district, as `Kingston 10`.
-1. ADDED a preset of the dominican republic, with e2e tests on real addresses of the 31 provinces and the distrito nacional, so an address is found with `C/` and its sector or its town, as `Piantini` or `Bávaro`.
-1. ADDED a preset of haiti, with e2e tests on real addresses of seven departments, so an address is found with `Ri` or `Ave.`, its neighbourhood or its corner, as `Péguy-Ville` or `Rue 17 Q`.
-1. ADDED a preset of saint lucia, with e2e tests on real addresses of eight quarters, so an address is found by its place, as `Rodney Bay`, or with its post code, as `LC04 101`.
-1. ADDED a preset of barbados, with e2e tests on real addresses of the 11 parishes, so an address is found by its place, as `Hastings`, with `Ch. Ch.` or with its post code, as `BB11000`.
-1. ADDED a preset of trinidad and tobago, with e2e tests on real addresses of the 15 regions, so an address is found by its town, as `Curepe`, with `#125` or `LP 63`, or on a numbered street, as `Fifth Street`.
-1. ADDED a preset of saint vincent and the grenadines, with e2e tests on real addresses of the six parishes, so an address is found by its town or its island, as `Arnos Vale` or `Bequia`, or with its post code, as `VC0100`.
-1. ADDED a preset of grenada, with e2e tests on real addresses of the six parishes, carriacou and petite martinique, so an address is found by its town or its island, as `Gouyave` or `Carriacou`, or by the other name of its street, as `Lance aux Epines Main Road`.
-1. ADDED a preset of dominica, with e2e tests on real addresses of seven parishes, so an address is found by its town, as `Portsmouth`, `Canefield` or `Grand Bay`, and with its number placed on the scale of roseau.
-1. ADDED a preset of saint kitts and nevis, with e2e tests on real addresses of 12 of the 14 parishes, so an address is found by its town or its island, as `Basseterre` or `Nevis`, instead of its parish.
-1. ADDED a preset of antigua and barbuda, with e2e tests on real addresses of the six parishes and barbuda, so an address is found by its town, as `St. John's`, `English Harbour` or `Codrington`, instead of a street named as a saint.
+1. ADDED presets of antigua and barbuda, the bahamas, barbados, canada, cuba, dominica, the dominican republic, grenada, haiti, jamaica, mexico, puerto rico, saint kitts and nevis, saint lucia, saint vincent and the grenadines, trinidad and tobago and the united states, with e2e tests of each, so an address of north america and the caribbean is found the way each country writes it.
 1. ADDED the boundaries of antigua and barbuda, barbados, dominica, the dominican republic, grenada, haiti, saint kitts and nevis, saint lucia, saint vincent and the grenadines and trinidad and tobago, so their addresses are no longer written to the base of a neighbour.
 
 ## **2026-12-26** - 0.0.22
