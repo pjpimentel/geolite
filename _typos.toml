@@ -83,3 +83,8 @@ sur = "sur"
 
 # postal code of north dakota carried by the united states preset
 nd = "nd"
+
+# abbreviations of states and of hacienda carried by the mexico preset
+ags = "ags"
+hda = "hda"
+mor = "mor"
