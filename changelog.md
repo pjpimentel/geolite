@@ -22,7 +22,7 @@
 1. ADDED the united states to the prebuilt images, so north america is run without a build.
 1. ADDED the corner words of a country to its preset (`e/`, `entre`, `esq.`, `esquina` in cuba), cut from the question with the streets after them up to the next comma, so `calle 14 no. 312 e/ 3ra y 5ta, miramar` finds calle 14 and not a street of its corners.
 
-## **2026-XX-XX** - 0.0.23
+## **2026-12-27** - 0.0.23
 
 1. ADDED presets of antigua and barbuda, the bahamas, barbados, canada, cuba, dominica, the dominican republic, grenada, haiti, jamaica, mexico, puerto rico, saint kitts and nevis, saint lucia, saint vincent and the grenadines, trinidad and tobago and the united states, with e2e tests of each, so an address of north america and the caribbean is found the way each country writes it.
 1. ADDED the boundaries of antigua and barbuda, barbados, dominica, the dominican republic, grenada, haiti, saint kitts and nevis, saint lucia, saint vincent and the grenadines and trinidad and tobago, so their addresses are no longer written to the base of a neighbour.
