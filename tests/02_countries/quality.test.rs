@@ -97,6 +97,7 @@ countries!(
     city_level: 9 | 8 | 10,
     state_level: 6
   },
+  kn { city_level: 6 },
   lc { city_level: 8 },
   mx {
     city_level: 8 | 6,
