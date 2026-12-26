@@ -7,6 +7,33 @@ use serde_json::Value;
 use std::collections::BTreeSet;
 use std::path::Path;
 
+// `do` is a word of rust: its module takes another name
+macro_rules! country_tests {
+  (do) => {
+    country_tests!(do_, "do");
+  };
+  ($iso:ident) => {
+    country_tests!($iso, stringify!($iso));
+  };
+  ($module:ident, $iso:expr) => {
+    mod $module {
+      use super::{ADDRESS, REFERENCE_POINT, assert_every_parameter, country_of};
+
+      #[test]
+      #[ignore]
+      fn _00_00_every_address_answers_its_friendly_name_near_the_reference_point() {
+        assert_every_parameter(country_of($iso), &ADDRESS);
+      }
+
+      #[test]
+      #[ignore]
+      fn _00_01_every_reference_point_answers_the_street_of_its_address() {
+        assert_every_parameter(country_of($iso), &REFERENCE_POINT);
+      }
+    }
+  };
+}
+
 macro_rules! countries {
   ($($iso:ident {
     city_level: $city_level:literal $(| $other_city_level:literal)* $(, district_level: $district_level:literal $(| $other_district_level:literal)*)? $(, state_level: $state_level:literal)?
@@ -25,21 +52,7 @@ macro_rules! countries {
       parameters: include_str!(concat!(stringify!($iso), "/geocode-parameters.csv")),
     }),*];
 
-    $(mod $iso {
-      use super::{ADDRESS, REFERENCE_POINT, assert_every_parameter, country_of};
-
-      #[test]
-      #[ignore]
-      fn _00_00_every_address_answers_its_friendly_name_near_the_reference_point() {
-        assert_every_parameter(country_of(stringify!($iso)), &ADDRESS);
-      }
-
-      #[test]
-      #[ignore]
-      fn _00_01_every_reference_point_answers_the_street_of_its_address() {
-        assert_every_parameter(country_of(stringify!($iso)), &REFERENCE_POINT);
-      }
-    })*
+    $(country_tests!($iso);)*
   };
 }
 
@@ -65,6 +78,7 @@ countries!(
   co { city_level: 6 },
   cr { city_level: 6 },
   cu { city_level: 6 | 8 },
+  do { city_level: 6 },
   ec { city_level: 6 },
   gf { city_level: 8 },
   gt { city_level: 6 },

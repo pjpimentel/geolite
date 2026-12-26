@@ -100,3 +100,11 @@ territoires = "territoires"
 cresent = "cresent"
 cressent = "cressent"
 sav = "sav"
+
+# sectors named by the dominican republic preset
+clase = "clase"
+cristal = "cristal"
+flor = "flor"
+maco = "maco"
+mata = "mata"
+monserrat = "monserrat"
