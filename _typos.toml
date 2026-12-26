@@ -88,3 +88,6 @@ nd = "nd"
 ags = "ags"
 hda = "hda"
 mor = "mor"
+
+# last word of sancti spíritus typed without its accent, carried by the cuba preset
+spiritus = "spiritus"
