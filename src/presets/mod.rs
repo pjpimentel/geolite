@@ -18,6 +18,7 @@ mod gf;
 mod gt;
 mod gy;
 mod hn;
+mod ht;
 mod jm;
 mod mx;
 mod ni;
@@ -85,6 +86,7 @@ pub const COUNTRY_PRESETS: &[&preset] = &[
   &gt::PRESET,
   &gy::PRESET,
   &hn::PRESET,
+  &ht::PRESET,
   &jm::PRESET,
   &mx::PRESET,
   &ni::PRESET,

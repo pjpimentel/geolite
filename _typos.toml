@@ -108,3 +108,9 @@ flor = "flor"
 maco = "maco"
 mata = "mata"
 monserrat = "monserrat"
+
+# creole words, a town and a street of the map carried by the haiti preset
+americains = "americains"
+mak = "mak"
+plas = "plas"
+pont = "pont"

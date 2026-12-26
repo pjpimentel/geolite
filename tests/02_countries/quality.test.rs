@@ -84,6 +84,7 @@ countries!(
   gt { city_level: 6 },
   gy { city_level: 6 },
   hn { city_level: 6 },
+  ht { city_level: 8 },
   jm {
     city_level: 9 | 8 | 10,
     state_level: 6
