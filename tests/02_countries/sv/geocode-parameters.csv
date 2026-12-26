@@ -1,11 +1,11 @@
 input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
-"blvd. del hipodromo, col. san benito, san salvador","Boulevard del Hipódromo, San Salvador, San Salvador, El Salvador","13.692122,-89.237339",73,0,0,0,0,0,4,0,0
-"blvd. los proceres, col. las mercedes, san salvador","Boulevard Los Próceres, San Salvador, San Salvador, El Salvador","13.683797,-89.232375",93,0,0,0,0,0,5,0,0
-"paseo general escalon 867, col. escalon, san salvador","Paseo General Escalón, 867, San Salvador, San Salvador, El Salvador","13.703103,-89.240851",4,0,0,0,0,0,3,0,0
-"boulevard constitucion y paseo general escalon, san salvador","Boulevard Constitución, San Salvador, San Salvador, El Salvador","13.702005,-89.225103",129,0,0,0,0,1,4,0,0
-"calle san antonio abad y av. izalco, urb. san luis, san salvador","Calle San Antonio Abad, San Salvador, San Salvador, El Salvador","13.715545,-89.212266",57,0,0,0,0,0,4,0,0
-"27 calle poniente y 5a av norte, san salvador","27 Calle Poniente, San Salvador, San Salvador, El Salvador","13.713076,-89.192501",137,0,0,0,0,1,5,0,0
-"25 avenida norte y 29 calle poniente, san salvador","25 Avenida Norte, San Salvador, San Salvador, El Salvador","13.714374,-89.20394",34,0,0,0,1,1,5,0,0
+"blvd. del hipodromo, col. san benito, san salvador","Boulevard del Hipódromo, San Salvador, El Salvador","13.692122,-89.237339",73,0,0,0,0,0,4,0,0
+"blvd. los proceres, col. las mercedes, san salvador","Boulevard Los Próceres, San Salvador, El Salvador","13.683797,-89.232375",93,0,0,0,0,0,5,0,0
+"paseo general escalon 867, col. escalon, san salvador","Paseo General Escalón, 867, San Salvador, El Salvador","13.703103,-89.240851",4,0,0,0,0,0,3,0,0
+"boulevard constitucion y paseo general escalon, san salvador","Boulevard Constitución, San Salvador, El Salvador","13.702005,-89.225103",129,0,0,0,0,1,4,0,0
+"calle san antonio abad y av. izalco, urb. san luis, san salvador","Calle San Antonio Abad, San Salvador, El Salvador","13.715545,-89.212266",57,0,0,0,0,0,4,0,0
+"27 calle poniente y 5a av norte, san salvador","27 Calle Poniente, San Salvador, El Salvador","13.713076,-89.192501",137,0,0,0,0,1,5,0,0
+"25 avenida norte y 29 calle poniente, san salvador","25 Avenida Norte, San Salvador, El Salvador","13.714374,-89.20394",34,0,0,0,1,1,5,0,0
 "k 4 1/2 blvr. del ejercito nacional, soyapango","Boulevard del Ejército, Soyapango, San Salvador, El Salvador","13.698772,-89.150008",299,0,0,0,1,0,9,0,0
 "2a calle poniente y pasaje san juan, mejicanos, san salvador","2a Calle Poniente, Mejicanos, San Salvador, El Salvador","13.722293,-89.190482",5,0,0,0,0,1,1,0,0
 "calle san marcos (cll. antigua a zacatecoluca), san marcos, san salvador","Calle a San Marcos, San Marcos, San Salvador, El Salvador","13.663195,-89.184062",98,0,0,0,0,1,4,0,0
@@ -15,18 +15,18 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "final 4a. calle oriente no.9-2, santa tecla","4a Calle Oriente, 9-2, Santa Tecla, La Libertad, El Salvador","13.671204,-89.278706",1460,1,1,1,0,1,6,0,0
 "2ª avenida sur, no. 1-8, santa tecla, la libertad","2a Avenida Sur, 1-8, Santa Tecla, La Libertad, El Salvador","13.673704,-89.289239",35,1,0,0,0,0,1,0,0
 "carretera panamericana, lourdes, colon, la libertad","Carretera Panamericana, Colón, La Libertad, El Salvador","13.737092,-89.360823",117,0,0,0,0,0,4,0,0
-"av. independencia sur, santa ana","Avenida Independencia Sur, Santa Ana, Santa Ana, El Salvador","13.975191,-89.561482",7,0,0,0,0,0,4,0,0
-"13 avenida sur nº 1, santa ana","13a Avenida Sur, 1, Santa Ana, Santa Ana, El Salvador","13.99171,-89.551338",13,0,0,0,1,0,10,0,0
+"av. independencia sur, santa ana","Avenida Independencia Sur, Santa Ana, El Salvador","13.975191,-89.561482",7,0,0,0,0,0,4,0,0
+"13 avenida sur nº 1, santa ana","13a Avenida Sur, 1, Santa Ana, El Salvador","13.99171,-89.551338",13,0,0,0,1,0,10,0,0
 "boulevard las palmeras, sonsonate","Boulevard Las Palmeras, Sonzacate, Sonsonate, El Salvador","13.734094,-89.71251",35,0,0,0,0,0,4,0,0
-"calle gerardo barrios y 3ª av. norte no. 1-1, barrio las flores, ahuachapan","Calle Gerardo Barrios Oriente, 1-1, Ahuachapán, Ahuachapán, El Salvador","13.920371,-89.845386",43,1,0,0,0,1,1,0,0
-"final calle san martin, chalatenango","Calle San Martin, Chalatenango, Chalatenango, El Salvador","14.041299,-88.940115",6,0,0,0,0,0,2,0,0
+"calle gerardo barrios y 3ª av. norte no. 1-1, barrio las flores, ahuachapan","Calle Gerardo Barrios Oriente, 1-1, Ahuachapán, El Salvador","13.920371,-89.845386",43,1,0,0,0,1,1,0,0
+"final calle san martin, chalatenango","Calle San Martin, Chalatenango, El Salvador","14.041299,-88.940115",6,0,0,0,0,0,2,0,0
 "4ª calle oriente, barrio centro, cojutepeque, cuscatlan","4a Calle Oriente, Cojutepeque, Cuscatlán, El Salvador","13.720986,-88.934149",5,0,0,0,0,0,1,0,0
 "avenida libertad, barrio los remedios, no. 2, sensuntepeque, cabañas","Avenida Libertad, 2, Sensuntepeque, Cabañas, El Salvador","13.877019,-88.627118",14,0,0,0,0,1,1,0,0
 "1ª calle poniente no. 7, barrio el centro, zacatecoluca, la paz","1a Calle Poniente, 7, Zacatecoluca, La Paz, El Salvador","13.50739,-88.871199",8,0,0,0,0,0,2,0,0
-"9ª av. sur, barrio san juan de dios, no. 14, san vicente","9a Avenida, 14, San Vicente, San Vicente, El Salvador","13.643773,-88.789357",1044,0,0,0,1,1,2,0,0
-"2a. avenida sur #23, san vicente","2a Avenida Sur, 23, San Vicente, San Vicente, El Salvador","13.641098,-88.783832",29,0,0,0,0,0,8,0,0
-"final calle doctor federico penado, salida a san salvador, usulutan","Calle Doctor Federico Penado, Usulután, Usulután, El Salvador","13.343232,-88.449874",68,0,0,0,0,0,44,0,0
-"alameda roosevelt, san miguel","Alameda Roosevelt Sur, San Miguel, San Miguel, El Salvador","13.46337,-88.166607",43,0,0,0,0,1,3,0,0
-"2ª calle oriente y 2ª avenida norte, san miguel","2a Calle Oriente, San Miguel, San Miguel, El Salvador","13.482415,-88.175445",2502,0,1,1,0,1,2,0,0
+"9ª av. sur, barrio san juan de dios, no. 14, san vicente","9a Avenida, 14, San Vicente, El Salvador","13.643773,-88.789357",1044,0,0,0,1,1,2,0,0
+"2a. avenida sur #23, san vicente","2a Avenida Sur, 23, San Vicente, El Salvador","13.641098,-88.783832",29,0,0,0,0,0,8,0,0
+"final calle doctor federico penado, salida a san salvador, usulutan","Calle Doctor Federico Penado, Usulután, El Salvador","13.343232,-88.449874",68,0,0,0,0,0,44,0,0
+"alameda roosevelt, san miguel","Alameda Roosevelt Sur, San Miguel, El Salvador","13.46337,-88.166607",43,0,0,0,0,1,3,0,0
+"2ª calle oriente y 2ª avenida norte, san miguel","2a Calle Oriente, San Miguel, El Salvador","13.482415,-88.175445",2502,0,1,1,0,1,2,0,0
 "av. thompson, barrio la cruz, san francisco gotera, morazan","Avenida Thompson Norte, San Francisco Gotera, Morazán, El Salvador","13.696523,-88.102138",419,0,0,0,0,1,3,0,0
-"9a. avenida norte #8, la union","9ª Avenida Norte, 8, La Unión, La Unión, El Salvador","13.337407,-87.839556",3,0,0,0,0,0,2,0,0
+"9a. avenida norte #8, la union","9ª Avenida Norte, 8, La Unión, El Salvador","13.337407,-87.839556",3,0,0,0,0,0,2,0,0

@@ -217,7 +217,9 @@ fn street_number_and_areas_of(friendly_name: &str) -> (&str, Option<&str>, Vec<&
   (street, number, areas)
 }
 
-fn levels_per_written_name(top: &Value) -> Vec<usize> {
+// a label that writes equal names once holds fewer names than the answer has levels; one that writes
+// them all counts each repeated name once per copy, so the sum passes the number of levels
+fn levels_per_written_name(top: &Value, expected_areas: usize) -> Vec<usize> {
   let levels = top["admin_levels"]
     .as_array()
     .map_or(&[][..], Vec::as_slice);
@@ -226,15 +228,25 @@ fn levels_per_written_name(top: &Value) -> Vec<usize> {
     .filter(|a| a["level"] != STREET_LEVEL)
     .filter_map(|a| a["name"].as_str())
     .collect();
-  let levels_per_name: Vec<usize> = names.chunk_by(|a, b| a == b).map(<[&str]>::len).collect();
-  let written = top["friendly_name"]
-    .as_str()
-    .map_or(0, |label| street_number_and_areas_of(label).2.len());
-  let is_a_street = name_at(top, STREET_LEVEL).is_some();
-  if is_a_street && written == levels_per_name.len() {
+  let Some(label) = top["friendly_name"].as_str() else {
+    return Vec::new();
+  };
+  let (own_name, _, mut written) = street_number_and_areas_of(label);
+  if name_at(top, STREET_LEVEL).is_none() {
+    written.insert(0, own_name);
+    if expected_areas < names.len() {
+      written.dedup();
+    }
+  }
+  let levels_per_name: Vec<usize> = written
+    .iter()
+    .rev()
+    .map(|name| names.iter().filter(|level| *level == name).count())
+    .collect();
+  if levels_per_name.iter().sum::<usize>() == names.len() {
     levels_per_name
   } else {
-    vec![1; written]
+    Vec::new()
   }
 }
 
@@ -251,9 +263,9 @@ fn with_every_level<'a>(areas: &[&'a str], levels_per_name: &[usize]) -> Vec<&'a
 }
 
 impl<'a> expected_name<'a> {
-  fn read(friendly_name: &'a str, district_levels: &[u64], levels_per_name: &[usize]) -> Self {
+  fn read(friendly_name: &'a str, district_levels: &[u64], top: &Value) -> Self {
     let (street, number, written) = street_number_and_areas_of(friendly_name);
-    let mut areas = with_every_level(&written, levels_per_name);
+    let mut areas = with_every_level(&written, &levels_per_written_name(top, written.len()));
     let country = areas.pop();
     let state = areas.pop();
     let districts = areas.split_off(areas.len().saturating_sub(district_levels.len()));
@@ -340,7 +352,7 @@ fn observed_by_the_address(country: &country, expected: &parameter, answer: &Val
   let name = expected_name::read(
     &expected.expected_first_friendly_name,
     country.district_levels,
-    &levels_per_written_name(top),
+    top,
   );
   let level = |level: u64| name_at(top, level);
   let city_level = country
