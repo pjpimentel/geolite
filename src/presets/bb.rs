@@ -57,6 +57,7 @@ pub const PRESET: preset = preset {
       ("e.", "east"),
       ("w.", "west"),
       ("pavilion", "pavillion"),
+      ("nesfield", "nessfield"),
     ],
     level_aliases: &[
       (level::country, "Barbados", WORDS_IN_NO_NAME),
