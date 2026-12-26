@@ -72,6 +72,7 @@ countries!(
   ni { city_level: 6 },
   pa { city_level: 6 },
   pe { city_level: 8 },
+  pr { city_level: 6 },
   py { city_level: 8 },
   sr { city_level: 6 },
   sv { city_level: 6 },

@@ -21,6 +21,7 @@ mod ni;
 mod nl;
 mod pa;
 mod pe;
+mod pr;
 mod pt;
 mod py;
 mod sr;
@@ -84,6 +85,7 @@ pub const COUNTRY_PRESETS: &[&preset] = &[
   &nl::PRESET,
   &pa::PRESET,
   &pe::PRESET,
+  &pr::PRESET,
   &pt::PRESET,
   &py::PRESET,
   &sr::PRESET,
