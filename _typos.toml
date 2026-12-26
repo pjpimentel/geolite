@@ -118,3 +118,7 @@ pont = "pont"
 # a town and a misspelling of pavilion a street of the map has, carried by the barbados preset
 pavillion = "pavillion"
 worthing = "worthing"
+
+# misspellings of cemetery and philippine the map has, carried by the trinidad and tobago preset
+cemetary = "cemetary"
+phillipine = "phillipine"

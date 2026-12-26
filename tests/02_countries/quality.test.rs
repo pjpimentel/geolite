@@ -105,6 +105,7 @@ countries!(
   py { city_level: 8 },
   sr { city_level: 6 },
   sv { city_level: 6 },
+  tt { city_level: 9 },
   us {
     city_level: 8 | 7 | 6,
     district_level: 7 | 6
