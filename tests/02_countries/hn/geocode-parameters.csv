@@ -1,0 +1,29 @@
+input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
+"blv juan pablo ii, colonia tepeyac, tegucigalpa","Bulevar Juan Pablo II, Tegucigalpa, Distrito Central, Francisco Morazán, Honduras","14.089591,-87.190871",89,0,0,0,0,0,4,0,0
+"blv. morazan y avenida juan pablo lindo, tegucigalpa","Bulevar General Francisco Morazán, Tegucigalpa, Distrito Central, Francisco Morazán, Honduras","14.099661,-87.190995",46,0,0,0,0,1,3,0,0
+"blv. centro america, frente a la colonia kennedy, tegucigalpa","Bulevar Centroamérica, Tegucigalpa, Distrito Central, Francisco Morazán, Honduras","14.066271,-87.184275",105,0,0,0,0,0,3,0,0
+"boulevard centro america, colonia luis landa, tegucigalpa, francisco morazan","Bulevar Centroamérica, Tegucigalpa, Distrito Central, Francisco Morazán, Honduras","14.079624,-87.184818",45,0,0,0,0,0,6,0,0
+"blv. fuerzas armadas, tegucigalpa","Bulevar Fuerzas Armadas, Tegucigalpa, Distrito Central, Francisco Morazán, Honduras","14.074753,-87.20123",122,0,0,0,0,0,3,0,0
+"blv. suyapa, colonia el trapiche, tegucigalpa","Bulevar Suyapa, Tegucigalpa, Distrito Central, Francisco Morazán, Honduras","14.083025,-87.167576",165,0,0,0,0,0,4,0,0
+"calle los alcaldes, colonia las torres, comayaguela","Calle Los Alcaldes, Tegucigalpa, Distrito Central, Francisco Morazán, Honduras","14.063439,-87.222774",10,0,0,0,0,0,4,0,0
+"avenida la paz, colonia palmira, tegucigalpa","Avenida La Paz, Tegucigalpa, Distrito Central, Francisco Morazán, Honduras","14.103376,-87.190209",6,0,0,0,0,0,4,0,0
+"avenida republica dominicana # 925, sendero santo domingo, col. lomas del guijarro, tegucigalpa","Avenida República Dominicana, 925, Tegucigalpa, Distrito Central, Francisco Morazán, Honduras","14.094921,-87.181714",34,0,0,0,1,0,2,0,0
+"calle eucalipto casa 1001, col. lomas del guijarro, tegucigalpa m.d.c.","Calle Eucalipto, 1001, Tegucigalpa, Distrito Central, Francisco Morazán, Honduras","14.093946,-87.179172",3,0,0,0,0,0,2,0,0
+"calle palermo 302, col. ruben dario, tegucigalpa","Calle Palermo, 302, Tegucigalpa, Distrito Central, Francisco Morazán, Honduras","14.097956,-87.193087",22,0,0,0,0,1,2,0,0
+"avenida circunvalacion, san pedro sula","Avenida Circunvalación, San Pedro Sula, Cortés, Honduras","15.497325,-88.033779",195,0,0,0,0,0,6,0,0
+"1era calle, salida nueva a la lima, colonia san fernando, san pedro sula","Bulevar del Este, San Pedro Sula, Cortés, Honduras","15.50332,-88.00921",1102,0,0,0,0,1,3,0,0
+"blv del norte, contiguo a plaza universal, san pedro sula, cortes","Bulevar del Norte, San Pedro Sula, Cortés, Honduras","15.532799,-88.01878",1025,0,0,0,0,1,6,0,0
+"barrio guamilito, 2da. calle, entre 10 y 11 avenida, san pedro sula, cortes","2a Calle NO, San Pedro Sula, Cortés, Honduras","15.507214,-88.030185",875,0,0,0,0,1,1,0,0
+"primera calle y segunda avenida, san pedro sula","1a Calle Este, San Pedro Sula, Cortés, Honduras","15.50564,-88.021379",971,0,0,0,0,1,3,0,0
+"carretera internacional ca13, barrio venecia, tela, atlantida","Carretera El Progreso - Tela, Tela, Atlántida, Honduras","15.761979,-87.481308",86,0,0,0,0,0,4,0,0
+"carretera ca13 salida a tela, el progreso, yoro","Carretera El Progreso - Tela, El Progreso, Yoro, Honduras","15.414219,-87.8031",5,0,0,0,0,0,4,0,0
+"4ta calle norte, 10 avenida este, barrio montevideo, el progreso, yoro","4a Calle NE, El Progreso, Yoro, Honduras","15.404497,-87.803888",149,0,0,0,0,1,8,0,0
+"avenida san isidro, la ceiba","Avenida San Isidro, La Ceiba, Atlántida, Honduras","15.7736,-86.78498",21,0,0,0,0,0,4,0,0
+"avenida morazan, 14-15 calle, la ceiba, atlantida","Avenida Morazán Sur, La Ceiba, Atlántida, Honduras","15.77444,-86.78953",1175,0,0,0,0,1,7,0,0
+"1ra calle, barrio el centro, tocoa, colon","1a Calle NE, Tocoa, Colón, Honduras","15.65569,-86.001548",130,0,0,0,0,1,1,0,0
+"blvd. roberto romero larios, comayagua","Boulevard Roberto Romero Larios, Comayagua, Comayagua, Honduras","14.444911,-87.637142",62,0,0,0,0,0,3,0,0
+"boulevard cuarto centenario, contiguo a motomundo, comayagua","Boulevard Cuarto Centenario, Comayagua, Comayagua, Honduras","14.457595,-87.644186",5,0,0,0,0,0,2,0,0
+"4ta calle, barrio la hoya, juticalpa, olancho","4a Calle, Juticalpa, Olancho, Honduras","14.670316,-86.217053",1777,0,0,0,0,1,1,0,0
+"primera calle entre 6ta y 7ma avenida, barrio las flores, juticalpa","1a Calle, Juticalpa, Olancho, Honduras","14.672192,-86.220256",26231,0,1,1,0,1,2,0,0
+"calle circunvalacion, barrio el carmelo, danli, el paraiso","Bulevar Circunvalación, Danlí, El Paraíso, Honduras","14.032647,-86.577879",2087,0,0,1,0,1,6,0,0
+"calle vicente williams, plaza albita, choluteca","Calle Vicente Williams, Choluteca, Choluteca, Honduras","13.304421,-87.192207",5,0,0,0,0,0,2,0,0

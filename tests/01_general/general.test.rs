@@ -524,7 +524,7 @@ fn _01_14_options_on_a_known_route_returns_no_content_with_cors_preflight_header
       Some("Content-Type, If-None-Match"),
       "{path}"
     );
-    assert_eq!(r.header("content-length"), Some("0"), "{path}");
+    assert_eq!(r.header("content-length"), None, "{path}");
     assert!(r.body.is_empty(), "{path}");
   }
 }

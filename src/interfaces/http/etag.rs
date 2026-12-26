@@ -1,5 +1,6 @@
+use hyper::HeaderMap;
+use hyper::header::IF_NONE_MATCH;
 use serde::Serialize;
-use tiny_http::{Header, Request};
 
 use crate::address::{address_id, query_opts};
 
@@ -53,16 +54,12 @@ pub fn of_body(body: &str) -> String {
   format!("\"{:x}\"", md5::compute(body))
 }
 
-pub fn header(etag: &str) -> Header {
-  Header::from_bytes("ETag", etag).unwrap()
-}
-
-pub fn none_match(request: &Request, etag: &str) -> bool {
-  request
-    .headers()
+pub fn none_match(headers: &HeaderMap, etag: &str) -> bool {
+  headers
+    .get_all(IF_NONE_MATCH)
     .iter()
-    .filter(|header| header.field.equiv("If-None-Match"))
-    .flat_map(|header| header.value.as_str().split(','))
+    .filter_map(|value| value.to_str().ok())
+    .flat_map(|value| value.split(','))
     .map(str::trim)
     .any(|tag| tag == "*" || opaque(tag) == etag)
 }

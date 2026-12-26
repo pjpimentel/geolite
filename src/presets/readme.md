@@ -1,47 +1,56 @@
 # presets
-> what varies by country: the levels an address names, the name tag, the house-number policy, the kinds of a street, the abbreviations, the aliases of a name at a level and the numbers spelled out; and the boundary of every country, which says which country a row is in
+> what varies by country: how its addresses are extracted, searched and written
 
 ```
-mod.rs            the preset types, the list of the countries that have one, and the lookups `for_country`, `iso_key` and `name_tags`
-default.rs        the preset of every country without one, every field set
-<iso>.rs          the preset of one country, named like its boundary, holding only the fields that differ from `default.rs`
-boundaries/       the boundary of every country of the geofabrik index, one `<iso>.wkt` compiled into the binary by `include_str!`, and `mod.rs`, the generated list of them
+mod.rs            the types, the list of the presets and the lookups by country
+default.rs        the preset of a country without one, every attribute set
+<iso>.rs          the preset of one country, holding only what differs from `default.rs`
+boundaries/       the outline of every country, which says which country a row is in
 ```
 
-a row is extracted, indexed and answered under the country whose boundary holds it
-(`admin_level::country_index`), never under a flag and never under what the extract happens to
-hold: a sub-region extract (`sudeste`) carries no closed boundary of brazil, and a country relation
-clipped by the extract never closes into a polygon, so the boundary has to come with the binary.
-`boundaries::ALL` lists every country, and `iso_key` answers the code a base is named by. a preset
-is the policy of one of them, named by its `iso_3166_1_alpha_2`; `for_country` answers the preset
-of a country, `DEFAULT` for every other.
+a row follows the preset of the country whose boundary holds it, never a flag. to add a country,
+create `<iso>.rs`, then add its `mod` line and its entry in `COUNTRY_PRESETS` to `mod.rs`.
 
-## the presets — `<iso>.rs`
+## the attributes
 
-a preset is a const of `preset`, one file per country named by its iso code like
-`boundaries/<iso>.wkt`, so a country's policy is found under the same name as its outline. a
-country sets what differs and takes the rest from `DEFAULT` by struct update, so a field a
-country does not mention follows the default when the default changes. adding a country is one
-file, its `mod` line and its entry in `COUNTRY_PRESETS`. the files are data tables, read and
-edited as such: `sonar-project.properties` leaves them out of the duplication check, since every
-country repeats the same shape on purpose.
+`build` in the last column means the base has to be built again for a change to show; `query` means
+the next answer already has it; `both` needs the build too.
 
-## the boundaries — `boundaries/`
+| attribute | purpose | use case | read at |
+|---|---|---|---|
+| `iso_3166_1_alpha_2` | names the country of the preset | `CR` is costa rica; `None` only in `default.rs` | both |
+| **`extract_osm_admin_levels`** | | | |
+| `admin_levels` | the osm levels an address is made of | costa rica leaves out level 5, which only the capital has | build |
+| `name_priority` | the name tags to read, the first one present wins | brazil reads `name:pt` before `name` | build |
+| **`house_numbers`** | | | |
+| `drop_values` | texts written as a number that mean there is none | `s/n` is not stored as a house number | build |
+| `max_digits` | the longest number read in a query | with 4, a postcode such as `10103` is not taken for a house number | query |
+| `shapes` | the forms a number takes in a query: simple `82`, suffixed `82A`, compound `82-52` | colombia reads `82-52` as one number | query |
+| `allow_hash_prefix` | reads a number written after `#` | `# 82-52` in colombia | query |
+| `meters_per_number` | the metres between one number and the next, for a street with fewer than two known numbers | with 1.0, number 197 is placed 197 m from the start of a street with no known number | query |
+| **`street_kinds`** | the words that open a street name, each with its abbreviations | `av. central` finds `Avenida Central` | both |
+| **`index_addresses`** | | | |
+| `abbreviations` | any other short form and the word it stands for, either one finds the other | `dr.` finds `Doctor` | query |
+| `level_aliases` | another name of one area, searched and never shown | `rua castro alves, santos, sp`: `sp` is the state of `São Paulo` | build |
+| `spelled_numbers` | the numbers that names write in words | `rua 15 de novembro` finds `Rua Quinze de Novembro` | build |
+| `boosts` | the weight of each kind of text match in the ranking | only the ones of `default.rs` are read, a country cannot change them yet | query |
+| **`suppress_equal_admin_level_names`** | writes once the name that neighbouring levels share | `Buenos Aires, Buenos Aires, Puntarenas` becomes `Buenos Aires, Puntarenas` | query |
 
-the outline of each country is the one of its [geofabrik](https://download.geofabrik.de) extract:
-the `geometry` of the region of the index (`https://download.geofabrik.de/index-v1.json`) whose
-`iso3166-1:alpha2` names that country alone, written as one `MULTIPOLYGON`, `lon lat`, with the
-coordinates as the index gives them. the 181 files weigh about 730 kb together. the outline is
-the polygon the extract is clipped by, so every row of `brazil-latest.osm.pbf` falls inside
-`br.wkt` by construction; it runs a few kilometres into the sea and into each neighbour, which is
-why a point inside two outlines goes to the one it is deeper inside (`admin_level::country_index`).
+`street_kinds` only grows at the end once a base was released: a base stores the position of the
+kind, so a reorder or a removal renames its streets.
 
-two things of the index are corrected on the way: the index gives `VU` to five pacific regions
-besides vanuatu and `MH` to the pitcairn islands besides the marshall islands, and only the
-country's own region is kept; and a region of several countries (`gcc-states`, `haiti-and-domrep`,
-`israel-and-palestine`, `senegal-and-gambia`) cannot be split, so those eleven countries have no
-boundary and a row of theirs goes to the nearest country that has one.
+## the boundaries
 
-to regenerate, download the index and run a script that picks one region per code, writes the
-files and `mod.rs`; the one used lives outside the repository and takes the index and the output
-directory. geofabrik redraws an outline now and then: rebuild the e2e world after it.
+each `<iso>.wkt` is the outline of the [geofabrik](https://download.geofabrik.de) extract of the
+country, taken from `https://download.geofabrik.de/index-v1.json` and compiled into the binary. it
+comes with the binary because an extract of part of a country holds no closed boundary of it.
+
+- outlines overlap at the borders: a point inside two goes to the one it is deeper inside
+  (`admin_level::country_index`).
+- the index gives `VU` and `MH` to other pacific regions too; only the country's own is kept.
+- a region of several countries (`gcc-states`, `haiti-and-domrep`, `israel-and-palestine`,
+  `senegal-and-gambia`) cannot be split: those eleven countries have no boundary, and a row of
+  theirs goes to the nearest country that has one.
+
+the files and `boundaries/mod.rs` are generated from the index by a script kept outside the
+repository. rebuild the e2e world after generating them.

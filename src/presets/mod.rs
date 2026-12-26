@@ -4,17 +4,24 @@ mod default;
 mod ar;
 mod bo;
 mod br;
+mod bz;
 mod ch;
 mod cl;
 mod co;
+mod cr;
 mod ec;
 mod gf;
+mod gt;
 mod gy;
+mod hn;
+mod ni;
 mod nl;
+mod pa;
 mod pe;
 mod pt;
 mod py;
 mod sr;
+mod sv;
 mod uy;
 mod ve;
 
@@ -35,6 +42,7 @@ pub struct preset {
   // ever appended, since a reorder or a removal renames the streets of every base built before it
   pub street_kinds: &'static [(&'static str, &'static [&'static str])],
   pub index_addresses: index_addresses_preset,
+  pub suppress_equal_admin_level_names: bool,
 }
 
 #[derive(Clone, Copy)]
@@ -55,17 +63,24 @@ pub const COUNTRY_PRESETS: &[&preset] = &[
   &ar::PRESET,
   &bo::PRESET,
   &br::PRESET,
+  &bz::PRESET,
   &ch::PRESET,
   &cl::PRESET,
   &co::PRESET,
+  &cr::PRESET,
   &ec::PRESET,
   &gf::PRESET,
+  &gt::PRESET,
   &gy::PRESET,
+  &hn::PRESET,
+  &ni::PRESET,
   &nl::PRESET,
+  &pa::PRESET,
   &pe::PRESET,
   &pt::PRESET,
   &py::PRESET,
   &sr::PRESET,
+  &sv::PRESET,
   &uy::PRESET,
   &ve::PRESET,
 ];

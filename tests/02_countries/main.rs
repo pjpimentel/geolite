@@ -19,3 +19,8 @@ mod br {
   #[path = "house_number.test.rs"]
   mod house_number;
 }
+
+mod cr {
+  #[path = "label.test.rs"]
+  mod label;
+}

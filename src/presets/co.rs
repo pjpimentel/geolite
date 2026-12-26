@@ -36,4 +36,5 @@ pub const PRESET: preset = preset {
     level_aliases: &[(level::state, "Bogotá, Distrito Capital", "DC")],
     ..DEFAULT.index_addresses
   },
+  ..DEFAULT
 };

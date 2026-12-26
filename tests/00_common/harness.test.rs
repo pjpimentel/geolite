@@ -293,10 +293,30 @@ pub fn request(port: u16, method: &str, path: &str) -> response {
 
 pub fn request_with(port: u16, method: &str, path: &str, headers: &[(&str, &str)]) -> response {
   let addr: SocketAddr = ([127, 0, 0, 1], port).into();
-  let mut stream = TcpStream::connect_timeout(&addr, Duration::from_secs(5))
+  let stream = TcpStream::connect_timeout(&addr, Duration::from_secs(5))
     .unwrap_or_else(|e| panic!("failed to connect to 127.0.0.1:{port}: {e}"));
   stream.set_read_timeout(Some(Duration::from_secs(30))).ok();
+  exchange(stream, method, path, headers)
+}
 
+pub fn socket_request(
+  socket: &Path,
+  method: &str,
+  path: &str,
+  headers: &[(&str, &str)],
+) -> response {
+  let stream = std::os::unix::net::UnixStream::connect(socket)
+    .unwrap_or_else(|e| panic!("failed to connect to {}: {e}", socket.display()));
+  stream.set_read_timeout(Some(Duration::from_secs(30))).ok();
+  exchange(stream, method, path, headers)
+}
+
+fn exchange(
+  mut stream: impl Read + Write,
+  method: &str,
+  path: &str,
+  headers: &[(&str, &str)],
+) -> response {
   let mut req = format!("{method} {path} HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n");
   for (name, value) in headers {
     req.push_str(&format!("{name}: {value}\r\n"));
@@ -312,18 +332,21 @@ pub fn request_with(port: u16, method: &str, path: &str, headers: &[(&str, &str)
     .read_to_end(&mut raw)
     .expect("failed to read the response");
 
-  let split = raw
-    .windows(4)
-    .position(|w| w == b"\r\n\r\n")
-    .unwrap_or_else(|| {
-      panic!(
-        "response has no header terminator: {:?}",
-        String::from_utf8_lossy(&raw)
-      )
-    });
-  let head = String::from_utf8_lossy(&raw[..split]).into_owned();
-  let body = raw[split + 4..].to_vec();
+  let split = head_end(&raw).unwrap_or_else(|| {
+    panic!(
+      "response has no header terminator: {:?}",
+      String::from_utf8_lossy(&raw)
+    )
+  });
+  response_of(&raw[..split], raw[split..].to_vec())
+}
 
+fn head_end(raw: &[u8]) -> Option<usize> {
+  raw.windows(4).position(|w| w == b"\r\n\r\n").map(|i| i + 4)
+}
+
+fn response_of(head: &[u8], body: Vec<u8>) -> response {
+  let head = String::from_utf8_lossy(head).into_owned();
   let mut lines = head.split("\r\n");
   let status_line = lines.next().unwrap_or_default();
   let status: u16 = status_line
@@ -341,6 +364,51 @@ pub fn request_with(port: u16, method: &str, path: &str, headers: &[(&str, &str)
     status,
     headers,
     body,
+  }
+}
+
+pub struct connection {
+  stream: TcpStream,
+}
+
+impl connection {
+  pub fn open(port: u16, answer_within: Duration) -> std::io::Result<Self> {
+    let stream = TcpStream::connect(SocketAddr::from(([127, 0, 0, 1], port)))?;
+    stream.set_read_timeout(Some(answer_within))?;
+    Ok(Self { stream })
+  }
+
+  pub fn get(&mut self, path: &str) -> std::io::Result<response> {
+    let request = format!("GET {path} HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n");
+    self.stream.write_all(request.as_bytes())?;
+    let mut raw = Vec::new();
+    let split = loop {
+      if let Some(split) = head_end(&raw) {
+        break split;
+      }
+      self.read_more(&mut raw)?;
+    };
+    let mut answer = response_of(&raw[..split], Vec::new());
+    let length: usize = answer
+      .header("content-length")
+      .and_then(|declared| declared.parse().ok())
+      .expect("a kept-alive answer must declare its length");
+    while raw.len() < split + length {
+      self.read_more(&mut raw)?;
+    }
+    answer.body = raw.split_off(split);
+    Ok(answer)
+  }
+
+  fn read_more(&mut self, raw: &mut Vec<u8>) -> std::io::Result<()> {
+    let mut chunk = [0; 16 * 1024];
+    match self.stream.read(&mut chunk)? {
+      0 => Err(std::io::ErrorKind::UnexpectedEof.into()),
+      n => {
+        raw.extend_from_slice(&chunk[..n]);
+        Ok(())
+      }
+    }
   }
 }
 
@@ -430,6 +498,40 @@ impl world {
   }
 
   fn spawn_server_at(&self, data_path: &Path, single: Option<(&Path, &Path)>, tag: &str) -> server {
+    let mut candidate = self.spawn_server(data_path, single, tag, &[]);
+    candidate.port = wait_for_port(&mut candidate)
+      .unwrap_or_else(|e| panic!("could not start the http server: {e}"));
+    wait_until_answering(&mut candidate)
+      .unwrap_or_else(|e| panic!("could not start the http server: {e}"));
+    candidate
+  }
+
+  // the port is 0 under `--no-tcp`; a server that refuses to start is the error, with its stderr
+  pub fn start_server_on_socket(&self, socket: &Path, no_tcp: bool) -> Result<server, String> {
+    let socket_path = socket.to_str().expect("the socket path is utf-8");
+    let mut options = vec!["--socket-path", socket_path];
+    if no_tcp {
+      options.push("--no-tcp");
+    }
+    let mut candidate = self.spawn_server(&self.data_path, None, "socket", &options);
+    if !no_tcp {
+      candidate.port = wait_for_port(&mut candidate)?;
+    }
+    wait_for_line(&mut candidate, |line| {
+      line
+        .starts_with(&format!("listening on unix:{socket_path} "))
+        .then_some(())
+    })?;
+    Ok(candidate)
+  }
+
+  fn spawn_server(
+    &self,
+    data_path: &Path,
+    single: Option<(&Path, &Path)>,
+    tag: &str,
+    options: &[&str],
+  ) -> server {
     // the os picks the port (`--port 0`) and the child names it on stdout: nothing to probe
     let seq = SPAWN_SEQ.fetch_add(1, Ordering::Relaxed);
     let stdout_path = self.root.join(format!("server-{tag}-{seq}.stdout"));
@@ -452,28 +554,33 @@ impl world {
       .arg("127.0.0.1")
       .arg("--port")
       .arg("0")
+      .args(options)
       .stdout(Stdio::from(stdout_file))
       .stderr(Stdio::from(stderr_file))
       .spawn()
       .unwrap_or_else(|e| panic!("failed to spawn {BIN}: {e}"));
 
-    let mut candidate = server {
+    server {
       child,
       port: 0,
       stdout_path,
       stderr_path,
-    };
-    candidate.port = wait_for_port(&mut candidate)
-      .unwrap_or_else(|e| panic!("could not start the http server: {e}"));
-    wait_until_answering(&mut candidate)
-      .unwrap_or_else(|e| panic!("could not start the http server: {e}"));
-    candidate
+    }
   }
 }
 
 // the port is on the `listening on 127.0.0.1:PORT ...` line `http::serve` prints; a reworded line
 // shows up here as a timeout
 fn wait_for_port(candidate: &mut server) -> Result<u16, String> {
+  wait_for_line(candidate, |line| {
+    line
+      .strip_prefix("listening on 127.0.0.1:")
+      .and_then(|rest| rest.split_whitespace().next())
+      .and_then(|digits| digits.parse().ok())
+  })
+}
+
+fn wait_for_line<T>(candidate: &mut server, read: impl Fn(&str) -> Option<T>) -> Result<T, String> {
   let deadline = Instant::now() + Duration::from_secs(60);
   while Instant::now() < deadline {
     if let Ok(Some(status)) = candidate.child.try_wait() {
@@ -483,14 +590,12 @@ fn wait_for_port(candidate: &mut server) -> Result<u16, String> {
       ));
     }
     let stdout = plain(&candidate.stdout());
-    let port = stdout
+    let found = stdout
       .split_inclusive('\n')
       .filter(|line| line.ends_with('\n'))
-      .find_map(|line| line.strip_prefix("listening on 127.0.0.1:"))
-      .and_then(|rest| rest.split_whitespace().next())
-      .and_then(|digits| digits.parse::<u16>().ok());
-    if let Some(port) = port {
-      return Ok(port);
+      .find_map(&read);
+    if let Some(found) = found {
+      return Ok(found);
     }
     std::thread::sleep(Duration::from_millis(50));
   }

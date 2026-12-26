@@ -12,4 +12,4 @@ the lines are the ones of `geocode-parameters.csv`.
 6. a street asked without a number answers the middle of it, or of one of its pieces, far from the place (lines 9, 10, 13, 14, 16)
 7. a place deep in a block is answered on its street (line 20)
 8. a probable error in the data of openstreetmap: 29 is the street that crosses the avenue, and not the number of the place (line 2)
-9. a probable error in the data of openstreetmap: the full address written on the place, and google maps, have it on avenida universidad (line 17)
+9. a probable error in the data of openstreetmap: the full address written on the place, and a second map, have it on avenida universidad (line 17)

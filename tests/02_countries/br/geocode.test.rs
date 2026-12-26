@@ -946,13 +946,11 @@ fn _03_03_a_numbered_street_keeps_its_leaf_at_the_street_and_level_30_is_refused
   );
 }
 
-// 03.04. regression guard: force_content_length keeps a multi-megabyte body identity-encoded
+// 03.04. regression guard: a multi-megabyte body stays identity-encoded
 #[test]
 #[ignore]
-fn _03_04_a_response_past_the_chunked_threshold_stays_identity_encoded() {
+fn _03_04_a_multi_megabyte_response_stays_identity_encoded() {
   let w = world();
-  // the country ring pushes a record into megabytes, well past tiny_http's 32 KiB chunked
-  // threshold. this is the regression test for force_content_length.
   let s = w.start_server();
   let answer = get(
     s.port,

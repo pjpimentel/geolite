@@ -9,7 +9,7 @@ use std::path::Path;
 
 macro_rules! countries {
   ($($iso:ident {
-    city_level: $city_level:literal $(, district_level: $district_level:literal)?
+    city_level: $city_level:literal $(| $other_city_level:literal)* $(, district_level: $district_level:literal)?
   }),* $(,)?) => {
     static COUNTRIES: [country; [$(stringify!($iso)),*].len()] = [$(country {
       iso: stringify!($iso),
@@ -19,7 +19,7 @@ macro_rules! countries {
         pbf: concat!(stringify!($iso), ".osm.pbf"),
       },
       world: world_cell::new(),
-      city_level: $city_level,
+      city_levels: &[$city_level $(, $other_city_level)*],
       district_levels: &[$($district_level)?],
       parameters: include_str!(concat!(stringify!($iso), "/geocode-parameters.csv")),
     }),*];
@@ -49,14 +49,23 @@ countries!(
   },
   bo { city_level: 8 },
   br { city_level: 8 },
+  bz {
+    city_level: 7 | 8 | 9
+  },
   cl { city_level: 8 },
   co { city_level: 6 },
+  cr { city_level: 6 },
   ec { city_level: 6 },
   gf { city_level: 8 },
+  gt { city_level: 6 },
   gy { city_level: 6 },
+  hn { city_level: 6 },
+  ni { city_level: 6 },
+  pa { city_level: 6 },
   pe { city_level: 8 },
   py { city_level: 8 },
   sr { city_level: 6 },
+  sv { city_level: 6 },
   uy { city_level: 8 },
   ve {
     city_level: 8,
@@ -68,7 +77,7 @@ pub(crate) struct country {
   iso: &'static str,
   scenario: scenario,
   world: world_cell,
-  city_level: u64,
+  city_levels: &'static [u64],
   district_levels: &'static [u64],
   parameters: &'static str,
 }
@@ -197,15 +206,66 @@ fn parts_of(friendly_name: &str) -> Vec<&str> {
     .unwrap_or_else(|| parts(friendly_name).collect())
 }
 
+fn street_number_and_areas_of(friendly_name: &str) -> (&str, Option<&str>, Vec<&str>) {
+  let mut areas = parts_of(friendly_name);
+  let street = areas.remove(0);
+  let number = areas
+    .first()
+    .is_some_and(|part| starts_with_a_digit(part))
+    .then(|| areas.remove(0));
+  while areas.pop_if(|part| has_a_digit(part)).is_some() {}
+  (street, number, areas)
+}
+
+// a label that writes equal names once holds fewer names than the answer has levels; one that writes
+// them all counts each repeated name once per copy, so the sum passes the number of levels
+fn levels_per_written_name(top: &Value, expected_areas: usize) -> Vec<usize> {
+  let levels = top["admin_levels"]
+    .as_array()
+    .map_or(&[][..], Vec::as_slice);
+  let names: Vec<&str> = levels
+    .iter()
+    .filter(|a| a["level"] != STREET_LEVEL)
+    .filter_map(|a| a["name"].as_str())
+    .collect();
+  let Some(label) = top["friendly_name"].as_str() else {
+    return Vec::new();
+  };
+  let (own_name, _, mut written) = street_number_and_areas_of(label);
+  if name_at(top, STREET_LEVEL).is_none() {
+    written.insert(0, own_name);
+    if expected_areas < names.len() {
+      written.dedup();
+    }
+  }
+  let levels_per_name: Vec<usize> = written
+    .iter()
+    .rev()
+    .map(|name| names.iter().filter(|level| *level == name).count())
+    .collect();
+  if levels_per_name.iter().sum::<usize>() == names.len() {
+    levels_per_name
+  } else {
+    Vec::new()
+  }
+}
+
+fn with_every_level<'a>(areas: &[&'a str], levels_per_name: &[usize]) -> Vec<&'a str> {
+  let levels_per_name = levels_per_name.iter().copied().chain(std::iter::repeat(1));
+  let mut every_level: Vec<&str> = areas
+    .iter()
+    .rev()
+    .zip(levels_per_name)
+    .flat_map(|(name, levels)| std::iter::repeat_n(*name, levels))
+    .collect();
+  every_level.reverse();
+  every_level
+}
+
 impl<'a> expected_name<'a> {
-  fn read(friendly_name: &'a str, district_levels: &[u64]) -> Self {
-    let mut areas = parts_of(friendly_name);
-    let street = areas.remove(0);
-    let number = areas
-      .first()
-      .is_some_and(|part| starts_with_a_digit(part))
-      .then(|| areas.remove(0));
-    areas.pop_if(|part| has_a_digit(part));
+  fn read(friendly_name: &'a str, district_levels: &[u64], top: &Value) -> Self {
+    let (street, number, written) = street_number_and_areas_of(friendly_name);
+    let mut areas = with_every_level(&written, &levels_per_written_name(top, written.len()));
     let country = areas.pop();
     let state = areas.pop();
     let districts = areas.split_off(areas.len().saturating_sub(district_levels.len()));
@@ -292,10 +352,20 @@ fn observed_by_the_address(country: &country, expected: &parameter, answer: &Val
   let name = expected_name::read(
     &expected.expected_first_friendly_name,
     country.district_levels,
+    top,
   );
   let level = |level: u64| name_at(top, level);
-  let areas: Vec<String> = (country.city_level + 1..STREET_LEVEL)
-    .filter_map(level)
+  let city_level = country
+    .city_levels
+    .iter()
+    .copied()
+    .find(|&city_level| level(city_level).is_some())
+    .unwrap_or(country.city_levels[0]);
+  let answered: &[Value] = top["admin_levels"].as_array().map_or(&[], Vec::as_slice);
+  let areas: Vec<&str> = (city_level + 1..STREET_LEVEL)
+    .rev()
+    .flat_map(|level| answered.iter().filter(move |a| a["level"] == level))
+    .filter_map(|a| a["name"].as_str())
     .collect();
   let districts: Vec<String> = country
     .district_levels
@@ -303,10 +373,8 @@ fn observed_by_the_address(country: &country, expected: &parameter, answer: &Val
     .copied()
     .filter_map(level)
     .collect();
-  let repeats_the_city = top["admin_levels"].as_array().is_some_and(|levels| {
-    let cities = levels.iter().filter(|a| a["level"] == country.city_level);
-    cities.count() > 1
-  });
+  let cities = answered.iter().filter(|a| a["level"] == city_level);
+  let repeats_the_city = cities.count() > 1;
   let number_differs = number_of(top) != name.number;
   let is_compound = name.number.is_some_and(|number| number.contains('-'));
   let wrong_area = repeats_the_city
@@ -326,7 +394,7 @@ fn observed_by_the_address(country: &country, expected: &parameter, answer: &Val
     ("wrong_area", flag(wrong_area)),
     (
       "wrong_city",
-      flag(level(country.city_level).as_deref() != name.city),
+      flag(level(city_level).as_deref() != name.city),
     ),
     ("wrong_number", flag(number_differs && !is_compound)),
     (

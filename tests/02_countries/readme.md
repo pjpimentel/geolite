@@ -7,7 +7,7 @@ one folder per country, named by its iso code, and one test that asks them all:
 | `<iso>/geocode-parameters.csv` | the addresses the country must answer |
 | `<iso>/<iso>.osm.pbf` | the map they are asked on |
 | `<iso>/readme.md` | the known cases of bad quality |
-| `<iso>/*.test.rs` | scenarios of that country alone, only brazil has them |
+| `<iso>/*.test.rs` | scenarios of that country alone, only brazil and costa rica have them |
 | `quality.test.rs` | the list of the countries and the test each one gets |
 
 to run one country, or every one:
@@ -32,7 +32,7 @@ one start with `reverse_`.
 | column | value | what it means |
 |---|---|---|
 | `input_query` | text | the address asked |
-| `expected_first_friendly_name` | text | the right name of the first answer: `street, number, neighbourhood, city, district, state, country, post code`, with no number, neighbourhood, district or post code when there is none |
+| `expected_first_friendly_name` | text | the right name of the first answer: `street, number, neighbourhood, city, district, state, country, post code`, with no number, neighbourhood, district or post code when there is none. equal names are written once where the preset of the country writes them once |
 | `expected_first_coordinates` | `latitude,longitude` | the right place |
 | `quality_factor` | integer | how far the first answer is from the right place, in steps of 10 m: `1` is up to 10 m, `2` up to 20 m, and so on with no limit. the higher, the worse |
 | `compound_number` | `0` or `1` | the number expected has a hyphen, such as 5-75, and the answer has another one or none |
