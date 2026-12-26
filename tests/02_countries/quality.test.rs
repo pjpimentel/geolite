@@ -9,7 +9,7 @@ use std::path::Path;
 
 macro_rules! countries {
   ($($iso:ident {
-    city_level: $city_level:literal $(| $other_city_level:literal)* $(, district_level: $district_level:literal $(| $other_district_level:literal)*)?
+    city_level: $city_level:literal $(| $other_city_level:literal)* $(, district_level: $district_level:literal $(| $other_district_level:literal)*)? $(, state_level: $state_level:literal)?
   }),* $(,)?) => {
     static COUNTRIES: [country; [$(stringify!($iso)),*].len()] = [$(country {
       iso: stringify!($iso),
@@ -21,6 +21,7 @@ macro_rules! countries {
       world: world_cell::new(),
       city_levels: &[$city_level $(, $other_city_level)*],
       district_levels: &[$($district_level $(, $other_district_level)*)?],
+      state_level: [$($state_level,)? STATE_LEVEL][0],
       parameters: include_str!(concat!(stringify!($iso), "/geocode-parameters.csv")),
     }),*];
 
@@ -49,6 +50,10 @@ countries!(
   },
   bo { city_level: 8 },
   br { city_level: 8 },
+  bs {
+    city_level: 9,
+    state_level: 8
+  },
   bz {
     city_level: 7 | 8 | 9
   },
@@ -93,6 +98,7 @@ pub(crate) struct country {
   world: world_cell,
   city_levels: &'static [u64],
   district_levels: &'static [u64],
+  state_level: u64,
   parameters: &'static str,
 }
 
@@ -389,12 +395,17 @@ fn observed_by_the_address(country: &country, expected: &parameter, answer: &Val
   let name = expected_name::read(&expected.expected_first_friendly_name, districts.len(), top);
   let cities = answered.iter().filter(|a| a["level"] == city_level);
   let repeats_the_city = cities.count() > 1;
+  let states = answered
+    .iter()
+    .filter(|a| a["level"] == country.state_level);
+  let repeats_the_state = states.count() > 1;
   let number_differs = number_of(top) != name.number;
   let is_compound = name.number.is_some_and(|number| number.contains('-'));
   let wrong_area = repeats_the_city
+    || repeats_the_state
     || areas != name.areas
     || districts != name.districts
-    || level(STATE_LEVEL).as_deref() != name.state
+    || level(country.state_level).as_deref() != name.state
     || level(COUNTRY_LEVEL).as_deref() != name.country;
   let factor = if top.is_null() {
     NOT_MEASURED

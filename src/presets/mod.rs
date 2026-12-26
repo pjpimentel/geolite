@@ -4,6 +4,7 @@ mod default;
 mod ar;
 mod bo;
 mod br;
+mod bs;
 mod bz;
 mod ca;
 mod ch;
@@ -68,6 +69,7 @@ pub const COUNTRY_PRESETS: &[&preset] = &[
   &ar::PRESET,
   &bo::PRESET,
   &br::PRESET,
+  &bs::PRESET,
   &bz::PRESET,
   &ca::PRESET,
   &ch::PRESET,
