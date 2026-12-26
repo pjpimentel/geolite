@@ -23,7 +23,7 @@ with an underscore, since `do` is a word of rust.
 
 the lines are the ones of `geocode-parameters.csv`.
 
-1. the street of the corner is searched as part of the name, and answers first when it fits better (line 2); it is planned in `changelog.md`, as the corner words of a country
+1. the street of the corner is searched as part of the name, and answers first when it fits better (line 2); it is planned in `changelog.md`, with the intersections
 2. a number the street has no room for answers as another one (lines 5, 16)
 3. an avenue that crosses a sector drawn as an area can answer in it, asked with another sector or with none (lines 6, 22)
 4. another street of the same city fits the name asked better than the one of the place, which the map names in full or with another kind: `carretera mella`, `calle duarte`, `calle mella`, `carretera sánchez` (lines 34, 35, 62, 79)

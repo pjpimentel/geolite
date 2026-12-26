@@ -20,7 +20,7 @@
 1. ADDED `geolite address <id>` answering the record `/address` answers, so the shapes of an address are read without the server.
 1. ADDED a stored id to every address of a base, so an address is named by one key and not by its path.
 1. ADDED the united states to the prebuilt images, so north america is run without a build.
-1. ADDED the corner words of a country to its preset (`e/`, `entre`, `esq.`, `esquina` in cuba), cut from the question with the streets after them up to the next comma, so `calle 14 no. 312 e/ 3ra y 5ta, miramar` finds calle 14 and not a street of its corners.
+1. ADDED intersections to the text search, the corner words of a country (`e/`, `entre`, `esq.`, `esquina` in cuba) read apart from the street asked, a corner of two streets answered at the point where they cross and a number between two corners checked against them, so `calle 23 esq. 12, vedado` is found as a place and `calle 14 no. 312 e/ 3ra y 5ta, miramar` finds calle 14 and not a street of its corners.
 
 ## **2026-12-27** - 0.0.23
 
