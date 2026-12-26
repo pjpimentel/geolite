@@ -114,3 +114,7 @@ americains = "americains"
 mak = "mak"
 plas = "plas"
 pont = "pont"
+
+# a town and a misspelling of pavilion a street of the map has, carried by the barbados preset
+pavillion = "pavillion"
+worthing = "worthing"

@@ -61,6 +61,10 @@ countries!(
     city_level: 8,
     district_level: 5
   },
+  bb {
+    city_level: 8 | 9 | 10,
+    state_level: 6
+  },
   bo { city_level: 8 },
   br { city_level: 8 },
   bs {
