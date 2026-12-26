@@ -80,3 +80,6 @@ fo = "fo"
 internacional = "internacional"
 residencial = "residencial"
 sur = "sur"
+
+# postal code of north dakota carried by the united states preset
+nd = "nd"

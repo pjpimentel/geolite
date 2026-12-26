@@ -9,7 +9,7 @@ use std::path::Path;
 
 macro_rules! countries {
   ($($iso:ident {
-    city_level: $city_level:literal $(| $other_city_level:literal)* $(, district_level: $district_level:literal)?
+    city_level: $city_level:literal $(| $other_city_level:literal)* $(, district_level: $district_level:literal $(| $other_district_level:literal)*)?
   }),* $(,)?) => {
     static COUNTRIES: [country; [$(stringify!($iso)),*].len()] = [$(country {
       iso: stringify!($iso),
@@ -20,7 +20,7 @@ macro_rules! countries {
       },
       world: world_cell::new(),
       city_levels: &[$city_level $(, $other_city_level)*],
-      district_levels: &[$($district_level)?],
+      district_levels: &[$($district_level $(, $other_district_level)*)?],
       parameters: include_str!(concat!(stringify!($iso), "/geocode-parameters.csv")),
     }),*];
 
@@ -66,6 +66,10 @@ countries!(
   py { city_level: 8 },
   sr { city_level: 6 },
   sv { city_level: 6 },
+  us {
+    city_level: 8 | 7 | 6,
+    district_level: 7 | 6
+  },
   uy { city_level: 8 },
   ve {
     city_level: 8,
@@ -155,7 +159,10 @@ const NOT_MEASURED: u32 = 0;
 const COUNTRY_LEVEL: u64 = 2;
 const STATE_LEVEL: u64 = 4;
 const STREET_LEVEL: u64 = 12;
-const NAMES_WITH_A_COMMA: [&str; 1] = ["Bogotá, Distrito Capital"];
+const NAMES_WITH_A_COMMA: [&str; 2] = [
+  "Bogotá, Distrito Capital",
+  "Dr. Martin L. King, Jr. Boulevard",
+];
 
 fn quality_factor_of(meters: f64) -> u32 {
   (meters / METERS_PER_QUALITY_FACTOR).ceil().max(1.0) as u32
@@ -263,12 +270,12 @@ fn with_every_level<'a>(areas: &[&'a str], levels_per_name: &[usize]) -> Vec<&'a
 }
 
 impl<'a> expected_name<'a> {
-  fn read(friendly_name: &'a str, district_levels: &[u64], top: &Value) -> Self {
+  fn read(friendly_name: &'a str, answered_districts: usize, top: &Value) -> Self {
     let (street, number, written) = street_number_and_areas_of(friendly_name);
     let mut areas = with_every_level(&written, &levels_per_written_name(top, written.len()));
     let country = areas.pop();
     let state = areas.pop();
-    let districts = areas.split_off(areas.len().saturating_sub(district_levels.len()));
+    let districts = areas.split_off(areas.len().saturating_sub(answered_districts));
     let city = areas.pop();
     expected_name {
       street,
@@ -349,11 +356,6 @@ fn street_of(friendly_name: &str) -> &str {
 
 fn observed_by_the_address(country: &country, expected: &parameter, answer: &Value) -> Vec<column> {
   let top = matches(answer).first().unwrap_or(&Value::Null);
-  let name = expected_name::read(
-    &expected.expected_first_friendly_name,
-    country.district_levels,
-    top,
-  );
   let level = |level: u64| name_at(top, level);
   let city_level = country
     .city_levels
@@ -371,8 +373,10 @@ fn observed_by_the_address(country: &country, expected: &parameter, answer: &Val
     .district_levels
     .iter()
     .copied()
+    .filter(|&district_level| district_level < city_level)
     .filter_map(level)
     .collect();
+  let name = expected_name::read(&expected.expected_first_friendly_name, districts.len(), top);
   let cities = answered.iter().filter(|a| a["level"] == city_level);
   let repeats_the_city = cities.count() > 1;
   let number_differs = number_of(top) != name.number;
