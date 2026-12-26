@@ -15,11 +15,17 @@
 1. ADDED a places api to `http-server` over the areas `/address` names and the named places a base does not hold yet (a stadium, a mall, a hospital, a station), extracted as places and never as streets: a place by its osm element, its children, a text search and an autocomplete, so a client browses places instead of only geocoding.
 1. ADDED location identifiers to every match of both services, a placepin code, a geohash and others, computed from the point and never stored (the placepin one through a rust crate of our own, to be published if none exists by then), so a point is said and typed as a short code.
 1. ADDED a study of the presets as toml files instead of rust consts, the readability gained against the crates and the binary size it costs, so the format of a preset is decided by numbers.
-1. ADDED the boundary of a country to its preset, as `boundary_wkt: Some(include_str!("boundaries/<iso>.wkt"))`, once every country with a boundary has a preset of its own (16 of 181 today), so one list holds the outline and the policy of each country.
+1. ADDED the boundary of a country to its preset, as `boundary_wkt: Some(include_str!("boundaries/<iso>.wkt"))`, once every country with a boundary has a preset of its own (40 of 191 today), so one list holds the outline and the policy of each country.
 1. ADDED a `--preset` override to `extract-osm-admin-levels`, `index-addresses`, `query` and `http-server`, every row read under the named preset instead of its country's, so a base is built and answered under one policy when the boundaries are not the ones wanted.
 1. ADDED `geolite address <id>` answering the record `/address` answers, so the shapes of an address are read without the server.
 1. ADDED a stored id to every address of a base, so an address is named by one key and not by its path.
 1. ADDED the united states to the prebuilt images, so north america is run without a build.
+1. ADDED intersections to the text search, the corner words of a country (`e/`, `entre`, `esq.`, `esquina` in cuba) read apart from the street asked, a corner of two streets answered at the point where they cross and a number between two corners checked against them, so `calle 23 esq. 12, vedado` is found as a place and `calle 14 no. 312 e/ 3ra y 5ta, miramar` finds calle 14 and not a street of its corners.
+
+## **2026-12-27** - 0.0.23
+
+1. ADDED presets of antigua and barbuda, the bahamas, barbados, canada, cuba, dominica, the dominican republic, grenada, haiti, jamaica, mexico, puerto rico, saint kitts and nevis, saint lucia, saint vincent and the grenadines, trinidad and tobago and the united states, with e2e tests of each, so an address of north america and the caribbean is found the way each country writes it.
+1. ADDED the boundaries of antigua and barbuda, barbados, dominica, the dominican republic, grenada, haiti, saint kitts and nevis, saint lucia, saint vincent and the grenadines and trinidad and tobago, so their addresses are no longer written to the base of a neighbour.
 
 ## **2026-12-26** - 0.0.22
 

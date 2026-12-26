@@ -1,28 +1,45 @@
 pub mod boundaries;
 
 mod default;
+mod ag;
 mod ar;
+mod bb;
 mod bo;
 mod br;
+mod bs;
 mod bz;
+mod ca;
 mod ch;
 mod cl;
 mod co;
 mod cr;
+mod cu;
+mod dm;
+mod r#do;
 mod ec;
+mod gd;
 mod gf;
 mod gt;
 mod gy;
 mod hn;
+mod ht;
+mod jm;
+mod kn;
+mod lc;
+mod mx;
 mod ni;
 mod nl;
 mod pa;
 mod pe;
+mod pr;
 mod pt;
 mod py;
 mod sr;
 mod sv;
+mod tt;
+mod us;
 mod uy;
+mod vc;
 mod ve;
 
 pub use default::DEFAULT;
@@ -60,28 +77,45 @@ pub struct index_addresses_preset {
 }
 
 pub const COUNTRY_PRESETS: &[&preset] = &[
+  &ag::PRESET,
   &ar::PRESET,
+  &bb::PRESET,
   &bo::PRESET,
   &br::PRESET,
+  &bs::PRESET,
   &bz::PRESET,
+  &ca::PRESET,
   &ch::PRESET,
   &cl::PRESET,
   &co::PRESET,
   &cr::PRESET,
+  &cu::PRESET,
+  &dm::PRESET,
+  &r#do::PRESET,
   &ec::PRESET,
+  &gd::PRESET,
   &gf::PRESET,
   &gt::PRESET,
   &gy::PRESET,
   &hn::PRESET,
+  &ht::PRESET,
+  &jm::PRESET,
+  &kn::PRESET,
+  &lc::PRESET,
+  &mx::PRESET,
   &ni::PRESET,
   &nl::PRESET,
   &pa::PRESET,
   &pe::PRESET,
+  &pr::PRESET,
   &pt::PRESET,
   &py::PRESET,
   &sr::PRESET,
   &sv::PRESET,
+  &tt::PRESET,
+  &us::PRESET,
   &uy::PRESET,
+  &vc::PRESET,
   &ve::PRESET,
 ];
 

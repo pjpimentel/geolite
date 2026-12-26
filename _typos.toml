@@ -80,3 +80,55 @@ fo = "fo"
 internacional = "internacional"
 residencial = "residencial"
 sur = "sur"
+
+# postal code of north dakota carried by the united states preset
+nd = "nd"
+
+# abbreviations of states and of hacienda carried by the mexico preset
+ags = "ags"
+hda = "hda"
+mor = "mor"
+
+# last word of sancti spíritus typed without its accent, carried by the cuba preset
+spiritus = "spiritus"
+
+# french name of the northwest territories carried by the canada preset
+territoires = "territoires"
+
+# misspellings of crescent the streets of jamaica have in the map, and the short name of
+# savanna-la-mar, carried by the jamaica preset
+cresent = "cresent"
+cressent = "cressent"
+sav = "sav"
+
+# sectors named by the dominican republic preset
+clase = "clase"
+cristal = "cristal"
+flor = "flor"
+maco = "maco"
+mata = "mata"
+monserrat = "monserrat"
+
+# creole words, a town and a street of the map carried by the haiti preset
+americains = "americains"
+mak = "mak"
+plas = "plas"
+pont = "pont"
+
+# a town and a misspelling of pavilion a street of the map has, carried by the barbados preset
+pavillion = "pavillion"
+worthing = "worthing"
+
+# misspellings of cemetery and philippine the map has, carried by the trinidad and tobago preset
+cemetary = "cemetary"
+phillipine = "phillipine"
+
+# towns carried by the saint vincent and the grenadines preset
+layou = "layou"
+stubbs = "stubbs"
+
+# last word of dos d'ane, a village carried by the dominica preset
+ane = "ane"
+
+# misspelling of independence a street of the map has, carried by the antigua and barbuda preset
+independance = "independance"

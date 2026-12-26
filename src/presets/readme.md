@@ -48,9 +48,13 @@ comes with the binary because an extract of part of a country holds no closed bo
 - outlines overlap at the borders: a point inside two goes to the one it is deeper inside
   (`admin_level::country_index`).
 - the index gives `VU` and `MH` to other pacific regions too; only the country's own is kept.
-- a region of several countries (`gcc-states`, `haiti-and-domrep`, `israel-and-palestine`,
-  `senegal-and-gambia`) cannot be split: those eleven countries have no boundary, and a row of
-  theirs goes to the nearest country that has one.
+- a region of several countries (`gcc-states`, `israel-and-palestine`, `senegal-and-gambia`) cannot
+  be split: those nine countries have no boundary, and a row of theirs goes to the nearest country
+  that has one.
+- the index has no outline of its own for ten countries of the caribbean (`AG`, `BB`, `DM`, `DO`,
+  `GD`, `HT`, `KN`, `LC`, `TT`, `VC`): theirs is the `admin_level=2` relation of openstreetmap, with
+  the territorial waters, simplified to 0.002°. © openstreetmap contributors, odbl 1.0.
 
-the files and `boundaries/mod.rs` are generated from the index by a script kept outside the
-repository. rebuild the e2e world after generating them.
+the other files and `boundaries/mod.rs` are generated from the index by a script kept outside the
+repository, which does not know these ten: keep their files and their lines when running it. rebuild
+the e2e world after generating them.

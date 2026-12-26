@@ -7,9 +7,36 @@ use serde_json::Value;
 use std::collections::BTreeSet;
 use std::path::Path;
 
+// `do` is a word of rust: its module takes another name
+macro_rules! country_tests {
+  (do) => {
+    country_tests!(do_, "do");
+  };
+  ($iso:ident) => {
+    country_tests!($iso, stringify!($iso));
+  };
+  ($module:ident, $iso:expr) => {
+    mod $module {
+      use super::{ADDRESS, REFERENCE_POINT, assert_every_parameter, country_of};
+
+      #[test]
+      #[ignore]
+      fn _00_00_every_address_answers_its_friendly_name_near_the_reference_point() {
+        assert_every_parameter(country_of($iso), &ADDRESS);
+      }
+
+      #[test]
+      #[ignore]
+      fn _00_01_every_reference_point_answers_the_street_of_its_address() {
+        assert_every_parameter(country_of($iso), &REFERENCE_POINT);
+      }
+    }
+  };
+}
+
 macro_rules! countries {
   ($($iso:ident {
-    city_level: $city_level:literal $(| $other_city_level:literal)* $(, district_level: $district_level:literal)?
+    city_level: $city_level:literal $(| $other_city_level:literal)* $(, district_level: $district_level:literal $(| $other_district_level:literal)*)? $(, state_level: $state_level:literal)?
   }),* $(,)?) => {
     static COUNTRIES: [country; [$(stringify!($iso)),*].len()] = [$(country {
       iso: stringify!($iso),
@@ -20,53 +47,84 @@ macro_rules! countries {
       },
       world: world_cell::new(),
       city_levels: &[$city_level $(, $other_city_level)*],
-      district_levels: &[$($district_level)?],
+      district_levels: &[$($district_level $(, $other_district_level)*)?],
+      state_level: [$($state_level,)? STATE_LEVEL][0],
       parameters: include_str!(concat!(stringify!($iso), "/geocode-parameters.csv")),
     }),*];
 
-    $(mod $iso {
-      use super::{ADDRESS, REFERENCE_POINT, assert_every_parameter, country_of};
-
-      #[test]
-      #[ignore]
-      fn _00_00_every_address_answers_its_friendly_name_near_the_reference_point() {
-        assert_every_parameter(country_of(stringify!($iso)), &ADDRESS);
-      }
-
-      #[test]
-      #[ignore]
-      fn _00_01_every_reference_point_answers_the_street_of_its_address() {
-        assert_every_parameter(country_of(stringify!($iso)), &REFERENCE_POINT);
-      }
-    })*
+    $(country_tests!($iso);)*
   };
 }
 
 countries!(
+  ag {
+    city_level: 8,
+    state_level: 6
+  },
   ar {
     city_level: 8,
     district_level: 5
   },
+  bb {
+    city_level: 8 | 9 | 10,
+    state_level: 6
+  },
   bo { city_level: 8 },
   br { city_level: 8 },
+  bs {
+    city_level: 9,
+    state_level: 8
+  },
   bz {
     city_level: 7 | 8 | 9
+  },
+  ca {
+    city_level: 8 | 6,
+    district_level: 6
   },
   cl { city_level: 8 },
   co { city_level: 6 },
   cr { city_level: 6 },
+  cu { city_level: 6 | 8 },
+  dm { city_level: 6 | 10 },
+  do { city_level: 6 },
   ec { city_level: 6 },
+  gd {
+    city_level: 8,
+    state_level: 6
+  },
   gf { city_level: 8 },
   gt { city_level: 6 },
   gy { city_level: 6 },
   hn { city_level: 6 },
+  ht { city_level: 8 },
+  jm {
+    city_level: 9 | 8 | 10,
+    state_level: 6
+  },
+  kn { city_level: 6 },
+  lc { city_level: 8 },
+  mx {
+    city_level: 8 | 6,
+    district_level: 6
+  },
   ni { city_level: 6 },
   pa { city_level: 6 },
   pe { city_level: 8 },
+  pr { city_level: 6 },
   py { city_level: 8 },
   sr { city_level: 6 },
   sv { city_level: 6 },
+  tt { city_level: 9 },
+  us {
+    city_level: 8 | 7 | 6,
+    district_level: 7 | 6
+  },
   uy { city_level: 8 },
+  vc {
+    city_level: 8,
+    state_level: 6
+  },
   ve {
     city_level: 8,
     district_level: 6
@@ -79,6 +137,7 @@ pub(crate) struct country {
   world: world_cell,
   city_levels: &'static [u64],
   district_levels: &'static [u64],
+  state_level: u64,
   parameters: &'static str,
 }
 
@@ -155,7 +214,10 @@ const NOT_MEASURED: u32 = 0;
 const COUNTRY_LEVEL: u64 = 2;
 const STATE_LEVEL: u64 = 4;
 const STREET_LEVEL: u64 = 12;
-const NAMES_WITH_A_COMMA: [&str; 1] = ["Bogotá, Distrito Capital"];
+const NAMES_WITH_A_COMMA: [&str; 2] = [
+  "Bogotá, Distrito Capital",
+  "Dr. Martin L. King, Jr. Boulevard",
+];
 
 fn quality_factor_of(meters: f64) -> u32 {
   (meters / METERS_PER_QUALITY_FACTOR).ceil().max(1.0) as u32
@@ -263,12 +325,12 @@ fn with_every_level<'a>(areas: &[&'a str], levels_per_name: &[usize]) -> Vec<&'a
 }
 
 impl<'a> expected_name<'a> {
-  fn read(friendly_name: &'a str, district_levels: &[u64], top: &Value) -> Self {
+  fn read(friendly_name: &'a str, answered_districts: usize, top: &Value) -> Self {
     let (street, number, written) = street_number_and_areas_of(friendly_name);
     let mut areas = with_every_level(&written, &levels_per_written_name(top, written.len()));
     let country = areas.pop();
     let state = areas.pop();
-    let districts = areas.split_off(areas.len().saturating_sub(district_levels.len()));
+    let districts = areas.split_off(areas.len().saturating_sub(answered_districts));
     let city = areas.pop();
     expected_name {
       street,
@@ -349,11 +411,6 @@ fn street_of(friendly_name: &str) -> &str {
 
 fn observed_by_the_address(country: &country, expected: &parameter, answer: &Value) -> Vec<column> {
   let top = matches(answer).first().unwrap_or(&Value::Null);
-  let name = expected_name::read(
-    &expected.expected_first_friendly_name,
-    country.district_levels,
-    top,
-  );
   let level = |level: u64| name_at(top, level);
   let city_level = country
     .city_levels
@@ -371,16 +428,23 @@ fn observed_by_the_address(country: &country, expected: &parameter, answer: &Val
     .district_levels
     .iter()
     .copied()
+    .filter(|&district_level| district_level < city_level)
     .filter_map(level)
     .collect();
+  let name = expected_name::read(&expected.expected_first_friendly_name, districts.len(), top);
   let cities = answered.iter().filter(|a| a["level"] == city_level);
   let repeats_the_city = cities.count() > 1;
+  let states = answered
+    .iter()
+    .filter(|a| a["level"] == country.state_level);
+  let repeats_the_state = states.count() > 1;
   let number_differs = number_of(top) != name.number;
   let is_compound = name.number.is_some_and(|number| number.contains('-'));
   let wrong_area = repeats_the_city
+    || repeats_the_state
     || areas != name.areas
     || districts != name.districts
-    || level(STATE_LEVEL).as_deref() != name.state
+    || level(country.state_level).as_deref() != name.state
     || level(COUNTRY_LEVEL).as_deref() != name.country;
   let factor = if top.is_null() {
     NOT_MEASURED
