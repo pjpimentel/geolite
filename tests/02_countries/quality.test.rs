@@ -84,6 +84,10 @@ countries!(
   cu { city_level: 6 | 8 },
   do { city_level: 6 },
   ec { city_level: 6 },
+  gd {
+    city_level: 8,
+    state_level: 6
+  },
   gf { city_level: 8 },
   gt { city_level: 6 },
   gy { city_level: 6 },
