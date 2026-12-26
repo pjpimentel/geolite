@@ -94,3 +94,9 @@ spiritus = "spiritus"
 
 # french name of the northwest territories carried by the canada preset
 territoires = "territoires"
+
+# misspellings of crescent the streets of jamaica have in the map, and the short name of
+# savanna-la-mar, carried by the jamaica preset
+cresent = "cresent"
+cressent = "cressent"
+sav = "sav"

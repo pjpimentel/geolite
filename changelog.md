@@ -28,6 +28,7 @@
 1. ADDED a preset of canada, with e2e tests on real addresses of every province and territory, so an address is found in english and in french.
 1. ADDED a preset of puerto rico, with e2e tests on real addresses of 23 municipalities, so an address is found with its road number, its post code and `PR` in it.
 1. ADDED a preset of the bahamas, with e2e tests on real addresses of nine districts, so an address is found by its town or its island, as `Nassau` or `Eleuthera`.
+1. ADDED a preset of jamaica, with e2e tests on real addresses of the 14 parishes, so an address is found by its town, as `Montego Bay`, or with its postal district, as `Kingston 10`.
 
 ## **2026-12-26** - 0.0.22
 

@@ -70,6 +70,10 @@ countries!(
   gt { city_level: 6 },
   gy { city_level: 6 },
   hn { city_level: 6 },
+  jm {
+    city_level: 9 | 8 | 10,
+    state_level: 6
+  },
   mx {
     city_level: 8 | 6,
     district_level: 6

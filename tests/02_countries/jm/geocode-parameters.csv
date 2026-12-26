@@ -1,0 +1,59 @@
+input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
+"1 Devon Road, Kingston 10","Devon Road, 1, Saint Andrew, Jamaica","18.019825,-76.7856222",65,0,0,0,0,0,5,0,0
+"26 Hope Road, Kingston 10","Hope Road, 26, Saint Andrew, Jamaica","18.014787,-76.7907801",16,0,0,0,0,0,14,0,0
+"56 Hope Road, Kingston 6","Hope Road, 56, Saint Andrew, Jamaica","18.0196925,-76.7795125",15,0,0,0,0,0,2,0,0
+"Nethersole Place, Kingston","Nethersole Place, Kingston, Jamaica","17.9641751,-76.7906315",9,0,0,0,0,0,6,0,0
+"81 Duke Street, Kingston","Duke Street, 81, Kingston, Jamaica","17.9739331,-76.7906152",28,0,0,0,0,0,2,0,0
+"King Street, Kingston","King Street, Kingston, Jamaica","17.9685282,-76.7929564",13,0,0,0,0,0,1,0,0
+"116 East Street, Kingston","East Street, 116, Fletchers Land, Kingston, Jamaica","17.9773346,-76.7888262",142,0,0,1,1,0,4,0,0
+"10-16 East Street, Kingston","East Street, 10-16, Kingston, Jamaica","17.9668739,-76.7898076",18,1,0,0,0,0,1,0,0
+"14-20 Port Royal St, Kingston","Port Royal Street, 14-20, Kingston, Jamaica","17.9649204,-76.7912637",12,1,0,0,0,0,7,0,0
+"12 Ocean Blvd, Kingston","Ocean Boulevard, 12, Kingston, Jamaica","17.9648056,-76.7945087",17,0,0,0,0,0,10,0,0
+"30 National Heroes Circle, Kingston 4","Heroes Circle, 30, Kingston, Jamaica","17.9835863,-76.786609",4,0,0,0,0,0,3,0,0
+"North Street, Kingston","North Street, Kingston, Jamaica","17.9762813,-76.7947397",47,0,0,0,0,0,2,0,0
+"142 Old Hope Road, Kingston 6","Old Hope Road, 142, Saint Andrew, Jamaica","18.0184667,-76.7648542",234,0,0,1,0,0,11,0,0
+"237 Old Hope Road, Kingston 6","Old Hope Road, 237, Saint Andrew, Jamaica","18.0181764,-76.7435785",34,0,0,1,0,0,0,1,0
+"3 West Kings House Road, Kingston 10","West Kings House Road, 3, Saint Andrew, Jamaica","18.0211623,-76.7913531",33,0,0,0,0,0,4,0,0
+"28 Trafalgar Road, Kingston 10","Trafalgar Road, 28, Saint Andrew, Jamaica","18.0092924,-76.7841015",12,0,0,0,0,0,5,0,0
+"25C Constant Spring Rd, Kgn 10","Constant Spring Road, 25C, Saint Andrew, Jamaica","18.0161376,-76.7969455",229,0,0,0,1,0,3,0,0
+"64 Knutsford Blvd, Kingston 5","Knutsford Boulevard, 64, Saint Andrew, Jamaica","18.0064986,-76.7875564",3,0,0,0,0,0,2,0,0
+"81 Knutsford Boulevard, Kingston 5, Jamaica W.I.","Knutsford Boulevard, 81, Saint Andrew, Jamaica","18.0029,-76.788",33,0,0,0,0,0,8,0,0
+"7 Cecelio Avenue, Kingston 10","Cecelio Avenue, 7, Saint Andrew, Jamaica","18.0080611,-76.7949738",19,0,0,0,0,0,5,0,0
+"5 Arthur Wint Drive, Kingston 5","Arthur Wint Drive, 5, Saint Andrew, Jamaica","17.999498,-76.7781415",53,0,0,0,0,0,11,0,0
+"Arthur Wint Drive, Kingston 6","Arthur Wint Drive, Saint Andrew, Jamaica","18.0011125,-76.7725156",115,0,0,0,1,0,27,0,0
+"24 South Camp Road, Kingston","South Camp Road, 24, Kingston, Jamaica","17.9777819,-76.782539",23,0,0,0,0,0,9,0,0
+"152 Constant Spring Road, Kingston 8","Constant Spring Road, 152, Saint Andrew, Jamaica","18.0451549,-76.7925668",23,0,0,0,0,0,17,0,0
+"15 Dominica Drive, Kingston 5","Dominica Drive, 15, Saint Andrew, Jamaica","18.0055051,-76.788061",20,0,0,0,0,0,1,0,0
+"170 Old Hope Road, Kingston 6","Old Hope Road, 170, Saint Andrew, Jamaica","18.0182475,-76.7600536",175,0,0,1,0,0,4,0,0
+"16C Half Way Tree Road, Kingston 5","Half Way Tree Road, 16C, Saint Andrew, Jamaica","17.996914,-76.7899091",173,0,0,0,1,0,6,0,0
+"31 Constant Spring Road, Kingston 10","Constant Spring Road, 31, Saint Andrew, Jamaica","18.0173629,-76.7966749",215,0,0,0,1,0,2,0,0
+"61 Knutsford Boulevard, New Kingston","Knutsford Boulevard, 61, Saint Andrew, Jamaica","18.0069223,-76.7868006",5,0,0,0,0,0,2,0,0
+"19 Union Street, Montego Bay, St. James","Union Street, 19, Saint James, Jamaica","18.4744184,-77.9217069",10,0,0,0,0,0,2,0,0
+"Howard Cooke Highway, Montego Bay","Howard Cooke Boulevard, Saint James, Jamaica","18.4758695,-77.9242927",56,0,0,0,0,0,3,0,0
+"Gloucester Avenue, Montego Bay","Gloucester Avenue/Jimmy Cliff Boulevard, Saint James, Jamaica","18.483153,-77.9300847",14,0,0,0,0,0,2,0,0
+"Jimmy Cliff Boulevard, Montego Bay","Gloucester Avenue/Jimmy Cliff Boulevard, Saint James, Jamaica","18.4880809,-77.9293323",67,0,0,0,0,0,15,0,0
+"32 Hargreaves Ave., Mandeville","Hargreaves Avenue, 32, Manchester, Jamaica","18.042688,-77.5071284",9,0,0,0,1,0,9,0,0
+"2B Caledonia Road, Mandeville, Manchester","Caledonia Road, 2B, Manchester, Jamaica","18.046888,-77.5074237",66,0,0,0,0,0,3,0,0
+"16 Manchester Road, Mandeville","Manchester Road, 16, Manchester, Jamaica","18.0385141,-77.5086137",2,0,0,0,0,0,1,0,0
+"3 Sevens Road, May Pen","Sevens Road, 3, Clarendon, Jamaica","17.9677944,-77.2398997",14,0,0,0,0,0,7,0,0
+"Muirhead Avenue, May Pen, Clarendon","Muirhead Avenue, Clarendon, Jamaica","17.973776,-77.2607356",103,0,0,0,0,0,8,0,0
+"29 Burke Road, Spanish Town","Burke Road, 29, Saint Catherine, Jamaica","17.9920421,-76.9563357",11,0,0,0,0,0,2,0,0
+"Emancipation Square, Spanish Town, St. Catherine","Emancipation Square, Saint Catherine, Jamaica","17.9963378,-76.9540481",2,0,0,0,0,0,1,0,0
+"Braeton Pkwy, Portmore","Braeton Parkway, Saint Catherine, Jamaica","17.9581982,-76.903742",139,0,0,1,0,0,6,0,0
+"16 East Street, Old Harbour","East Street, 16, Saint Catherine, Jamaica","17.9389604,-77.1117704",72,0,0,0,0,0,2,0,0
+"Gideon Avenue, Port Antonio, Portland","Gideon Avenue, Portland, Jamaica","18.1798095,-76.4512481",3,0,0,0,0,0,2,0,0
+"22 Main Street, Ocho Rios","Main Street, 22, Ocho Rios, Saint Ann, Jamaica","18.4067139,-77.1061083",4,0,0,0,0,0,2,0,0
+"Evelyn Street, Ocho Rios, St. Ann","Evelyn Street, Ocho Rios, Saint Ann, Jamaica","18.408317,-77.1022432",8,0,0,0,0,0,5,0,0
+"2 Owen Sound Drive, St. Ann's Bay","Owen Sound Drive, 2, Saint Ann, Jamaica","18.4382743,-77.2042007",17,0,0,0,0,0,8,0,0
+"Water Square, Falmouth, Trelawny","Water Square, Trelawny, Jamaica","18.4905074,-77.6515258",32,0,0,0,0,0,0,1,0
+"Church Street, Lucea, Hanover","Church Street, Hanover, Jamaica","18.4467576,-78.1722302",24,0,0,0,0,0,2,0,0
+"96 Great George Street, Savanna-la-Mar","Great George Street, 96, Westmoreland, Jamaica","18.2185562,-78.1336485",16,0,0,0,0,0,2,0,0
+"16 Lewis Street, Savanna-la-Mar, Westmoreland","Lewis Street, 16, Westmoreland, Jamaica","18.2229943,-78.1331988",13,0,0,0,0,0,6,0,0
+"Norman Manley Boulevard, Negril","Norman Manley Boulevard, Westmoreland, Jamaica","18.2857039,-78.3410456",32,0,0,0,0,0,2,0,0
+"West End Road, Negril, Westmoreland","West End Road, Westmoreland, Jamaica","18.2542583,-78.3632476",157,0,0,0,0,0,3,0,0
+"58 High Street, Black River","High Street, 58, Saint Elizabeth, Jamaica","18.0257656,-77.8535128",145,0,0,0,0,0,4,0,0
+"45 High Street, Black River, St. Elizabeth","High Street, 45, Saint Elizabeth, Jamaica","18.0265879,-77.8590667",95,0,0,0,0,0,5,0,0
+"Main Street, Santa Cruz, St. Elizabeth","Main Street, Saint Elizabeth, Jamaica","18.0540464,-77.6970383",18,0,0,0,0,0,4,0,0
+"54 Lyssons Road, Morant Bay","Lyssons Road, 54, Saint Thomas, Jamaica","17.8804863,-76.3904148",238,0,0,0,0,0,12,0,0
+"2 Hodgson Street, Port Maria, St. Mary","Hodgen Street, 2, Port Maria, Saint Mary, Jamaica","18.3729071,-76.8939563",19,0,0,0,0,0,4,0,0
+"Hospital Road, Port Maria","Hospital Road, Port Maria, Saint Mary, Jamaica","18.3577232,-76.8949598",8,0,0,0,0,0,1,0,0
