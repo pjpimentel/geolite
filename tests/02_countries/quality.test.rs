@@ -111,6 +111,10 @@ countries!(
     district_level: 7 | 6
   },
   uy { city_level: 8 },
+  vc {
+    city_level: 8,
+    state_level: 6
+  },
   ve {
     city_level: 8,
     district_level: 6

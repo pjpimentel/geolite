@@ -1,0 +1,43 @@
+input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
+"Bay St, Kingstown, St. Vincent & Grenadines","Upper Bay Street, Saint George, Saint Vincent and the Grenadines","13.152171,-61.223552",44,0,0,0,0,1,1,0,0
+"Halifax St, Kingstown, St. Vincent & Grenadines","Halifax Street, Saint George, Saint Vincent and the Grenadines","13.154235,-61.2240252",5,0,0,0,0,0,1,0,0
+"Grenville St, Kingstown, St. Vincent & Grenadines","Grenville Street, Saint George, Saint Vincent and the Grenadines","13.1566024,-61.2277738",4,0,0,0,0,0,1,0,0
+"Bay Street and Egmont Street, Kingstown, St. Vincent & Grenadines","Upper Bay Street, Saint George, Saint Vincent and the Grenadines","13.1531157,-61.2245052",4,0,0,0,0,1,2,0,0
+"Upper Bay Street, Kingstown VC0100","Upper Bay Street, Saint George, Saint Vincent and the Grenadines","13.1512204,-61.2233736",13,0,0,0,0,0,2,0,0
+"Windward Highway, Georgetown, St. Vincent & Grenadines","Windward Highway, Charlotte, Saint Vincent and the Grenadines","13.2809856,-61.1174047",29,0,0,0,0,0,2,0,0
+"Glen Road, Calliaqua, St. Vincent","Glen Road, Saint George, Saint Vincent and the Grenadines","13.1316965,-61.1946791",66,0,0,0,0,0,2,0,0
+"Leeward Hwy, Chateaubelair, St. Vincent & Grenadines","Leeward Highway, Saint David, Saint Vincent and the Grenadines","13.2906239,-61.2398683",24,0,0,0,0,0,4,0,0
+"Mespo - Cane End Road, Mesopotamia, St. Vincent","Cane End Road, Saint George, Saint Vincent and the Grenadines","13.1782766,-61.1678215",112,0,0,0,0,0,2,0,0
+"Stadium Road, Arnos Vale, St. Vincent","Stadium Road, Saint George, Saint Vincent and the Grenadines","13.141748,-61.2117311",26,0,0,0,0,0,12,0,0
+"Athletic Stadium Road, Diamond, St. Vincent","Athletic Stadium Road, Saint George, Saint Vincent and the Grenadines","13.1403686,-61.1680229",37,0,0,0,0,0,19,0,0
+"Victoria Park Road, Kingstown, St. Vincent","Victoria Park Road, Saint George, Saint Vincent and the Grenadines","13.1589632,-61.2293205",4,0,0,0,0,0,4,0,0
+"108 Halifax St, Kingstown, St. Vincent & Grenadines","Halifax Street, 108, Saint George, Saint Vincent and the Grenadines","13.1545756,-61.2243912",6,0,0,0,0,0,1,0,0
+"69 Grenville St, Kingstown VC0100, St. Vincent & Grenadines","Grenville Street, 69, Saint George, Saint Vincent and the Grenadines","13.155941,-61.2266646",6,0,0,0,0,0,1,0,0
+"92 Granby Street, Kingstown, St. Vincent & Grenadines","Granby Street, 92, Saint George, Saint Vincent and the Grenadines","13.151942,-61.22235",10,0,0,0,0,0,1,0,0
+"77 Egmont St, Kingstown, St. Vincent & Grenadines","Egmont Street, 77, Saint George, Saint Vincent and the Grenadines","13.1538545,-61.2243575",3,0,0,0,0,0,1,0,0
+"109 Hillsboro Street, Kingstown, St. Vincent & Grenadines","Hillsboro East, 109, Saint George, Saint Vincent and the Grenadines","13.1546834,-61.2252737",4,0,0,0,0,0,2,0,0
+"112 James Street, Kingstown, St. Vincent","James Street, 112, Saint George, Saint Vincent and the Grenadines","13.1522872,-61.2230609",1,0,0,0,0,0,1,0,0
+"Granby St, Kingstown, St. Vincent & Grenadines","Granby Street, Saint George, Saint Vincent and the Grenadines","13.153349,-61.2229277",14,0,0,0,0,0,2,0,0
+"James St, Kingstown, St. Vincent & Grenadines","James Street, Saint George, Saint Vincent and the Grenadines","13.152308,-61.2232409",2,0,0,0,0,0,1,0,0
+"South River Road & Bay Street, Kingstown, St. Vincent & Grenadines","South River Road, Saint George, Saint Vincent and the Grenadines","13.152785,-61.223824",5,0,0,0,0,0,2,0,0
+"Paul's Ave, Kingstown, St. Vincent & Grenadines","Paul's Avenue, Saint George, Saint Vincent and the Grenadines","13.1565006,-61.2269377",19,0,0,0,0,0,2,0,0
+"North River Road, Kingstown, St. Vincent & Grenadines","North River Road, Saint George, Saint Vincent and the Grenadines","13.1573664,-61.228992",23,0,0,0,0,0,1,0,0
+"Lodge Village - Green Hill Rd, St. Vincent & Grenadines","Lodge Village Road, Saint George, Saint Vincent and the Grenadines","13.1637778,-61.2240399",15,0,0,0,0,0,4,0,0
+"Bedford St, Kingstown, St. Vincent & Grenadines","Bedford Street, Saint George, Saint Vincent and the Grenadines","13.1552664,-61.2259396",3,0,0,0,0,0,1,0,0
+"Lower Bay Street, Kingstown, St. Vincent & Grenadines","Lower Bay Street, Saint George, Saint Vincent and the Grenadines","13.1562226,-61.2292179",3,0,0,0,0,0,2,0,0
+"Lower Middle St, Kingstown, St. Vincent & Grenadines","Lower Middle Street, Saint George, Saint Vincent and the Grenadines","13.1565932,-61.2290392",4,0,0,0,0,0,1,0,0
+"Higginson Street, Kingstown, St. Vincent & Grenadines","Higginson Street, Saint George, Saint Vincent and the Grenadines","13.1559709,-61.2285974",2,0,0,0,0,0,1,0,0
+"Edinboro Road, Kingstown, St. Vincent & Grenadines","Edinboro Road, Saint George, Saint Vincent and the Grenadines","13.161507,-61.2358745",58,0,0,0,0,0,1,0,0
+"Sergeant Jack Drive, Arnos Vale VC0280, St. Vincent & Grenadines","Sergeant Jack Drive, Saint George, Saint Vincent and the Grenadines","13.1429494,-61.2074404",42,0,0,0,0,0,1,0,0
+"Vigie Hwy, Arnos Vale, Kingstown VC0100, St. Vincent & Grenadines","Vigie Highway, Saint George, Saint Vincent and the Grenadines","13.1517512,-61.1975535",35,0,0,0,0,0,3,0,0
+"Windward Highway, Arnos Vale, St. Vincent & Grenadines","Windward Highway, Saint George, Saint Vincent and the Grenadines","13.1289079,-61.1929852",127,0,0,0,0,0,1,0,0
+"Leeward Hwy, Pembroke, St. Vincent & Grenadines","Nelson Mandela Highway, Saint Andrew, Saint Vincent and the Grenadines","13.1819443,-61.2471073",98,0,0,0,0,0,3,0,0
+"Leeward Hwy, Layou, St. Vincent & Grenadines","Leeward Highway, Saint Patrick, Saint Vincent and the Grenadines","13.2049305,-61.2668062",493,0,0,0,0,0,2,0,0
+"Leeward Hwy, Barrouallie, St. Vincent & Grenadines","Leeward Highway, Saint Patrick, Saint Vincent and the Grenadines","13.2484589,-61.2606745",45,0,0,0,0,0,1,0,0
+"Belmont Rd, Port Elizabeth, St. Vincent & Grenadines","Front Street, Grenadines, Saint Vincent and the Grenadines","13.011068,-61.2356783",63,0,0,0,0,0,2,0,0
+"Front Street, Port Elizabeth VC0400, St. Vincent & Grenadines","Front Street, Grenadines, Saint Vincent and the Grenadines","13.0116227,-61.2361194",57,0,0,0,0,0,1,0,0
+"Back Street, Port Elizabeth, Bequia, St. Vincent & Grenadines","Back Street, Grenadines, Saint Vincent and the Grenadines","13.0116411,-61.2352573",4999,0,0,0,0,0,3,0,0
+"Lower Bay Rd, Bequia, St. Vincent & Grenadines","Lower Bay Road, Grenadines, Saint Vincent and the Grenadines","12.9962303,-61.2461701",33,0,0,0,0,0,2,0,0
+"Mount Pleasant Rd, Bequia, St. Vincent & Grenadines","Mount Pleasant Road, Grenadines, Saint Vincent and the Grenadines","13.0023285,-61.2336037",27,0,0,0,0,0,2,0,0
+"Back Street Clifton, Union Island VC, St. Vincent & Grenadines","Back Street, Grenadines, Saint Vincent and the Grenadines","12.596822,-61.418582",81,0,0,0,0,0,1,0,0
+"East Coast Road, Canouan VC0450, St. Vincent & Grenadines","East Coast Road, Grenadines, Saint Vincent and the Grenadines","12.7017749,-61.3254248",14,0,0,0,0,0,1,0,0

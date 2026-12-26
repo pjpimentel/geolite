@@ -35,6 +35,7 @@ mod sv;
 mod tt;
 mod us;
 mod uy;
+mod vc;
 mod ve;
 
 pub use default::DEFAULT;
@@ -106,6 +107,7 @@ pub const COUNTRY_PRESETS: &[&preset] = &[
   &tt::PRESET,
   &us::PRESET,
   &uy::PRESET,
+  &vc::PRESET,
   &ve::PRESET,
 ];
 
