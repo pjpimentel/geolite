@@ -57,6 +57,10 @@ macro_rules! countries {
 }
 
 countries!(
+  ag {
+    city_level: 8,
+    state_level: 6
+  },
   ar {
     city_level: 8,
     district_level: 5

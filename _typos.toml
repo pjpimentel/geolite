@@ -129,3 +129,6 @@ stubbs = "stubbs"
 
 # last word of dos d'ane, a village carried by the dominica preset
 ane = "ane"
+
+# misspelling of independence a street of the map has, carried by the antigua and barbuda preset
+independance = "independance"

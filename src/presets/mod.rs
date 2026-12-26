@@ -1,6 +1,7 @@
 pub mod boundaries;
 
 mod default;
+mod ag;
 mod ar;
 mod bb;
 mod bo;
@@ -76,6 +77,7 @@ pub struct index_addresses_preset {
 }
 
 pub const COUNTRY_PRESETS: &[&preset] = &[
+  &ag::PRESET,
   &ar::PRESET,
   &bb::PRESET,
   &bo::PRESET,
