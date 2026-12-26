@@ -23,6 +23,7 @@
 
 1. MODIFIED the http server from tiny_http to hyper, with an optional unix socket (`--socket-path`, `--no-tcp`), so simultaneous and kept-alive connections are answered without waiting.
 1. ADDED presets of belize, costa rica, el salvador, guatemala, honduras, nicaragua and panama, with e2e tests of each, so an address of central america is found the way each country writes it.
+1. ADDED `suppress_equal_admin_level_names` to the presets, on for costa rica, so a label does not repeat a name.
 
 ## **2026-12-20** - 0.0.21
 

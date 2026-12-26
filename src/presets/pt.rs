@@ -30,4 +30,5 @@ pub const PRESET: preset = preset {
   index_addresses: index_addresses_preset {
     ..DEFAULT.index_addresses
   },
+  ..DEFAULT
 };

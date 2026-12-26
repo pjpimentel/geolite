@@ -151,4 +151,5 @@ pub const PRESET: preset = preset {
     ],
     ..DEFAULT.index_addresses
   },
+  ..DEFAULT
 };

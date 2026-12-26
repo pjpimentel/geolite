@@ -100,14 +100,20 @@ pub(super) fn place_label<'a>(
   own: (&'a str, Option<&'a str>),
   house_number: Option<&'a str>,
   ancestors: impl Iterator<Item = (&'a str, Option<&'a str>)>,
+  suppress_equal_admin_level_names: bool,
 ) -> String {
-  let mut names: Vec<&str> = vec![own.0];
-  names.extend(house_number);
+  let mut ancestor_names: Vec<&str> = Vec::new();
   let mut post_codes: Vec<Option<&str>> = vec![own.1];
   for (name, post_code) in ancestors {
-    names.push(name);
+    ancestor_names.push(name);
     post_codes.push(post_code);
   }
+  if suppress_equal_admin_level_names {
+    ancestor_names.dedup();
+  }
+  let mut names: Vec<&str> = vec![own.0];
+  names.extend(house_number);
+  names.extend(ancestor_names);
   let mut label = names.join(", ");
   for post_code in post_codes.iter().rev() {
     if let Some(pc) = post_code.map(str::trim).filter(|s| !s.is_empty()) {

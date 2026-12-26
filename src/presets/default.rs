@@ -33,4 +33,5 @@ pub const DEFAULT: preset = preset {
       hier_lower: 0.8,
     },
   },
+  suppress_equal_admin_level_names: false,
 };

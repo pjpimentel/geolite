@@ -223,6 +223,7 @@ impl match_sources {
         .iter()
         .filter_map(|id| self.meta.get(id))
         .map(|a| (a.name.as_str(), a.post_code.as_deref())),
+      crate::presets::for_country(self.country_iso_of(own_id, chain)).suppress_equal_admin_level_names,
     )
   }
 

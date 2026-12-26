@@ -166,7 +166,9 @@ sees a bad template. a placeholder without a value — a level the ladder lacks,
 the label is `place_label` over the match's own path: the names from the area outward, the house
 number right after the area's own name, then the post codes from the root inward — one rule with
 or without a number, following the path rather than the ladder, so both services write the same
-label for the same path.
+label for the same path. where the preset of the country sets `suppress_equal_admin_level_names`,
+equal names of neighbouring ancestors are written once; the area's own name, the post codes, the
+ladder and a template are left whole.
 
 ## the filters — `filter`
 

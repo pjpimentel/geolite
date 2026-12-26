@@ -42,6 +42,7 @@ pub struct preset {
   // ever appended, since a reorder or a removal renames the streets of every base built before it
   pub street_kinds: &'static [(&'static str, &'static [&'static str])],
   pub index_addresses: index_addresses_preset,
+  pub suppress_equal_admin_level_names: bool,
 }
 
 #[derive(Clone, Copy)]
