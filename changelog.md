@@ -6,6 +6,7 @@
 1. REMOVED `brazil.osm.pbf` from the general tests, which run on the `br.osm.pbf` of the country tests instead, so brazil has one map in the repository.
 1. MODIFIED the data of a base to a storage format of our own in place of the sqlite pages, read-only and compact, so a base takes less disk to keep, download and publish.
 1. MODIFIED the label of an address to write only the post code of its most specific level, so a post code is not repeated.
+1. MODIFIED the preset of argentina to read the municipalities (level 7), with a label that does not repeat the city as `Rosario, Municipio de Rosario`, so a city drawn only at that level is found.
 1. ADDED a repository of prebuilt data per region and schema version, with a `geolite fetch <region>` that downloads instead of building, so a user queries without the build.
 1. ADDED a study of a geofabrik proxy that mirrors, caches and versions the extracts, so a build is reproducible and survives the origin being down.
 1. ADDED a layer compatible with the google geocoding and places sdk (`/maps/api/geocode/json`, `/maps/api/place/*`), so a client of the sdk changes only the endpoint.
@@ -20,7 +21,7 @@
 1. ADDED a stored id to every address of a base, so an address is named by one key and not by its path.
 1. ADDED the united states to the prebuilt images, so north america is run without a build.
 
-## **2026-XX-XX** - 0.0.22
+## **2026-12-26** - 0.0.22
 
 1. MODIFIED the http server from tiny_http to hyper, with an optional unix socket (`--socket-path`, `--no-tcp`), so simultaneous and kept-alive connections are answered without waiting.
 1. ADDED presets of belize, costa rica, el salvador, guatemala, honduras, nicaragua and panama, with e2e tests of each, so an address of central america is found the way each country writes it.
