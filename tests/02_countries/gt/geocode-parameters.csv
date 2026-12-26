@@ -20,10 +20,20 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "4a. avenida 5-28, zona 1, villa nueva, guatemala","4a Avenida, 5-28, Zona 1 de Villa Nueva, Villa Nueva, Departamento de Guatemala, Guatemala","14.526704,-90.588727",9,1,0,0,0,0,1,0,0
 "4a calle poniente no. 21, antigua guatemala","4a Calle Poniente, 21, Antigua Guatemala, Sacatepéquez, Guatemala","14.557216,-90.737081",36,0,0,0,0,1,1,0,0
 "1a. ave. 4-12, zona 4, escuintla, guatemala","1a Avenida Zona 1, 4-12, Escuintla, Escuintla, Guatemala","14.304846,-90.788168",66,1,0,0,0,1,4,0,0
-"4a. calle 17-12, zona 3, quetzaltenango, guatemala","4a Calle, 17-12, Quetzaltenango, Quetzaltenango, Guatemala","14.844725,-91.521575",159,1,0,0,0,0,4,0,0
+"4a. calle 17-12, zona 3, quetzaltenango, guatemala","4a Calle, 17-12, Quetzaltenango, Quetzaltenango, Guatemala","14.844725,-91.521575",97,1,0,0,0,0,4,0,0
 "7a avenida 7-39, zona 2, quetzaltenango, guatemala","7a Avenida, 7-39, Quetzaltenango, Quetzaltenango, Guatemala","14.839068,-91.507462",58,1,0,0,0,1,6,0,0
-"1a ave. 4-46, zona 1, mazatenango, suchitepequez","1a Avenida Zona 1, 4-46, Mazatenango, Suchitepéquez, Guatemala","14.535874,-91.505861",67,1,0,0,0,1,1,0,0
+"1a ave. 4-46, zona 1, mazatenango, suchitepequez","1a Avenida Zona 1, 4-46, Mazatenango, Suchitepéquez, Guatemala","14.535874,-91.505861",93,1,0,0,0,1,1,0,0
 "5a avenida a, zona 5, retalhuleu, guatemala","5a Avenida A, Retalhuleu, Retalhuleu, Guatemala","14.533019,-91.681325",6,0,0,0,1,1,3,0,0
-"1a. calle 15-12, zona 2, coban, alta verapaz","1a Calle, 15-12, Zona 2, Cobán, Alta Verapaz, Guatemala","15.470618,-90.384961",22,1,0,0,0,1,3,0,0
+"1a. calle 15-12, zona 2, coban, alta verapaz","1a Calle, 15-12, Zona 2, Cobán, Alta Verapaz, Guatemala","15.470618,-90.384961",211,1,1,0,0,0,3,0,0
 "6a avenida 0-91, zona 1, jalapa, guatemala","6a Avenida, 0-91, Jalapa, Jalapa, Guatemala","14.634849,-89.981289",2,0,0,0,0,0,2,0,0
+"1a. calle 5-19, zona 2, coban, alta verapaz","1a Calle, 5-19, Zona 2, Cobán, Alta Verapaz, Guatemala","15.470644,-90.376756",2,0,0,0,0,0,2,0,0
+"9a. calle 3-40, zona 1, escuintla, guatemala","9a Calle Zona 1, 3-40, Escuintla, Escuintla, Guatemala","14.30031,-90.785758",4,0,0,0,0,0,4,0,0
+"5a avenida norte 2, antigua guatemala","5a Avenida Norte, 2, Antigua Guatemala, Sacatepéquez, Guatemala","14.556594,-90.734341",2,0,0,0,0,0,2,0,0
+"1a calle b 5-76, huehuetenango","1a Calle B, 5-76, Huehuetenango, Huehuetenango, Guatemala","15.321074,-91.484768",3,0,0,0,0,0,3,0,0
+"13 avenida 7-19, quetzaltenango","13 Avenida, 7-19, Quetzaltenango, Quetzaltenango, Guatemala","14.83355,-91.519294",163,1,0,0,0,1,2,0,0
+"19 avenida 10-12, quetzaltenango, guatemala","19 Avenida, 10-12, Quetzaltenango, Quetzaltenango, Guatemala","14.832173,-91.524452",1,0,0,0,0,0,1,0,0
+"10a avenida, zona 5, ciudad de guatemala","10a Avenida, Zona 5, Ciudad de Guatemala, Departamento de Guatemala, Guatemala, 01005","14.625762,-90.510238",52,0,0,0,1,0,12,0,0
+"14 avenida, zona 3, quetzaltenango","14 Avenida, Quetzaltenango, Quetzaltenango, Guatemala","14.841983,-91.517083",78,0,0,0,1,0,6,0,0
+"6a calle, chiquimula, guatemala","6a Calle, Zona 1, Chiquimula, Chiquimula, Guatemala","14.795021,-89.544397",38,0,0,0,0,0,16,0,0
+"2a calle, san miguel petapa, guatemala","2a Calle, San Miguel Petapa, Departamento de Guatemala, Guatemala","14.501926,-90.557971",8,0,0,0,0,0,8,0,0
 "2a avenida 20-22, zona 4, santa cruz del quiche","2a Avenida, 20-22, Santa Cruz del Quiché, Quiché, Guatemala","15.019024,-91.149501",0,0,0,0,0,0,0,0,1
