@@ -52,6 +52,10 @@ countries!(
   bz {
     city_level: 7 | 8 | 9
   },
+  ca {
+    city_level: 8 | 6,
+    district_level: 6
+  },
   cl { city_level: 8 },
   co { city_level: 6 },
   cr { city_level: 6 },

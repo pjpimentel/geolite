@@ -25,6 +25,7 @@
 ## **2026-XX-XX** - 0.0.23
 
 1. ADDED a preset of cuba, with e2e tests on real addresses of every province, so an address of cuba is found the way the country writes it.
+1. ADDED a preset of canada, with e2e tests on real addresses of every province and territory, so an address is found in english and in french.
 
 ## **2026-12-26** - 0.0.22
 

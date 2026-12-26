@@ -91,3 +91,6 @@ mor = "mor"
 
 # last word of sancti spíritus typed without its accent, carried by the cuba preset
 spiritus = "spiritus"
+
+# french name of the northwest territories carried by the canada preset
+territoires = "territoires"
