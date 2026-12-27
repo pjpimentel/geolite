@@ -93,7 +93,7 @@ fn drop_non_values(links: &mut Vec<house_number_link>, meta: &[street_centre_row
 fn countries_of(meta: &[street_centre_row]) -> HashMap<i64, Option<&str>> {
   meta
     .iter()
-    .map(|m| (m.id, m.country_iso_code.as_deref()))
+    .map(|m| (m.id, m.country_iso_code))
     .collect()
 }
 

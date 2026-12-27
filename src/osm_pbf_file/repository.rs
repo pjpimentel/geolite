@@ -445,8 +445,12 @@ pub fn count_admin_levels_per_file(conn: &Connection) -> Vec<(u32, i64)> {
       COALESCE(way_to_file.file_id, relation_to_file.file_id) AS file_id,
       COUNT(*)
     FROM base.admin_levels
-    LEFT JOIN way_to_file ON way_to_file.osm_id = base.admin_levels.way_id
-    LEFT JOIN relation_to_file ON relation_to_file.osm_id = base.admin_levels.relation_id
+    LEFT JOIN way_to_file
+      ON way_to_file.osm_id = (base.admin_levels.id >> 1)
+      AND (base.admin_levels.id & 1) = 0
+    LEFT JOIN relation_to_file
+      ON relation_to_file.osm_id = (base.admin_levels.id >> 1)
+      AND (base.admin_levels.id & 1) = 1
     WHERE base.admin_levels.wkb IS NOT NULL
       AND COALESCE(way_to_file.file_id, relation_to_file.file_id) IS NOT NULL
     GROUP BY 1
@@ -478,8 +482,12 @@ pub fn count_house_numbers_per_file(conn: &Connection) -> Vec<(u32, i64)> {
         base.admin_levels.id AS admin_id,
         COALESCE(way_to_file.file_id, relation_to_file.file_id) AS file_id
       FROM base.admin_levels
-      LEFT JOIN way_to_file ON way_to_file.osm_id = base.admin_levels.way_id
-      LEFT JOIN relation_to_file ON relation_to_file.osm_id = base.admin_levels.relation_id
+      LEFT JOIN way_to_file
+        ON way_to_file.osm_id = (base.admin_levels.id >> 1)
+        AND (base.admin_levels.id & 1) = 0
+      LEFT JOIN relation_to_file
+        ON relation_to_file.osm_id = (base.admin_levels.id >> 1)
+        AND (base.admin_levels.id & 1) = 1
     )
     SELECT
       admin_to_file.file_id,

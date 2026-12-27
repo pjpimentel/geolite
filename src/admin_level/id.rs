@@ -35,4 +35,12 @@ impl admin_level_id {
   pub fn osm_id(self) -> u64 {
     self.0 >> 1
   }
+
+  pub fn relation_id(self) -> Option<u64> {
+    (self.kind() == osm_element_kind::relation).then(|| self.osm_id())
+  }
+
+  pub fn way_id(self) -> Option<u64> {
+    (self.kind() == osm_element_kind::way).then(|| self.osm_id())
+  }
 }

@@ -36,6 +36,31 @@ pub fn decode(blob: &[u8]) -> Option<Geometry<f64>> {
   (reader.at == blob.len()).then_some(geometry)
 }
 
+pub fn encode_ids(ids: &[u64]) -> Vec<u8> {
+  let mut writer = writer {
+    bytes: Vec::new(),
+    precision: 0,
+    scale: scale_of(0),
+    last: [0, 0],
+  };
+  ids.iter().for_each(|&id| writer.delta(0, id as i64));
+  writer.bytes
+}
+
+pub fn decode_ids(blob: &[u8]) -> Option<Vec<u64>> {
+  let mut reader = reader {
+    bytes: blob,
+    at: 0,
+    scale: scale_of(0),
+    last: [0, 0],
+  };
+  let mut ids = Vec::new();
+  while reader.at < blob.len() {
+    ids.push(u64::try_from(reader.delta(0)?).ok()?);
+  }
+  Some(ids)
+}
+
 fn scale_of(precision: u8) -> f64 {
   10f64.powi(i32::from(precision))
 }
@@ -124,11 +149,14 @@ impl writer {
 
   fn coord(&mut self, coord: Coord<f64>) {
     for (axis, value) in [coord.x, coord.y].into_iter().enumerate() {
-      let fixed = (value * self.scale).round() as i64;
-      let delta = fixed - self.last[axis];
-      self.varint(((delta << 1) ^ (delta >> 63)) as u64);
-      self.last[axis] = fixed;
+      self.delta(axis, (value * self.scale).round() as i64);
     }
+  }
+
+  fn delta(&mut self, axis: usize, value: i64) {
+    let delta = value - self.last[axis];
+    self.varint(((delta << 1) ^ (delta >> 63)) as u64);
+    self.last[axis] = value;
   }
 
   fn count(&mut self, count: usize) {
@@ -208,14 +236,19 @@ impl reader<'_> {
   fn coord(&mut self) -> Option<Coord<f64>> {
     let mut value = [0.0; 2];
     for (axis, slot) in value.iter_mut().enumerate() {
-      let zigzag = self.varint()?;
-      self.last[axis] += (zigzag >> 1) as i64 ^ -((zigzag & 1) as i64);
-      *slot = self.last[axis] as f64 / self.scale;
+      *slot = self.delta(axis)? as f64 / self.scale;
     }
     Some(Coord {
       x: value[0],
       y: value[1],
     })
+  }
+
+  fn delta(&mut self, axis: usize) -> Option<i64> {
+    let zigzag = self.varint()?;
+    let delta = (zigzag >> 1) as i64 ^ -((zigzag & 1) as i64);
+    self.last[axis] = self.last[axis].checked_add(delta)?;
+    Some(self.last[axis])
   }
 
   fn count(&mut self) -> Option<usize> {

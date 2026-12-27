@@ -109,6 +109,7 @@ pub fn childless_country_ids(conn: &Connection) -> Vec<i64> {
     SELECT al.id
     FROM admin_levels al
     WHERE al.admin_level = ?1
+      AND al.admin_level < 12
       AND NOT EXISTS (
         SELECT 1
         FROM admin_levels_hierarchy h
@@ -154,17 +155,17 @@ pub fn children_count_by_parent(conn: &Connection) -> HashMap<i64, usize> {
     .collect()
 }
 
-pub fn roots(conn: &Connection) -> Vec<node> {
-  nodes_under(conn, ROOT_PARENT)
+pub fn roots(conn: &Connection, country: Option<&str>) -> Vec<node> {
+  nodes_under(conn, country, ROOT_PARENT)
 }
 
-pub fn children_of(conn: &Connection, parent_id: i64) -> Vec<node> {
-  nodes_under(conn, parent_id)
+pub fn children_of(conn: &Connection, country: Option<&str>, parent_id: i64) -> Vec<node> {
+  nodes_under(conn, country, parent_id)
 }
 
-fn nodes_under(conn: &Connection, parent_id: i64) -> Vec<node> {
+fn nodes_under(conn: &Connection, country: Option<&str>, parent_id: i64) -> Vec<node> {
   const SQL_NODES_UNDER: &str = "
-    SELECT al.id, al.admin_level, al.name, al.street_kind, al.country_iso_code
+    SELECT al.id, al.admin_level, al.name, al.street_kind
     FROM admin_levels al
     WHERE al.id IN (
       SELECT admin_level_id
@@ -180,8 +181,7 @@ fn nodes_under(conn: &Connection, parent_id: i64) -> Vec<node> {
     .query_map([parent_id], |row| {
       let id: i64 = row.get(0)?;
       let raw: u8 = row.get(1)?;
-      let country_iso_code: Option<String> = row.get(4)?;
-      let name = street_kind::read(row.get(2)?, row.get(3)?, country_iso_code.as_deref());
+      let name = street_kind::read(row.get(2)?, row.get(3)?, country);
       Ok(level::new(raw).map(|level| node { id, level, name }))
     })
     .expect("failed to query nodes under a parent")

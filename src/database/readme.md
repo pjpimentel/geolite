@@ -18,7 +18,8 @@ the `exec` stages write it, and the one file `br.geolite` once `build` packed it
 a base by its label, `br/data.sqlite3` or `br.geolite` (`label_of`). `store` knows the paths (
 `osm_data_path`, `base_path`, `packed_path`, `index_path_of`, which answers the packed file itself
 for a packed base, and `bases`, which lists both shapes of a data path, the packed one of a country
-ahead of a folder a build cut short left beside it) and the openings:
+ahead of a folder a build cut short left beside it), the country a base is named after
+(`country_of_base`, the only place it is written: a base renamed is read under another preset) and the openings:
 `open_ledger`, the osm_data with its ledger alone; `open_osm_data`, the same with layers 2–3, and
 `open_osm_data_write`, the same after a probe connection took and released the write lock of the
 osm_data, so a second process writing it is refused aloud instead of meeting `database is locked`
@@ -56,9 +57,9 @@ layers are built roughly bottom-up (back-references: `house_numbers → admin_le
 
 `compact` is the end of a build: `ANALYZE`, `PRAGMA optimize`, `wal_checkpoint(TRUNCATE)` and `VACUUM` on a base, answering with the bytes before and after; `remove_osm_data_files` deletes the `osm_data` with its `-wal` and `-shm` and answers with the bytes freed.
 
-every writable connection runs in WAL mode; the schema is stamped via `PRAGMA user_version` (`SCHEMA_VERSION`) into the osm_data and into every base: a writable open refuses a file stamped with another version. `has_column` takes the schema so it can also ask an attached database; `admin_levels.merged_way_ids` is still added on open to a base that predates it.
+every writable connection runs in WAL mode; the schema is stamped via `PRAGMA user_version` (`SCHEMA_VERSION`) into the osm_data and into every base: a writable open refuses a file stamped with another version. a base is created with pages of 16 kb, set before the WAL because sqlite ignores a new page size afterwards; the osm_data keeps the default.
 
-`jsonb.rs` is the generic codec behind every `payload` column: sqlite's jsonb binary format — headers, size classes, objects and arrays — with no knowledge of what is written; each element folder's `payload` module writes its own shape with it, once per element in the extraction's decoder threads, and every reader gets it back with `JSON(payload)`. `admin_levels.merged_way_ids` is the one json column that does not go through it: a short array written a few thousand times by the street merge, bound as json text under `JSONB(?n)`.
+`jsonb.rs` is the generic codec behind every `payload` column: sqlite's jsonb binary format — headers, size classes, objects and arrays — with no knowledge of what is written; each element folder's `payload` module writes its own shape with it, once per element in the extraction's decoder threads, and every reader gets it back with `JSON(payload)`.
 
 ## one file
 

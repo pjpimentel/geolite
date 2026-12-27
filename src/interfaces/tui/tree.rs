@@ -96,6 +96,7 @@ pub enum opened {
 struct opened_base {
   name: String,
   iso: String,
+  country: Option<&'static str>,
   conn: Connection,
   ladder: Vec<level>,
   counts: HashMap<i64, usize>,
@@ -112,13 +113,17 @@ pub struct tree {
 pub fn open(bases: Vec<(String, Connection)>) -> tree {
   let bases: Vec<opened_base> = bases
     .into_iter()
-    .map(|(iso, conn)| opened_base {
-      ladder: levels_present(&conn),
-      counts: children_count_by_parent(&conn),
-      root_count: roots(&conn).len(),
-      name: iso.to_ascii_uppercase(),
-      iso,
-      conn,
+    .map(|(iso, conn)| {
+      let country = crate::presets::iso_key(&iso);
+      opened_base {
+        ladder: levels_present(&conn),
+        counts: children_count_by_parent(&conn),
+        root_count: roots(&conn, country).len(),
+        name: iso.to_ascii_uppercase(),
+        iso,
+        country,
+        conn,
+      }
     })
     .collect();
   let root_count = match bases.as_slice() {
@@ -139,7 +144,7 @@ impl tree {
 
   pub fn roots(&self) -> folder {
     let items = match self.bases.as_slice() {
-      [only] => self.grouped(0, roots(&only.conn), None),
+      [only] => self.grouped(0, roots(&only.conn, only.country), None),
       many => many
         .iter()
         .enumerate()
@@ -215,11 +220,13 @@ impl tree {
   }
 
   fn listed(&self, item: &item) -> Vec<item> {
-    let conn = self.conn_of(item);
+    let opened_base { conn, country, .. } = &self.bases[item.base];
     match &item.entry {
-      entry::place(node) => self.grouped(item.base, children_of(conn, node.id), Some(node.level)),
+      entry::place(node) => {
+        self.grouped(item.base, children_of(conn, *country, node.id), Some(node.level))
+      }
       entry::missing { level, members } => self.grouped(item.base, members.clone(), Some(*level)),
-      entry::base { .. } => self.grouped(item.base, roots(conn), None),
+      entry::base { .. } => self.grouped(item.base, roots(conn, *country), None),
     }
   }
 

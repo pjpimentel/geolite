@@ -187,17 +187,15 @@ pub struct merged_way_ids(pub Vec<u64>);
 
 impl ToSql for merged_way_ids {
   fn to_sql(&self, out: Assign<'_>) -> rusqlite::Result<()> {
-    let text = serde_json::to_string(&self.0)
-      .map_err(|e| rusqlite::Error::ToSqlConversionFailure(Box::new(e)))?;
-    out.assign_transient_text(text)
+    out.assign_transient_blob(super::twkb::encode_ids(&self.0))
   }
 }
 
 impl FromSql for merged_way_ids {
   fn column_result(value: ValueRef<'_>) -> FromSqlResult<Self> {
-    serde_json::from_str(value.as_str()?)
+    super::twkb::decode_ids(value.as_blob()?)
       .map(Self)
-      .map_err(|e| FromSqlError::Other(Box::new(e)))
+      .ok_or_else(|| FromSqlError::Other("merged_way_ids is not a list of varints".into()))
   }
 }
 

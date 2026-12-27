@@ -127,6 +127,7 @@ pub(super) struct leaf<'a> {
 
 pub(super) struct match_sources {
   iso: String,
+  pub(super) country: Option<&'static str>,
   paths: HashMap<i64, Vec<Vec<i64>>>,
   pub(super) meta: HashMap<i64, admin_meta_row>,
   merged_way_ids: HashMap<i64, crate::admin_level::geometry::merged_way_ids>,
@@ -135,6 +136,7 @@ pub(super) struct match_sources {
 
 impl match_sources {
   pub(super) fn load(conn: &Connection, iso: &str, ids: &[i64]) -> Self {
+    let country = crate::presets::iso_key(iso);
     let edges = crate::admin_level_hierarchy::repository::ancestry_of(conn, ids);
     let paths: HashMap<i64, Vec<Vec<i64>>> =
       ids.iter().map(|&id| (id, paths_of(id, &edges))).collect();
@@ -142,10 +144,11 @@ impl match_sources {
     meta_ids.extend(paths.values().flatten().flatten().copied());
     meta_ids.sort_unstable();
     meta_ids.dedup();
-    let meta = crate::admin_level::repository::load_metadata_by_ids(conn, &meta_ids);
+    let meta = crate::admin_level::repository::load_metadata_by_ids(conn, country, &meta_ids);
     let merged_way_ids = crate::admin_level::repository::merged_way_ids_by_ids(conn, &meta_ids);
     match_sources {
       iso: iso.to_string(),
+      country,
       paths,
       meta,
       merged_way_ids,
@@ -223,29 +226,12 @@ impl match_sources {
         .iter()
         .filter_map(|id| self.meta.get(id))
         .map(|a| (a.name.as_str(), a.post_code.as_deref())),
-      crate::presets::for_country(self.country_iso_of(own_id, chain)).suppress_equal_admin_level_names,
+      crate::presets::for_country(self.country).suppress_equal_admin_level_names,
     )
   }
 
-  // the country of a row is written on it; a row written before the country reached every row
-  // reads the one of the country on its path
-  pub(super) fn country_iso_of(&self, own_id: i64, chain: &[i64]) -> Option<&str> {
-    let own = self.meta.get(&own_id);
-    own
-      .and_then(|m| m.country_iso_code.as_deref())
-      .or_else(|| {
-        chain
-          .iter()
-          .filter_map(|id| self.meta.get(id))
-          .chain(own)
-          .find(|m| m.admin_level == level::country)
-          .and_then(|m| m.country_iso_code.as_deref())
-      })
-  }
-
-  pub(super) fn house_number_policy_of(&self, own_id: i64) -> crate::house_number::house_number_policy {
-    let first_path = self.paths_of(own_id).first().map(Vec::as_slice).unwrap_or(&[]);
-    crate::presets::for_country(self.country_iso_of(own_id, first_path)).house_numbers
+  pub(super) fn house_number_policy(&self) -> crate::house_number::house_number_policy {
+    crate::presets::for_country(self.country).house_numbers
   }
 
   pub(super) fn post_code_of(&self, own_id: i64, chain: &[i64]) -> Option<String> {
@@ -310,7 +296,7 @@ impl match_sources {
       score: None,
       friendly_name,
       attributes: query_match_attributes {
-        country_iso_3166_1_alpha_2_code: self.country_iso_of(leaf.id, path).map(str::to_owned),
+        country_iso_3166_1_alpha_2_code: self.country.map(str::to_owned),
         post_code: self.post_code_of(leaf.id, path),
       },
       house_number: house_number.cloned(),

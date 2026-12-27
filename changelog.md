@@ -24,6 +24,8 @@
 ## **planned** - 0.0.24
 
 1. MODIFIED the coordinates to 5 decimals, by `--geometry-precision` in `extract-osm-pbf-data` and by the `geometry_precision` of the preset for the shapes of a base (not backward compatible), so a base takes less disk.
+1. MODIFIED the table of the areas to hold no derived column and to index only the levels above the street, in pages of 16 KB (not backward compatible), so a base takes less disk.
+1. MODIFIED the country of a base to be read from its name, a `--sqlite-path` whose name says no country being refused (not backward compatible), so the rows do not repeat it.
 
 ## **2026-12-27** - 0.0.23
 

@@ -60,14 +60,14 @@ pub(super) fn matches_of(
   ids.dedup();
   let mut sources = match_sources::load(conn, iso, &ids);
   sources.load_leaf_boxes(conn);
-  let records = crate::admin_level::repository::load_full_by_ids(conn, &ids);
+  let records = crate::admin_level::repository::load_full_by_ids(conn, sources.country, &ids);
   let record_map: HashMap<i64, &admin_area_row> = records.iter().map(|r| (r.id, r)).collect();
   let streets: Vec<&admin_area_row> = records
     .iter()
     .filter(|r| r.admin_level == level::street)
     .collect();
   let numbers =
-    house_number::from_query(conn, text, &streets, |id| sources.house_number_policy_of(id));
+    house_number::from_query(conn, text, &streets, |_| sources.house_number_policy());
 
   // one match per hit: a hit is one path of an area, and its ordinal names the path
   let mut matches: Vec<query_match> = hits

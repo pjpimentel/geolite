@@ -145,8 +145,7 @@ one tantivy document per hierarchy row: the area's own name with its post code i
 (`01310-100` and `01310100`), and the names of every ancestor concatenated, each of the two in three
 field variants — folded (lower case, no diacritics), strict (as written) and lower (diacritics
 kept). a street's kind is in its name as the full word, once (`admin_level`'s `street_kind`). the
-preset of the country of each row — the one its `country_iso_code` names, or the country on its
-path for a row written before every row carried one — carries the rest of the folded text: its
+preset of the country of the base (`store::country_of_base`) carries the rest of the folded text: its
 `spelled_numbers`, a table of numbers and their words (1 to 31 for brazil, the days of the
 dates streets are named after), add a variant of every name with each whole number of the table in
 the other form, so `vinte e cinco de março` finds `Rua 25 de Março` and `13 de maio` finds `Treze de

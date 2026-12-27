@@ -18,6 +18,7 @@ pub fn osm_data_path(data_path: &str) -> String {
 pub const BASE_FILE: &str = "data.sqlite3";
 pub const INDEX_DIR: &str = "index.tantivy";
 pub const PACKED_EXTENSION: &str = "geolite";
+const BASE_PAGE_SIZE: u32 = 16_384;
 
 pub fn base_path(data_path: &str, iso: &str) -> String {
   Path::new(data_path)
@@ -61,7 +62,10 @@ pub struct base_files {
 
 impl base_files {
   pub fn of(sqlite: &str) -> Self {
-    let iso = iso_of_base(sqlite).unwrap_or_else(|| {
+    let absolute = std::path::absolute(sqlite)
+      .map(|path| path.to_string_lossy().into_owned())
+      .unwrap_or_else(|_| sqlite.to_string());
+    let iso = iso_of_base(&absolute).unwrap_or_else(|| {
       Path::new(sqlite)
         .file_stem()
         .and_then(OsStr::to_str)
@@ -77,6 +81,10 @@ impl base_files {
 
   pub fn label(&self) -> String {
     label_of(&self.sqlite)
+  }
+
+  pub fn is_named_by_country(&self) -> bool {
+    iso_of_name(&self.iso).is_some()
   }
 
   pub fn is_sealed(&self) -> bool {
@@ -119,6 +127,10 @@ pub fn iso_of_base(path: &str) -> Option<String> {
   iso_of_folder(path.parent()?)
 }
 
+pub fn country_of_base(conn: &Connection) -> Option<&'static str> {
+  crate::presets::iso_key(&iso_of_base(conn.path()?)?)
+}
+
 pub fn bases(data_path: &str) -> Vec<base_files> {
   let Ok(entries) = std::fs::read_dir(data_path) else {
     return vec![];
@@ -147,7 +159,7 @@ pub fn bases(data_path: &str) -> Vec<base_files> {
 }
 
 pub fn open_ledger(data_path: &str) -> Connection {
-  let conn = super::open_writable(&osm_data_path(data_path));
+  let conn = super::open_writable(&osm_data_path(data_path), None);
   crate::osm_pbf_file::osm_pbf_files::create_table(&conn);
   conn
 }
@@ -187,9 +199,8 @@ pub fn open_osm_data_write(data_path: &str) -> Connection {
 }
 
 pub fn open_base_write(path: &str) -> Connection {
-  let conn = super::open_writable(path);
+  let conn = super::open_writable(path, Some(BASE_PAGE_SIZE));
   crate::admin_level::admin_levels::create_table(&conn);
-  crate::admin_level::repository::add_merged_way_ids(&conn);
   crate::admin_level_hierarchy::admin_levels_hierarchy::create_table(&conn);
   crate::admin_level::spatial_index::create_table(&conn);
   crate::house_number::house_numbers::create_table(&conn);
