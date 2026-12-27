@@ -63,6 +63,7 @@ pub fn command_handler_extract_osm_pbf_data(
   tags_ignore_list: Option<String>,
   recreate: bool,
   buffer_limit_in_mb: Option<u64>,
+  geometry_precision: u8,
 ) {
   let buffer_bytes = resolve_buffer_bytes(buffer_limit_in_mb);
   let conn = crate::database::store::open_osm_data_write(data_path);
@@ -140,6 +141,7 @@ pub fn command_handler_extract_osm_pbf_data(
             include: tags_include,
             ignore: tags_ignore,
           },
+          geometry_precision,
           buffer_bytes,
         },
         *threads,

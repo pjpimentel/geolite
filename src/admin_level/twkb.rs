@@ -3,8 +3,7 @@ use geo::{
   Point, Polygon,
 };
 
-const PRECISION: u8 = 7;
-const SCALE: f64 = 1e7;
+pub const OSM_PRECISION: u8 = 7;
 const EMPTY: u8 = 0x10;
 
 const POINT: u8 = 1;
@@ -15,9 +14,11 @@ const MULTI_LINE_STRING: u8 = 5;
 const MULTI_POLYGON: u8 = 6;
 const COLLECTION: u8 = 7;
 
-pub fn encode(geometry: &Geometry<f64>) -> Vec<u8> {
+pub fn encode(geometry: &Geometry<f64>, precision: u8) -> Vec<u8> {
   let mut writer = writer {
     bytes: Vec::new(),
+    precision,
+    scale: scale_of(precision),
     last: [0, 0],
   };
   writer.geometry(geometry);
@@ -28,14 +29,21 @@ pub fn decode(blob: &[u8]) -> Option<Geometry<f64>> {
   let mut reader = reader {
     bytes: blob,
     at: 0,
+    scale: scale_of(OSM_PRECISION),
     last: [0, 0],
   };
   let geometry = reader.geometry()?;
   (reader.at == blob.len()).then_some(geometry)
 }
 
+fn scale_of(precision: u8) -> f64 {
+  10f64.powi(i32::from(precision))
+}
+
 struct writer {
   bytes: Vec<u8>,
+  precision: u8,
+  scale: f64,
   last: [i64; 2],
 }
 
@@ -92,7 +100,7 @@ impl writer {
   }
 
   fn header(&mut self, kind: u8, empty: bool) -> bool {
-    self.bytes.push(kind | (PRECISION << 1) << 4);
+    self.bytes.push(kind | (self.precision << 1) << 4);
     self.bytes.push(if empty { EMPTY } else { 0 });
     !empty
   }
@@ -116,7 +124,7 @@ impl writer {
 
   fn coord(&mut self, coord: Coord<f64>) {
     for (axis, value) in [coord.x, coord.y].into_iter().enumerate() {
-      let fixed = (value * SCALE).round() as i64;
+      let fixed = (value * self.scale).round() as i64;
       let delta = fixed - self.last[axis];
       self.varint(((delta << 1) ^ (delta >> 63)) as u64);
       self.last[axis] = fixed;
@@ -139,15 +147,16 @@ impl writer {
 struct reader<'a> {
   bytes: &'a [u8],
   at: usize,
+  scale: f64,
   last: [i64; 2],
 }
 
 impl reader<'_> {
   fn geometry(&mut self) -> Option<Geometry<f64>> {
     let kind = self.byte()?;
-    if kind >> 4 != PRECISION << 1 {
-      return None;
-    }
+    self.scale = (0..=OSM_PRECISION)
+      .find(|precision| kind >> 4 == precision << 1)
+      .map(scale_of)?;
     let empty = self.byte()? & EMPTY != 0;
     let geometry = match kind & 0x0F {
       POINT if !empty => Geometry::Point(Point(self.coord()?)),
@@ -201,7 +210,7 @@ impl reader<'_> {
     for (axis, slot) in value.iter_mut().enumerate() {
       let zigzag = self.varint()?;
       self.last[axis] += (zigzag >> 1) as i64 ^ -((zigzag & 1) as i64);
-      *slot = self.last[axis] as f64 / SCALE;
+      *slot = self.last[axis] as f64 / self.scale;
     }
     Some(Coord {
       x: value[0],

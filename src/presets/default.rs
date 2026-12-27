@@ -34,4 +34,5 @@ pub const DEFAULT: preset = preset {
     },
   },
   suppress_equal_admin_level_names: false,
+  geometry_precision: 5,
 };

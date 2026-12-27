@@ -79,13 +79,15 @@ country reads its kinds from that country's list.
 
 ## the shape — `geometry`
 
-`admin_geometry` is the `wkb` column, written and read by `twkb`: the TWKB layout at precision 7,
-every coordinate a fixed-point integer of 1e-7 degree written as the zigzag varint of its delta to
-the previous one. 1e-7 is the grid of osm itself, so a coordinate of the source comes back as it
-went in, at about a quarter of the bytes of a blob of `f64` pairs; the blob carries no bounding
-box, and `envelope_of` takes it from the decoded geometry. `twkb` depends on `geo` alone, so the
-tests read the column with the same file. a blob that cannot be read degrades to an empty geometry
-with a warning instead of failing the query.
+`admin_geometry` is the `wkb` column, written and read by `twkb`: the TWKB layout, every coordinate
+a fixed-point integer written as the zigzag varint of its delta to the previous one. an area, a
+street and a house number are written at the `geometry_precision` of the preset of their country,
+5 unless the preset says otherwise, and the blob names its own precision. the coordinates were already rounded by
+`extract-osm-pbf-data --geometry-precision`, which runs before a country is known, so a preset
+above that precision has no detail left to keep. the blob carries no bounding box, and
+`envelope_of` takes it from the decoded geometry. `twkb` depends on `geo` alone, so the tests read
+the column with the same file. a blob that cannot be read degrades to an empty geometry with a
+warning instead of failing the query.
 `bounding_box` is the envelope the rtree indexes; it moved here from `query` because the
 persistence imported it, and a repository importing from the query layer is the wrong direction.
 `bounding_geometry` is the region of `--bounding-wkt` and of the http `bounding_wkt`: the polygon

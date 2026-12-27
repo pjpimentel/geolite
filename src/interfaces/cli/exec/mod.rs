@@ -10,6 +10,7 @@ use super::optimize::{
   delete_intermediary_data, delete_isolated_admin_levels, merge_admin_levels, sqlite_file,
 };
 use crate::admin_level::level;
+use crate::admin_level::twkb::OSM_PRECISION;
 use crate::database::store::{self, base_files};
 use stages::stage;
 
@@ -57,6 +58,15 @@ pub enum exec_commands {
     // default: 60% of the ram visible to the process.
     #[arg(long, value_name = "MB")]
     buffer_limit_in_mb: Option<u64>,
+
+    #[arg(
+      long,
+      value_name = "DECIMALS",
+      default_value_t = crate::presets::DEFAULT.geometry_precision,
+      value_parser = clap::value_parser!(u8).range(..=i64::from(OSM_PRECISION)),
+      help = "decimal places kept of every coordinate read, 7 being all osm has"
+    )]
+    geometry_precision: u8,
   },
   #[command(name = stage::extract_osm_admin_levels.name())]
   extract_osm_admin_levels {
@@ -215,6 +225,7 @@ pub fn command_handler_exec(data_path: &str, threads: &u8, command: exec_command
       tags_ignore_list,
       recreate,
       buffer_limit_in_mb,
+      geometry_precision,
     } => {
       osm_pbf_data::command_handler_extract_osm_pbf_data(
         data_path,
@@ -228,6 +239,7 @@ pub fn command_handler_exec(data_path: &str, threads: &u8, command: exec_command
         tags_ignore_list,
         recreate,
         buffer_limit_in_mb,
+        geometry_precision,
       );
     }
     exec_commands::extract_osm_admin_levels {

@@ -19,13 +19,17 @@
 1. ADDED a `--preset` override to `extract-osm-admin-levels`, `index-addresses`, `query` and `http-server`, every row read under the named preset instead of its country's, so a base is built and answered under one policy when the boundaries are not the ones wanted.
 1. ADDED `geolite address <id>` answering the record `/address` answers, so the shapes of an address are read without the server.
 1. ADDED a stored id to every address of a base, so an address is named by one key and not by its path.
-1. ADDED the united states to the prebuilt images, so north america is run without a build.
 1. ADDED intersections to the text search, the corner words of a country (`e/`, `entre`, `esq.`, `esquina` in cuba) read apart from the street asked, a corner of two streets answered at the point where they cross and a number between two corners checked against them, so `calle 23 esq. 12, vedado` is found as a place and `calle 14 no. 312 e/ 3ra y 5ta, miramar` finds calle 14 and not a street of its corners.
+
+## **planned** - 0.0.24
+
+1. MODIFIED the coordinates to 5 decimals, by `--geometry-precision` in `extract-osm-pbf-data` and by the `geometry_precision` of the preset for the shapes of a base (not backward compatible), so a base takes less disk.
 
 ## **2026-12-27** - 0.0.23
 
 1. ADDED presets of antigua and barbuda, the bahamas, barbados, canada, cuba, dominica, the dominican republic, grenada, haiti, jamaica, mexico, puerto rico, saint kitts and nevis, saint lucia, saint vincent and the grenadines, trinidad and tobago and the united states, with e2e tests of each, so an address of north america and the caribbean is found the way each country writes it.
 1. ADDED the boundaries of antigua and barbuda, barbados, dominica, the dominican republic, grenada, haiti, saint kitts and nevis, saint lucia, saint vincent and the grenadines and trinidad and tobago, so their addresses are no longer written to the base of a neighbour.
+1. ADDED prebuilt images of the united states, in five regions, and of greenland, so every country of the americas is run without a build.
 
 ## **2026-12-26** - 0.0.22
 

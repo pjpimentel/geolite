@@ -551,6 +551,7 @@ fn upsert<'a>(
       };
       let (street_kind, name) =
         street_kind::stored(&row.name, row.level, row.country_iso_code.as_deref());
+      let precision = crate::presets::for_country(row.country_iso_code.as_deref()).geometry_precision;
       let changes = stmt
         .execute(rusqlite::params![
           row.id.raw(),
@@ -561,7 +562,7 @@ fn upsert<'a>(
           row.country_iso_code,
           row.post_code,
           row.road_ref,
-          row.wkb,
+          super::twkb::encode(row.wkb.geometry(), precision),
           way_ids,
           street_kind,
         ])

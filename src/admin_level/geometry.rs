@@ -1,5 +1,5 @@
 use geo::{
-  BoundingRect, Contains, Coord, Geometry, Line, LineString, MultiLineString, Point, Polygon,
+  BoundingRect, Closest, ClosestPoint, Contains, Coord, Geometry, Line, LineString, MultiLineString, Point, Polygon,
 };
 use geozero::ToGeo;
 use rstar::{RTree, primitives::GeomWithData};
@@ -24,12 +24,6 @@ impl From<Geometry<f64>> for admin_geometry {
   }
 }
 
-impl ToSql for admin_geometry {
-  fn to_sql(&self, out: Assign<'_>) -> rusqlite::Result<()> {
-    out.assign_transient_blob(super::twkb::encode(&self.0))
-  }
-}
-
 impl FromSql for admin_geometry {
   fn column_result(value: ValueRef<'_>) -> FromSqlResult<Self> {
     let blob = value.as_blob()?;
@@ -45,6 +39,15 @@ impl FromSql for admin_geometry {
         Ok(admin_geometry(Geometry::GeometryCollection(geo::GeometryCollection(vec![]))))
       }
     }
+  }
+}
+
+// `geo` names no closest point on a line whose vertices are all one point, which is what a short
+// street is once it is rounded: without its vertex the street would leave the coordinate search
+pub fn closest_on_line(line: &LineString<f64>, point: &Point<f64>) -> Option<Point<f64>> {
+  match line.closest_point(point) {
+    Closest::SinglePoint(closest) | Closest::Intersection(closest) => Some(closest),
+    Closest::Indeterminate => line.0.first().map(|&vertex| Point(vertex)),
   }
 }
 
