@@ -14,7 +14,7 @@ pub mod store;
 
 pub(crate) trait table {
   const CREATE: &str;
-  const INDEXES: &str;
+  const INDEXES: &str = "";
 
   fn create_table(conn: &rusqlite::Connection) {
     conn

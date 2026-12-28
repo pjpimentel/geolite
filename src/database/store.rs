@@ -201,7 +201,7 @@ pub fn open_osm_data_write(data_path: &str) -> Connection {
 pub fn open_base_write(path: &str) -> Connection {
   let conn = super::open_writable(path, Some(BASE_PAGE_SIZE));
   crate::admin_level::admin_levels::create_table(&conn);
-  crate::admin_level_hierarchy::admin_levels_hierarchy::create_table(&conn);
+  crate::admin_level_hierarchy::admin_levels_other_parents::create_table(&conn);
   crate::admin_level::spatial_index::create_table(&conn);
   crate::house_number::house_numbers::create_table(&conn);
   conn

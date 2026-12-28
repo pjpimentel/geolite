@@ -25,7 +25,7 @@ admin_level/    a named administrative area — the `admin_levels` table
   relations         the stage that assembles boundary relations into areas
   place_ways        the stage that reads `place=neighbourhood|suburb` ways at level 10
   streets           the stage that reads the named roads and squares at level 12
-admin_level_hierarchy/  which area contains which — the `admin_levels_hierarchy` table
+admin_level_hierarchy/  which area contains which — the `admin_levels_other_parents` table
   entity            the row as it is written: one edge, child to parent
   paths             the paths of an area up to the roots, enumerated from the edges
   repository        the ddl, the pending and the isolated queries, the reads of the tree and the insert

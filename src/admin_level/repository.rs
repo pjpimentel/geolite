@@ -15,6 +15,9 @@ const SQL_CREATE: &str = "
     -- id: the osm id shifted left by one with the low bit set for a relation and clear for a way
     id INTEGER PRIMARY KEY,
     admin_level INTEGER NOT NULL,
+    -- parent_id: the smallest id of the areas right above, 0 for a root, NULL until resolved; not a
+    -- main parent: the others, when there are any, are in admin_levels_other_parents
+    parent_id INTEGER,
     -- street_kind: position in the street_kinds of the preset of the country of the base of the
     -- kind word the name is stored without (NULL when the name starts with none)
     street_kind INTEGER,

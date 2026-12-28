@@ -6,18 +6,13 @@ states, cities and neighbourhoods, the way a directory is walked. the folder too
 `src/index/hierarchy.rs`, `src/database/admin_levels_hierarchy.rs`, the tantivy index and the pass
 that built it; `src/index/` is gone with them.
 
-## why it is not two columns of `admin_level`
+## where a parent is stored
 
 an area has any number of parents — a street crossing two neighbourhoods belongs to both, a
-neighbourhood straddling two cities to both — so the row is an **edge**, `(admin_level_id,
-parent_id)`, and an area has one row per parent. that is a table of its own and not two columns of
-`admin_levels`, which holds one row per area. the same test that kept the rtree inside
-`admin_level` keeps this out of it:
-
-| | `admin_levels_rtree` | `admin_levels_hierarchy` |
-|---|---|---|
-| what it stores | a bounding box, recomputable in milliseconds | which area contains which, answered by sampled geometry |
-| who reads it | only `admin_level`'s own coordinate query | the tantivy index, the query path, the street merge, the cli's `optimize-*` stages and the tui |
+neighbourhood straddling two cities to both — but nearly every one has a single parent. so the
+smallest id is the `parent_id` of the row in `admin_levels`, and only the others, when there are any,
+are rows of `admin_levels_other_parents`. the smallest is a place to store it and not a main parent:
+the two are always read together, and only the `repository` of this folder reads either.
 
 the tantivy document is one per **path**, not per admin level — a path, not the area, is the unit
 of search and the unit of an answer, which is why the search index lives here and not in
@@ -25,11 +20,9 @@ of search and the unit of an answer, which is why the search index lives here an
 
 ## the edge points upward, the read goes down
 
-the table stores nothing but the edge, `WITHOUT ROWID`, so the primary key is the table and no
-rowid b-tree repeats it. a root has one row with a `parent_id` of `0`, an id no area has (a key of
-a `WITHOUT ROWID` table cannot be `NULL`), so an area that is resolved always has a row and
-`roots()` is a read of the index rather than a scan for absence. the index `admin_levels_hierarchy_search_by_parent` covers both directions of the walk:
-`children_of(id)` and `roots()` read it, for the tui that walks the tree like folders, `parents_of(id)` reads the primary key.
+an edge is an area and one of its parents. a root has a `parent_id` of `0`, an id no area has, and an
+area not resolved yet has `NULL`. there is no index the other way, since only the tui walks down: it
+reads every edge once when it opens (`load_children_by_parent`) and keeps the children in memory.
 
 everything longer than one step is derived. `paths::paths_of(id, edges)` enumerates the paths of
 an area up to the roots — most specific first and without the area itself — taking the parents in
@@ -40,14 +33,14 @@ query rebuilds. the enumeration stops at `MAX_PATHS`, counting what it dropped, 
 ends a cycle instead of looping.
 
 the query climbs with `repository::ancestry_of`, one statement per layer up to the roots, and the
-index build reads the whole table once with `load_all_edges`.
+index build reads every edge once with `load_all_edges`.
 
 the tree is **sparse and not strictly ranked**: a street inside no neighbourhood attaches straight
 to its city, and an area may sit inside another at the same level when that one is larger.
 
 ## the resolver — `resolver`
 
-`run` answers "who contains whom" for every area the table does not know yet. it loads every area
+`run` answers "who contains whom" for every area without a `parent_id` yet. it loads every area
 below street level with its rings, centroid and area into memory, builds an in-memory rtree over
 their boxes, then walks the levels in ascending order so that a parent is always finished before
 its children look it up. each level runs in two phases: the geometry of the whole level in
@@ -102,8 +95,8 @@ parents are left alone. the rule runs once and not to a fixed point — a countr
 child of another goes, and the outer one is without children only for the next run. it has no floor
 either: where every row is isolated the base ends empty, and the stage after it refuses.
 
-the edges and the house numbers of a row leave with it, because both reference `admin_levels(id)`
-and cascade on delete, and a row that goes is the parent of none that stays, so the hierarchy still
+the edges and the house numbers of a row leave with it, because its parent is in the row and the
+others reference `admin_levels(id)` and cascade on delete, and a row that goes is the parent of none that stays, so the hierarchy still
 covers every row. the search index and the rtree are cleared before the first write, as the street
 merge clears them; a run that finds nothing isolated touches neither.
 
