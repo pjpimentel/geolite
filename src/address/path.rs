@@ -3,13 +3,14 @@ use rusqlite::Connection;
 use super::entity::{leaf, match_sources, query_match};
 use super::house_number;
 use super::text::resting_point;
+use crate::house_number::house_numbers;
 
 pub(super) fn run(
   conn: &Connection,
   iso: &str,
   id: i64,
   path: &[i64],
-  number: Option<&str>,
+  number: Option<(&house_numbers, &str)>,
 ) -> Option<query_match> {
   let mut sources = match_sources::load(conn, iso, &[id]);
   if !sources.paths_of(id).iter().any(|known| known == path) {
@@ -21,9 +22,9 @@ pub(super) fn run(
   let geometry = record.wkb.as_ref()?.geometry();
   let resting = resting_point(&record, geometry, &sources, path)?;
   let placed = match number {
-    Some(number) => {
+    Some((house_numbers, number)) => {
       let policy = sources.house_number_policy();
-      Some(house_number::on_street(conn, number, &record, &policy)?)
+      Some(house_number::on_street(house_numbers, number, &record, &policy)?)
     }
     None => None,
   };

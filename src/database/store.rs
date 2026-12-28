@@ -17,6 +17,7 @@ pub fn osm_data_path(data_path: &str) -> String {
 
 pub const BASE_FILE: &str = "data.sqlite3";
 pub const INDEX_DIR: &str = "index.tantivy";
+pub const HOUSE_NUMBERS_FILE: &str = "house_numbers.pbf";
 pub const PACKED_EXTENSION: &str = "geolite";
 const BASE_PAGE_SIZE: u32 = 16_384;
 
@@ -45,10 +46,18 @@ pub fn index_path_of(base_path: &str) -> String {
   if is_packed_path(base_path) {
     return base_path.to_string();
   }
+  beside_base(base_path, INDEX_DIR)
+}
+
+pub fn house_numbers_path_of(base_path: &str) -> String {
+  beside_base(base_path, HOUSE_NUMBERS_FILE)
+}
+
+fn beside_base(base_path: &str, name: &str) -> String {
   Path::new(base_path)
     .parent()
     .unwrap_or(Path::new(""))
-    .join(INDEX_DIR)
+    .join(name)
     .to_string_lossy()
     .into_owned()
 }
@@ -203,7 +212,6 @@ pub fn open_base_write(path: &str) -> Connection {
   crate::admin_level::admin_levels::create_table(&conn);
   crate::admin_level_hierarchy::admin_levels_other_parents::create_table(&conn);
   crate::admin_level::spatial_index::create_table(&conn);
-  crate::house_number::house_numbers::create_table(&conn);
   conn
 }
 
@@ -234,7 +242,12 @@ pub fn detach_base(conn: &Connection) {
 
 pub fn pack_base(data_path: &str, base: &base_files) -> (base_files, u64) {
   let packed = packed_path(data_path, &base.iso);
-  let bytes = super::pack::pack(&base.sqlite, &base.index, &packed);
+  let bytes = super::pack::pack(
+    &base.sqlite,
+    &house_numbers_path_of(&base.sqlite),
+    &base.index,
+    &packed,
+  );
   remove_base(base);
   (base_files::of(&packed), bytes)
 }
@@ -266,11 +279,19 @@ pub fn remove_base(base: &base_files) {
   if base.is_packed() {
     return;
   }
+  remove_house_numbers(&base.sqlite);
   if Path::new(&base.index).exists() {
     std::fs::remove_dir_all(&base.index).expect("failed to remove the index of a base");
   }
   if let Some(folder) = Path::new(&base.sqlite).parent() {
     let _ = std::fs::remove_dir(folder);
+  }
+}
+
+fn remove_house_numbers(base_path: &str) {
+  let path = house_numbers_path_of(base_path);
+  if Path::new(&path).exists() {
+    std::fs::remove_file(&path).expect("failed to remove the house numbers of a base");
   }
 }
 
@@ -304,16 +325,15 @@ pub fn destroy_source(conn: &Connection, file_id: u32, osm_pbf_blob_chunks: bool
 }
 
 pub fn destroy_base(path: &str, admin_levels: bool, house_numbers: bool) {
+  if admin_levels || house_numbers {
+    remove_house_numbers(path);
+  }
   {
     let conn = open_base_write(path);
-    if house_numbers {
-      crate::house_number::repository::drop_table(&conn);
-    }
     if admin_levels {
       crate::admin_level_hierarchy::repository::drop_table(&conn);
       crate::admin_level::spatial_index::drop_table(&conn);
       crate::admin_level::repository::drop_table(&conn);
-      crate::house_number::repository::drop_table(&conn);
     }
     conn.execute_batch("VACUUM;").expect("failed to vacuum");
   }

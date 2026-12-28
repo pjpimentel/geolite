@@ -7,7 +7,8 @@ use super::extract::{
 };
 use super::index::{addresses, admin_levels_hierarchy, coordinates};
 use super::optimize::{
-  delete_intermediary_data, delete_isolated_admin_levels, merge_admin_levels, sqlite_file,
+  delete_intermediary_data, delete_isolated_admin_levels, house_numbers, merge_admin_levels,
+  sqlite_file,
 };
 use crate::admin_level::level;
 use crate::admin_level::twkb::OSM_PRECISION;
@@ -117,6 +118,11 @@ pub enum exec_commands {
   },
   #[command(name = stage::optimize_delete_intermediary_data.name())]
   optimize_delete_intermediary_data,
+  #[command(name = stage::optimize_house_numbers.name())]
+  optimize_house_numbers {
+    #[arg(value_name = "country", num_args(0..))]
+    countries: Vec<String>,
+  },
   #[command(name = stage::optimize_sqlite_file.name())]
   optimize_sqlite_file {
     #[arg(value_name = "country", num_args(0..))]
@@ -306,6 +312,14 @@ pub fn command_handler_exec(data_path: &str, threads: &u8, command: exec_command
     exec_commands::optimize_delete_intermediary_data => {
       super::optimize::with_sizes(data_path, || {
         delete_intermediary_data::command_handler_optimize_delete_intermediary_data(data_path);
+      })
+    }
+    exec_commands::optimize_house_numbers { countries } => {
+      let bases = writable_bases_for(data_path, &countries, stage::optimize_house_numbers);
+      super::optimize::with_sizes(data_path, || {
+        per_base(&bases, |base| {
+          house_numbers::command_handler_optimize_house_numbers(&base.sqlite)
+        })
       })
     }
     exec_commands::optimize_sqlite_file { countries } => {

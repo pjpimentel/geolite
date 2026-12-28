@@ -5,7 +5,6 @@ use std::sync::Arc;
 
 use super::entity::house_number_link;
 use super::repository::candidate_row;
-use super::strategy::link_strategy;
 use crate::admin_level::admin_level_id;
 use crate::admin_level::geometry::closest_on_line;
 
@@ -126,7 +125,6 @@ pub(super) fn link_tile(tile: tile_data) -> Vec<house_number_link> {
   for c in candidates {
     let pt = Point::new(c.lon, c.lat);
     let mut best: Option<Arc<street>> = None;
-    let mut strategy = link_strategy::by_proximity;
 
     if let Some(addr_street) = &c.addr_street
       && let Some(matches) = by_name.get(&addr_street.to_lowercase())
@@ -138,9 +136,6 @@ pub(super) fn link_tile(tile: tile_data) -> Vec<house_number_link> {
           min_d = d;
           best = Some(s.clone());
         }
-      }
-      if best.is_some() {
-        strategy = link_strategy::by_name;
       }
     }
 
@@ -159,7 +154,6 @@ pub(super) fn link_tile(tile: tile_data) -> Vec<house_number_link> {
         street_id: admin_level_id::from_raw(s.id as u64),
         number: c.number,
         point: cp,
-        strategy,
       });
     }
   }

@@ -9,7 +9,9 @@ use super::{filter, query_opts};
 use crate::admin_level::level;
 use crate::admin_level::repository::admin_area_row;
 use crate::admin_level_hierarchy::search_index::{self, search_hit, search_tier, tantivy_index};
-use crate::house_number::{house_number_resolution, house_number_scenario, policy, token};
+use crate::house_number::{
+  house_number_resolution, house_number_scenario, house_numbers, policy, token,
+};
 
 const MAX_FTS_HITS: u8 = 50;
 
@@ -49,6 +51,7 @@ pub(super) fn hits_at(
 
 pub(super) fn matches_of(
   conn: &Connection,
+  house_numbers: &house_numbers,
   iso: &str,
   text: &str,
   query_tokens: &[String],
@@ -67,7 +70,7 @@ pub(super) fn matches_of(
     .filter(|r| r.admin_level == level::street)
     .collect();
   let numbers =
-    house_number::from_query(conn, text, &streets, |_| sources.house_number_policy());
+    house_number::from_query(house_numbers, text, &streets, |_| sources.house_number_policy());
 
   // one match per hit: a hit is one path of an area, and its ordinal names the path
   let mut ranked: Vec<(number_answered, query_match)> = hits

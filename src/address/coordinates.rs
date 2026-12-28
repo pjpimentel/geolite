@@ -7,6 +7,7 @@ use super::{house_number, query_opts};
 use crate::admin_level::geometry::bounding_box;
 use crate::admin_level::repository as admin_level_repository;
 use crate::admin_level::spatial_index;
+use crate::house_number::house_numbers;
 
 const WORLD_BOUNDING_BOX: bounding_box = bounding_box {
   min_lat: -90.0,
@@ -48,6 +49,7 @@ fn paths_at<'a>(
 
 pub(super) fn run(
   conn: &Connection,
+  house_numbers: &house_numbers,
   iso: &str,
   latitude: f64,
   longitude: f64,
@@ -74,8 +76,9 @@ pub(super) fn run(
   let candidate_ids: Vec<i64> = candidates.iter().map(|c| c.id).collect();
   let mut sources = match_sources::load(conn, iso, &candidate_ids);
   sources.load_leaf_boxes(conn);
-  let numbers =
-    house_number::at_point(conn, input_pt, &candidates, |_| sources.house_number_policy());
+  let numbers = house_number::at_point(house_numbers, input_pt, &candidates, |_| {
+    sources.house_number_policy()
+  });
 
   let mut matches: Vec<query_match> = Vec::new();
   for c in &candidates {

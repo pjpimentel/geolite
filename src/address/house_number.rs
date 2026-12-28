@@ -1,15 +1,15 @@
 use geo::Point;
-use rusqlite::Connection;
 use std::collections::HashMap;
 
 use super::entity::query_house_number;
 use crate::admin_level::level;
 use crate::admin_level::repository::admin_area_row;
 use crate::admin_level::spatial_index::nearest_street;
-use crate::house_number::repository::{numbers_by_street, stored_number};
+use crate::house_number::repository::stored_number;
 use crate::house_number::value::house_number;
 use crate::house_number::{
-  house_number_origin, house_number_policy, house_number_resolution, policy, resolution, token,
+  house_number_origin, house_number_policy, house_number_resolution, house_numbers, policy,
+  resolution, token,
 };
 
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
@@ -39,7 +39,7 @@ pub(super) struct placed_number {
 // before a street is known there is no country, so the query is read under every shape any
 // country recognizes; each street then reads the number under the policy of its own country
 pub(super) fn from_query(
-  conn: &Connection,
+  house_numbers: &house_numbers,
   query: &str,
   streets: &[&admin_area_row],
   policy_of: impl Fn(i64) -> house_number_policy,
@@ -48,7 +48,7 @@ pub(super) fn from_query(
     return HashMap::new();
   }
   let street_ids: Vec<i64> = streets.iter().map(|street| street.id).collect();
-  let by_street = numbers_by_street(conn, &street_ids);
+  let by_street = house_numbers.numbers_by_admin_level(&street_ids);
   let no_numbers: Vec<stored_number> = Vec::new();
 
   streets
@@ -66,13 +66,13 @@ pub(super) fn from_query(
 }
 
 pub(super) fn at_point(
-  conn: &Connection,
+  house_numbers: &house_numbers,
   input_pt: Point<f64>,
   candidates: &[nearest_street],
   policy_of: impl Fn(i64) -> house_number_policy,
 ) -> HashMap<i64, house_number_resolution> {
   let street_ids: Vec<i64> = candidates.iter().map(|c| c.id).collect();
-  let by_street = numbers_by_street(conn, &street_ids);
+  let by_street = house_numbers.numbers_by_admin_level(&street_ids);
   let no_numbers: Vec<stored_number> = Vec::new();
 
   candidates
@@ -87,7 +87,7 @@ pub(super) fn at_point(
 }
 
 pub(super) fn on_street(
-  conn: &Connection,
+  house_numbers: &house_numbers,
   number: &str,
   street: &admin_area_row,
   policy: &house_number_policy,
@@ -96,7 +96,8 @@ pub(super) fn on_street(
     return None;
   }
   let wanted = house_number::recognize(number, policy)?;
-  let known = numbers_by_street(conn, &[street.id])
+  let known = house_numbers
+    .numbers_by_admin_level(&[street.id])
     .remove(&street.id)
     .unwrap_or_default();
   let geometry = street.wkb.as_ref()?.geometry();

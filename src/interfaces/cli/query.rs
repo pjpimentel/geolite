@@ -3,6 +3,7 @@ use std::path::Path;
 use crate::address::{base, query_input, query_opts};
 use crate::admin_level_hierarchy::{tantivy_boosts, tantivy_index};
 use crate::database::store::base_files;
+use crate::house_number::house_numbers;
 
 pub fn command_handler_query(
   data_path: &str,
@@ -30,7 +31,7 @@ pub fn command_handler_query(
   }
   let boosts = crate::presets::DEFAULT.index_addresses.boosts;
   let mut opened = open_at_once(&selected, boosts);
-  if input == query_input::text && opened.iter().all(|(_, index)| index.is_none()) {
+  if input == query_input::text && opened.iter().all(|base| base.index.is_none()) {
     eprintln!(
       "\x1b[1;31merror\x1b[0m: tantivy index not found for {} — run `geolite exec index-addresses` first",
       selected
@@ -46,11 +47,12 @@ pub fn command_handler_query(
     .iter()
     .zip(&selected)
     .zip(&mut opened)
-    .map(|((file, files), (conn, index))| base {
+    .map(|((file, files), opened)| base {
       file,
       iso: &files.iso,
-      conn,
-      index: index.as_ref(),
+      conn: &mut opened.conn,
+      house_numbers: &opened.house_numbers,
+      index: opened.index.as_ref(),
     })
     .collect();
   let result = match input {
@@ -63,18 +65,20 @@ pub fn command_handler_query(
   println!("{}", serde_json::to_string_pretty(&result).unwrap());
 }
 
-fn open_at_once(
-  bases: &[base_files],
-  boosts: tantivy_boosts,
-) -> Vec<(rusqlite::Connection, Option<tantivy_index>)> {
-  crate::address::in_parallel(bases.iter().collect(), |files| {
-    (
-      crate::database::store::open_base_immutable(&files.sqlite),
-      crate::admin_level_hierarchy::search_index::load(
-        Path::new(&files.index),
-        boosts,
-        &crate::presets::for_country(Some(&files.iso)),
-      ),
-    )
+struct opened_base {
+  conn: rusqlite::Connection,
+  house_numbers: house_numbers,
+  index: Option<tantivy_index>,
+}
+
+fn open_at_once(bases: &[base_files], boosts: tantivy_boosts) -> Vec<opened_base> {
+  crate::address::in_parallel(bases.iter().collect(), |files| opened_base {
+    conn: crate::database::store::open_base_immutable(&files.sqlite),
+    house_numbers: house_numbers::of_base(&files.sqlite),
+    index: crate::admin_level_hierarchy::search_index::load(
+      Path::new(&files.index),
+      boosts,
+      &crate::presets::for_country(Some(&files.iso)),
+    ),
   })
 }

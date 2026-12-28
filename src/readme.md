@@ -33,16 +33,18 @@ admin_level_hierarchy/  which area contains which — the `admin_levels_other_pa
   isolated          the pass that deletes a country without children and a street without parents
   street_merge      the pass that folds the ways of one street into one row, and the areas it keeps
   search_index      the tantivy index, one document per path, the search over it, and the coverage of a query over a document
-house_number/   a door number placed on a street — the `house_numbers` table
-  entity            the row as it is written: node, street id, number, point, strategy
+house_number/   a door number placed on a street — the `house_numbers.pbf` of a base
+  entity            the row as it is written: node, street id, number, point
   value             the number itself: `normalize` (extraction), `recognize` (query), one comparison key
   policy            per-country rules: non-values, digit cap, written forms, `#` prefix, metres per number; the tags of the candidates and the policy of the pre-search
-  strategy          how the number was attached to its street: by_proximity | by_name, and the stored codes
+  file              the file of the numbers: append, read, optimize
+  block             the numbers of a run of admin levels as columns, encoded and decoded
+  message           the messages of `house_numbers.proto`
   scenario          where a number came from: the osm data, or presumed from the street's references, from one, or from the constants — the four values of `house_number.kind`
   axis              the street as one line: the distance along it of a point, and the point at a distance
   token             finding the number inside a free-text query, skipping the street's own name
   resolution        placing a typed number on a street and reading the number at a point, by the scenario the street's references allow
-  repository        the ddl, the index, the candidate scan, the street reads, the numbers of a street, the count, the insert and the move of a way's numbers
+  repository        the candidate scan, the numbers of a set of admin levels, the writes of the stages over the file, and the counts
   extract           `house_number_link::extract`: candidates, tiles of 2°, the streets of every base, the fan-out and the link landing in the base of its street
   linker            the pass over one tile: by name first, then the nearest street within 0.15°, projected onto it
 address/        an address resolved from a text or from a coordinate — not a table

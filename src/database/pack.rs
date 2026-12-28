@@ -18,7 +18,7 @@ struct entry {
   len: u64,
 }
 
-pub fn pack(sqlite: &str, index_dir: &str, out: &str) -> u64 {
+pub fn pack(sqlite: &str, house_numbers: &str, index_dir: &str, out: &str) -> u64 {
   let pages = fold_journal_into_pages(sqlite);
   let part = format!("{out}.part");
   let mut writer =
@@ -27,10 +27,18 @@ pub fn pack(sqlite: &str, index_dir: &str, out: &str) -> u64 {
   std::io::copy(&mut source, &mut writer).expect("failed to copy the pages of the base");
   let mut toc: Vec<entry> = Vec::new();
   let mut offset = pages;
-  for name in index_files(index_dir) {
-    let mut file =
-      File::open(Path::new(index_dir).join(&name)).expect("failed to open an index file");
-    let len = std::io::copy(&mut file, &mut writer).expect("failed to copy an index file");
+  let house_numbers = Path::new(house_numbers);
+  let index = index_files(index_dir)
+    .into_iter()
+    .map(|name| (Path::new(index_dir).join(&name), name));
+  let files = house_numbers
+    .is_file()
+    .then(|| (house_numbers.to_path_buf(), super::store::HOUSE_NUMBERS_FILE.to_string()))
+    .into_iter()
+    .chain(index);
+  for (path, name) in files {
+    let mut file = File::open(path).expect("failed to open a file of the base to pack");
+    let len = std::io::copy(&mut file, &mut writer).expect("failed to copy a file of the base");
     toc.push(entry { name, offset, len });
     offset += len;
   }
@@ -150,6 +158,15 @@ pub struct packed_bytes {
 }
 
 impl packed_bytes {
+  pub fn of_file(path: &Path) -> Option<packed_bytes> {
+    let file = File::open(path).ok()?;
+    // SAFETY: the file is replaced by a rename or appended to, never rewritten in place, and the
+    // bytes an append cuts are the index, which a reader holds decoded
+    let map = Arc::new(unsafe { memmap2::Mmap::map(&file) }.ok()?);
+    let range = 0..map.len();
+    Some(packed_bytes { map, range })
+  }
+
   pub fn slice(&self, range: Range<usize>) -> packed_bytes {
     let start = self.range.start + range.start;
     let end = self.range.start + range.end;

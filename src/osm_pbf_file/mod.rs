@@ -122,7 +122,7 @@ impl<'a> osm_pbf_file<'a> {
   // base attached at a time, the counts per file summed across the bases, and 0 stamped on a file
   // the bases hold nothing of, so it still reads as counted
   pub fn stamp_admin_levels_count(&self, bases: &[String]) {
-    let totals = self.summed_per_file(bases, repository::count_admin_levels_per_file);
+    let totals = self.summed_per_file(bases, |conn, _| repository::count_admin_levels_per_file(conn));
     for file_id in blob_index::file_ids(self.database()) {
       let total = totals.get(&file_id).copied().unwrap_or(0);
       repository::set_admin_levels_count(self.database(), file_id, total);
@@ -130,7 +130,10 @@ impl<'a> osm_pbf_file<'a> {
   }
 
   pub fn stamp_house_numbers_count(&self, bases: &[String]) {
-    let totals = self.summed_per_file(bases, repository::count_house_numbers_per_file);
+    let totals = self.summed_per_file(bases, |conn, base| {
+      let by_admin_level = crate::house_number::repository::count_by_admin_level(base);
+      repository::count_house_numbers_per_file(conn, &by_admin_level)
+    });
     for file_id in blob_index::file_ids(self.database()) {
       let total = totals.get(&file_id).copied().unwrap_or(0);
       repository::set_house_numbers_count(self.database(), file_id, total);
@@ -140,13 +143,13 @@ impl<'a> osm_pbf_file<'a> {
   fn summed_per_file(
     &self,
     bases: &[String],
-    count: impl Fn(&rusqlite::Connection) -> Vec<(u32, i64)>,
+    count: impl Fn(&rusqlite::Connection, &str) -> Vec<(u32, i64)>,
   ) -> BTreeMap<u32, i64> {
     let conn = self.database();
     let mut totals: BTreeMap<u32, i64> = BTreeMap::new();
     for base in bases {
       crate::database::store::attach_base(conn, base);
-      for (file_id, rows) in count(conn) {
+      for (file_id, rows) in count(conn, base) {
         *totals.entry(file_id).or_insert(0) += rows;
       }
       crate::database::store::detach_base(conn);

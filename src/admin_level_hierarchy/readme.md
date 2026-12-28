@@ -95,8 +95,9 @@ parents are left alone. the rule runs once and not to a fixed point — a countr
 child of another goes, and the outer one is without children only for the next run. it has no floor
 either: where every row is isolated the base ends empty, and the stage after it refuses.
 
-the edges and the house numbers of a row leave with it, because its parent is in the row and the
-others reference `admin_levels(id)` and cascade on delete, and a row that goes is the parent of none that stays, so the hierarchy still
+the house numbers of the streets leave before the rows do, and the edges of a row leave with it,
+because its parent is in the row and the others reference `admin_levels(id)` and cascade on delete,
+and a row that goes is the parent of none that stays, so the hierarchy still
 covers every row. the search index and the rtree are cleared before the first write, as the street
 merge clears them; a run that finds nothing isolated touches neither.
 
@@ -125,8 +126,8 @@ coordinates, and is not folded again: two ways drawn over the same points both s
 again what was folded changes nothing. its areas are the reduced union of the areas of its ways, which is what the
 resolver answers on the folded geometry. a street across two neighbourhoods is one row with two
 parents and answers once under each. the numbers of a way move to the survivor before its row goes,
-because `house_numbers.admin_level_id` cascades on delete, and the edges of the ways that go leave
-with them.
+so a merge cut short leaves no number on a street that is gone, and the edges of the ways that go
+leave with them.
 
 the search index and the rtree hold one entry per row, so the command clears both before its first
 write and says so; a run that finds nothing to fold touches neither. it needs the hierarchy to be

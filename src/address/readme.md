@@ -45,7 +45,7 @@ skips it, and the one base of the point for a coordinate, none when none holds i
 
 ## the two services — `text` and `coordinates`
 
-`base` holds the connection and the optional tantivy index; the house-number policy is the one
+`base` holds the connection, the house numbers and the optional tantivy index; the house-number policy is the one
 of the country the base is named after (`match_sources::house_number_policy`);
 `query_opts` carries what the flags carry (`friendly_name_format`, `min_quality`, `bounding`,
 `last_admin_levels`).
@@ -111,7 +111,7 @@ that holds the number above the ones that presumed it from less. a text without 
 compound number the street does not store and a hit that is not a street answer bare. on the
 coordinate path `at_point` asks `resolution::number_at` for the number at each candidate's closest
 point, the candidate carrying its geometry from `spatial_index::nearest` so nothing is read twice.
-the numbers of both paths come from `house_number::repository::numbers_by_street`, and `reported`
+the numbers of both paths come from `house_numbers::numbers_by_admin_level`, and `reported`
 turns a resolution into the `house_number` of the response, the one place a number is read from:
 the number, the word of its origin (`kind`, the `scenario()` of the origin), the osm nodes it was
 read from (`osm_node_ids`) and the metres per number behind it (`meters_per_number`, `null`

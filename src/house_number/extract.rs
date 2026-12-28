@@ -10,7 +10,6 @@ use crate::progress_report;
 
 const TILE_SIZE: f64 = 2.0;
 const WKB_BATCH: usize = 500;
-const CHUNK_SIZE: usize = 500;
 
 type tile = (i64, i64);
 
@@ -50,19 +49,17 @@ impl house_number_link {
       let base = meta.base_of[&(link.street_id.raw() as i64)];
       by_base[base].push(link);
     }
-    let countries = countries_of(&meta.rows);
-    let precision_of = |link: &house_number_link| {
-      crate::presets::for_country(country_of(&countries, link)).geometry_precision
-    };
     let mut processed: u64 = 0;
     for (base, links) in bases.iter().zip(by_base) {
-      for chunk in links.chunks(CHUNK_SIZE) {
-        processed += repository::batch_insert_links(base, chunk, precision_of) as u64;
+      let country = crate::database::store::country_of_base(base);
+      let precision = crate::presets::for_country(country).geometry_precision;
+      repository::append_links(base, links, precision, |appended| {
+        processed += appended;
         on_progress(progress_report {
           total: Some(total),
           processed,
         });
-      }
+      });
     }
     processed
   }

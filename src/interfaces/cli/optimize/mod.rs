@@ -1,5 +1,6 @@
 pub mod delete_intermediary_data;
 pub mod delete_isolated_admin_levels;
+pub mod house_numbers;
 pub mod merge_admin_levels;
 pub mod sqlite_file;
 
@@ -58,12 +59,15 @@ fn files_size(path: &str) -> u64 {
   file_size(path) + file_size(&format!("{path}-wal")) + file_size(&format!("{path}-shm"))
 }
 
-// what the data path weighs: the osm_data, and every base with its index
+// what the data path weighs: the osm_data, and every base with its house numbers and its index
 pub(super) fn print_sizes(label: &str, data_path: &str) {
   let osm_data = files_size(&store::osm_data_path(data_path));
   let (mut bases, mut indexes) = (0u64, 0u64);
   for base in store::bases(data_path) {
     bases += files_size(&base.sqlite);
+    if !base.is_packed() {
+      bases += file_size(&store::house_numbers_path_of(&base.sqlite));
+    }
     indexes += dir_size(&base.index);
   }
   println!(
@@ -90,6 +94,9 @@ pub fn command_handler_optimize(data_path: &str, bases: &[base_files]) {
     return;
   }
   for base in bases {
+    println!();
+    println!("\x1b[2m── {} {}\x1b[0m", stage::optimize_house_numbers.name(), base.label());
+    house_numbers::command_handler_optimize_house_numbers(&base.sqlite);
     println!();
     println!("\x1b[2m── {} {}\x1b[0m", stage::optimize_sqlite_file.name(), base.label());
     sqlite_file::command_handler_optimize_sqlite_file(&base.sqlite);
