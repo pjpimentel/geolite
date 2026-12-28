@@ -194,8 +194,11 @@ scored collector prunes with block-wand and drops a document that merely ties th
 sort after the fact would still see a different set per layout — the ids in the key are what make
 the ranking a contract. `load` refuses an index missing either fast field: one built by an earlier
 version reads as absent, and the cli asks for `geolite exec index-addresses`. the score in that
-key is rounded to three decimals: bm25 separates two identical documents by an ulp, according to the
-segment each one fell in, and the raw value would let that noise decide ahead of the ids.
+key is rounded to three decimals, the precision the api answers. rounding alone does not make two
+identical documents tie: tantivy sums the clauses of a query in an order it picks per segment, which
+separates them by an ulp when they fall in different ones, and that ulp can straddle the edge of the
+rounding. so `build` ends by merging the index into one segment, where the same text always scores
+the same.
 
 `build` reads the names, post codes and levels through `admin_level::repository::load_all_names`,
 so the index knows the table only through its owner. `run` is what the cli's

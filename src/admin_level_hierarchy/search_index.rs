@@ -2,7 +2,7 @@ use rusqlite::Connection;
 use std::collections::{HashMap, HashSet};
 use std::path::Path;
 use tantivy::{
-  DocId, Index, IndexReader, Score, Searcher, SegmentReader, TantivyDocument, Term,
+  DocId, Index, IndexReader, IndexWriter, Score, Searcher, SegmentReader, TantivyDocument, Term,
   collector::TopDocs,
   query::{
     BooleanQuery, BoostQuery, FuzzyTermQuery, Occur, PhraseQuery, Query, TermQuery, TermSetQuery,
@@ -279,6 +279,31 @@ impl tantivy_index {
   }
 }
 
+// tantivy sums the clauses of a query in an order it picks per segment, so two documents of the
+// same text score an ulp apart when they fall in different ones; within one segment they tie
+fn merge_into_one_segment(index: &Index) {
+  let segments = index
+    .searchable_segment_ids()
+    .expect("failed to list the tantivy segments");
+  if segments.len() < 2 {
+    return;
+  }
+  let mut merger: IndexWriter = index
+    .writer_with_num_threads(1, WRITER_MEMORY_BUDGET)
+    .expect("failed to create the tantivy merger");
+  merger
+    .merge(&segments)
+    .wait()
+    .expect("failed to merge the tantivy segments");
+  merger
+    .garbage_collect_files()
+    .wait()
+    .expect("failed to delete the merged tantivy segments");
+  merger
+    .wait_merging_threads()
+    .expect("failed to finish the tantivy merge");
+}
+
 pub fn build(conn: &Connection, index_path: &Path) -> tantivy_index {
   let boosts = crate::presets::DEFAULT.index_addresses.boosts;
   destroy(index_path);
@@ -350,6 +375,10 @@ pub fn build(conn: &Connection, index_path: &Path) -> tantivy_index {
     }
   }
   writer.commit().expect("failed to commit tantivy writer");
+  writer
+    .wait_merging_threads()
+    .expect("failed to finish the merges of the tantivy writer");
+  merge_into_one_segment(&index);
 
   let reader = index
     .reader()
@@ -499,9 +528,7 @@ fn bonus_clauses(tokens: &[String], fields: [(Field, f32); 2]) -> Vec<clause> {
   clauses
 }
 
-// two documents with the same text score an ulp apart depending on the segment each one fell in,
-// and that layout changes with the build: comparing the score at the precision the api answers
-// leaves the tie to the id and the ordinal
+// comparing the score at the precision the api answers leaves a tie to the id and the ordinal
 fn rounded_score(score: Score) -> Score {
   (score * 1_000.0).round() / 1_000.0
 }
