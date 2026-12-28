@@ -30,10 +30,10 @@ holds exactly costs the time of that base alone, and the fuzzy query of the othe
 a `rua castro alves` of santos never comes beside a `rua rodrigues alves` of paraguay at half
 coverage; a typo is answered by every base through the loose query, as one base answers it. the
 rows of sqlite are read only for the bases that answered, in parallel too. one base answering
-keeps its own order, score then similarity, so a data path of many countries answers byte for byte
-what that base answers alone; several answering are joined by `similarity`, the coverage of the
-tokens, because the bm25 of two indexes scoring with their own statistics does not compare, and
-the score only breaks the tie; the join cuts at ten.
+keeps its own order, score, similarity, then the number answered, so a data path of many countries
+answers byte for byte what that base answers alone; several answering are joined by `similarity`,
+the coverage of the tokens, because the bm25 of two indexes scoring with their own statistics does
+not compare, and the score only breaks the tie; the join cuts at ten.
 
 a coordinate is asked of one base, the one of the country whose boundary holds the point
 (`country_index::shared`, the same rule that decided where every row was written), so a street is
@@ -68,7 +68,9 @@ placed, else the street's resting point, `score` as the raw bm25 and `similarity
 coverage — the fraction of the query's tokens found exactly in the document's text, a house number
 counting as uncovered, so `rua x 100` scores below 1.0. the house number of each street is placed
 before its matches are built, then comes the sort by score with similarity breaking the tie, then
-the filters.
+the number: a street answering the number typed ranks above one answering the number of the end it
+ran past, and among those that answer it the one that stores it comes first; what still ties keeps
+the order of the index, by area id. the filters come last.
 
 `coordinates` asks the rtree for the streets around the point (`RTREE_DELTA_DEG`), keeps
 the lines only, projects the point onto each one (`ClosestPoint`, haversine) and sorts by level and

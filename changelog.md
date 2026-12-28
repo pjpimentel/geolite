@@ -29,6 +29,7 @@
 1. MODIFIED the parent of an area to a column of its row, with a table only for the areas with more than one (not backward compatible), so a base takes less disk.
 1. MODIFIED the country of a base to be read from its name, a `--sqlite-path` whose name says no country being refused (not backward compatible), so the rows do not repeat it.
 1. MODIFIED the text index to a single segment, so streets with the same text rank in the same order in every build.
+1. MODIFIED the order of streets with the same text to prefer the one that answers the number typed, so a street split in pieces answers first with the piece that holds the number.
 
 ## **2026-12-27** - 0.0.23
 

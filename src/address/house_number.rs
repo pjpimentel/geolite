@@ -12,6 +12,30 @@ use crate::house_number::{
   house_number_origin, house_number_policy, house_number_resolution, policy, resolution, token,
 };
 
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub(super) enum number_answered {
+  another,
+  typed,
+  typed_and_stored,
+}
+
+impl number_answered {
+  fn of(wanted: &house_number, resolution: &house_number_resolution) -> Self {
+    if resolution.number != *wanted {
+      return Self::another;
+    }
+    match resolution.origin {
+      house_number_origin::osm_node(_) => Self::typed_and_stored,
+      _ => Self::typed,
+    }
+  }
+}
+
+pub(super) struct placed_number {
+  pub answered: number_answered,
+  pub resolution: house_number_resolution,
+}
+
 // before a street is known there is no country, so the query is read under every shape any
 // country recognizes; each street then reads the number under the policy of its own country
 pub(super) fn from_query(
@@ -19,7 +43,7 @@ pub(super) fn from_query(
   query: &str,
   streets: &[&admin_area_row],
   policy_of: impl Fn(i64) -> house_number_policy,
-) -> HashMap<i64, house_number_resolution> {
+) -> HashMap<i64, placed_number> {
   if streets.is_empty() || !token::has_house_number(query, &policy::EVERY_SHAPE) {
     return HashMap::new();
   }
@@ -34,7 +58,9 @@ pub(super) fn from_query(
       let wanted = token::first_house_number(query, &street.name, &policy)?;
       let known = by_street.get(&street.id).unwrap_or(&no_numbers);
       let geometry = street.wkb.as_ref()?.geometry();
-      resolution::place(&wanted, known, geometry, &policy).map(|placed| (street.id, placed))
+      let resolution = resolution::place(&wanted, known, geometry, &policy)?;
+      let answered = number_answered::of(&wanted, &resolution);
+      Some((street.id, placed_number { answered, resolution }))
     })
     .collect()
 }

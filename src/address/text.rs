@@ -4,7 +4,7 @@ use geo::{Centroid, Closest, ClosestPoint, Geometry, Point};
 use rusqlite::Connection;
 
 use super::entity::{leaf, match_sources, query_match, round5};
-use super::house_number;
+use super::house_number::{self, number_answered};
 use super::{filter, query_opts};
 use crate::admin_level::level;
 use crate::admin_level::repository::admin_area_row;
@@ -70,7 +70,7 @@ pub(super) fn matches_of(
     house_number::from_query(conn, text, &streets, |_| sources.house_number_policy());
 
   // one match per hit: a hit is one path of an area, and its ordinal names the path
-  let mut matches: Vec<query_match> = hits
+  let mut ranked: Vec<(number_answered, query_match)> = hits
     .iter()
     .filter_map(|hit| {
       let record = record_map.get(&hit.admin_level_id)?;
@@ -82,14 +82,15 @@ pub(super) fn matches_of(
         );
         return None;
       };
-      build_match(record, &sources, query_tokens, hit, path, numbers.get(&record.id), opts)
+      let number = numbers.get(&record.id);
+      let resolution = number.map(|placed| &placed.resolution);
+      let answered = number.map_or(number_answered::another, |placed| placed.answered);
+      build_match(record, &sources, query_tokens, hit, path, resolution, opts)
+        .map(|found| (answered, found))
     })
     .collect();
 
-  // bm25 first; among the segments of one street, which share a score, the one that placed the
-  // number wins the tie through the similarity nudge, and the rest keep the collector's order,
-  // which is by area id
-  matches.sort_by(|a, b| {
+  ranked.sort_by(|(answered_a, a), (answered_b, b)| {
     b.score
       .partial_cmp(&a.score)
       .unwrap_or(std::cmp::Ordering::Equal)
@@ -98,7 +99,9 @@ pub(super) fn matches_of(
           .partial_cmp(&a.similarity)
           .unwrap_or(std::cmp::Ordering::Equal)
       })
+      .then_with(|| answered_b.cmp(answered_a))
   });
+  let mut matches: Vec<query_match> = ranked.into_iter().map(|(_, found)| found).collect();
 
   filter::apply_filters_and_truncate(&mut matches, opts);
   matches
