@@ -1,14 +1,16 @@
 use rusqlite::Connection;
 use std::collections::{HashMap, HashSet};
 use std::path::Path;
+use std::sync::Arc;
 use tantivy::{
   DocId, Index, IndexReader, IndexWriter, Score, Searcher, SegmentReader, TantivyDocument, Term,
   collector::TopDocs,
   query::{
-    BooleanQuery, BoostQuery, FuzzyTermQuery, Occur, PhraseQuery, Query, TermQuery, TermSetQuery,
+    BooleanQuery, BoostQuery, FuzzyTermQuery, Occur, PhraseQuery, Query, TermQuery,
+    doc_predicate_query::{DocPredicateQuery, FunctionPredicate},
   },
   schema::{
-    FAST, Field, INDEXED, IndexRecordOption, Schema, TextFieldIndexing, TextOptions,
+    FAST, Field, IndexRecordOption, NumericOptions, Schema, TextFieldIndexing, TextOptions,
   },
   tokenizer::{AsciiFoldingFilter, LowerCaser, SimpleTokenizer, TextAnalyzer},
 };
@@ -55,12 +57,9 @@ const WRITER_MEMORY_BUDGET: usize = 50_000_000;
 #[allow(clippy::type_complexity)]
 fn schema() -> (Schema, Field, Field, Field, Field, Field, Field, Field, Field, Field) {
   let mut builder = Schema::builder();
-  // FAST to hand the id back and to break score ties, INDEXED to restrict a search to a set of
-  // ids (the region filter); the ordinal tells the paths of one area apart, FAST for the same
-  // two reasons and never filtered on
-  let admin_level_id = builder.add_u64_field("admin_level_id", INDEXED | FAST);
+  let admin_level_id = builder.add_u64_field("admin_level_id", FAST);
   let ordinal = builder.add_u64_field("ordinal", FAST);
-  let admin_level = builder.add_u64_field("admin_level", INDEXED);
+  let admin_level = builder.add_u64_field("admin_level", NumericOptions::default().set_indexed());
   let folded_indexing = TextFieldIndexing::default()
     .set_tokenizer(TOKENIZER_NAME)
     .set_index_option(IndexRecordOption::WithFreqsAndPositions);
@@ -144,7 +143,6 @@ impl search_tier {
 
 pub struct tantivy_index {
   reader: IndexReader,
-  id_field: Field,
   admin_level_field: Field,
   name_field: Field,
   hier_field: Field,
@@ -385,7 +383,6 @@ pub fn build(conn: &Connection, index_path: &Path) -> tantivy_index {
     .expect("failed to open tantivy reader");
   tantivy_index {
     reader,
-    id_field,
     admin_level_field,
     name_field,
     hier_field,
@@ -427,7 +424,6 @@ pub fn load(
   let hier_lower_field = schema.get_field("hier_lower").ok()?;
   Some(tantivy_index {
     reader,
-    id_field,
     admin_level_field,
     name_field,
     hier_field,
@@ -510,6 +506,46 @@ fn tokenize_lower(text: &str) -> Vec<String> {
 }
 
 type clause = (Occur, Box<dyn Query>);
+
+// the loose query tests every document of the index against the region: the bits discard almost all
+// of them, because hashing every id of a large base (8.5 million documents) costs 60 ms more
+struct id_filter {
+  bits: Vec<u64>,
+  mask: u64,
+  ids: HashSet<u64>,
+}
+
+impl id_filter {
+  fn of(ids: &[i64]) -> Self {
+    let size = (ids.len() as u64 * 32).next_power_of_two().max(1 << 16);
+    let mut filter = id_filter {
+      bits: vec![0; (size / 64) as usize],
+      mask: size - 1,
+      ids: ids.iter().map(|&id| id as u64).collect(),
+    };
+    for &id in ids {
+      let at = id as u64 & filter.mask;
+      filter.bits[(at / 64) as usize] |= 1 << (at % 64);
+    }
+    filter
+  }
+
+  fn holds(&self, id: u64) -> bool {
+    let at = id & self.mask;
+    self.bits[(at / 64) as usize] >> (at % 64) & 1 == 1
+      && self.ids.contains(&id)
+  }
+}
+
+fn id_among(ids: &[i64]) -> DocPredicateQuery {
+  let allowed = Arc::new(id_filter::of(ids));
+  FunctionPredicate::from(move |segment_reader: &SegmentReader| {
+    let ids = segment_reader.fast_fields().u64("admin_level_id")?;
+    let allowed = Arc::clone(&allowed);
+    Ok(move |doc: DocId| ids.first(doc).is_some_and(|id| allowed.holds(id)))
+  })
+  .into()
+}
 
 fn boosted(query: impl Query + 'static, boost: f32) -> Box<dyn Query> {
   Box::new(BoostQuery::new(Box::new(query), boost))
@@ -727,10 +763,7 @@ impl tantivy_index {
       clauses.push((Occur::Must, boosted(BooleanQuery::new(shoulds), 0.0)));
     }
     if let Some(ids) = allowed_ids {
-      let terms = ids
-        .iter()
-        .map(|&id| Term::from_field_u64(self.id_field, id as u64));
-      clauses.push((Occur::Must, boosted(TermSetQuery::new(terms), 0.0)));
+      clauses.push((Occur::Must, boosted(id_among(ids), 0.0)));
     }
     clauses
   }
