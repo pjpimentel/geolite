@@ -17,33 +17,30 @@ use tantivy::{
 
 use super::{paths, repository};
 use crate::admin_level::level;
-use crate::presets::index_addresses_preset;
+use crate::presets::{index_addresses_preset, text_transformation};
 use crate::progress_report;
 
-const TOKENIZER_NAME: &str = "geolite_ascii";
-const TOKENIZER_STRICT_NAME: &str = "geolite_strict";
-const TOKENIZER_LOWER_NAME: &str = "geolite_lower";
+const EVERY_TRANSFORMATION: &[text_transformation] =
+  &[text_transformation::lowercase, text_transformation::fold_accents];
 
 // exact and fuzzy matches carry separate boosts per field because tantivy scores a fuzzy match
 // with the idf of the indexed term it landed on, not the query's: a common query token that
 // fuzzy-matches a rare indexed term would inherit the rare term's idf and outrank real matches.
 // an exact TermQuery in parallel with the larger boost keeps exact matches on top and lets the
 // fuzzy ones compete only when nothing exact matched. the phrase boost fires only when the query
-// tokens appear contiguous and in order, and is large enough to dominate the base bm25. strict
-// fields keep case and diacritics, lower fields keep only diacritics; their boosts break ties
-// when the document was indexed in the identical form.
+// tokens appear contiguous and in order, and is large enough to dominate the base bm25. the
+// transformed fields hold the text under the `text_transformations` of the preset alone; their
+// boosts break ties when the document was indexed in the form the question takes under them.
 #[derive(Clone, Copy)]
 pub struct tantivy_boosts {
   pub name_exact: f32,
   pub name_fuzzy: f32,
   pub name_phrase: f32,
-  pub name_strict: f32,
-  pub name_lower: f32,
+  pub name_transformed: f32,
   pub hier_exact: f32,
   pub hier_fuzzy: f32,
   pub hier_phrase: f32,
-  pub hier_strict: f32,
-  pub hier_lower: f32,
+  pub hier_transformed: f32,
 }
 
 // short tokens (post codes, abbreviations) collide easily, so they get one edit of tolerance;
@@ -54,42 +51,67 @@ fn fuzzy_distance_for(token: &str) -> u8 {
 
 const WRITER_MEMORY_BUDGET: usize = 50_000_000;
 
-#[allow(clippy::type_complexity)]
-fn schema() -> (Schema, Field, Field, Field, Field, Field, Field, Field, Field, Field) {
+#[derive(Clone, Copy)]
+struct text_fields {
+  name: Field,
+  hier: Field,
+}
+
+struct index_fields {
+  admin_level_id: Field,
+  ordinal: Field,
+  admin_level: Field,
+  folded: text_fields,
+  transformed: Option<text_fields>,
+}
+
+fn text_options(
+  transformations: &[text_transformation],
+  recorded: IndexRecordOption,
+) -> TextOptions {
+  let indexing = TextFieldIndexing::default()
+    .set_tokenizer(tokenizer_name(transformations))
+    .set_index_option(recorded);
+  TextOptions::default().set_indexing_options(indexing)
+}
+
+fn schema(transformations: &[text_transformation]) -> (Schema, index_fields) {
   let mut builder = Schema::builder();
   let admin_level_id = builder.add_u64_field("admin_level_id", FAST);
   let ordinal = builder.add_u64_field("ordinal", FAST);
   let admin_level = builder.add_u64_field("admin_level", NumericOptions::default().set_indexed());
-  let folded_indexing = TextFieldIndexing::default()
-    .set_tokenizer(TOKENIZER_NAME)
-    .set_index_option(IndexRecordOption::WithFreqsAndPositions);
-  let folded_opts = TextOptions::default().set_indexing_options(folded_indexing);
-  let name = builder.add_text_field("name", folded_opts.clone());
-  let hier = builder.add_text_field("hier", folded_opts);
-  let strict_indexing = TextFieldIndexing::default()
-    .set_tokenizer(TOKENIZER_STRICT_NAME)
-    .set_index_option(IndexRecordOption::WithFreqs);
-  let strict_opts = TextOptions::default().set_indexing_options(strict_indexing);
-  let name_strict = builder.add_text_field("name_strict", strict_opts.clone());
-  let hier_strict = builder.add_text_field("hier_strict", strict_opts);
-  let lower_indexing = TextFieldIndexing::default()
-    .set_tokenizer(TOKENIZER_LOWER_NAME)
-    .set_index_option(IndexRecordOption::WithFreqs);
-  let lower_opts = TextOptions::default().set_indexing_options(lower_indexing);
-  let name_lower = builder.add_text_field("name_lower", lower_opts.clone());
-  let hier_lower = builder.add_text_field("hier_lower", lower_opts);
-  (
-    builder.build(),
+  let mut add = |name: &str, hier: &str, options: TextOptions| text_fields {
+    name: builder.add_text_field(name, options.clone()),
+    hier: builder.add_text_field(hier, options),
+  };
+  let folded = add(
+    "name",
+    "hier",
+    text_options(EVERY_TRANSFORMATION, IndexRecordOption::WithFreqsAndPositions),
+  );
+  let is_folded = tokenizer_name(transformations) == tokenizer_name(EVERY_TRANSFORMATION);
+  let transformed = (!is_folded).then(|| {
+    add(
+      "name_transformed",
+      "hier_transformed",
+      text_options(transformations, IndexRecordOption::WithFreqs),
+    )
+  });
+  let fields = index_fields {
     admin_level_id,
     ordinal,
     admin_level,
-    name,
-    hier,
-    name_strict,
-    hier_strict,
-    name_lower,
-    hier_lower,
-  )
+    folded,
+    transformed,
+  };
+  (builder.build(), fields)
+}
+
+fn text_fields_of(schema: &Schema, name: &str, hier: &str) -> Option<text_fields> {
+  Some(text_fields {
+    name: schema.get_field(name).ok()?,
+    hier: schema.get_field(hier).ok()?,
+  })
 }
 
 fn build_entity_text(name: &str, post_code: Option<&str>) -> String {
@@ -106,18 +128,40 @@ fn build_entity_text(name: &str, post_code: Option<&str>) -> String {
   }
 }
 
+fn tokenizer_name(transformations: &[text_transformation]) -> &'static str {
+  match (
+    transformations.contains(&text_transformation::lowercase),
+    transformations.contains(&text_transformation::fold_accents),
+  ) {
+    (true, true) => "geolite_ascii",
+    (true, false) => "geolite_lower",
+    (false, true) => "geolite_unaccented",
+    (false, false) => "geolite_strict",
+  }
+}
+
+fn analyzer_of(transformations: &[text_transformation]) -> TextAnalyzer {
+  let mut builder = TextAnalyzer::builder(SimpleTokenizer::default()).dynamic();
+  if transformations.contains(&text_transformation::lowercase) {
+    builder = builder.filter_dynamic(LowerCaser);
+  }
+  if transformations.contains(&text_transformation::fold_accents) {
+    builder = builder.filter_dynamic(AsciiFoldingFilter);
+  }
+  builder.build()
+}
+
 fn register_tokenizers(index: &Index) {
-  let folded = TextAnalyzer::builder(SimpleTokenizer::default())
-    .filter(LowerCaser)
-    .filter(AsciiFoldingFilter)
-    .build();
-  index.tokenizers().register(TOKENIZER_NAME, folded);
-  let strict = TextAnalyzer::builder(SimpleTokenizer::default()).build();
-  index.tokenizers().register(TOKENIZER_STRICT_NAME, strict);
-  let lower = TextAnalyzer::builder(SimpleTokenizer::default())
-    .filter(LowerCaser)
-    .build();
-  index.tokenizers().register(TOKENIZER_LOWER_NAME, lower);
+  for transformations in [
+    EVERY_TRANSFORMATION,
+    &[text_transformation::lowercase],
+    &[text_transformation::fold_accents],
+    &[],
+  ] {
+    index
+      .tokenizers()
+      .register(tokenizer_name(transformations), analyzer_of(transformations));
+  }
 }
 
 pub struct search_hit {
@@ -141,15 +185,23 @@ impl search_tier {
   ];
 }
 
+struct transformed_fields {
+  fields: text_fields,
+  analyzer: TextAnalyzer,
+}
+
+impl transformed_fields {
+  fn of(index: &Index, fields: text_fields) -> Option<Self> {
+    let analyzer = index.tokenizer_for_field(fields.name).ok()?;
+    Some(transformed_fields { fields, analyzer })
+  }
+}
+
 pub struct tantivy_index {
   reader: IndexReader,
   admin_level_field: Field,
-  name_field: Field,
-  hier_field: Field,
-  name_strict_field: Field,
-  hier_strict_field: Field,
-  name_lower_field: Field,
-  hier_lower_field: Field,
+  folded: text_fields,
+  transformed: Option<transformed_fields>,
   boosts: tantivy_boosts,
   spellings: query_spellings,
 }
@@ -307,18 +359,8 @@ pub fn build(conn: &Connection, index_path: &Path) -> tantivy_index {
   destroy(index_path);
   std::fs::create_dir_all(index_path).expect("failed to create tantivy index dir");
 
-  let (
-    schema,
-    id_field,
-    ordinal_field,
-    admin_level_field,
-    name_field,
-    hier_field,
-    name_strict_field,
-    hier_strict_field,
-    name_lower_field,
-    hier_lower_field,
-  ) = schema();
+  let preset = index_preset_of(crate::database::store::country_of_base(conn));
+  let (schema, fields) = schema(preset.text_transformations);
   let index = Index::create_in_dir(index_path, schema)
     .expect("failed to create tantivy index");
   register_tokenizers(&index);
@@ -328,7 +370,6 @@ pub fn build(conn: &Connection, index_path: &Path) -> tantivy_index {
   // giving ["01310", "100"], while the digits-only form stays one token
   let mut names_map: HashMap<i64, String> = HashMap::new();
   let mut levels_map: HashMap<i64, u64> = HashMap::new();
-  let preset = index_preset_of(crate::database::store::country_of_base(conn));
   for row in crate::admin_level::repository::load_all_names(conn) {
     let name = with_road_ref(
       &with_level_alias(&row.name, row.admin_level, &preset),
@@ -358,15 +399,15 @@ pub fn build(conn: &Connection, index_path: &Path) -> tantivy_index {
         .join(" ");
       let hier_text_folded = folded_text(&hier_text, &preset);
       let mut doc = TantivyDocument::default();
-      doc.add_u64(id_field, id as u64);
-      doc.add_u64(ordinal_field, ordinal as u64);
-      doc.add_u64(admin_level_field, admin_level);
-      doc.add_text(name_field, &own_name_folded);
-      doc.add_text(hier_field, &hier_text_folded);
-      doc.add_text(name_strict_field, &own_name);
-      doc.add_text(hier_strict_field, &hier_text);
-      doc.add_text(name_lower_field, &own_name);
-      doc.add_text(hier_lower_field, &hier_text);
+      doc.add_u64(fields.admin_level_id, id as u64);
+      doc.add_u64(fields.ordinal, ordinal as u64);
+      doc.add_u64(fields.admin_level, admin_level);
+      doc.add_text(fields.folded.name, &own_name_folded);
+      doc.add_text(fields.folded.hier, &hier_text_folded);
+      if let Some(transformed) = fields.transformed {
+        doc.add_text(transformed.name, &own_name);
+        doc.add_text(transformed.hier, &hier_text);
+      }
       writer
         .add_document(doc)
         .expect("failed to add tantivy document");
@@ -383,13 +424,9 @@ pub fn build(conn: &Connection, index_path: &Path) -> tantivy_index {
     .expect("failed to open tantivy reader");
   tantivy_index {
     reader,
-    admin_level_field,
-    name_field,
-    hier_field,
-    name_strict_field,
-    hier_strict_field,
-    name_lower_field,
-    hier_lower_field,
+    admin_level_field: fields.admin_level,
+    folded: fields.folded,
+    transformed: fields.transformed.and_then(|fields| transformed_fields::of(&index, fields)),
     boosts,
     spellings: query_spellings::default(),
   }
@@ -416,21 +453,12 @@ pub fn load(
     return None;
   }
   let admin_level_field = schema.get_field("admin_level").ok()?;
-  let name_field = schema.get_field("name").ok()?;
-  let hier_field = schema.get_field("hier").ok()?;
-  let name_strict_field = schema.get_field("name_strict").ok()?;
-  let hier_strict_field = schema.get_field("hier_strict").ok()?;
-  let name_lower_field = schema.get_field("name_lower").ok()?;
-  let hier_lower_field = schema.get_field("hier_lower").ok()?;
   Some(tantivy_index {
     reader,
     admin_level_field,
-    name_field,
-    hier_field,
-    name_strict_field,
-    hier_strict_field,
-    name_lower_field,
-    hier_lower_field,
+    folded: text_fields_of(&schema, "name", "hier")?,
+    transformed: text_fields_of(&schema, "name_transformed", "hier_transformed")
+      .and_then(|fields| transformed_fields::of(&index, fields)),
     boosts,
     spellings: query_spellings::of(preset),
   })
@@ -469,34 +497,10 @@ pub fn coverage<'a>(
 // the same pipeline the build runs (lower case, ascii folding), so query and document tokens
 // agree; a one-shot analyzer, because reusing the index's would mean loading it from the registry
 pub(crate) fn tokenize(text: &str) -> Vec<String> {
-  let mut analyzer = TextAnalyzer::builder(SimpleTokenizer::default())
-    .filter(LowerCaser)
-    .filter(AsciiFoldingFilter)
-    .build();
-  let mut tokens = Vec::new();
-  let mut stream = analyzer.token_stream(text);
-  while let Some(t) = stream.next() {
-    tokens.push(t.text.clone());
-  }
-  tokens
+  tokens_of(&mut analyzer_of(EVERY_TRANSFORMATION), text)
 }
 
-// no filter at all: the query tokens for the strict fields, which keep case and diacritics
-fn tokenize_strict(text: &str) -> Vec<String> {
-  let mut analyzer = TextAnalyzer::builder(SimpleTokenizer::default()).build();
-  let mut tokens = Vec::new();
-  let mut stream = analyzer.token_stream(text);
-  while let Some(t) = stream.next() {
-    tokens.push(t.text.clone());
-  }
-  tokens
-}
-
-// lower case only: the query tokens for the lower fields, which keep diacritics but not case
-fn tokenize_lower(text: &str) -> Vec<String> {
-  let mut analyzer = TextAnalyzer::builder(SimpleTokenizer::default())
-    .filter(LowerCaser)
-    .build();
+fn tokens_of(analyzer: &mut TextAnalyzer, text: &str) -> Vec<String> {
   let mut tokens = Vec::new();
   let mut stream = analyzer.token_stream(text);
   while let Some(t) = stream.next() {
@@ -552,7 +556,7 @@ fn boosted(query: impl Query + 'static, boost: f32) -> Box<dyn Query> {
 }
 
 // a Should clause per token against each field: it fires only when the document was indexed in
-// the identical form, which breaks ties between "AAA" and "aaa", or "Praça" and "Praca"
+// the identical form, which breaks ties between "Praça" and "Praca"
 fn bonus_clauses(tokens: &[String], fields: [(Field, f32); 2]) -> Vec<clause> {
   let mut clauses: Vec<clause> = Vec::with_capacity(tokens.len() * 2);
   for token in tokens {
@@ -656,8 +660,8 @@ impl tantivy_index {
         let mut spelled: Vec<clause> = Vec::new();
         for spelling in self.spellings.of_token(token) {
           for (field, boost) in [
-            (self.name_field, self.boosts.name_exact),
-            (self.hier_field, self.boosts.hier_exact),
+            (self.folded.name, self.boosts.name_exact),
+            (self.folded.hier, self.boosts.hier_exact),
           ] {
             let term = TermQuery::new(
               Term::from_field_text(field, spelling),
@@ -684,8 +688,8 @@ impl tantivy_index {
       .collect();
     if demanded.len() >= 2 {
       for (field, boost) in [
-        (self.name_field, self.boosts.name_phrase),
-        (self.hier_field, self.boosts.hier_phrase),
+        (self.folded.name, self.boosts.name_phrase),
+        (self.folded.hier, self.boosts.hier_phrase),
       ] {
         let terms: Vec<Term> = demanded
           .iter()
@@ -695,20 +699,15 @@ impl tantivy_index {
       }
     }
 
-    clauses.extend(bonus_clauses(
-      &tokenize_strict(query),
-      [
-        (self.name_strict_field, self.boosts.name_strict),
-        (self.hier_strict_field, self.boosts.hier_strict),
-      ],
-    ));
-    clauses.extend(bonus_clauses(
-      &tokenize_lower(query),
-      [
-        (self.name_lower_field, self.boosts.name_lower),
-        (self.hier_lower_field, self.boosts.hier_lower),
-      ],
-    ));
+    if let Some(transformed) = &self.transformed {
+      clauses.extend(bonus_clauses(
+        &tokens_of(&mut transformed.analyzer.clone(), query),
+        [
+          (transformed.fields.name, self.boosts.name_transformed),
+          (transformed.fields.hier, self.boosts.hier_transformed),
+        ],
+      ));
+    }
     clauses
   }
 
@@ -717,8 +716,8 @@ impl tantivy_index {
     for token in tokens {
       let distance = fuzzy_distance_for(token);
       for (field, exact_boost, fuzzy_boost) in [
-        (self.name_field, self.boosts.name_exact, self.boosts.name_fuzzy),
-        (self.hier_field, self.boosts.hier_exact, self.boosts.hier_fuzzy),
+        (self.folded.name, self.boosts.name_exact, self.boosts.name_fuzzy),
+        (self.folded.hier, self.boosts.hier_exact, self.boosts.hier_fuzzy),
       ] {
         let term = Term::from_field_text(field, token);
         clauses.push((

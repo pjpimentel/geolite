@@ -1,6 +1,6 @@
 use crate::admin_level::level;
 
-use super::{extract_osm_admin_levels_preset, index_addresses_preset, preset};
+use super::{extract_osm_admin_levels_preset, index_addresses_preset, preset, text_transformation};
 
 pub const DEFAULT: preset = preset {
   iso_3166_1_alpha_2: None,
@@ -20,17 +20,16 @@ pub const DEFAULT: preset = preset {
     abbreviations: &[],
     level_aliases: &[],
     spelled_numbers: &[],
+    text_transformations: &[text_transformation::lowercase],
     boosts: crate::admin_level_hierarchy::tantivy_boosts {
       name_exact: 5.0,
       name_fuzzy: 1.5,
       name_phrase: 10.0,
-      name_strict: 3.0,
-      name_lower: 2.0,
+      name_transformed: 2.0,
       hier_exact: 2.0,
       hier_fuzzy: 0.5,
       hier_phrase: 4.0,
-      hier_strict: 1.2,
-      hier_lower: 0.8,
+      hier_transformed: 0.8,
     },
   },
   suppress_equal_admin_level_names: false,

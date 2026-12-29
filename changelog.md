@@ -32,6 +32,7 @@
 1. MODIFIED the text index to keep the area id only as a fast field and no norms of numbers (not backward compatible), so a base takes less disk.
 1. MODIFIED the text index to a single segment, so streets with the same text rank in the same order in every build.
 1. MODIFIED the order of streets with the same text to prefer the one that answers the number typed, so a street split in pieces answers first with the piece that holds the number.
+1. ADDED `text_transformations` to the presets, the list of what the ranking does to a text before comparing it, `lowercase` by default (not backward compatible), so the same question ranks the same in any case, the accents typed still count and a base takes less disk.
 
 ## **2026-12-27** - 0.0.23
 

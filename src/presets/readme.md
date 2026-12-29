@@ -33,6 +33,7 @@ the next answer already has it; `both` needs the build too.
 | `abbreviations` | any other short form and the word it stands for, either one finds the other | `dr.` finds `Doctor` | query |
 | `level_aliases` | another name of one area, searched and never shown | `rua castro alves, santos, sp`: `sp` is the state of `São Paulo` | build |
 | `spelled_numbers` | the numbers that names write in words | `rua 15 de novembro` finds `Rua Quinze de Novembro` | build |
+| `text_transformations` | what is done to a text before the ranking compares it with the question as typed: `lowercase` makes the case not count, `fold_accents` the accents. the search finds the same addresses under any list | with `lowercase` alone, `são bento` and `SÃO BENTO` rank `São Bento` above `Sao Bento` | build |
 | `boosts` | the weight of each kind of text match in the ranking | only the ones of `default.rs` are read, a country cannot change them yet | query |
 | **`suppress_equal_admin_level_names`** | writes once the name that neighbouring levels share | `Buenos Aires, Buenos Aires, Puntarenas` becomes `Buenos Aires, Puntarenas` | query |
 | **`geometry_precision`** | the decimal places kept of the shape of a street, of an area and of a house number, 7 at most | with 5, a vertex moves 0.8 m at most | build |

@@ -136,10 +136,11 @@ complete, and it refuses otherwise.
 ## the search index — `search_index`
 
 one tantivy document per hierarchy row: the area's own name with its post code in both forms
-(`01310-100` and `01310100`), and the names of every ancestor concatenated, each of the two in three
-field variants — folded (lower case, no diacritics), strict (as written) and lower (diacritics
-kept). a street's kind is in its name as the full word, once (`admin_level`'s `street_kind`). the
-preset of the country of the base (`store::country_of_base`) carries the rest of the folded text: its
+(`01310-100` and `01310100`), and the names of every ancestor concatenated, each of the two folded
+(lower case, no diacritics) and transformed, under the `text_transformations` of the preset alone:
+lower case with the diacritics kept by default. a list that folds everything adds no field. a street's
+kind is in its name as the full word, once (`admin_level`'s `street_kind`). the preset of the country
+of the base (`store::country_of_base`) carries the rest of the folded text: its
 `spelled_numbers`, a table of numbers and their words (1 to 31 for brazil, the days of the
 dates streets are named after), add a variant of every name with each whole number of the table in
 the other form, so `vinte e cinco de março` finds `Rua 25 de Março` and `13 de maio` finds `Treze de
@@ -164,9 +165,9 @@ the rua castro alves as the spelled question.
 order of `search_tier::WALK`, each one only when the one before answered nothing — `address`'s
 fan-out, across every base of the data path at once. the strict one demands
 every token exactly, in the name or in the ancestry, and wins when it finds anything — phrase order
-and the strict and lower forms only re-rank that set, never widen it. the second one is the strict
-one without demanding the words the caller names as optional, which the text service fills with
-the words that read as a house number: `11` in `euclides da cunha 11 gonzaga santos` is a word no
+and the transformed form only re-rank that set, never widen it. the
+second one is the strict one without demanding the words the caller names as optional, which the
+text service fills with the words that read as a house number: `11` in `euclides da cunha 11 gonzaga santos` is a word no
 document holds, so the documents covering every other word come back, and one that does hold the
 number (`25` in `rua 25 de marco 100`) ranks above the ones that do not; the phrase is then the
 one the demanded tokens make. it is skipped when no word is optional or none is left to demand.
