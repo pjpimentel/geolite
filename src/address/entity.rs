@@ -8,7 +8,7 @@ use utoipa::ToSchema;
 use super::id::address_id;
 use super::label;
 use crate::admin_level::geometry::bounding_box;
-use crate::admin_level::level;
+use crate::admin_level::{admin_levels_by_location, level};
 use crate::admin_level::repository::admin_meta_row;
 use crate::admin_level_hierarchy::paths::paths_of;
 use crate::admin_level_hierarchy::tantivy_index;
@@ -72,19 +72,15 @@ pub struct database_status {
 }
 
 impl database_status {
-  // structural probe: `prepare` compiles the table reference, so this is Ok iff admin_levels_rtree
-  // exists — the distinguishing dependency of the reverse-geocoding path. no row i/o.
-  pub fn of(file: &str, conn: &Connection, index: Option<&tantivy_index>) -> Self {
-    const SQL_COORDINATES_PROBE: &str = "
-      SELECT 1
-      FROM admin_levels_rtree
-      LIMIT 1
-    ";
-
+  pub fn of(
+    file: &str,
+    admin_levels_by_location: &admin_levels_by_location,
+    index: Option<&tantivy_index>,
+  ) -> Self {
     database_status {
       file: file.to_string(),
       text_to_address: index.is_some(),
-      coordinates_to_address: conn.prepare(SQL_COORDINATES_PROBE).is_ok(),
+      coordinates_to_address: admin_levels_by_location.is_present(),
     }
   }
 }

@@ -1,6 +1,7 @@
 use std::path::Path;
 
 use crate::address::{base, query_input, query_opts};
+use crate::admin_level::admin_levels_by_location;
 use crate::admin_level_hierarchy::{tantivy_boosts, tantivy_index};
 use crate::database::store::base_files;
 use crate::house_number::house_numbers;
@@ -52,6 +53,7 @@ pub fn command_handler_query(
       iso: &files.iso,
       conn: &mut opened.conn,
       house_numbers: &opened.house_numbers,
+      admin_levels_by_location: &opened.admin_levels_by_location,
       index: opened.index.as_ref(),
     })
     .collect();
@@ -68,6 +70,7 @@ pub fn command_handler_query(
 struct opened_base {
   conn: rusqlite::Connection,
   house_numbers: house_numbers,
+  admin_levels_by_location: admin_levels_by_location,
   index: Option<tantivy_index>,
 }
 
@@ -75,6 +78,7 @@ fn open_at_once(bases: &[base_files], boosts: tantivy_boosts) -> Vec<opened_base
   crate::address::in_parallel(bases.iter().collect(), |files| opened_base {
     conn: crate::database::store::open_base_immutable(&files.sqlite),
     house_numbers: house_numbers::of_base(&files.sqlite),
+    admin_levels_by_location: admin_levels_by_location::of_base(&files.sqlite),
     index: crate::admin_level_hierarchy::search_index::load(
       Path::new(&files.index),
       boosts,

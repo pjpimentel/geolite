@@ -2,7 +2,7 @@
 
 the `admin_levels` table and everything around it: a country, a state, a city, a neighborhood, a
 street — each one a named area with a shape, sitting somewhere on a scale. the ddl, the queries and
-the upsert live in `repository`, the rtree in `spatial_index`, the three stages that produce the
+the upsert live in `repository`, the areas by location in `spatial_index`, the three stages that produce the
 rows behind `admin_level::extract(level)`, and the connection lifecycle in `src/database/mod.rs`
 calls into the first two; `src/database/admin_levels.rs`, `src/index/coordinates.rs` and
 `src/extract/admin_levels/` are gone.
@@ -85,10 +85,10 @@ above that precision has no detail left to keep. the blob carries no bounding bo
 `envelope_of` takes it from the decoded geometry. `twkb` depends on `geo` alone, so the tests read
 the column with the same file. a blob that cannot be read degrades to an empty geometry with a
 warning instead of failing the query.
-`bounding_box` is the envelope the rtree indexes; it moved here from `query` because the
+`bounding_box` is the envelope the grid is built from; it moved here from `query` because the
 persistence imported it, and a repository importing from the query layer is the wrong direction.
 `bounding_geometry` is the region of `--bounding-wkt` and of the http `bounding_wkt`: the polygon
-for the exact test, its `bounding_box` for the rtree and the `wkt` it was parsed from, the text
+for the exact test, its `bounding_box` for the search by location and the `wkt` it was parsed from, the text
 the etag of an http answer is derived from. `parse_bounding_wkt` is its one parse, the cli
 `value_parser` and the http check alike, and it takes only a polygon or a multipolygon.
 `nearby_pairs` finds which lines touch or come
@@ -99,23 +99,28 @@ already holds is told by its id, not by its coordinates, and is not folded again
 is that answer and the type of the column: the zigzag varint of the delta of each id to the previous
 one (`twkb::encode_ids`), zigzag because the ids follow the lines and not their own order.
 
-## the rtree — `spatial_index`
+## the areas by location — `spatial_index`
 
-`admin_levels_rtree` is a second table subordinate to the first, the same arrangement
-`osm_pbf_blob_chunks` has with `osm_pbf_files`: a box means nothing without the row it bounds. it
-is a virtual table with no indexes of its own, dropped and recreated by every run, which is why it
-has functions rather than an `impl table`. `run` pages through every row with a geometry and
-inserts one box per row; on a file database up to eight readers scan disjoint id ranges in
-parallel while the connection that owns the table writes, and an in-memory database is scanned on
-the calling thread, because `conn.path()` is empty for it and a worker could not reopen it.
+`admin_levels_by_location.pbf` stands beside the `data.sqlite3` of a base, or inside the packed
+one, and says which areas are in each place of the map; its layout is
+[`admin_levels_by_location.proto`](admin_levels_by_location.proto). the map is a grid of cells of
+0.05° (`location_grid`), an area is listed in every cell its box touches, and the ids of a cell are
+differences, which is why the file takes a twentieth of the rtree it replaced. a square of 10 × 10
+cells is one block, the unit of a read, and `location_file` finds it by the index at the end. the
+few areas with a side of 1° or more would fill hundreds of cells each, so they are listed apart
+with their boxes. `run` replaces the file whole: up to eight readers scan disjoint id ranges in
+parallel, and the file is written to a `.part` and renamed. `clear` removes it, and a base without
+it answers no coordinate, which `coordinates_to_address` says.
 
-the rtree's two reads live here too. `nearest(conn, point, envelope)` is what the coordinate
-service asks: the rtree narrows the streets to a window of 0.1° around the point inside the
-envelope, each candidate's closest point is measured on the ground, and the answer comes most
-specific level first, closest first within a level, and by id when two are at the same distance; a
-street whose blob is missing, is not a line, or is empty is dropped, and the debug output counts
-why. `ids_in_bounding_box` is the region filter of the text search. neither `address` nor
-`repository` writes sql over the rtree any more.
+a cell holds ids and no box, so it answers more than what was asked, and the two reads check the
+rest on the geometry. `nearest(conn, point, envelope)` is what the coordinate service asks: the
+cells narrow the streets to a window of 0.1° around the point inside the envelope, a street whose
+own box is outside it is dropped, each candidate's closest point is measured on the ground, and the
+answer comes most specific level first, closest first within a level, and by id when two are at the
+same distance; a street that is not a line, or is empty, is dropped, and the debug output counts
+why. `ids_in_bounding_box` is the region filter of the text search: an id in a cell strictly inside
+the region is in it for sure, and only the ids seen in the cells of the edge have their geometry
+read, because one more id would dispute the cut of the text search with the ones of the region.
 
 ## the extraction — `extract`
 

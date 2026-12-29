@@ -4,6 +4,7 @@ use std::path::Path;
 
 use rusqlite::Connection;
 
+use super::pack::{packed_base, packed_bytes};
 use super::table;
 
 pub const OSM_DATA_FILE: &str = "osm_data.sqlite3";
@@ -18,6 +19,8 @@ pub fn osm_data_path(data_path: &str) -> String {
 pub const BASE_FILE: &str = "data.sqlite3";
 pub const INDEX_DIR: &str = "index.tantivy";
 pub const HOUSE_NUMBERS_FILE: &str = "house_numbers.pbf";
+pub const ADMIN_LEVELS_BY_LOCATION_FILE: &str = "admin_levels_by_location.pbf";
+pub const FILES_BESIDE_BASE: [&str; 2] = [HOUSE_NUMBERS_FILE, ADMIN_LEVELS_BY_LOCATION_FILE];
 pub const PACKED_EXTENSION: &str = "geolite";
 const BASE_PAGE_SIZE: u32 = 16_384;
 
@@ -53,7 +56,28 @@ pub fn house_numbers_path_of(base_path: &str) -> String {
   beside_base(base_path, HOUSE_NUMBERS_FILE)
 }
 
-fn beside_base(base_path: &str, name: &str) -> String {
+pub fn admin_levels_by_location_path_of(base_path: &str) -> String {
+  beside_base(base_path, ADMIN_LEVELS_BY_LOCATION_FILE)
+}
+
+pub fn bytes_of(base_path: &str, name: &str) -> Option<packed_bytes> {
+  if !is_packed_path(base_path) {
+    return packed_bytes::of_file(Path::new(&beside_base(base_path, name)));
+  }
+  let packed = packed_base::open(Path::new(base_path))?;
+  let range = packed.entry(name)?;
+  Some(packed.bytes(range))
+}
+
+pub fn sizes_beside_base(base_path: &str) -> u64 {
+  FILES_BESIDE_BASE
+    .iter()
+    .filter_map(|name| std::fs::metadata(beside_base(base_path, name)).ok())
+    .map(|metadata| metadata.len())
+    .sum()
+}
+
+pub(super) fn beside_base(base_path: &str, name: &str) -> String {
   Path::new(base_path)
     .parent()
     .unwrap_or(Path::new(""))
@@ -211,7 +235,6 @@ pub fn open_base_write(path: &str) -> Connection {
   let conn = super::open_writable(path, Some(BASE_PAGE_SIZE));
   crate::admin_level::admin_levels::create_table(&conn);
   crate::admin_level_hierarchy::admin_levels_other_parents::create_table(&conn);
-  crate::admin_level::spatial_index::create_table(&conn);
   conn
 }
 
@@ -242,12 +265,7 @@ pub fn detach_base(conn: &Connection) {
 
 pub fn pack_base(data_path: &str, base: &base_files) -> (base_files, u64) {
   let packed = packed_path(data_path, &base.iso);
-  let bytes = super::pack::pack(
-    &base.sqlite,
-    &house_numbers_path_of(&base.sqlite),
-    &base.index,
-    &packed,
-  );
+  let bytes = super::pack::pack(&base.sqlite, &base.index, &packed);
   remove_base(base);
   (base_files::of(&packed), bytes)
 }
@@ -279,7 +297,9 @@ pub fn remove_base(base: &base_files) {
   if base.is_packed() {
     return;
   }
-  remove_house_numbers(&base.sqlite);
+  for name in FILES_BESIDE_BASE {
+    remove_beside_base(&base.sqlite, name);
+  }
   if Path::new(&base.index).exists() {
     std::fs::remove_dir_all(&base.index).expect("failed to remove the index of a base");
   }
@@ -288,10 +308,14 @@ pub fn remove_base(base: &base_files) {
   }
 }
 
-fn remove_house_numbers(base_path: &str) {
-  let path = house_numbers_path_of(base_path);
+pub fn remove_admin_levels_by_location(base_path: &str) {
+  remove_beside_base(base_path, ADMIN_LEVELS_BY_LOCATION_FILE);
+}
+
+fn remove_beside_base(base_path: &str, name: &str) {
+  let path = beside_base(base_path, name);
   if Path::new(&path).exists() {
-    std::fs::remove_file(&path).expect("failed to remove the house numbers of a base");
+    std::fs::remove_file(&path).expect("failed to remove a file of a base");
   }
 }
 
@@ -326,13 +350,15 @@ pub fn destroy_source(conn: &Connection, file_id: u32, osm_pbf_blob_chunks: bool
 
 pub fn destroy_base(path: &str, admin_levels: bool, house_numbers: bool) {
   if admin_levels || house_numbers {
-    remove_house_numbers(path);
+    remove_beside_base(path, HOUSE_NUMBERS_FILE);
+  }
+  if admin_levels {
+    remove_admin_levels_by_location(path);
   }
   {
     let conn = open_base_write(path);
     if admin_levels {
       crate::admin_level_hierarchy::repository::drop_table(&conn);
-      crate::admin_level::spatial_index::drop_table(&conn);
       crate::admin_level::repository::drop_table(&conn);
     }
     conn.execute_batch("VACUUM;").expect("failed to vacuum");

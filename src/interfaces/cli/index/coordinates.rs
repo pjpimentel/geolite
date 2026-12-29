@@ -14,7 +14,7 @@ pub fn command_handler_index_coordinates(sqlite_path: &str) {
   });
   print!("\x1b[1;32mclearing\x1b[0m coordinates...");
   let _ = std::io::stdout().flush();
-  crate::admin_level::spatial_index::recreate(&conn);
+  crate::admin_level::spatial_index::clear(&conn);
   println!(" done");
 
   let bar = progress::bar("indexing", "coordinates");

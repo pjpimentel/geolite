@@ -7,6 +7,7 @@ use rusqlite::{Connection, OpenFlags};
 // open when another version is found
 pub const SCHEMA_VERSION: u32 = 6;
 
+pub mod framed_file;
 pub mod jsonb;
 pub mod pack;
 pub mod packed_directory;

@@ -1,7 +1,6 @@
 use std::collections::HashMap;
 use std::fs::File;
-use std::io::{BufWriter, Seek, SeekFrom, Write};
-use std::path::Path;
+use std::io::{Seek, SeekFrom, Write};
 
 use prost::Message;
 
@@ -9,38 +8,15 @@ use super::block::{self, block_row};
 use super::message::{
   admin_levels_moved_msg, admin_levels_removed_msg, header_msg, index_msg, record_kind, record_msg,
 };
+use crate::database::framed_file::{self, frames, indexed_writer};
 use crate::database::pack::packed_bytes;
 
 const VERSION: u32 = 1;
 const MAGIC: &[u8; 8] = b"GEOHNUM1";
-const FOOTER_LEN: usize = 16;
 const ADMIN_LEVELS_PER_BLOCK: usize = 32;
 
-struct frames<'a> {
-  bytes: &'a [u8],
-  at: usize,
-}
-
-impl<'a> Iterator for frames<'a> {
-  type Item = &'a [u8];
-
-  fn next(&mut self) -> Option<&'a [u8]> {
-    let mut rest = &self.bytes[self.at..];
-    let length = prost::decode_length_delimiter(&mut rest).ok()?;
-    let message = rest.get(..length)?;
-    self.at = self.bytes.len() - rest.len() + length;
-    Some(message)
-  }
-}
-
 fn index_offset(bytes: &[u8]) -> Option<usize> {
-  let footer = bytes.len().checked_sub(FOOTER_LEN)?;
-  let (offset, magic) = bytes[footer..].split_at(8);
-  if magic != MAGIC {
-    return None;
-  }
-  let offset = u64::from_le_bytes(offset.try_into().ok()?) as usize;
-  (offset <= footer).then_some(offset)
+  framed_file::index_offset(bytes, MAGIC)
 }
 
 fn records_of(bytes: &[u8]) -> &[u8] {
@@ -79,10 +55,7 @@ pub struct contents {
 // walked from the last record to the first, so what moved or left after a number was written is
 // one lookup per number instead of one pass over every number per record
 pub fn read_all(bytes: &[u8]) -> Option<contents> {
-  let mut frames = frames {
-    bytes: records_of(bytes),
-    at: 0,
-  };
+  let mut frames = frames::over(records_of(bytes));
   let precision = read_header(frames.next()?);
   let records: Vec<&[u8]> = frames.collect();
 
@@ -126,12 +99,9 @@ pub fn read_all(bytes: &[u8]) -> Option<contents> {
 }
 
 pub fn holds_numbers(bytes: &[u8]) -> bool {
-  frames {
-    bytes: records_of(bytes),
-    at: 0,
-  }
-  .skip(1)
-  .any(|message| matches!(decode_record(message), record_kind::numbers(_)))
+  frames::over(records_of(bytes))
+    .skip(1)
+    .any(|message| matches!(decode_record(message), record_kind::numbers(_)))
 }
 
 pub struct appender {
@@ -142,10 +112,7 @@ pub struct appender {
 impl appender {
   pub fn open(path: &str, precision: u8) -> Self {
     let bytes = std::fs::read(path).unwrap_or_default();
-    let mut written = frames {
-      bytes: records_of(&bytes),
-      at: 0,
-    };
+    let mut written = frames::over(records_of(&bytes));
     let precision_written = written.next().map(read_header);
     written.by_ref().for_each(drop);
 
@@ -156,11 +123,13 @@ impl appender {
       .open(path)
       .expect("failed to open the house numbers to append");
     file
-      .set_len(written.at as u64)
+      .set_len(written.at() as u64)
       .and_then(|()| file.seek(SeekFrom::End(0)))
       .expect("failed to reach the end of the house numbers");
     if precision_written.is_none() {
-      write_header(&mut file, precision).expect("failed to write the header of the house numbers");
+      file
+        .write_all(&header_of(precision).encode_length_delimited_to_vec())
+        .expect("failed to write the header of the house numbers");
     }
     appender {
       file,
@@ -199,46 +168,36 @@ impl appender {
   fn record(&mut self, kind: record_kind) {
     self
       .file
-      .write_all(&framed(kind))
+      .write_all(&record_of(kind).encode_length_delimited_to_vec())
       .expect("failed to append to the house numbers");
   }
 }
 
-fn framed(kind: record_kind) -> Vec<u8> {
-  record_msg { kind: Some(kind) }.encode_length_delimited_to_vec()
+fn record_of(kind: record_kind) -> record_msg {
+  record_msg { kind: Some(kind) }
 }
 
-fn write_header(out: &mut impl Write, precision: u8) -> std::io::Result<usize> {
-  let header = header_msg {
+fn header_of(precision: u8) -> header_msg {
+  header_msg {
     version: VERSION,
     coordinate_precision: precision.into(),
   }
-  .encode_length_delimited_to_vec();
-  out.write_all(&header)?;
-  Ok(header.len())
 }
 
 pub fn write_optimized(path: &str, contents: &contents) {
-  let part = format!("{path}.part");
   let write = || -> std::io::Result<()> {
-    let mut out = BufWriter::new(File::create(&part)?);
-    let mut offset = write_header(&mut out, contents.precision)?;
+    let mut out = indexed_writer::create(path)?;
+    out.message(&header_of(contents.precision))?;
     let mut index = index_msg::default();
     let mut last = 0u64;
     for rows in blocks_of(&contents.rows) {
-      let record = framed(record_kind::numbers(block::encode(rows)));
-      out.write_all(&record)?;
+      let length = out.message(&record_of(record_kind::numbers(block::encode(rows))))?;
       let first = rows[0].admin_level_id;
       index.first_admin_level_id.push(first - last);
-      index.length.push(record.len() as u32);
+      index.length.push(length);
       last = first;
-      offset += record.len();
     }
-    out.write_all(&index.encode_length_delimited_to_vec())?;
-    out.write_all(&(offset as u64).to_le_bytes())?;
-    out.write_all(MAGIC)?;
-    out.into_inner()?.sync_all()?;
-    std::fs::rename(&part, path)
+    out.finish(&index, MAGIC)
   };
   write().expect("failed to write the optimized house numbers");
 }
@@ -278,10 +237,6 @@ pub struct reader {
 }
 
 impl reader {
-  pub fn open(path: &Path) -> Option<reader> {
-    Self::over(packed_bytes::of_file(path)?)
-  }
-
   pub fn over(bytes: packed_bytes) -> Option<reader> {
     match index_offset(&bytes) {
       Some(offset) => Self::optimized(bytes, offset),
@@ -293,14 +248,11 @@ impl reader {
   }
 
   fn optimized(bytes: packed_bytes, index_at: usize) -> Option<reader> {
-    let index = index_msg::decode_length_delimited(&bytes[index_at..bytes.len() - FOOTER_LEN])
+    let index: index_msg = framed_file::decode_index(&bytes, index_at)
       .expect("failed to decode the index of the house numbers");
-    let mut frames = frames {
-      bytes: &bytes[..index_at],
-      at: 0,
-    };
+    let mut frames = frames::over(&bytes[..index_at]);
     let precision = read_header(frames.next()?);
-    let mut offset = frames.at;
+    let mut offset = frames.at();
     let mut first_admin_level_id = 0;
     let blocks = index
       .first_admin_level_id
@@ -352,10 +304,8 @@ impl reader {
           .chunk_by(|a, b| block_of(a) == block_of(b))
           .filter_map(|ids| Some((ids, &indexed.blocks[block_of(&ids[0]).checked_sub(1)?])))
           .flat_map(|(ids, block)| {
-            let mut frames = frames {
-              bytes: &indexed.bytes[block.offset..block.offset + block.length],
-              at: 0,
-            };
+            let mut frames =
+              frames::over(&indexed.bytes[block.offset..block.offset + block.length]);
             let mut rows =
               decode_rows(frames.next().expect("the index points at a block of house numbers"));
             rows.retain(|row| ids.binary_search(&row.admin_level_id).is_ok());

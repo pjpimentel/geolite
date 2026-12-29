@@ -6,7 +6,7 @@ use super::filter;
 use super::{house_number, query_opts};
 use crate::admin_level::geometry::bounding_box;
 use crate::admin_level::repository as admin_level_repository;
-use crate::admin_level::spatial_index;
+use crate::admin_level::admin_levels_by_location;
 use crate::house_number::house_numbers;
 
 const WORLD_BOUNDING_BOX: bounding_box = bounding_box {
@@ -50,6 +50,7 @@ fn paths_at<'a>(
 pub(super) fn run(
   conn: &Connection,
   house_numbers: &house_numbers,
+  admin_levels_by_location: &admin_levels_by_location,
   iso: &str,
   latitude: f64,
   longitude: f64,
@@ -58,7 +59,7 @@ pub(super) fn run(
   let input_pt = Point::new(longitude, latitude);
 
   let envelope = opts.bounding.as_ref().map(|b| b.envelope).unwrap_or(WORLD_BOUNDING_BOX);
-  let mut candidates = spatial_index::nearest(conn, input_pt, envelope);
+  let mut candidates = admin_levels_by_location.nearest(conn, input_pt, envelope);
   // the filters run on the candidates, before the heavy loads: the coordinate service never
   // moves a match's point and the leaf of a street is the street, so filtering here equals
   // filtering at the end, and the cut at ten is the cheap path

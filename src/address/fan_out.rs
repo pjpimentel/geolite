@@ -5,6 +5,7 @@ use rusqlite::Connection;
 use super::entity::{database_status, query_match, query_output, query_service};
 use super::filter::MAX_RESULTS;
 use super::{base, coordinates, query_opts, text};
+use crate::admin_level::admin_levels_by_location;
 use crate::admin_level::country_index::country_index;
 use crate::admin_level_hierarchy::search_index::{search_hit, search_tier};
 use crate::admin_level_hierarchy::tantivy_index;
@@ -29,9 +30,11 @@ pub(super) fn by_text(bases: &mut [base], text: &str, opts: &query_opts) -> quer
   let databases = databases_of(bases);
   let mut indexed: Vec<&mut base> = bases.iter_mut().filter(|b| b.index.is_some()).collect();
   let regions: Vec<Option<Vec<i64>>> = if opts.bounding.is_some() {
-    in_parallel(indexed.iter_mut().map(|b| &mut *b.conn).collect(), |conn| {
-      text::region_of(conn, opts)
-    })
+    let asked: Vec<(&mut Connection, &admin_levels_by_location)> = indexed
+      .iter_mut()
+      .map(|b| (&mut *b.conn, b.admin_levels_by_location))
+      .collect();
+    in_parallel(asked, |(conn, located)| text::region_of(conn, located, opts))
   } else {
     indexed.iter().map(|_| None).collect()
   };
@@ -111,10 +114,15 @@ pub(super) fn by_coordinates(
       matches: vec![],
     };
   };
-  let databases = vec![database_status::of(holder.file, holder.conn, holder.index)];
+  let databases = vec![database_status::of(
+    holder.file,
+    holder.admin_levels_by_location,
+    holder.index,
+  )];
   let matches = coordinates::run(
     holder.conn,
     holder.house_numbers,
+    holder.admin_levels_by_location,
     holder.iso,
     latitude,
     longitude,
@@ -158,7 +166,7 @@ fn tag_by_base(
 fn databases_of(bases: &[base]) -> Vec<database_status> {
   bases
     .iter()
-    .map(|b| database_status::of(b.file, b.conn, b.index))
+    .map(|b| database_status::of(b.file, b.admin_levels_by_location, b.index))
     .collect()
 }
 

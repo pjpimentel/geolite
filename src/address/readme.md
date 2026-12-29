@@ -45,7 +45,7 @@ skips it, and the one base of the point for a coordinate, none when none holds i
 
 ## the two services — `text` and `coordinates`
 
-`base` holds the connection, the house numbers and the optional tantivy index; the house-number policy is the one
+`base` holds the connection, the house numbers, the areas by location and the optional tantivy index; the house-number policy is the one
 of the country the base is named after (`match_sources::house_number_policy`);
 `query_opts` carries what the flags carry (`friendly_name_format`, `min_quality`, `bounding`,
 `last_admin_levels`).
@@ -72,7 +72,7 @@ the number: a street answering the number typed ranks above one answering the nu
 ran past, and among those that answer it the one that stores it comes first; what still ties keeps
 the order of the index, by area id. the filters come last.
 
-`coordinates` asks the rtree for the streets around the point (`RTREE_DELTA_DEG`), keeps
+`coordinates` asks `admin_levels_by_location` for the streets around the point (`NEAREST_DELTA_DEG`), keeps
 the lines only, projects the point onto each one (`ClosestPoint`, haversine) and sorts by level and
 distance. there is no distance cap on streets: the region, `min_quality` and `last_admin_levels`
 run on the candidates, whose leaf is the street itself, and the cut at ten happens before the
@@ -110,7 +110,7 @@ street split into several osm segments shares one score, and the nudge is what l
 that holds the number above the ones that presumed it from less. a text without a number, a
 compound number the street does not store and a hit that is not a street answer bare. on the
 coordinate path `at_point` asks `resolution::number_at` for the number at each candidate's closest
-point, the candidate carrying its geometry from `spatial_index::nearest` so nothing is read twice.
+point, the candidate carrying its geometry from `admin_levels_by_location::nearest` so nothing is read twice.
 the numbers of both paths come from `house_numbers::numbers_by_admin_level`, and `reported`
 turns a resolution into the `house_number` of the response, the one place a number is read from:
 the number, the word of its origin (`kind`, the `scenario()` of the origin), the osm nodes it was
@@ -179,9 +179,9 @@ ladder and a template are left whole.
 filter never sees a value outside `[0, 1]`, which would silently empty or bypass the cut.
 
 the region of `--bounding-wkt` is `admin_level::geometry::bounding_geometry`: the polygon for the
-exact containment and its envelope for the rtree. the last pass of both services runs in one
+exact containment and its envelope for the search by location. the last pass of both services runs in one
 order — quality (the similarity, or `1 - distance / 100 m` for a coordinate), then the exact
-containment in the polygon (the rtree tested the envelope only) — and cuts at `MAX_RESULTS` (ten)
+containment in the polygon (the search by location tested the envelope only) — and cuts at `MAX_RESULTS` (ten)
 only after every filter, so no filter discards a match that would have made the cut.
 `last_admin_levels` runs where each service reads its candidates, a term of the index on the text
 path and the level of the street on the coordinate path: the leaf of a numbered street is the
@@ -212,6 +212,6 @@ question in it — `similarity`, `score` and `coordinates_distance_in_meters` ar
 
 no rule of another concept sits here any more: the similarity is
 `admin_level_hierarchy::search_index::coverage`, the numbers of a street, the 50 m rule and the
-presumption along the street are `house_number`'s, the rtree read behind the coordinate service is `admin_level::spatial_index::nearest`
+presumption along the street are `house_number`'s, the read behind the coordinate service is `admin_level::admin_levels_by_location::nearest`
 and the wkt of a record comes from `admin_level::repository::wkt_by_ids`, the ways of a folded street
 from `merged_way_ids_by_ids` beside it.

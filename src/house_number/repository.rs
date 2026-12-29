@@ -75,15 +75,7 @@ pub struct house_numbers(Option<reader>);
 
 impl house_numbers {
   pub fn of_base(sqlite_path: &str) -> Self {
-    let opened = if store::is_packed_path(sqlite_path) {
-      crate::database::pack::packed_base::open(Path::new(sqlite_path)).and_then(|packed| {
-        let range = packed.entry(store::HOUSE_NUMBERS_FILE)?;
-        reader::over(packed.bytes(range))
-      })
-    } else {
-      reader::open(Path::new(&store::house_numbers_path_of(sqlite_path)))
-    };
-    house_numbers(opened)
+    house_numbers(store::bytes_of(sqlite_path, store::HOUSE_NUMBERS_FILE).and_then(reader::over))
   }
 
   pub fn numbers_by_admin_level(

@@ -17,7 +17,7 @@ admin_level/    a named administrative area — the `admin_levels` table
   geometry          the wkb column codec, the envelope of a shape, the bounding box, the region of `--bounding-wkt` and its parse, the ring assembly, the folding of lines, and the outline of a shape
   repository        the ddl, the index, the reads every consumer of the table goes through, and the upsert
   twkb              the TWKB encoding of a geometry, the bytes of the wkb column
-  spatial_index     the rtree of every level's bounding box, the pass that fills it, and the nearest streets to a point
+  spatial_index     the pass that writes `admin_levels_by_location.pbf`, the areas inside a region and the nearest streets to a point
   point_in_polygon  the ring index and the point test the resolver and the country index share
   country_index     the boundary of every preset as polygons, and the preset whose boundary holds an element
   rules             which ways each level includes or excludes

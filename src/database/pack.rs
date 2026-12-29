@@ -2,11 +2,13 @@ use std::collections::HashMap;
 use std::fs::File;
 use std::io::{BufWriter, Write};
 use std::ops::{Deref, Range};
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use rusqlite::Connection;
 use serde::{Deserialize, Serialize};
+
+use super::store;
 
 pub const MAGIC: &[u8; 8] = b"GEOLITE1";
 const FOOTER_LEN: usize = 24;
@@ -18,7 +20,7 @@ struct entry {
   len: u64,
 }
 
-pub fn pack(sqlite: &str, house_numbers: &str, index_dir: &str, out: &str) -> u64 {
+pub fn pack(sqlite: &str, index_dir: &str, out: &str) -> u64 {
   let pages = fold_journal_into_pages(sqlite);
   let part = format!("{out}.part");
   let mut writer =
@@ -27,14 +29,13 @@ pub fn pack(sqlite: &str, house_numbers: &str, index_dir: &str, out: &str) -> u6
   std::io::copy(&mut source, &mut writer).expect("failed to copy the pages of the base");
   let mut toc: Vec<entry> = Vec::new();
   let mut offset = pages;
-  let house_numbers = Path::new(house_numbers);
   let index = index_files(index_dir)
     .into_iter()
     .map(|name| (Path::new(index_dir).join(&name), name));
-  let files = house_numbers
-    .is_file()
-    .then(|| (house_numbers.to_path_buf(), super::store::HOUSE_NUMBERS_FILE.to_string()))
+  let files = store::FILES_BESIDE_BASE
     .into_iter()
+    .map(|name| (PathBuf::from(store::beside_base(sqlite, name)), name.to_string()))
+    .filter(|(path, _)| path.is_file())
     .chain(index);
   for (path, name) in files {
     let mut file = File::open(path).expect("failed to open a file of the base to pack");
