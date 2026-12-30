@@ -59,7 +59,7 @@ pub(crate) fn street(osm_id: u64, name: &'static str, points: &[[f64; 2]]) -> ro
 }
 
 fn wkb(geometry: &Geometry<f64>) -> Vec<u8> {
-  crate::common::twkb::encode(geometry)
+  crate::common::twkb::encode(geometry, crate::common::twkb::OSM_PRECISION)
 }
 
 // the chunk index is the cheapest stage that opens the database for writing, which is what creates
