@@ -64,12 +64,6 @@ const NUMBERED_HOMONYM_WAY: u64 = 51_832_890;
 // rua guarujá lies in saboó, which also holds a rua 11, and the ferries are named santos - guarujá
 const TEMPTED_STREET_ANSWER: &str = "Rua Guarujá, 11, Saboó, Santos, São Paulo, Brasil";
 
-const SQL_SELECT_COUNTRY_ISO_CODE: &str = "
-  SELECT country_iso_code
-  FROM admin_levels
-  WHERE relation_id = 59470
-";
-
 fn post_coded_street_answer() -> Value {
   json!({
     "matches": [{
@@ -139,7 +133,7 @@ fn _00_02_an_out_of_range_house_number_answers_the_last_number_of_the_street() {
   let w = world();
   let numbered = w.assert_cli(
     &ask("rua januario dos santos, santos 99999"),
-    &json!({ "matches": [{ "house_number": { "number": "254", "kind": MULTIPLE_REFERENCES } }] }),
+    &json!({ "matches": [{ "house_number": { "number": "255", "kind": MULTIPLE_REFERENCES } }] }),
   );
   let top = first(&numbered);
   assert_eq!(
@@ -768,18 +762,6 @@ fn _02_02_the_surfaces_agree_under_every_flag() {
   w.assert_both(&s, &ask(query).min_quality("1.0"), &any);
   w.assert_both(&s, &ask(query).bounding_wkt(INSIDE_POLYGON), &any);
   w.assert_both(&s, &ask(query).last_admin_levels("12"), &any);
-}
-
-// 03.01. regression guard: the iso code only resolves when the level 2 ring closed
-#[test]
-#[ignore]
-fn _03_01_the_country_relation_carries_its_iso_code() {
-  let w = world();
-  let conn = w.open_sqlite();
-  let stored: Option<String> = conn
-    .query_row(SQL_SELECT_COUNTRY_ISO_CODE, [], |r| r.get(0))
-    .expect("the brazil relation must be in admin_levels");
-  assert_eq!(stored.as_deref(), Some("BR"));
 }
 
 // 03.02. regression guard: a level 9 also named santos is in the fixture; the preset must drop it

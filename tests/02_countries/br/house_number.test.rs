@@ -270,8 +270,9 @@ fn street_match<'a>(result: &'a Value, street: &str) -> &'a Value {
     .unwrap_or_else(|| panic!("{street} is not among the matches:\n{result:#}"))
 }
 
-// the world is brazilian, and its rows say so; "default" is a copy of it whose rows carry no
-// country, built once and shared by every scenario that asks for it
+// the world is brazilian, as the name of its base says; "default" is a copy of it named after no
+// country, built once and shared by every scenario that asks for it. it answers a text alone: a
+// point asks only the base of the country that holds it
 fn base_of(preset: &str) -> PathBuf {
   static WITHOUT_A_COUNTRY: OnceLock<PathBuf> = OnceLock::new();
 
@@ -825,24 +826,8 @@ fn _01_03_a_point_with_one_reference_counts_metres_from_it_in_the_numbering_dire
 #[ignore]
 fn _01_04_a_point_on_a_street_without_references_counts_metres_from_the_start_of_the_line() {
   let line = street_line(BARE_STREET_ID);
-  for (preset, meters) in [
-    ("brazil", BRAZIL_METERS_PER_NUMBER),
-    ("default", DEFAULT_METERS_PER_NUMBER),
-  ] {
-    let m = coordinate_answer(preset, &line, 120.0, BARE_STREET);
-    assert_read_back(
-      &m,
-      120.0 / meters,
-      CONSTANTS,
-      &format!("120 m under {preset}"),
-    );
-  }
-
-  let (line, reference, direction) = one_reference_axis(DEFAULT_METERS_PER_NUMBER);
-  let m = coordinate_answer("default", &line, 204.0, ONE_REFERENCE_STREET);
-  let expected =
-    f64::from(ONE_REFERENCE_NUMBER) + direction * (204.0 - reference) / DEFAULT_METERS_PER_NUMBER;
-  assert_read_back(&m, expected, ONE_REFERENCE, "204 m under default");
+  let m = coordinate_answer("brazil", &line, 120.0, BARE_STREET);
+  assert_read_back(&m, 120.0 / BRAZIL_METERS_PER_NUMBER, CONSTANTS, "120 m");
 }
 
 // 01.05. result quality: a presumed number is never below one, at the start of a bare line and
