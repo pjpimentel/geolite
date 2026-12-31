@@ -12,28 +12,25 @@ use crate::house_number::{
   resolution, token,
 };
 
-#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
-pub(super) enum number_answered {
-  another,
-  typed,
-  typed_and_stored,
-}
-
-impl number_answered {
-  fn of(wanted: &house_number, resolution: &house_number_resolution) -> Self {
-    if resolution.number != *wanted {
-      return Self::another;
-    }
-    match resolution.origin {
-      house_number_origin::osm_node(_) => Self::typed_and_stored,
-      _ => Self::typed,
-    }
-  }
-}
+const STORED_NUMBER_BONUS: f64 = 0.02;
+const REFERENCED_NUMBER_BONUS: f64 = 0.01;
 
 pub(super) struct placed_number {
-  pub answered: number_answered,
+  pub similarity_bonus: f64,
   pub resolution: house_number_resolution,
+}
+
+fn similarity_bonus(wanted: &house_number, resolution: &house_number_resolution) -> f64 {
+  if resolution.number != *wanted {
+    return 0.0;
+  }
+  match resolution.origin {
+    house_number_origin::osm_node(_) => STORED_NUMBER_BONUS,
+    house_number_origin::references(_) | house_number_origin::reference { .. } => {
+      REFERENCED_NUMBER_BONUS
+    }
+    house_number_origin::constants { .. } => 0.0,
+  }
 }
 
 // before a street is known there is no country, so the query is read under every shape any
@@ -59,8 +56,14 @@ pub(super) fn from_query(
       let known = by_street.get(&street.id).unwrap_or(&no_numbers);
       let geometry = street.wkb.as_ref()?.geometry();
       let resolution = resolution::place(&wanted, known, geometry, &policy)?;
-      let answered = number_answered::of(&wanted, &resolution);
-      Some((street.id, placed_number { answered, resolution }))
+      let similarity_bonus = similarity_bonus(&wanted, &resolution);
+      Some((
+        street.id,
+        placed_number {
+          similarity_bonus,
+          resolution,
+        },
+      ))
     })
     .collect()
 }

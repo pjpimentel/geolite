@@ -19,7 +19,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Blvd. Adolfo López Mateos 1810, La Martinica, León, Gto.","Boulevard Adolfo López Mateos, 1810, León, Guanajuato, México","21.1155454,-101.6577029",29,0,0,0,0,0,12,0,0
 "Luis González Obregón 12, Zona Centro, 36000 Guanajuato, Gto.","Avenida Luis González Obregón, 12, Municipio de Guanajuato, Guanajuato, México","21.0161082,-101.2535965",4,0,0,0,0,0,2,0,0
 "Av. Costera Miguel Alemán 1632, Magallanes, Acapulco, Gro.","Avenida Costera Miguel Alemán, 1632, Acapulco de Juárez, Guerrero, México","16.8611617,-99.8812718",110,0,0,0,1,0,2,0,0
-"Lic. René Juárez Cisneros 23, Chilpancingo, Guerrero","Boulevard Rene Juárez Cisneros, 23, Chilpancingo de los Bravo, Guerrero, México","17.5285524,-99.4947584",195,0,0,0,0,1,4,0,0
+"Lic. René Juárez Cisneros 23, Chilpancingo, Guerrero","Boulevard Rene Juárez Cisneros, 23, Chilpancingo de los Bravo, Guerrero, México","17.5285524,-99.4947584",121,0,0,0,0,1,4,0,0
 "Gral. Pedro María Anaya 1, Centro, 42000 Pachuca de Soto, Hgo.","Plaza Gral. Pedro María Anaya, 1, Pachuca de Soto, Hidalgo, México","20.1268184,-98.7301193",3,0,0,0,0,0,3,0,0
 "Av. Ramón Corona 31, Zona Centro, 44100 Guadalajara, Jal.","Avenida Ramón Corona, 31, Guadalajara, Jalisco, México","20.6761701,-103.3463247",11,0,0,0,0,0,3,0,0
 "C. Siete Colinas 1772, Independencia, 44290 Guadalajara, Jal.","Calle Siete Colinas, 1772, Guadalajara, Jalisco, México","20.7049935,-103.3281781",40,0,0,0,1,1,15,0,0
