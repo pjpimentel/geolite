@@ -216,6 +216,7 @@ pub fn load_metadata_by_ids(
 
 pub struct street_centre_row {
   pub id: i64,
+  pub street_kind: Option<u8>,
   pub name: String,
   pub country_iso_code: Option<&'static str>,
   pub cx: f64,
@@ -224,7 +225,7 @@ pub struct street_centre_row {
 
 pub fn streets_with_centroid(conn: &Connection) -> Vec<street_centre_row> {
   const SQL_STREETS_WITH_GEOMETRY: &str = "
-    SELECT id, name, wkb, street_kind
+    SELECT id, street_kind, name, wkb
     FROM admin_levels
     WHERE admin_level = ?1
       AND wkb IS NOT NULL
@@ -239,16 +240,18 @@ pub fn streets_with_centroid(conn: &Connection) -> Vec<street_centre_row> {
     .query_map([level::street.value()], |row| {
       Ok((
         row.get::<_, i64>(0)?,
-        street_kind::read(row.get(1)?, row.get(3)?, country_iso_code),
-        row.get::<_, admin_geometry>(2)?,
+        row.get::<_, Option<u8>>(1)?,
+        row.get::<_, String>(2)?,
+        row.get::<_, admin_geometry>(3)?,
       ))
     })
     .expect("failed to query streets")
     .filter_map(|r| {
-      let (id, name, wkb) = r.expect("failed to read street row");
+      let (id, street_kind, name, wkb) = r.expect("failed to read street row");
       let centre = envelope_of(wkb.geometry())?.center();
       Some(street_centre_row {
         id,
+        street_kind,
         name,
         country_iso_code,
         cx: centre.x(),
@@ -385,6 +388,38 @@ pub fn load_all_names(conn: &Connection) -> Vec<name_row> {
     })
     .expect("failed to query all names")
     .filter_map(|r| r.expect("failed to read name row"))
+    .collect()
+}
+
+pub struct street_name_row {
+  pub id: i64,
+  pub street_kind: Option<u8>,
+  pub name: String,
+  pub post_code: Option<String>,
+  pub road_ref: Option<String>,
+}
+
+pub fn load_street_names(conn: &Connection) -> Vec<street_name_row> {
+  const SQL_STREET_NAMES: &str = "
+    SELECT id, street_kind, name, post_code, road_ref
+    FROM admin_levels
+    WHERE admin_level = ?1
+  ";
+
+  conn
+    .prepare(SQL_STREET_NAMES)
+    .expect("failed to prepare the street names")
+    .query_map([level::street.value()], |row| {
+      Ok(street_name_row {
+        id: row.get(0)?,
+        street_kind: row.get(1)?,
+        name: row.get(2)?,
+        post_code: row.get(3)?,
+        road_ref: row.get(4)?,
+      })
+    })
+    .expect("failed to query the street names")
+    .map(|r| r.expect("failed to read a street name"))
     .collect()
 }
 

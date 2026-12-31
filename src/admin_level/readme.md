@@ -64,10 +64,10 @@ a street is stored without the word of its kind: `Rua São José` is the name `S
 kind `0`, the position of `rua` in the `street_kinds` of the preset of the country of its base. the
 upsert splits it (`stored`): the first word, in any case, names a kind when it is the kind's word
 or one of its abbreviations and a name is left after it, so `R. São José` is stored the same way.
-every read of `admin_levels` puts the word back (`read`), always the full one with a capital, so
-what a reader gets is `Rua São José` whatever was written, and nothing downstream (the street merge,
-the house-number linker, the search index, the answers) sees the split. a kind is found only at
-level 12, and only under a preset that lists kinds; the column is `NULL` everywhere else.
+the street merge and the house-number linker compare the two columns as they are stored
+(`load_street_names`, `streets_with_centroid`). every other read puts the word back (`read`), always
+the full one with a capital, so what the search index and the answers get is `Rua São José` whatever
+was written. a kind is found only at level 12, and only under a preset that lists kinds; the column is `NULL` everywhere else.
 
 the preset is the only place the kinds are named: a base holds the position and no table of the
 words, so the position is part of the format. a kind is only ever appended to the list; a reorder

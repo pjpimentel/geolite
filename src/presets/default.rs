@@ -1,6 +1,9 @@
 use crate::admin_level::level;
 
-use super::{extract_osm_admin_levels_preset, index_addresses_preset, preset, text_transformation};
+use super::{
+  extract_osm_admin_levels_preset, index_addresses_preset, preset, segments_merge,
+  text_transformation,
+};
 
 pub const DEFAULT: preset = preset {
   iso_3166_1_alpha_2: None,
@@ -16,6 +19,7 @@ pub const DEFAULT: preset = preset {
     meters_per_number: 3.0,
   },
   street_kinds: &[],
+  merge_admin_levels_segments: segments_merge::name_only,
   index_addresses: index_addresses_preset {
     abbreviations: &[],
     level_aliases: &[],

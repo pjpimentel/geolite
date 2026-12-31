@@ -22,14 +22,16 @@ const EUCLIDES_WAYS: [u64; 5] = [
   858_402_098,
 ];
 const EUCLIDES_ACROSS_THE_GAP: u64 = 482_330_396;
+const RUA: u8 = 0;
+const AVENIDA: u8 = 1;
 const SAO_PAULO: i64 = 596_409;
 const GUARUJA: i64 = 596_927;
 const EMBARE: i64 = 8_565_765;
 const GONZAGA: i64 = 8_565_769;
 const JOSE_MENINO: i64 = 8_565_771;
 pub(crate) const STREETS: i64 = 11_463;
-const STREETS_AFTER: i64 = 6_314;
-const PIECES: i64 = 1_907;
+const STREETS_AFTER: i64 = 6_272;
+const PIECES: i64 = 1_916;
 pub(crate) const NUMBERS_MOVED: usize = 262;
 pub(crate) const TEXT_QUERY: &str = "rua castro alves, embare, santos, sao paulo";
 const EUCLIDES_GONZAGA_QUERY: &str = "rua euclides da cunha, gonzaga, santos, sao paulo";
@@ -275,6 +277,26 @@ fn set_post_codes(dir: &Path, codes: [(u64, Option<&str>); 2]) {
       .expect("failed to write the post code");
     assert_eq!(changed, 1, "{REGENERATE}");
   }
+}
+
+pub(crate) fn set_street_kind(dir: &Path, osm_id: u64, kind: Option<u8>) {
+  let changed = writable(dir)
+    .execute(
+      "UPDATE admin_levels SET street_kind = ?2 WHERE id = ?1",
+      rusqlite::params![way(osm_id), kind],
+    )
+    .expect("failed to write the street kind");
+  assert_eq!(changed, 1, "{REGENERATE}");
+}
+
+fn street_kind_of(conn: &rusqlite::Connection, osm_id: u64) -> Option<u8> {
+  conn
+    .query_row(
+      "SELECT street_kind FROM admin_levels WHERE id = ?1",
+      [way(osm_id)],
+      |r| r.get(0),
+    )
+    .expect("failed to read the street kind")
 }
 
 // 00.00. ways that touch fold into the one with the smallest id, keeping the lines of both
@@ -788,6 +810,50 @@ fn _01_01_a_missing_post_code_does_not_split_a_street() {
       )
     ),
     0
+  );
+}
+
+// 01.02. a way mapped without the word of its kind folds, and the street takes the full name
+#[test]
+#[ignore]
+fn _01_02_a_missing_street_kind_does_not_split_a_street() {
+  let w = world();
+  let s = resolved(w, "street_merge_kind_missing");
+  set_street_kind(&s.dir, LOWER_WAY, None);
+
+  merged_at(w, &s.dir);
+
+  let conn = s.ledger();
+  assert_eq!(
+    merged_way_ids_of(&conn, way(LOWER_WAY)),
+    Some(vec![LOWER_WAY, UPPER_WAY])
+  );
+  assert_eq!(
+    street_kind_of(&conn, LOWER_WAY),
+    Some(RUA),
+    "the street takes the kind of the way that had one"
+  );
+}
+
+// 01.03. brazil merges by the name only: ways of two kinds are one street, and it takes one kind
+#[test]
+#[ignore]
+fn _01_03_two_street_kinds_of_one_name_fold_into_one_street() {
+  let w = world();
+  let s = resolved(w, "street_merge_two_kinds");
+  set_street_kind(&s.dir, LOWER_WAY, Some(AVENIDA));
+
+  merged_at(w, &s.dir);
+
+  let conn = s.ledger();
+  assert_eq!(
+    merged_way_ids_of(&conn, way(LOWER_WAY)),
+    Some(vec![LOWER_WAY, UPPER_WAY])
+  );
+  assert_eq!(
+    street_kind_of(&conn, LOWER_WAY),
+    Some(AVENIDA),
+    "the street takes the kind of its smallest id that has one"
   );
 }
 

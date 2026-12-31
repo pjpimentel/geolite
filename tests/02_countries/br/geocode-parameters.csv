@@ -20,7 +20,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "rua desembargador lauro nogueira 1500, papicu, fortaleza","Rua Desembargador Lauro Nogueira, 1500, Papicu, Fortaleza, Ceará, Brasil","-3.7418914,-38.470132",13,0,0,0,0,0,9,0,0
 "avenida godofredo maciel 2900, maraponga, fortaleza","Avenida Godofredo Maciel, 2900, Maraponga, Fortaleza, Ceará, Brasil","-3.8000938,-38.5732462",24,0,0,0,0,0,23,0,0
 "avenida presidente castelo branco 6417, barra do ceara, fortaleza","Avenida Presidente Castelo Branco, 6417, Barra do Ceará, Fortaleza, Ceará, Brasil","-3.7005764,-38.5869972",4,0,0,0,0,0,3,0,0
-"avenida da universidade 2853, benfica, fortaleza","Avenida da Universidade, 2853, Benfica, Fortaleza, Ceará, Brasil","-3.7418088,-38.5390327",9,0,0,0,0,0,7,0,0
+"avenida da universidade 2853, benfica, fortaleza","Avenida da Universidade, 2853, Benfica, Fortaleza, Ceará, Brasil","-3.7418088,-38.5390327",9,0,0,0,0,0,8,0,0
 "avenida beira mar 3980, mucuripe, fortaleza","Avenida Beira Mar, 3980, Mucuripe, Fortaleza, Ceará, Brasil, 60165-121","-3.7233902,-38.4853796",47,0,0,0,0,0,2,0,0
 "avenida santos dumont 3131, aldeota, fortaleza","Avenida Santos Dumont, 3131, Aldeota, Fortaleza, Ceará, Brasil","-3.736223,-38.49676",7,0,0,0,0,0,6,0,0
 "avenida treze de maio 2081, benfica, fortaleza","Avenida 13 de Maio, 2081, Benfica, Fortaleza, Ceará, Brasil","-3.7443675,-38.5360525",7,0,0,0,0,0,7,0,0
@@ -130,7 +130,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "RUA MARIA QUINTELA 732, conj s/n FORTALEZA-CE","Rua Maria Quintela, 732, Bonsucesso, Fortaleza, Ceará, Brasil","-3.7754879,-38.5870394",18,0,0,0,0,0,1,0,0
 "RUA BARAO DE ARACATI 341 s/n FORTALEZA-CE","Rua Barão de Aracati, 341, Meireles, Fortaleza, Ceará, Brasil, 60115-080","-3.7244,-38.50905",134,0,1,0,0,0,2,0,0
 "RUA PEDRO BORGES 105 105 FORTALEZA-CE","Rua Pedro Borges, 105, Centro, Fortaleza, Ceará, Brasil","-3.72825,-38.52681",1,0,0,0,0,0,1,0,0
-"RUA CONEGO DE CASTRO 5548 5548 FORTALEZA-CE","Avenida Cônego de Castro, 5548, Canindezinho, Fortaleza, Ceará, Brasil","-3.8117467,-38.5976266",201,0,1,0,0,1,3,0,0
+"RUA CONEGO DE CASTRO 5548 5548 FORTALEZA-CE","Avenida Cônego de Castro, 5548, Canindezinho, Fortaleza, Ceará, Brasil","-3.8117467,-38.5976266",145,0,0,0,0,0,3,0,0
 "R FRANCISCA MARIA DA CNC 1545 360 FORTALEZA-CE","Avenida Francisca Maria Conceição, 1545, Planalto Ayrton Senna, Fortaleza, Ceará, Brasil","-3.8365125,-38.5731304",1421,0,1,0,1,1,2,0,0
 "AV PRESIDENTE COSTA E SILVA 3300 3300 FORTALEZA-CE","Avenida Presidente Costa e Silva, 3300, Barroso, Fortaleza, Ceará, Brasil","-3.8287588,-38.5246416",5,0,0,0,0,0,5,0,0
 "RUA SENADOR ALVARO ADOLFO 1789 s/n FORTALEZA-CE","Rua Senador Álvaro Adolfo, 1789, Padre Andrade, Fortaleza, Ceará, Brasil","-3.7340253,-38.583872",3,0,0,0,0,0,3,0,0
@@ -154,5 +154,5 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "rua martins fontes 71, sao paulo, brasil","Rua Martins Fontes, 71, São Paulo, São Paulo, Brasil","-23.548389,-46.6429249",3,0,0,0,0,0,3,0,0
 "rua senador rocha lagoa 164, ouro preto, brasil","Rua Senador Rocha Lagoa, 164, Centro, Ouro Preto, Minas Gerais, Brasil","-20.3843015,-43.5054296",4,0,0,0,0,0,4,0,0
 "rua macau de baixo 104, diamantina, brasil","Rua Macau de Baixo, 104, Diamantina, Minas Gerais, Brasil","-18.2436178,-43.5981854",1,0,0,0,0,0,1,0,0
-"avenida sete de setembro 628, tres coracoes, brasil","Avenida Sete de Setembro, 628, Centro, Três Corações, Minas Gerais, Brasil","-21.7012123,-45.2580952",12,0,0,0,0,0,4,0,0
+"avenida sete de setembro 628, tres coracoes, brasil","Avenida Sete de Setembro, 628, Centro, Três Corações, Minas Gerais, Brasil","-21.7012123,-45.2580952",13,0,0,0,0,0,4,0,0
 "avenida beira mar 2800, fortaleza, brasil","Avenida Beira Mar, 2800, Meireles, Fortaleza, Ceará, Brasil, 60165-120","-3.7262519,-38.4955101",4,0,0,0,0,0,3,0,0

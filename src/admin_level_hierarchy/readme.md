@@ -118,6 +118,13 @@ the pieces as they grow, so two pieces that share an area only through what each
 absorbed still join, which is what a second run would find: a second run finds nothing. a street
 with no area never folds, since nothing says it is one street.
 
+the preset of the country says how much of the name has to be the same
+(`merge_admin_levels_segments`): the kind and the name under `kind_and_name`, the name alone under
+`name_only`, the default, and under `no_merge` nothing folds. under `name_only` the kind does not
+count, missing or different: under the same three conditions `Cais do Apolo` folds into `Avenida
+Cais do Apolo`, and `Travessa Tiradentes` into `Rua Tiradentes`. the street takes the kind of its
+smallest id that has one.
+
 the row that survives is the one with the smallest id of the piece, and it keeps that way. its
 geometry is always a multi-line holding the line of every way as the way has it, its own first and
 the others in id order, and `merged_way_ids` names the way of each line by position, so the ways

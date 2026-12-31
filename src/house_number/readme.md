@@ -172,8 +172,11 @@ ones `normalize` accepts, and groups them into tiles of 2°; for every tile it l
 and hands the
 tiles round-robin to as many threads as the machine has. `linker` is the work of one tile: an
 rtree over the streets' envelopes; for each candidate the street named by its `addr:street`, the
-nearest of them when several share the name, and otherwise the nearest street within 0.15°; the
-stored point is the candidate projected onto that street, and a street whose geometry is neither
+nearest of them when several share the name, and otherwise the nearest street within 0.15°. the word
+of the kind may be missing on one side, up to 0.005° (some 500 m) from the street: a number of
+`Cais do Apolo` is linked to `Avenida Cais do Apolo` when that is the nearer one, and never one of
+`Rua X` to `Avenida X`. the choice has to be right here, before the street merge, because the point
+is written on the street chosen and the merge moves the number and not its point. the stored point is the candidate projected onto that street, and a street whose geometry is neither
 a line nor an area is skipped. the links land in records of up to
 8,192 numbers through `append_links`, with a `progress_report { total, processed }` after each —
 `total` counts candidates and `processed` the numbers written, and the count the cli prints is the

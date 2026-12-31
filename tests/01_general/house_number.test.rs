@@ -6,6 +6,7 @@ use crate::common::house_numbers::{append, synthetic};
 use crate::common::query::{first, levels_of};
 use crate::extract::{REGENERATE, count, extracted, scratch, stage};
 use crate::general::world;
+use crate::street_merge::{set_street_kind, way};
 use geo::{Distance, Euclidean, Geometry};
 use serde_json::{Value, json};
 
@@ -19,6 +20,8 @@ const INJECTED_STREET: &str = "Rua Januário dos Santos";
 const INJECTED_POINT: (f64, f64) = (-23.98202, -46.31005);
 const FIRST_INJECTED_NODE: i64 = 9_000_000_001;
 pub(crate) const NODE_OF_197: u64 = 2_061_634_141;
+const WILLIAN_SPEERS: u64 = 186_405_691;
+const NODE_OF_WILLIAN_SPEERS: u64 = 10_536_279_893;
 
 fn house_numbers_at(w: &world, dir: &Path, extra: &[&str]) -> output {
   let mut args = vec!["exec", "extract-osm-house-numbers"];
@@ -371,6 +374,25 @@ fn _00_08_the_intermediary_data_cannot_be_deleted_before_the_house_numbers_are_l
     out.stderr
   );
   assert!(s.dir.join("osm_data.sqlite3").is_file());
+}
+
+// 00.09. a street mapped without the word of its kind keeps the number that names it in full, even
+// with another street nearer
+#[test]
+#[ignore]
+fn _00_09_a_missing_street_kind_does_not_move_a_number_to_another_street() {
+  let w = world();
+  let s = streets(w, "house_number_street_without_kind");
+  set_street_kind(&s.dir, WILLIAN_SPEERS, None);
+  house_numbers_at(w, &s.dir, &[]);
+
+  assert_eq!(
+    count(
+      &s.ledger(),
+      &format!("SELECT admin_level_id FROM house_numbers WHERE node_id = {NODE_OF_WILLIAN_SPEERS}")
+    ),
+    way(WILLIAN_SPEERS)
+  );
 }
 
 // 01.00. the `#` prefix is a number only where the policy of the country allows it: the world

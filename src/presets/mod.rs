@@ -58,6 +58,7 @@ pub struct preset {
   // the position of a kind in the list is the id `admin_levels.street_kind` stores: a kind is only
   // ever appended, since a reorder or a removal renames the streets of every base built before it
   pub street_kinds: &'static [(&'static str, &'static [&'static str])],
+  pub merge_admin_levels_segments: segments_merge,
   pub index_addresses: index_addresses_preset,
   pub suppress_equal_admin_level_names: bool,
   pub geometry_precision: u8,
@@ -67,6 +68,14 @@ pub struct preset {
 pub struct extract_osm_admin_levels_preset {
   pub admin_levels: &'static [crate::admin_level::level],
   pub name_priority: &'static [&'static str],
+}
+
+#[allow(dead_code)]
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum segments_merge {
+  no_merge,
+  name_only,
+  kind_and_name,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
