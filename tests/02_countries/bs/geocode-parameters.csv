@@ -11,16 +11,16 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "East St, Nassau, New Providence, The Bahamas","East Street, New Providence, The Bahamas","25.073397,-77.3404966",77,0,0,0,0,0,6,0,0
 "Bay St, Nassau, Bahamas","Bay Street, New Providence, The Bahamas","25.0782758,-77.343405",172,0,0,0,0,0,2,0,0
 "Market St., Nassau, Bahamas","Market Street, New Providence, The Bahamas","25.0765303,-77.3435147",78,0,0,0,0,0,1,0,0
-"191 Shirley Street, Nassau, Bahamas","Shirley Street, 191, New Providence, The Bahamas","25.0749699,-77.3313808",203,0,0,0,0,0,1,0,0
+"191 Shirley Street, Nassau, Bahamas","Shirley Street, 191, New Providence, The Bahamas","25.0749699,-77.3313808",202,0,0,0,0,0,1,0,0
 "11 West St, Nassau, Bahamas","West Street, 11, New Providence, The Bahamas","25.0771103,-77.3474045",7,0,0,0,0,0,1,0,0
 "308 E Bay St, Nassau, Bahamas","East Bay Street, 308, New Providence, The Bahamas","25.0739615,-77.3152898",200,0,0,0,0,0,3,0,0
 "101 East Hill Street, Nassau, Bahamas","East Hill Street, 101, New Providence, The Bahamas","25.0751723,-77.3427552",21,0,0,0,0,0,3,0,0
 "20 Village Rd, Nassau, Bahamas","Village Road, 20, New Providence, The Bahamas","25.0673496,-77.3098802",39,0,0,0,0,0,3,0,0
 "21 Wulff Rd, Nassau, Bahamas","Wulff Road, 21, New Providence, The Bahamas","25.057535,-77.321263",48,0,0,0,0,0,6,0,0
 "99 Wulff Road, Nassau, Bahamas","Wulff Road, 99, New Providence, The Bahamas","25.0585598,-77.3334076",146,0,0,0,0,0,4,0,0
-"87 Thompson Blvd, Oakes Field, Nassau","University Boulevard, 87, New Providence, The Bahamas","25.0580518,-77.3598797",63,0,0,0,0,0,4,0,0
+"87 Thompson Blvd, Oakes Field, Nassau","University Boulevard, 87, New Providence, The Bahamas","25.0580518,-77.3598797",62,0,0,0,0,0,4,0,0
 "119 John F. Kennedy Drive, Nassau","John F. Kennedy Drive, 119, New Providence, The Bahamas","25.0550453,-77.3920637",8,0,0,0,0,0,7,0,0
-"1 Baha Mar Blvd, Nassau, Bahamas","Baha Mar Boulevard, 1, New Providence, The Bahamas","25.0703741,-77.3979993",35,0,0,0,0,0,34,0,0
+"1 Baha Mar Blvd, Nassau, Bahamas","Baha Mar Boulevard, 1, New Providence, The Bahamas","25.0703741,-77.3979993",34,0,0,0,0,0,34,0,0
 "W Bay St, Cable Beach, Nassau, Bahamas","West Bay Street, New Providence, The Bahamas","25.0753835,-77.4134708",58,0,0,0,0,0,2,0,0
 "Bernard Rd, Fox Hill, Nassau, Bahamas","Bernard Road, New Providence, The Bahamas","25.0452438,-77.2945639",117,0,0,0,0,0,3,0,0
 "E Mall Dr, Freeport, Grand Bahama, Bahamas","East Mall Drive, City of Freeport, The Bahamas","26.5320964,-78.6928276",13,0,0,0,0,0,8,0,0

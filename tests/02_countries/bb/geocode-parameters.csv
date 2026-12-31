@@ -5,7 +5,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Two Mile Hill, St. Michael","Two Mile Hill, Two Mile Hill, Saint Michael, Barbados","13.1037129,-59.5858506",9,0,0,0,0,0,6,0,0
 "Lower Collymore Rock, Bridgetown, St. Michael","Lower Collymore Rock, Saint Michael, Barbados","13.0924789,-59.6034229",15,0,0,0,0,0,3,0,0
 "4A 3rd Avenue, Belleville, St. Michael","3rd Avenue, 4A, Belleville, Saint Michael, Barbados","13.0949448,-59.6024104",9,0,0,0,0,0,3,0,0
-"57 Goodwood Dr, Graeme Hall, Christ Church","Goodwood Drive, 57, Graeme Hall Park, Christ Church, Barbados","13.0750806,-59.5661087",3,0,0,0,0,0,3,0,0
+"57 Goodwood Dr, Graeme Hall, Christ Church","Goodwood Drive, 57, Graeme Hall Park, Christ Church, Barbados","13.0750806,-59.5661087",3,0,0,0,0,0,2,0,0
 "Constitution Rd, Bridgetown, St. Michael","Constitution Road, Bridgetown, Saint Michael, Barbados","13.0975178,-59.608934",9,0,0,0,0,0,5,0,0
 "Pine East-West Blvd, The Pine, St. Michael","Pine East West Boulevard, The Pine, Saint Michael, Barbados","13.0996835,-59.5828003",8,0,0,0,0,0,5,0,0
 "Errol Barrow Hwy, The Pine, St. Michael","Errol Barrow Highway, The Pine, Saint Michael, Barbados","13.1009842,-59.5795094",27,0,0,0,0,0,7,0,0
@@ -25,7 +25,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Upper Collymore Rock, St. Michael","Collymore Rock Road, Saint Michael, Barbados","13.0934231,-59.5923117",39,0,0,0,0,0,5,0,0
 "Highway 7, Hastings, Christ Church","Hastings Road, Christ Church, Barbados","13.0739225,-59.5938292",13,0,0,0,1,0,2,0,0
 "Oistins Main Rd, Oistins, Ch. Ch.","Oistins Main Road, Christ Church, Barbados","13.0635648,-59.5422163",8,0,0,0,0,0,2,0,0
-"Wildey Main Rd, Wildey, St. Michael","Wildey Main Road, Saint Michael, Barbados","13.0914311,-59.585116",54,0,0,1,0,0,4,0,0
+"Wildey Main Rd, Wildey, St. Michael","Wildey Main Road, Saint Michael, Barbados","13.0914311,-59.585116",22,0,0,0,0,0,4,0,0
 "1 Broad Street, Bridgetown BB11009","Broad Street, 1, Bridgetown, Saint Michael, Barbados","13.0974182,-59.6160503",14,0,0,0,0,0,2,0,0
 "35 Roebuck Street, Bridgetown","Roebuck Street, 35, Bridgetown, Saint Michael, Barbados","13.1005971,-59.6117837",18,0,0,0,0,0,2,0,0
 "141 Roebuck Street, Bridgetown","Roebuck Street, 141, Bridgetown, Saint Michael, Barbados","13.0988687,-59.6136318",3,0,0,0,0,0,2,0,0

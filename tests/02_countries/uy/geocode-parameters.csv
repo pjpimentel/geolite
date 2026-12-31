@@ -1,5 +1,5 @@
 input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
-"doctor javier barrios amorin 1488, montevideo, uruguay","Doctor Javier Barrios Amorín, 1488, Montevideo, Montevideo, Uruguay","-34.9028853,-56.1854687",32,0,0,0,1,0,2,0,0
+"doctor javier barrios amorin 1488, montevideo, uruguay","Doctor Javier Barrios Amorín, 1488, Montevideo, Montevideo, Uruguay","-34.9028853,-56.1854687",2,0,0,0,0,0,2,0,0
 "general artigas 644, aigua, uruguay","General Artigas, 644, Aiguá, Maldonado, Uruguay, 20500","-34.2027263,-54.7678294",2,0,0,0,0,0,2,0,0
 "rincon 1513, young, uruguay","Rincón, 1513, Young, Río Negro, Uruguay, 65100","-32.704628,-57.6361093",2,0,0,0,0,0,3,0,0
 "18 de julio 338, tacuarembo, uruguay","18 de Julio, 338, Tacuarembó, Tacuarembó, Uruguay, 45000","-31.7161841,-55.9833338",2,0,0,0,0,0,2,0,0

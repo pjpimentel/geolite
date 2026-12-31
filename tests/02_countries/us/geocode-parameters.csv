@@ -23,7 +23,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "411 Legislative Avenue, Dover, DE 19901","Legislative Avenue, 411, Dover, Kent County, Delaware, United States","39.157332,-75.5196563",29,0,0,0,0,0,8,0,0
 "801 Shipyard Drive, Wilmington, DE 19801","Shipyard Drive, 801, Wilmington, New Castle County, Delaware, United States","39.7318091,-75.5641738",8,0,0,0,0,0,5,0,0
 "374 E Main St, Newark, DE 19711","East Main Street, 374, Newark, New Castle County, Delaware, United States","39.6855735,-75.7374597",13,0,0,0,0,0,13,0,0
-"400 S Monroe Street, Tallahassee, FL 32399","South Monroe Street, 400, Tallahassee, Leon County, Florida, United States","30.4381328,-84.2825836",20,0,0,0,0,0,19,0,0
+"400 S Monroe Street, Tallahassee, FL 32399","South Monroe Street, 400, Tallahassee, Leon County, Florida, United States","30.4381328,-84.2825836",19,0,0,0,0,0,19,0,0
 "347 Don Shula Drive, Miami Gardens, FL 33056","Don Shula Drive, 347, Miami Gardens, Miami-Dade County, Florida, United States","25.957863,-80.2389542",24,0,0,0,0,0,23,0,0
 "5401 Altamira Dr, Orlando, FL 32819","Altamira Drive, 5401, Orlando, Orange County, Florida, United States","28.4693503,-81.4510515",11,0,0,0,1,0,5,0,0
 "206 Washington Street SW, Atlanta, GA 30334","Washington Street Southwest, 206, Atlanta, Fulton County, Georgia, United States","33.7490822,-84.3880433",9,0,0,0,0,1,10,0,0
@@ -40,7 +40,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "1460 W Chinden Blvd, Meridian, ID 83646","West Chinden Boulevard, 1460, Eagle, Ada County, Idaho, United States","43.6633896,-116.4110631",10,0,0,1,0,0,6,0,0
 "401 S 2nd Street, Springfield, IL 62701","South 2nd Street, 401, Springfield, Sangamon County, Illinois, United States","39.7985808,-89.6549388",16,0,0,0,0,0,14,0,0
 "1060 W Addison Street, Chicago, IL 60613","West Addison Street, 1060, Lake View, Chicago, Lake View Township, Cook County, Illinois, United States","41.9484384,-87.6553327",18,0,1,0,0,0,14,0,0
-"2317 N Cicero Ave, Chicago, IL 60639","North Cicero Avenue, 2317, Belmont Cragin, Chicago, Jefferson Township, Cook County, Illinois, United States","41.9228189,-87.7459145",5,0,0,0,0,0,4,0,0
+"2317 N Cicero Ave, Chicago, IL 60639","North Cicero Avenue, 2317, Belmont Cragin, Chicago, Jefferson Township, Cook County, Illinois, United States","41.9228189,-87.7459145",5,0,0,0,0,0,3,0,0
 "200 W Washington Street, Indianapolis, IN 46204","West Washington Street, 200, Indianapolis, Center Township, Marion County, Indiana, United States","39.7687106,-86.1628562",21,0,0,0,0,0,18,0,0
 "500 S Capitol Avenue, Indianapolis, IN 46225","South Capitol Avenue, 500, Indianapolis, Center Township, Marion County, Indiana, United States","39.7601007,-86.1638877",17,0,0,0,0,0,17,0,0
 "1210 E Dupont Rd, Fort Wayne, IN 46825","Dupont Road, 1210, Fort Wayne, Allen County, Indiana, United States","41.177913,-85.1258112",6,0,0,0,0,0,6,0,0
@@ -58,7 +58,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "995 Main St, Worcester, MA 01603","Main Street, 995, Main South, Worcester, Worcester County, Massachusetts, United States","42.2477159,-71.8261214",4,0,0,0,0,0,4,0,0
 "100 State Circle, Annapolis, MD 21401","State Circle, 100, Annapolis, Anne Arundel County, Maryland, United States","38.9787739,-76.4908889",9,0,0,0,1,0,5,0,0
 "333 W Camden Street, Baltimore, MD 21201","West Camden Street, 333, Baltimore, Maryland, United States, 21230","39.2835126,-76.6219079",27,0,1,0,0,0,0,1,0
-"1399 W 7th St, Frederick, MD 21702","West 7th Street, 1399, Frederick, Frederick County, Maryland, United States","39.4310201,-77.4209869",10,0,0,0,0,0,6,0,0
+"1399 W 7th St, Frederick, MD 21702","West 7th Street, 1399, Frederick, Frederick County, Maryland, United States","39.4310201,-77.4209869",8,0,0,0,0,0,6,0,0
 "210 State Street, Augusta, ME 04330","State Street, 210, Augusta, Kennebec County, Maine, United States","44.3071738,-69.7818272",44,0,0,0,1,0,10,0,0
 "271 Park Avenue, Portland, ME 04102","Park Avenue, 271, Portland, Cumberland County, Maine, United States","43.6564802,-70.2783307",7,0,0,0,0,0,7,0,0
 "632 Broadway, Bangor, ME 04401","Broadway, 632, Bangor Gardens, Bangor, Penobscot County, Maine, United States","44.8222541,-68.7792111",7,0,1,0,0,0,7,0,0
@@ -79,17 +79,17 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "3310 Brooks St, Missoula, MT 59801","Brooks Street, 3310, Missoula, Missoula County, Montana, United States","46.8400605,-114.0296397",8,0,0,0,0,0,6,0,0
 "1 E Edenton Street, Raleigh, NC 27601","East Edenton Street, 1, Raleigh, Wake County, North Carolina, United States","35.7803584,-78.6391291",40,0,0,0,0,0,0,1,0
 "800 S Mint Street, Charlotte, NC 28202","South Mint Street, 800, Charlotte, Mecklenburg County, North Carolina, United States","35.2258289,-80.8528415",19,0,0,0,0,0,18,0,0
-"706 College Rd, Greensboro, NC 27410","College Road, 706, Greensboro, Guilford County, North Carolina, United States","36.0886627,-79.8879272",7,0,0,0,0,0,5,0,0
-"600 E Boulevard Avenue, Bismarck, ND 58505","East Boulevard Avenue, 600, Bismarck, Burleigh County, North Dakota, United States","46.8207466,-100.7825571",49,0,0,0,0,0,0,1,0
+"706 College Rd, Greensboro, NC 27410","College Road, 706, Greensboro, Guilford County, North Carolina, United States","36.0886627,-79.8879272",6,0,0,0,0,0,5,0,0
+"600 E Boulevard Avenue, Bismarck, ND 58505","East Boulevard Avenue, 600, Bismarck, Burleigh County, North Dakota, United States","46.8207466,-100.7825571",48,0,0,0,0,0,0,1,0
 "1800 N University Drive, Fargo, ND 58102","North University Drive, 1800, Fargo, Cass County, North Dakota, United States","46.9029588,-96.8015719",40,0,1,0,0,0,28,0,0
 "4340 Gateway Dr, Grand Forks, ND 58201","Gateway Drive, 4340, Grand Forks, Grand Forks County, North Dakota, United States, 58203","47.9343164,-97.0918478",14,0,0,0,0,0,14,0,0
-"1445 K Street, Lincoln, NE 68508","K Street, 1445, Original Lincoln, Lincoln, Lancaster County, Nebraska, United States","40.8079243,-96.6997142",162,0,0,0,1,0,14,0,0
-"1200 Mike Fahey Street, Omaha, NE 68102","Mike Fahey Street, 1200, Omaha, Douglas County, Nebraska, United States","41.2672006,-95.9320217",18,0,0,0,0,0,16,0,0
+"1445 K Street, Lincoln, NE 68508","K Street, 1445, Original Lincoln, Lincoln, Lancaster County, Nebraska, United States","40.8079243,-96.6997142",21,0,0,0,0,0,14,0,0
+"1200 Mike Fahey Street, Omaha, NE 68102","Mike Fahey Street, 1200, Omaha, Douglas County, Nebraska, United States","41.2672006,-95.9320217",17,0,0,0,0,0,16,0,0
 "2700 S 48th St, Lincoln, NE 68506","South 48th Street, 2700, South 48th, Lincoln, Lancaster County, Nebraska, United States","40.7851667,-96.6530079",8,0,0,0,0,0,7,0,0
 "107 N Main Street, Concord, NH 03301","North Main Street, 107, Concord, Merrimack County, New Hampshire, United States","43.2069126,-71.5380717",13,0,0,0,0,0,13,0,0
 "1 Line Drive, Manchester, NH 03101","Line Drive, 1, Manchester, Hillsborough County, New Hampshire, United States","42.982343,-71.4665784",6,0,0,0,0,0,2,0,0
 "255 Daniel Webster Hwy, Nashua, NH 03060","Daniel Webster Highway, 255, Nashua, Hillsborough County, New Hampshire, United States","42.7083427,-71.4419085",3,0,0,0,0,0,3,0,0
-"125 W State Street, Trenton, NJ 08608","West State Street, 125, Trenton, Mercer County, New Jersey, United States","40.220548,-74.7699865",8,0,0,0,0,0,6,0,0
+"125 W State Street, Trenton, NJ 08608","West State Street, 125, Trenton, Mercer County, New Jersey, United States","40.220548,-74.7699865",7,0,0,0,0,0,6,0,0
 "25 Lafayette Street, Newark, NJ 07102","Lafayette Street, 25, Newark, Essex County, New Jersey, United States","40.733537,-74.1710659",42,0,0,0,0,0,12,0,0
 "260 Central Ave, Jersey City, NJ 07307","Central Avenue, 260, Jersey City, Hudson County, New Jersey, United States","40.743788,-74.0507184",3,0,0,0,0,0,2,0,0
 "490 Old Santa Fe Trail, Santa Fe, NM 87501","Old Santa Fe Trail, 490, Santa Fe, Santa Fe County, New Mexico, United States","35.6822308,-105.9394865",17,0,0,0,0,0,12,0,0
@@ -112,8 +112,8 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "2855 Willamette St, Eugene, OR 97405","Willamette Street, 2855, Eugene, Lane County, Oregon, United States","44.0268186,-123.0903233",10,0,0,0,0,0,4,0,0
 "501 N 3rd Street, Harrisburg, PA 17120","North 3rd Street, 501, Harrisburg, Dauphin County, Pennsylvania, United States","40.2642873,-76.8839587",9,0,0,0,0,0,9,0,0
 "115 Federal Street, Pittsburgh, PA 15212","Federal Street, 115, North Shore, Pittsburgh, Allegheny County, Pennsylvania, United States","40.4474692,-80.0071603",26,0,1,0,0,0,0,1,0
-"7911 Ogontz Ave, Philadelphia, PA 19150","Ogontz Avenue, 7911, West Oak Lane, North Philadelphia, Philadelphia, Philadelphia County, Pennsylvania, United States","40.0729201,-75.1576564",38,0,0,0,0,0,4,0,0
-"82 Smith Street, Providence, RI 02903","Smith Street, 82, Providence, Providence County, Rhode Island, United States","41.8307662,-71.4153037",15,0,0,0,0,0,11,0,0
+"7911 Ogontz Ave, Philadelphia, PA 19150","Ogontz Avenue, 7911, West Oak Lane, North Philadelphia, Philadelphia, Philadelphia County, Pennsylvania, United States","40.0729201,-75.1576564",10,0,0,0,0,0,4,0,0
+"82 Smith Street, Providence, RI 02903","Smith Street, 82, Providence, Providence County, Rhode Island, United States","41.8307662,-71.4153037",12,0,0,0,0,0,11,0,0
 "25 Dorrance Street, Providence, RI 02903","Dorrance Street, 25, Providence, Providence County, Rhode Island, United States","41.824047,-71.4130943",6,0,0,0,0,0,6,0,0
 "876 Bald Hill Rd, Warwick, RI 02886","Bald Hill Road, 876, Warwick, Kent County, Rhode Island, United States","41.7148711,-71.4875691",8,0,0,0,0,0,5,0,0
 "1100 Gervais Street, Columbia, SC 29201","Gervais Street, 1100, Columbia, Richland County, South Carolina, United States","34.0000786,-81.0329971",19,0,0,0,0,0,14,0,0
@@ -138,9 +138,9 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "287 Colchester Avenue, Burlington, VT 05401","Colchester Avenue, 287, Burlington, Chittenden County, Vermont, United States","44.4815326,-73.1876699",28,0,0,0,0,0,28,0,0
 "1205 Williston Rd, South Burlington, VT 05403","Williston Road, 1205, South Burlington, Chittenden County, Vermont, United States","44.467471,-73.1756482",5,0,0,0,0,0,4,0,0
 "416 Sid Snyder Avenue SW, Olympia, WA 98504","Sid Snyder Avenue Southwest, 416, Olympia, Thurston County, Washington, United States","47.0359422,-122.9044452",19,0,0,0,0,0,8,0,0
-"800 Occidental Avenue S, Seattle, WA 98134","Occidental Avenue South, 800, Seattle, King County, Washington, United States","47.5951518,-122.3316394",55,0,0,0,1,0,13,0,0
+"800 Occidental Avenue S, Seattle, WA 98134","Occidental Avenue South, 800, Seattle, King County, Washington, United States","47.5951518,-122.3316394",26,0,0,0,0,0,13,0,0
 "517 W 3rd Ave, Spokane, WA 99204","West 3rd Avenue, 517, Spokane, Spokane County, Washington, United States, 99204","47.6531957,-117.4205647",7,0,0,0,0,0,4,0,0
-"2 E Main Street, Madison, WI 53703","East Main Street, 2, Madison, Dane County, Wisconsin, United States","43.0747008,-89.3841491",20,0,1,0,1,0,13,0,0
+"2 E Main Street, Madison, WI 53703","East Main Street, 2, Madison, Dane County, Wisconsin, United States","43.0747008,-89.3841491",13,0,1,0,0,0,13,0,0
 "1265 Lombardi Avenue, Green Bay, WI 54304","Lombardi Avenue, 1265, Green Bay, Brown County, Wisconsin, United States","44.5013406,-88.0622083",74,0,1,0,0,0,22,0,0
 "2700 W Capitol Dr, Milwaukee, WI 53216","West Capitol Drive, 2700, Garden Homes, Milwaukee, Milwaukee County, Wisconsin, United States","43.0903105,-87.9474798",6,0,0,0,0,0,5,0,0
 "1900 Kanawha Boulevard E, Charleston, WV 25305","Kanawha Boulevard East, 1900, Charleston, Kanawha County, West Virginia, United States","38.3362107,-81.6122345",14,0,0,0,0,0,10,0,0
@@ -149,6 +149,6 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "200 W 24th Street, Cheyenne, WY 82001","West 24th Street, 200, Cheyenne, Laramie County, Wyoming, United States","41.140267,-104.8202125",7,0,0,0,0,0,6,0,0
 "1 Events Drive, Casper, WY 82601","Events Drive, 1, Casper, Natrona County, Wyoming, United States","42.868337,-106.332829",61,0,0,0,0,0,36,0,0
 "3000 Grand Ave, Laramie, WY 82070","East Grand Avenue, 3000, Laramie, Albany County, Wyoming, United States","41.3086258,-105.5569088",5,0,0,0,0,0,5,0,0
-"1600 Pennsylvania Avenue NW, Washington, DC 20500","Pennsylvania Avenue Northwest, 1600, District of Columbia, United States","38.8976763,-77.0365298",29,0,0,0,1,0,12,0,0
+"1600 Pennsylvania Avenue NW, Washington, DC 20500","Pennsylvania Avenue Northwest, 1600, District of Columbia, United States","38.8976763,-77.0365298",12,0,0,0,0,0,12,0,0
 "1500 S Capitol Street SE, Washington, DC 20003","South Capitol Street Southeast, 1500, District of Columbia, United States","38.8730102,-77.0074329",73,0,0,0,0,0,14,0,0
 "424 Rhode Island Ave NE, Washington, DC 20002","Rhode Island Avenue Northeast, 424, District of Columbia, United States","38.920516,-76.999408",8,0,0,0,0,0,3,0,0
