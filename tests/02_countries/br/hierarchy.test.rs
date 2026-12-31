@@ -17,7 +17,6 @@ const MARAPE: i64 = 8_565_773;
 const RANGONI_ROAD: i64 = 63_176_392;
 const GUARUJA: i64 = 596_927;
 const MONTE_CABRAO: i64 = 2_446_148_556;
-const STREETS: i64 = 23_816;
 const VITORIA_LOST_BY_ITS_STATE: i64 = 3_651_635;
 const STATES: usize = 27;
 const PLACE_WAYS: usize = 45;
@@ -157,38 +156,6 @@ fn street_way_of(m: &serde_json::Value) -> u64 {
   level_at(m, 12)
     .and_then(|a| a["osm_way_id"].as_u64())
     .unwrap_or_else(|| panic!("the top match must be a street: {m}"))
-}
-
-// 00.00. the rows: a street is a line, or a fold of lines, even when the way closes on itself
-#[test]
-#[ignore]
-fn _00_00_every_street_is_a_line_or_a_fold_of_lines_even_when_the_way_is_a_ring() {
-  let conn = world().open_sqlite();
-  let streets = ids_where(&conn, "SELECT id FROM admin_levels WHERE admin_level = 12");
-  assert_eq!(streets.len() as i64, STREETS, "{REGENERATE}");
-  for id in &streets {
-    match (geometry_of(&conn, *id), merged_way_ids_of(&conn, *id)) {
-      (Geometry::LineString(_), None) => {}
-      (Geometry::MultiLineString(lines), Some(ways)) => {
-        assert_eq!(lines.0.len(), ways.len(), "street {id}: one way per line");
-        assert_eq!(way(ways[0]), *id, "street {id}: its own way comes first");
-      }
-      (other, ways) => {
-        panic!("street {id} is neither a line nor a traced fold: {other:?}, {ways:?}")
-      }
-    }
-  }
-  match geometry_of(&conn, way(92_741_038)) {
-    Geometry::LineString(ring) => {
-      assert_eq!(ring.0.len(), 31, "the ring of Praça da Paz; {REGENERATE}");
-      assert_eq!(
-        ring.0.first(),
-        ring.0.last(),
-        "Praça da Paz closes on itself"
-      );
-    }
-    other => panic!("Praça da Paz must stay a line, got {other:?}"),
-  }
 }
 
 // 00.01. the rows: a closed place way becomes a polygon, a clipped boundary stays lines
@@ -523,132 +490,6 @@ fn _03_03_a_road_leaving_its_neighbourhood_into_the_next_city_keeps_both_branche
   .map(|path| path.iter().map(|name| name.to_string()).collect())
   .collect();
   assert_eq!(paths, expected, "{REGENERATE}");
-}
-
-// the rows of a listing printed without a terminal, cut by the widths the line of dashes draws:
-// the level, the places inside (blank for a street) and the name, which may hold any spacing
-fn listed(stdout: &str) -> Vec<(String, String, String)> {
-  let mut lines = stdout.lines().skip(1);
-  let widths: Vec<usize> = lines
-    .next()
-    .unwrap_or("")
-    .split("  ")
-    .map(str::len)
-    .collect();
-  let &[level_w, inside_w, _] = widths.as_slice() else {
-    return Vec::new();
-  };
-  lines
-    .map(|line| {
-      let chars: Vec<char> = line.chars().collect();
-      let cut = |from: usize, to: usize| -> String {
-        chars[from.min(chars.len())..to.min(chars.len())]
-          .iter()
-          .collect::<String>()
-          .trim()
-          .to_string()
-      };
-      let inside_from = level_w + 2;
-      let name_from = inside_from + inside_w + 2;
-      (
-        cut(0, level_w),
-        cut(inside_from, inside_from + inside_w),
-        cut(name_from, chars.len()),
-      )
-    })
-    .collect()
-}
-
-// 03.04. the tree: without a terminal the tui prints the folder of a path, the roots by default,
-// walking the downward reads over the fixture level by level, the places lacking a level first,
-// each folder counting the places directly inside it
-#[test]
-#[ignore]
-fn _03_04_the_tui_lists_the_roots_and_the_folders_of_a_path_when_stdout_is_not_a_terminal() {
-  let w = world();
-  let roots = w.geolite(&["tui"]);
-  assert_eq!(roots.status, 0, "stderr: {}", roots.stderr);
-  assert_eq!(
-    listed(&roots.stdout),
-    vec![
-      (
-        "country".to_string(),
-        "1".to_string(),
-        "no country".to_string()
-      ),
-      (
-        "country".to_string(),
-        "27".to_string(),
-        "Brasil".to_string()
-      ),
-    ],
-    "the country and its states, after the city its state loses; {REGENERATE}"
-  );
-
-  let state = w.geolite(&["tui", "Brasil/São Paulo"]);
-  assert_eq!(state.status, 0, "stderr: {}", state.stderr);
-  let rows = listed(&state.stdout);
-  assert_eq!(
-    rows.first(),
-    Some(&(
-      "city".to_string(),
-      "2056".to_string(),
-      "no city".to_string()
-    )),
-    "the places lacking a city come first, in a folder of their own; {REGENERATE}"
-  );
-  assert_eq!(rows.len() - 1, 13, "{REGENERATE}");
-  assert!(rows[1..].iter().all(|(level, _, _)| level == "city"));
-  assert!(
-    rows
-      .iter()
-      .any(|(_, inside, name)| name == "Santos" && inside == "202"),
-    "a city counts the places directly inside it; {REGENERATE}"
-  );
-
-  let santos = w.geolite(&["tui", "Brasil/São Paulo/Santos"]);
-  assert_eq!(santos.status, 0, "stderr: {}", santos.stderr);
-  let rows = listed(&santos.stdout);
-  assert_eq!(
-    rows.first(),
-    Some(&(
-      "neighborhood".to_string(),
-      "169".to_string(),
-      "no neighborhood".to_string()
-    )),
-    "the streets lacking a neighbourhood come first, in a folder of their own; {REGENERATE}"
-  );
-  assert_eq!(rows.len() - 1, 33, "{REGENERATE}");
-  assert!(
-    rows[1..]
-      .iter()
-      .all(|(level, _, _)| level == "neighborhood")
-  );
-  assert!(rows.iter().any(|(_, _, name)| name == "Aparecida"));
-  assert_eq!(
-    w.geolite(&["tui", "brasil/são paulo/santos"]).stdout,
-    santos.stdout,
-    "the case of a path is ignored"
-  );
-
-  let outside = w.geolite(&["tui", "Brasil/São Paulo/Santos/no neighborhood"]);
-  assert_eq!(outside.status, 0, "stderr: {}", outside.stderr);
-  let rows = listed(&outside.stdout);
-  assert_eq!(rows.len(), 169, "{REGENERATE}");
-  assert!(
-    rows
-      .iter()
-      .all(|(level, inside, _)| level == "street" && inside.is_empty()),
-    "the streets of the city inside no neighbourhood, counting nothing"
-  );
-
-  let cubatao = w.geolite(&["tui", "Brasil/São Paulo/Cubatão"]);
-  assert_eq!(cubatao.status, 0, "stderr: {}", cubatao.stderr);
-  assert_eq!(
-    cubatao.stdout.trim(),
-    "no places under Brasil / São Paulo / Cubatão",
-    "a clipped city holds nothing"
-  );
 }
 
 // 03.05. the tree: a path that leads nowhere is refused, naming the segment and the folder

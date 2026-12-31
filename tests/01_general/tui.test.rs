@@ -1,11 +1,50 @@
 use crate::admin_level_hierarchy::{area, resolved_at, street};
 use crate::common::leaf::{MAP_COLUMNS, MAP_ROWS, assert_the_map_fits, opened};
+use crate::extract::REGENERATE;
 use crate::general::world;
 
 const COUNTRY: u64 = 1;
 const CITY: u64 = 3;
 const NEIGHBORHOOD: u64 = 5;
 const STREET: u64 = 10;
+
+fn row(level: &str, inside: &str, name: &str) -> (String, String, String) {
+  (level.to_string(), inside.to_string(), name.to_string())
+}
+
+// the rows of a listing printed without a terminal, cut by the widths the line of dashes draws:
+// the level, the places inside (blank for a street) and the name, which may hold any spacing
+fn listed(stdout: &str) -> Vec<(String, String, String)> {
+  let mut lines = stdout.lines().skip(1);
+  let widths: Vec<usize> = lines
+    .next()
+    .unwrap_or("")
+    .split("  ")
+    .map(str::len)
+    .collect();
+  let &[level_w, inside_w, _] = widths.as_slice() else {
+    return Vec::new();
+  };
+  lines
+    .map(|line| {
+      let chars: Vec<char> = line.chars().collect();
+      let cut = |from: usize, to: usize| -> String {
+        chars[from.min(chars.len())..to.min(chars.len())]
+          .iter()
+          .collect::<String>()
+          .trim()
+          .to_string()
+      };
+      let inside_from = level_w + 2;
+      let name_from = inside_from + inside_w + 2;
+      (
+        cut(0, level_w),
+        cut(inside_from, inside_from + inside_w),
+        cut(name_from, chars.len()),
+      )
+    })
+    .collect()
+}
 
 // 00.00. the level opened is the deepest the base holds: in a base without streets the city is
 // listed counting nothing and opens its address, drawn inside the country, with a line for every
@@ -209,5 +248,102 @@ fn _00_04_a_data_path_of_several_bases_lists_a_folder_per_base() {
     Some(vec!["country", "27", "Brasil"]),
     "the folder of a base lists its roots:\n{}",
     entered.stdout
+  );
+}
+
+// 00.05. without a terminal the tui prints the folder of a path, the roots by default,
+// walking the downward reads over the fixture level by level, the places lacking a level first,
+// each folder counting the places directly inside it
+#[test]
+#[ignore]
+fn _00_05_the_tui_lists_the_roots_and_the_folders_of_a_path_when_stdout_is_not_a_terminal() {
+  let w = world();
+  let roots = w.geolite(&["tui"]);
+  assert_eq!(roots.status, 0, "stderr: {}", roots.stderr);
+  assert_eq!(
+    listed(&roots.stdout),
+    [row("country", "27", "Brasil")],
+    "the country and its states; {REGENERATE}"
+  );
+
+  let state = w.geolite(&["tui", "Brasil/São Paulo"]);
+  assert_eq!(state.status, 0, "stderr: {}", state.stderr);
+  let rows = listed(&state.stdout);
+  assert_eq!(
+    rows.first(),
+    Some(&row("city", "2041", "no city")),
+    "the places lacking a city come first, in a folder of their own; {REGENERATE}"
+  );
+  assert_eq!(rows.len() - 1, 12, "{REGENERATE}");
+  assert!(rows[1..].iter().all(|(level, _, _)| level == "city"));
+  assert!(
+    rows.contains(&row("city", "202", "Santos")),
+    "a city counts the places directly inside it; {REGENERATE}"
+  );
+
+  let santos = w.geolite(&["tui", "Brasil/São Paulo/Santos"]);
+  assert_eq!(santos.status, 0, "stderr: {}", santos.stderr);
+  let rows = listed(&santos.stdout);
+  assert_eq!(
+    rows.first(),
+    Some(&row("neighborhood", "169", "no neighborhood")),
+    "the streets lacking a neighbourhood come first, in a folder of their own; {REGENERATE}"
+  );
+  assert_eq!(rows.len() - 1, 33, "{REGENERATE}");
+  assert!(
+    rows[1..]
+      .iter()
+      .all(|(level, _, _)| level == "neighborhood")
+  );
+  assert!(rows.iter().any(|(_, _, name)| name == "Aparecida"));
+  assert_eq!(
+    w.geolite(&["tui", "brasil/são paulo/santos"]).stdout,
+    santos.stdout,
+    "the case of a path is ignored"
+  );
+
+  let outside = w.geolite(&["tui", "Brasil/São Paulo/Santos/no neighborhood"]);
+  assert_eq!(outside.status, 0, "stderr: {}", outside.stderr);
+  let rows = listed(&outside.stdout);
+  assert_eq!(rows.len(), 169, "{REGENERATE}");
+  assert!(
+    rows
+      .iter()
+      .all(|(level, inside, _)| level == "street" && inside.is_empty()),
+    "the streets of the city inside no neighbourhood, counting nothing"
+  );
+
+  let cubatao = w.geolite(&["tui", "Brasil/São Paulo/Cubatão"]);
+  assert_eq!(cubatao.status, 0, "stderr: {}", cubatao.stderr);
+  assert_eq!(
+    cubatao.stdout.trim(),
+    "no places under Brasil / São Paulo / Cubatão",
+    "a clipped city holds nothing"
+  );
+}
+
+// 00.06. a place outside every country is listed at the roots, in a folder of its own that comes
+// first
+#[test]
+#[ignore]
+fn _00_06_a_place_outside_every_country_is_listed_in_a_folder_of_its_own() {
+  let w = world();
+  let dir = resolved_at(
+    w,
+    "tui_city_outside_the_country",
+    &[
+      area(COUNTRY, 2, "Country", [-10.0, -10.0], [20.0, 10.0]),
+      area(CITY, 8, "City", [30.0, 30.0], [35.0, 35.0]),
+    ],
+  );
+
+  let roots = w.geolite_in(&dir, &["tui"]);
+  assert_eq!(roots.status, 0, "stderr: {}", roots.stderr);
+  assert_eq!(
+    listed(&roots.stdout),
+    [
+      row("country", "1", "no country"),
+      row("country", "0", "Country")
+    ]
   );
 }

@@ -22,6 +22,7 @@ const EUCLIDES_WAYS: [u64; 5] = [
   858_402_098,
 ];
 const EUCLIDES_ACROSS_THE_GAP: u64 = 482_330_396;
+const PRACA_DA_PAZ: u64 = 92_741_038;
 const RUA: u8 = 0;
 const AVENIDA: u8 = 1;
 const SAO_PAULO: i64 = 596_409;
@@ -109,13 +110,17 @@ pub(crate) fn resolved(w: &world, name: &str) -> scratch {
   s
 }
 
-fn lines_of(conn: &rusqlite::Connection, id: i64) -> Vec<LineString<f64>> {
+fn geometry_of(conn: &rusqlite::Connection, id: i64) -> Geometry<f64> {
   let wkb: Vec<u8> = conn
     .query_row("SELECT wkb FROM admin_levels WHERE id = ?1", [id], |r| {
       r.get(0)
     })
     .unwrap_or_else(|e| panic!("no admin_levels row {id}: {e}"));
-  match decode_wkb(&wkb) {
+  decode_wkb(&wkb)
+}
+
+fn lines_of(conn: &rusqlite::Connection, id: i64) -> Vec<LineString<f64>> {
+  match geometry_of(conn, id) {
     Geometry::LineString(line) => vec![line],
     Geometry::MultiLineString(lines) => lines.0,
     other => panic!("street {id} is not a line: {other:?}"),
@@ -761,6 +766,44 @@ fn _00_14_the_index_stages_alone_do_not_fold() {
   let conn = s.ledger();
   assert_eq!(street_rows(&conn), STREETS, "{REGENERATE}");
   assert_eq!(traced_rows(&conn), 0);
+}
+
+// 00.15. a street is a line, or a fold of lines, even when the way closes on itself
+#[test]
+#[ignore]
+fn _00_15_every_street_is_a_line_or_a_fold_of_lines_even_when_the_way_is_a_ring() {
+  let conn = world().open_sqlite();
+  let streets: Vec<i64> = conn
+    .prepare("SELECT id FROM admin_levels WHERE admin_level = 12")
+    .expect("failed to prepare the streets")
+    .query_map([], |r| r.get(0))
+    .expect("failed to query the streets")
+    .map(|r| r.expect("failed to read a street"))
+    .collect();
+  assert_eq!(streets.len() as i64, STREETS_AFTER, "{REGENERATE}");
+  for id in &streets {
+    match (geometry_of(&conn, *id), merged_way_ids_of(&conn, *id)) {
+      (Geometry::LineString(_), None) => {}
+      (Geometry::MultiLineString(lines), Some(ways)) => {
+        assert_eq!(lines.0.len(), ways.len(), "street {id}: one way per line");
+        assert_eq!(way(ways[0]), *id, "street {id}: its own way comes first");
+      }
+      (other, ways) => {
+        panic!("street {id} is neither a line nor a traced fold: {other:?}, {ways:?}")
+      }
+    }
+  }
+  match geometry_of(&conn, way(PRACA_DA_PAZ)) {
+    Geometry::LineString(ring) => {
+      assert_eq!(ring.0.len(), 31, "the ring of Praça da Paz; {REGENERATE}");
+      assert_eq!(
+        ring.0.first(),
+        ring.0.last(),
+        "Praça da Paz closes on itself"
+      );
+    }
+    other => panic!("Praça da Paz must stay a line, got {other:?}"),
+  }
 }
 
 // 01.00. two different post codes are two streets
