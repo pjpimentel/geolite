@@ -8,6 +8,9 @@ use std::sync::OnceLock;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::{Duration, Instant};
 
+use super::admin_levels_by_location;
+use super::house_numbers;
+
 pub const BIN: &str = env!("CARGO_BIN_EXE_geolite");
 
 pub struct scenario {
@@ -254,12 +257,32 @@ impl world {
   }
 }
 
+// every area with each of its parents, 0 for a root, whichever table the parent is stored in
+const SQL_CREATE_EDGES: &str = "
+  CREATE TEMP VIEW admin_levels_edges AS
+  SELECT id AS admin_level_id, parent_id
+  FROM admin_levels
+  WHERE parent_id IS NOT NULL
+  UNION ALL
+  SELECT admin_level_id, parent_id
+  FROM admin_levels_other_parents
+";
+
 pub fn open_sqlite_at(path: &Path) -> rusqlite::Connection {
-  rusqlite::Connection::open_with_flags(
+  let conn = rusqlite::Connection::open_with_flags(
     path,
     rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY | rusqlite::OpenFlags::SQLITE_OPEN_NO_MUTEX,
   )
-  .unwrap_or_else(|e| panic!("failed to open {}: {e}", path.display()))
+  .unwrap_or_else(|e| panic!("failed to open {}: {e}", path.display()));
+  view_edges(&conn);
+  house_numbers::load_into(&conn, path);
+  conn
+}
+
+fn view_edges(conn: &rusqlite::Connection) {
+  conn
+    .execute_batch(SQL_CREATE_EDGES)
+    .expect("failed to create the view of the edges");
 }
 
 pub struct response {
@@ -687,17 +710,13 @@ const BRAZILIAN_STREET_KINDS: [&str; 7] = [
   "Rua", "Avenida", "Praça", "Travessa", "Estrada", "Rodovia", "Alameda",
 ];
 
-pub fn relabel_base(sqlite_path: &Path, iso: Option<&str>) {
+fn spell_street_kinds(sqlite_path: &Path) {
   const SQL_NAME_WITH_ITS_KIND: &str = "
     UPDATE admin_levels
     SET
       name = ?1 || ' ' || name,
       street_kind = NULL
     WHERE street_kind = ?2
-  ";
-  const SQL_RELABEL_COUNTRY: &str = "
-    UPDATE admin_levels
-    SET country_iso_code = ?1
   ";
 
   let conn = rusqlite::Connection::open(sqlite_path)
@@ -707,13 +726,29 @@ pub fn relabel_base(sqlite_path: &Path, iso: Option<&str>) {
       .execute(SQL_NAME_WITH_ITS_KIND, rusqlite::params![word, id])
       .expect("failed to put the street kind back into the name");
   }
-  conn
-    .execute(SQL_RELABEL_COUNTRY, [iso])
-    .expect("failed to relabel the country of every row");
+}
+
+// the folder of a base names its country: `zz` is no country, so its base is read under the
+// default preset
+const NO_COUNTRY: &str = "zz";
+
+fn only_base_folder(data_path: &Path) -> PathBuf {
+  let mut folders: Vec<PathBuf> = std::fs::read_dir(data_path)
+    .unwrap_or_else(|e| panic!("failed to list {}: {e}", data_path.display()))
+    .flatten()
+    .map(|entry| entry.path())
+    .filter(|path| path.join("data.sqlite3").exists())
+    .collect();
+  assert_eq!(folders.len(), 1, "one base in {}", data_path.display());
+  folders.remove(0)
 }
 
 pub fn relabel_country(data_path: &Path, iso: Option<&str>) {
-  relabel_base(&data_path.join("br/data.sqlite3"), iso);
+  let from = only_base_folder(data_path);
+  spell_street_kinds(&from.join("data.sqlite3"));
+  let to = data_path.join(iso.unwrap_or(NO_COUNTRY).to_ascii_lowercase());
+  std::fs::rename(&from, &to)
+    .unwrap_or_else(|e| panic!("failed to rename {}: {e}", from.display()));
 }
 
 // a scratch read as one database: its brazilian base, packed by a build or still a folder, or
@@ -730,7 +765,15 @@ pub fn open_scratch(dir: &Path) -> rusqlite::Connection {
   if packed.exists() {
     return open_sqlite_at(&packed);
   }
-  let base = dir.join("br/data.sqlite3");
+  let brazil = dir.join("br/data.sqlite3");
+  let relabelled = ["co", NO_COUNTRY]
+    .iter()
+    .map(|iso| dir.join(iso).join("data.sqlite3"))
+    .find(|path| path.exists());
+  let base = match relabelled {
+    Some(path) if !brazil.exists() => path,
+    _ => brazil,
+  };
   let osm_data = dir.join("osm_data.sqlite3");
   let main = if base.exists() { &base } else { &osm_data };
   let conn = rusqlite::Connection::open(main)
@@ -746,6 +789,8 @@ pub fn open_scratch(dir: &Path) -> rusqlite::Connection {
       .execute_batch(SQL_LEDGER_VIEW)
       .expect("failed to view the ledger");
   }
+  view_edges(&conn);
+  house_numbers::load_into(&conn, main);
   conn
 }
 
@@ -764,10 +809,7 @@ impl world {
     let folder = dir.join(iso);
     unpack_base(&self.sqlite_path, &folder);
     if iso != "br" {
-      relabel_base(
-        &folder.join("data.sqlite3"),
-        Some(&iso.to_ascii_uppercase()),
-      );
+      spell_street_kinds(&folder.join("data.sqlite3"));
     }
   }
 }
@@ -808,8 +850,22 @@ pub fn packed_entries(packed: &Path) -> Vec<String> {
     .collect()
 }
 
-// a packed base written back as the folder a build packs: the pages as `data.sqlite3`, every
-// file of the index under `index.tantivy`
+pub fn is_packed(base: &Path) -> bool {
+  base
+    .extension()
+    .is_some_and(|extension| extension == "geolite")
+}
+
+pub fn packed_entry(packed: &Path, name: &str) -> Option<Vec<u8>> {
+  let (bytes, entries) = packed_toc(packed);
+  entries
+    .into_iter()
+    .find(|(entry, _, _)| entry == name)
+    .map(|(_, offset, len)| bytes[offset..offset + len].to_vec())
+}
+
+// a packed base written back as the folder a build packs: the pages as `data.sqlite3`, the pbf
+// files beside them, every file of the index under `index.tantivy`
 pub fn unpack_base(packed: &Path, folder: &Path) {
   let (bytes, entries) = packed_toc(packed);
   let index = folder.join("index.tantivy");
@@ -823,7 +879,12 @@ pub fn unpack_base(packed: &Path, folder: &Path) {
   std::fs::write(folder.join("data.sqlite3"), &bytes[..pages])
     .expect("failed to write the pages of the base");
   for (name, offset, len) in entries {
-    std::fs::write(index.join(&name), &bytes[offset..offset + len])
+    let to = if [house_numbers::FILE, admin_levels_by_location::FILE].contains(&name.as_str()) {
+      folder
+    } else {
+      &index
+    };
+    std::fs::write(to.join(&name), &bytes[offset..offset + len])
       .unwrap_or_else(|e| panic!("failed to write {name}: {e}"));
   }
 }
@@ -855,14 +916,14 @@ pub fn decode_wkb(blob: &[u8]) -> geo::Geometry<f64> {
   crate::common::twkb::decode(blob).expect("undecodable geometry")
 }
 
-// the merged_way_ids column as it is stored: a jsonb array, read back as text
+// the merged_way_ids column as it is stored: delta varints, one per line of the geometry
 pub fn merged_way_ids_of(conn: &rusqlite::Connection, id: i64) -> Option<Vec<u64>> {
-  let text: Option<String> = conn
+  let blob: Option<Vec<u8>> = conn
     .query_row(
-      "SELECT JSON(merged_way_ids) FROM admin_levels WHERE id = ?1",
+      "SELECT merged_way_ids FROM admin_levels WHERE id = ?1",
       [id],
       |r| r.get(0),
     )
     .unwrap_or_else(|e| panic!("no admin_levels row {id}: {e}"));
-  text.map(|text| serde_json::from_str(&text).expect("merged_way_ids is not a json array of ids"))
+  blob.map(|blob| crate::common::twkb::decode_ids(&blob).expect("undecodable merged_way_ids"))
 }

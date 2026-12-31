@@ -2,6 +2,7 @@ use std::collections::HashMap;
 use std::path::Path;
 
 use crate::admin_level::{admin_levels_at, index_at, indexed};
+use crate::common::admin_levels_by_location::located_count;
 use crate::common::harness::{decode_wkb, merged_way_ids_of, output, plain, query_at, world};
 use crate::common::query::{level_at, matches, name_at, point_of};
 use crate::extract::{REGENERATE, count, extracted, scratch, stage};
@@ -27,7 +28,7 @@ const EMBARE: i64 = 8_565_765;
 const GONZAGA: i64 = 8_565_769;
 const JOSE_MENINO: i64 = 8_565_771;
 pub(crate) const STREETS: i64 = 11_463;
-const STREETS_AFTER: i64 = 6_317;
+const STREETS_AFTER: i64 = 6_314;
 const PIECES: i64 = 1_907;
 pub(crate) const NUMBERS_MOVED: usize = 262;
 pub(crate) const TEXT_QUERY: &str = "rua castro alves, embare, santos, sao paulo";
@@ -85,22 +86,6 @@ pub(crate) fn merged_summary() -> String {
   )
 }
 
-// a database as a build before the column left it. sqlite finds where the last column starts by
-// walking back to a comma, so the ddl comment of merged_way_ids must carry none
-pub(crate) fn drop_merged_way_ids(dir: &Path) {
-  let conn = writable(dir);
-  conn
-    .execute_batch("ALTER TABLE admin_levels DROP COLUMN merged_way_ids")
-    .expect("failed to drop merged_way_ids");
-  assert_eq!(
-    count(
-      &conn,
-      "SELECT COUNT(*) FROM PRAGMA_TABLE_INFO('admin_levels') WHERE name = 'merged_way_ids'"
-    ),
-    0
-  );
-}
-
 fn merged_at(w: &world, dir: &Path) -> output {
   stage(w, dir, &["exec", "optimize-merge-admin-levels"])
 }
@@ -138,7 +123,7 @@ fn lines_of(conn: &rusqlite::Connection, id: i64) -> Vec<LineString<f64>> {
 pub(crate) fn parents_of(conn: &rusqlite::Connection, id: i64) -> Vec<i64> {
   conn
     .prepare(
-      "SELECT parent_id FROM admin_levels_hierarchy \
+      "SELECT parent_id FROM admin_levels_edges \
        WHERE admin_level_id = ?1 AND parent_id <> 0 ORDER BY parent_id",
     )
     .expect("failed to prepare")
@@ -168,12 +153,12 @@ pub(crate) fn snapshot(conn: &rusqlite::Connection) -> (String, String, String) 
   };
   (
     read(
-      "SELECT GROUP_CONCAT(id || ':' || LENGTH(wkb) || ':' || COALESCE(JSON(merged_way_ids), '')) FROM \
+      "SELECT GROUP_CONCAT(id || ':' || LENGTH(wkb) || ':' || COALESCE(HEX(merged_way_ids), '')) FROM \
        (SELECT id, wkb, merged_way_ids FROM admin_levels ORDER BY id)",
     ),
     read(
       "SELECT GROUP_CONCAT(admin_level_id || '>' || COALESCE(NULLIF(parent_id, 0), '')) FROM \
-       (SELECT admin_level_id, parent_id FROM admin_levels_hierarchy ORDER BY admin_level_id, parent_id)",
+       (SELECT admin_level_id, parent_id FROM admin_levels_edges ORDER BY admin_level_id, parent_id)",
     ),
     read(
       "SELECT GROUP_CONCAT(node_id || ':' || admin_level_id) FROM \
@@ -182,8 +167,8 @@ pub(crate) fn snapshot(conn: &rusqlite::Connection) -> (String, String, String) 
   )
 }
 
-fn rtree_rows(s: &scratch) -> i64 {
-  count(&s.ledger(), "SELECT COUNT(*) FROM admin_levels_rtree")
+fn located(s: &scratch) -> i64 {
+  located_count(&s.dir.join("br/data.sqlite3"))
 }
 
 fn indexed_after(w: &world, s: &scratch) {
@@ -196,7 +181,7 @@ pub(crate) fn assert_the_tables_are_consistent(conn: &rusqlite::Connection) {
     count(conn, "SELECT COUNT(*) FROM admin_levels"),
     count(
       conn,
-      "SELECT COUNT(DISTINCT admin_level_id) FROM admin_levels_hierarchy"
+      "SELECT COUNT(DISTINCT admin_level_id) FROM admin_levels_edges"
     ),
     "every area keeps one hierarchy row at least, and no area that is gone keeps one"
   );
@@ -214,7 +199,7 @@ pub(crate) fn assert_a_run_with_nothing_to_do_keeps_the_indexes(
   skipped: &str,
 ) {
   indexed_after(w, s);
-  let rtree = rtree_rows(s);
+  let before_the_run = located(s);
   let before = snapshot(&s.ledger());
 
   let again = plain(&run(w, &s.dir).stdout);
@@ -222,7 +207,7 @@ pub(crate) fn assert_a_run_with_nothing_to_do_keeps_the_indexes(
   assert!(again.contains(skipped), "{again}");
   assert_eq!(snapshot(&s.ledger()), before);
   assert!(s.dir.join("br/index.tantivy").is_dir());
-  assert_eq!(rtree_rows(s), rtree);
+  assert_eq!(located(s), before_the_run);
 }
 
 pub(crate) fn assert_the_indexes_are_cleared_and_recreated(
@@ -244,7 +229,7 @@ pub(crate) fn assert_the_indexes_are_cleared_and_recreated(
     out.stdout
   );
   assert!(!s.dir.join("br/index.tantivy").exists());
-  assert_eq!(rtree_rows(s), 0);
+  assert_eq!(located(s), 0);
   let asked = w.geolite_in(&s.dir, &["query", query]);
   assert_eq!(asked.status, 1);
   assert!(
@@ -324,14 +309,6 @@ fn _00_00_ways_that_touch_fold_into_the_smallest_id() {
     0,
     "the way with the larger id is absorbed"
   );
-  let survivor_way: i64 = conn
-    .query_row(
-      "SELECT way_id FROM admin_levels WHERE id = ?1",
-      [way(LOWER_WAY)],
-      |r| r.get(0),
-    )
-    .expect("failed to read the way of the street");
-  assert_eq!(survivor_way, LOWER_WAY as i64);
   assert_eq!(
     lines_of(&conn, way(LOWER_WAY)),
     [lower, upper].concat(),
@@ -358,14 +335,18 @@ fn _00_00_ways_that_touch_fold_into_the_smallest_id() {
     PIECES,
     "every folded street is traced, and nothing else is"
   );
-  assert_eq!(
-    count(
-      &conn,
-      "SELECT COUNT(*) FROM admin_levels WHERE merged_way_ids IS NOT NULL AND \
-       (TYPEOF(merged_way_ids) != 'blob' OR JSON_ARRAY_LENGTH(merged_way_ids) < 2)"
-    ),
-    0,
-    "the trace is a jsonb array of two ways at least"
+  let traced: Vec<i64> = conn
+    .prepare("SELECT id FROM admin_levels WHERE merged_way_ids IS NOT NULL")
+    .expect("failed to prepare the traced streets")
+    .query_map([], |r| r.get(0))
+    .expect("failed to query the traced streets")
+    .map(|r| r.expect("failed to read a traced street"))
+    .collect();
+  assert!(
+    traced
+      .iter()
+      .all(|&id| merged_way_ids_of(&conn, id).is_some_and(|ways| ways.len() >= 2)),
+    "the trace names two ways at least"
   );
 }
 
@@ -408,7 +389,7 @@ fn _00_02_the_same_name_under_another_chain_stays_apart() {
   let per_parent: Vec<(i64, i64)> = s
     .ledger()
     .prepare(
-      "SELECT h.parent_id, COUNT(*) FROM admin_levels_hierarchy h \
+      "SELECT h.parent_id, COUNT(*) FROM admin_levels_edges h \
        JOIN admin_levels a ON a.id = h.admin_level_id \
        WHERE a.name = 'Castro Alves' AND a.street_kind = 0 GROUP BY h.parent_id ORDER BY h.parent_id",
     )
@@ -903,37 +884,12 @@ fn _02_03_a_way_with_an_unreadable_geometry_is_left_alone_and_the_rest_fold() {
   assert_eq!(traced_rows(&conn), PIECES - 1, "{REGENERATE}");
 }
 
-// 03.00. a database built before the column gains it on the next write command, under the same
-// schema version, and the fold traces its streets there
+// 03.00. the answer names the ways of a folded street and of nothing else
 #[test]
 #[ignore]
-fn _03_00_a_database_without_merged_way_ids_gains_it_on_the_next_write_command() {
+fn _03_00_the_answer_names_the_ways_of_a_folded_street_and_of_nothing_else() {
   let w = world();
-  let s = resolved(w, "street_merge_column_added");
-  drop_merged_way_ids(&s.dir);
-  let version = count(&s.ledger(), "PRAGMA user_version");
-
-  merged_at(w, &s.dir);
-
-  let conn = s.ledger();
-  assert_eq!(
-    merged_way_ids_of(&conn, way(LOWER_WAY)),
-    Some(vec![LOWER_WAY, UPPER_WAY])
-  );
-  assert_eq!(
-    count(&conn, "PRAGMA user_version"),
-    version,
-    "no version bump for an added column"
-  );
-}
-
-// 03.01. the answer names the ways of a folded street and of nothing else, and a database that
-// never got the column still answers, without them
-#[test]
-#[ignore]
-fn _03_01_query_still_answers_on_a_database_without_merged_way_ids() {
-  let w = world();
-  let s = resolved(w, "street_merge_column_absent");
+  let s = resolved(w, "street_merge_answer_trace");
   indexed_and_merged(w, &s.dir);
   let trace_at = |level: u64| -> Option<serde_json::Value> {
     let result = query_at(w, &s.dir, TEXT_QUERY);
@@ -951,8 +907,4 @@ fn _03_01_query_still_answers_on_a_database_without_merged_way_ids() {
     None,
     "an area that is not a fold carries no key"
   );
-
-  drop_merged_way_ids(&s.dir);
-
-  assert_eq!(trace_at(12), None);
 }

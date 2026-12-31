@@ -39,10 +39,18 @@ fn _00_00_the_deepest_level_of_a_base_without_streets_is_the_one_opened() {
   let leaf = opened(w, &dir, "Country/City");
   assert_eq!(
     leaf.own_names(),
-    ["name", "label", "point", "osm relation", "id"]
+    [
+      "name",
+      "label",
+      "country code",
+      "point",
+      "osm relation",
+      "id"
+    ]
   );
   assert_eq!(leaf.field("name"), Some("City"));
   assert_eq!(leaf.field("label"), Some("City, Country"));
+  assert_eq!(leaf.field("country code"), Some("BR"));
   assert_eq!(leaf.field("point"), Some("1.50000, 1.50000"));
   assert_eq!(leaf.field("osm relation"), Some("3"));
   assert_eq!(
@@ -130,7 +138,7 @@ fn _00_02_a_place_with_no_area_above_it_is_framed_on_itself() {
 
   assert_eq!(
     leaf.own_names(),
-    ["name", "label", "point", "osm way", "id"]
+    ["name", "label", "country code", "point", "osm way", "id"]
   );
   assert_eq!(leaf.field("label"), Some("Street"));
   assert_eq!(leaf.levels_held(), [("12 (street)", "Street (way 10)")]);

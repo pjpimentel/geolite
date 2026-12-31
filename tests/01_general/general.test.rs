@@ -184,11 +184,11 @@ fn _00_07_hierarchy_is_populated_for_every_admin_level() {
     .expect("failed to count admin_levels");
   let hierarchy: i64 = conn
     .query_row(
-      "SELECT COUNT(DISTINCT admin_level_id) FROM admin_levels_hierarchy",
+      "SELECT COUNT(DISTINCT admin_level_id) FROM admin_levels_edges",
       [],
       |r| r.get(0),
     )
-    .expect("failed to count admin_levels_hierarchy");
+    .expect("failed to count admin_levels_edges");
   assert_eq!(
     levels, hierarchy,
     "every admin level must get at least one edge, a root's included"
