@@ -396,28 +396,6 @@ fn _02_00_the_hierarchy_stage_is_deterministic() {
   );
 }
 
-// 02.02. each index stage names what it finished, in order
-#[test]
-#[ignore]
-fn _02_02_each_index_stage_names_what_it_finished() {
-  let w = world();
-  let s = extracted(w, "index_every_stage", "2", &[]);
-  admin_levels_at(w, &s.dir, "2,4,8", &[]);
-
-  let stdout = plain(&indexed(w, &s.dir));
-  assert_in_order(
-    &stdout,
-    &[
-      "clearing hierarchy",
-      "indexed hierarchy in",
-      "clearing addresses",
-      "indexed addresses in",
-      "clearing coordinates",
-      "indexed coordinates in",
-    ],
-  );
-}
-
 // 02.01. the hierarchy row, not the area, is the unit of search
 #[test]
 #[ignore]
@@ -442,6 +420,28 @@ fn _02_01_the_search_index_is_built_from_the_hierarchy_rows() {
   let top = first(&found);
   assert_eq!(levels_of(top).last(), Some(&8));
   assert_eq!(name_at(top, 8).as_deref(), Some("Santos"));
+}
+
+// 02.02. each index stage names what it finished, in order
+#[test]
+#[ignore]
+fn _02_02_each_index_stage_names_what_it_finished() {
+  let w = world();
+  let s = extracted(w, "index_every_stage", "2", &[]);
+  admin_levels_at(w, &s.dir, "2,4,8", &[]);
+
+  let stdout = plain(&indexed(w, &s.dir));
+  assert_in_order(
+    &stdout,
+    &[
+      "clearing hierarchy",
+      "indexed hierarchy in",
+      "clearing addresses",
+      "indexed addresses in",
+      "clearing coordinates",
+      "indexed coordinates in",
+    ],
+  );
 }
 
 // 03.00. a geometry the column cannot read warns and answers nothing, instead of taking the query

@@ -12,7 +12,7 @@ use geo::{Contains, Geometry, LineString, Point};
 
 pub(crate) const LOWER_WAY: u64 = 255_710_390;
 pub(crate) const UPPER_WAY: u64 = 729_205_713;
-const APART_WAYS: [u64; 2] = [169_924_327, 489_092_642];
+pub(crate) const APART_WAYS: [u64; 2] = [169_924_327, 489_092_642];
 const EUCLIDES_CROSSING: u64 = 38_791_238;
 const EUCLIDES_WAYS: [u64; 5] = [
   EUCLIDES_CROSSING,
@@ -187,11 +187,23 @@ pub(crate) fn assert_the_tables_are_consistent(conn: &rusqlite::Connection) {
     ),
     "every area keeps one hierarchy row at least, and no area that is gone keeps one"
   );
-  assert_eq!(
-    count(conn, "SELECT COUNT(*) FROM pragma_foreign_key_check"),
-    0,
-    "no edge and no number may point at a row that is gone"
-  );
+  for (table, column) in [
+    ("admin_levels_edges", "admin_level_id"),
+    ("admin_levels_edges", "parent_id"),
+    ("house_numbers", "admin_level_id"),
+  ] {
+    assert_eq!(
+      count(
+        conn,
+        &format!(
+          "SELECT COUNT(*) FROM {table} \
+           WHERE {column} <> 0 AND {column} NOT IN (SELECT id FROM admin_levels)"
+        )
+      ),
+      0,
+      "{table}.{column} points at a row that is gone"
+    );
+  }
 }
 
 pub(crate) fn assert_a_run_with_nothing_to_do_keeps_the_indexes(
@@ -266,37 +278,42 @@ pub(crate) fn assert_the_ledger_counts_the_extraction(conn: &rusqlite::Connectio
   assert_eq!(houses, count(conn, "SELECT COUNT(*) FROM house_numbers"));
 }
 
+fn set_column(dir: &Path, osm_id: u64, column: &str, value: impl rusqlite::ToSql) {
+  let changed = writable(dir)
+    .execute(
+      &format!("UPDATE admin_levels SET {column} = ?2 WHERE id = ?1"),
+      rusqlite::params![way(osm_id), value],
+    )
+    .unwrap_or_else(|e| panic!("failed to write {column}: {e}"));
+  assert_eq!(changed, 1, "{REGENERATE}");
+}
+
+fn column_of<T: rusqlite::types::FromSql>(
+  conn: &rusqlite::Connection,
+  osm_id: u64,
+  column: &str,
+) -> Option<T> {
+  conn
+    .query_row(
+      &format!("SELECT {column} FROM admin_levels WHERE id = ?1"),
+      [way(osm_id)],
+      |r| r.get(0),
+    )
+    .unwrap_or_else(|e| panic!("failed to read {column}: {e}"))
+}
+
 fn set_post_codes(dir: &Path, codes: [(u64, Option<&str>); 2]) {
-  let conn = writable(dir);
   for (osm_id, code) in codes {
-    let changed = conn
-      .execute(
-        "UPDATE admin_levels SET post_code = ?2 WHERE id = ?1",
-        rusqlite::params![way(osm_id), code],
-      )
-      .expect("failed to write the post code");
-    assert_eq!(changed, 1, "{REGENERATE}");
+    set_column(dir, osm_id, "post_code", code);
   }
 }
 
 pub(crate) fn set_street_kind(dir: &Path, osm_id: u64, kind: Option<u8>) {
-  let changed = writable(dir)
-    .execute(
-      "UPDATE admin_levels SET street_kind = ?2 WHERE id = ?1",
-      rusqlite::params![way(osm_id), kind],
-    )
-    .expect("failed to write the street kind");
-  assert_eq!(changed, 1, "{REGENERATE}");
+  set_column(dir, osm_id, "street_kind", kind);
 }
 
 fn street_kind_of(conn: &rusqlite::Connection, osm_id: u64) -> Option<u8> {
-  conn
-    .query_row(
-      "SELECT street_kind FROM admin_levels WHERE id = ?1",
-      [way(osm_id)],
-      |r| r.get(0),
-    )
-    .expect("failed to read the street kind")
+  column_of(conn, osm_id, "street_kind")
 }
 
 // 00.00. ways that touch fold into the one with the smallest id, keeping the lines of both
@@ -789,13 +806,7 @@ fn _01_01_a_missing_post_code_does_not_split_a_street() {
   merged_at(w, &s.dir);
 
   let conn = s.ledger();
-  let code: Option<String> = conn
-    .query_row(
-      "SELECT post_code FROM admin_levels WHERE id = ?1",
-      [way(LOWER_WAY)],
-      |r| r.get(0),
-    )
-    .expect("failed to read the post code of the street");
+  let code: Option<String> = column_of(&conn, LOWER_WAY, "post_code");
   assert_eq!(
     code.as_deref(),
     Some("11000-001"),
@@ -855,6 +866,25 @@ fn _01_03_two_street_kinds_of_one_name_fold_into_one_street() {
     Some(AVENIDA),
     "the street takes the kind of its smallest id that has one"
   );
+}
+
+// 01.04. the road number of a street survives the fold, whichever of its ways carries it
+#[test]
+#[ignore]
+fn _01_04_a_street_takes_the_road_number_of_the_way_that_had_one() {
+  const ROAD: &str = "SP-055";
+
+  let w = world();
+  let s = resolved(w, "street_merge_road_ref");
+  set_column(&s.dir, LOWER_WAY, "road_ref", None::<&str>);
+  set_column(&s.dir, UPPER_WAY, "road_ref", ROAD);
+
+  merged_at(w, &s.dir);
+
+  let conn = s.ledger();
+  assert_eq!(rows_of(&conn, &[UPPER_WAY]), 0, "{REGENERATE}");
+  let road: Option<String> = column_of(&conn, LOWER_WAY, "road_ref");
+  assert_eq!(road.as_deref(), Some(ROAD));
 }
 
 // 02.00. it needs a resolved hierarchy: without one it says so and changes nothing

@@ -21,6 +21,12 @@ mod admin_level_hierarchy;
 #[path = "house_number.test.rs"]
 mod house_number;
 
+#[path = "house_numbers_file.test.rs"]
+mod house_numbers_file;
+
+#[path = "admin_levels_by_location_file.test.rs"]
+mod admin_levels_by_location_file;
+
 #[path = "isolated_admin_levels.test.rs"]
 mod isolated_admin_levels;
 
@@ -29,6 +35,9 @@ mod build;
 
 #[path = "street_merge.test.rs"]
 mod street_merge;
+
+#[path = "geometry_precision.test.rs"]
+mod geometry_precision;
 
 #[path = "tui.test.rs"]
 mod tui;

@@ -409,76 +409,6 @@ fn _05_name_priority_falls_back_key_by_key() {
   );
 }
 
-// 18. every row is written to the base of the country whose boundary holds it, the boundary the
-// preset carries and not the relation of the extract: the states, the cities and the streets of
-// the fixture are all brazilian, with no country relation extracted at all
-#[test]
-#[ignore]
-fn _18_every_row_lands_in_the_base_of_the_country_whose_boundary_holds_it() {
-  const SQL_LEVELS: &str = "
-    SELECT DISTINCT admin_level
-    FROM admin_levels
-    ORDER BY admin_level
-  ";
-
-  let w = world();
-  let s = extracted(w, "extract_country_of_every_row", "2", &[]);
-  admin_levels_at(w, &s.dir, "4,8", &[]);
-  admin_levels_at(w, &s.dir, "12", &[]);
-  let levels: Vec<u8> = s
-    .ledger()
-    .prepare(SQL_LEVELS)
-    .expect("failed to prepare")
-    .query_map([], |r| r.get(0))
-    .expect("failed to query")
-    .map(|r| r.expect("failed to read a level"))
-    .collect();
-  assert_eq!(
-    levels,
-    vec![4, 8, 12],
-    "the three levels, and no country relation"
-  );
-  let bases: Vec<String> = std::fs::read_dir(&s.dir)
-    .expect("failed to list the data path")
-    .flatten()
-    .filter(|entry| entry.path().join("data.sqlite3").exists())
-    .map(|entry| entry.file_name().to_string_lossy().into_owned())
-    .collect();
-  assert_eq!(
-    bases,
-    ["br"],
-    "every state, city and street is brazilian, so no base of a neighbour was written; {REGENERATE}"
-  );
-}
-
-// 19. a way tagged `boundary` is a border drawn on the map, never a street: the fixture carries
-// the ways of the brazilian border, named in portuguese and spanish, and none of them is a row
-#[test]
-#[ignore]
-fn _19_a_way_tagged_boundary_is_not_a_street() {
-  const SQL_NAMED_BOUNDARY_WAYS: &str = "
-    SELECT COUNT(*)
-    FROM osm_ways
-    WHERE JSON_EXTRACT(payload, '$.tags.boundary') IS NOT NULL
-      AND JSON_EXTRACT(payload, '$.tags.name') IS NOT NULL
-  ";
-  const SQL_BORDER_STREETS: &str = "
-    SELECT COUNT(*)
-    FROM admin_levels
-    WHERE admin_level = 12
-      AND (name LIKE 'Frontera %' OR name LIKE 'Fronteira %' OR name LIKE 'Border %')
-  ";
-
-  let w = world();
-  let s = extracted(w, "extract_boundary_ways", "2", &[]);
-  admin_levels_at(w, &s.dir, "12", &[]);
-  assert!(
-    count(&s.osm_data(), SQL_NAMED_BOUNDARY_WAYS) > 0,
-    "{REGENERATE}"
-  );
-  assert_eq!(count(&s.ledger(), SQL_BORDER_STREETS), 0);
-}
-
 // 06. the stage refuses to run before the chunk index and leaves the ledger untouched
 #[test]
 #[ignore]
@@ -858,6 +788,76 @@ fn _17_a_pbf_a_stage_cannot_read_fails_aloud() {
     "stderr: {}",
     out.stderr
   );
+}
+
+// 18. every row is written to the base of the country whose boundary holds it, the boundary the
+// preset carries and not the relation of the extract: the states, the cities and the streets of
+// the fixture are all brazilian, with no country relation extracted at all
+#[test]
+#[ignore]
+fn _18_every_row_lands_in_the_base_of_the_country_whose_boundary_holds_it() {
+  const SQL_LEVELS: &str = "
+    SELECT DISTINCT admin_level
+    FROM admin_levels
+    ORDER BY admin_level
+  ";
+
+  let w = world();
+  let s = extracted(w, "extract_country_of_every_row", "2", &[]);
+  admin_levels_at(w, &s.dir, "4,8", &[]);
+  admin_levels_at(w, &s.dir, "12", &[]);
+  let levels: Vec<u8> = s
+    .ledger()
+    .prepare(SQL_LEVELS)
+    .expect("failed to prepare")
+    .query_map([], |r| r.get(0))
+    .expect("failed to query")
+    .map(|r| r.expect("failed to read a level"))
+    .collect();
+  assert_eq!(
+    levels,
+    vec![4, 8, 12],
+    "the three levels, and no country relation"
+  );
+  let bases: Vec<String> = std::fs::read_dir(&s.dir)
+    .expect("failed to list the data path")
+    .flatten()
+    .filter(|entry| entry.path().join("data.sqlite3").exists())
+    .map(|entry| entry.file_name().to_string_lossy().into_owned())
+    .collect();
+  assert_eq!(
+    bases,
+    ["br"],
+    "every state, city and street is brazilian, so no base of a neighbour was written; {REGENERATE}"
+  );
+}
+
+// 19. a way tagged `boundary` is a border drawn on the map, never a street: the fixture carries
+// the ways of the brazilian border, named in portuguese and spanish, and none of them is a row
+#[test]
+#[ignore]
+fn _19_a_way_tagged_boundary_is_not_a_street() {
+  const SQL_NAMED_BOUNDARY_WAYS: &str = "
+    SELECT COUNT(*)
+    FROM osm_ways
+    WHERE JSON_EXTRACT(payload, '$.tags.boundary') IS NOT NULL
+      AND JSON_EXTRACT(payload, '$.tags.name') IS NOT NULL
+  ";
+  const SQL_BORDER_STREETS: &str = "
+    SELECT COUNT(*)
+    FROM admin_levels
+    WHERE admin_level = 12
+      AND (name LIKE 'Frontera %' OR name LIKE 'Fronteira %' OR name LIKE 'Border %')
+  ";
+
+  let w = world();
+  let s = extracted(w, "extract_boundary_ways", "2", &[]);
+  admin_levels_at(w, &s.dir, "12", &[]);
+  assert!(
+    count(&s.osm_data(), SQL_NAMED_BOUNDARY_WAYS) > 0,
+    "{REGENERATE}"
+  );
+  assert_eq!(count(&s.ledger(), SQL_BORDER_STREETS), 0);
 }
 
 // 20. one process at a time writes the osm_data: a second writer is refused aloud, and runs once

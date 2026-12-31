@@ -701,8 +701,6 @@ pub fn query_at(w: &world, data_path: &Path, text: &str) -> serde_json::Value {
   serde_json::from_str(&out.stdout).expect("the query must print json")
 }
 
-// the preset of a row is its country's: a base answers under another country, or under the
-// default preset, once every row is relabelled
 // the street kinds of the brazilian preset, in its order: a relabelled base reads its kinds from
 // the list of the new country, so the word goes back into the name first and the base keeps the
 // names it was built with
@@ -743,6 +741,8 @@ fn only_base_folder(data_path: &Path) -> PathBuf {
   folders.remove(0)
 }
 
+// the preset of a base is its country's: it answers under another country, or under the default
+// preset, once its folder is renamed
 pub fn relabel_country(data_path: &Path, iso: Option<&str>) {
   let from = only_base_folder(data_path);
   spell_street_kinds(&from.join("data.sqlite3"));
@@ -911,7 +911,6 @@ pub fn remove_sealed_dir(path: &Path) {
   let _ = std::fs::remove_dir_all(path);
 }
 
-// a copy of a file the build sealed is the test's to change
 pub fn decode_wkb(blob: &[u8]) -> geo::Geometry<f64> {
   crate::common::twkb::decode(blob).expect("undecodable geometry")
 }
