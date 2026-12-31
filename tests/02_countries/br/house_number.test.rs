@@ -1,5 +1,4 @@
-use crate::br::base::world;
-use crate::br::hierarchy::{REGENERATE, geometry_of, way};
+use crate::br::base::{REGENERATE, geometry_of, way, world};
 use crate::common::ask::ask;
 use crate::common::harness::{decode_wkb, query_at, record_of, relabel_country};
 use crate::common::query::{

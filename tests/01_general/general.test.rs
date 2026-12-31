@@ -288,6 +288,17 @@ fn _00_12_the_tantivy_index_of_a_base_is_one_segment() {
   );
 }
 
+// 00.13. pipeline integrity
+#[test]
+#[ignore]
+fn _00_13_header_stage_reports_the_fixture_generator() {
+  let w = world();
+  assert!(
+    w.build_stdout.contains("geolite-e2e-fixture/1"),
+    "the header stage must report the generator written by build-fixture.sh"
+  );
+}
+
 // 01.00. contract
 #[test]
 #[ignore]
@@ -1092,6 +1103,34 @@ fn _01_31_the_text_query_matches_are_exactly_these() {
         "similarity": 1.0,
       },
     ]),
+  );
+}
+
+// 01.32. a multi-megabyte body stays identity-encoded
+#[test]
+#[ignore]
+fn _01_32_a_multi_megabyte_response_stays_identity_encoded() {
+  let w = world();
+  let s = w.start_server();
+  let answer = get(s.port, &format!("/geocode?query={}", encode(ANY_POINT))).json();
+  let r = get(
+    s.port,
+    &format!("/address?id={}", encode(id_of(first(&answer)))),
+  );
+  assert_eq!(r.status, 200);
+  assert!(
+    r.body.len() > 32 * 1024,
+    "expected a large body, got {} bytes",
+    r.body.len()
+  );
+  assert!(
+    r.header("transfer-encoding").is_none(),
+    "the response must not be chunked"
+  );
+  assert_eq!(
+    r.header("content-length")
+      .and_then(|v| v.parse::<usize>().ok()),
+    Some(r.body.len())
   );
 }
 

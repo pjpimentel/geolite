@@ -25,17 +25,17 @@ const EUCLIDES_ACROSS_THE_GAP: u64 = 482_330_396;
 const PRACA_DA_PAZ: u64 = 92_741_038;
 const RUA: u8 = 0;
 const AVENIDA: u8 = 1;
-const SAO_PAULO: i64 = 596_409;
-const GUARUJA: i64 = 596_927;
-const EMBARE: i64 = 8_565_765;
+pub(crate) const SAO_PAULO: i64 = 596_409;
+pub(crate) const GUARUJA: i64 = 596_927;
+pub(crate) const EMBARE: i64 = 8_565_765;
 const GONZAGA: i64 = 8_565_769;
-const JOSE_MENINO: i64 = 8_565_771;
+pub(crate) const JOSE_MENINO: i64 = 8_565_771;
 pub(crate) const STREETS: i64 = 11_463;
 const STREETS_AFTER: i64 = 6_272;
 const PIECES: i64 = 1_916;
 pub(crate) const NUMBERS_MOVED: usize = 262;
 pub(crate) const TEXT_QUERY: &str = "rua castro alves, embare, santos, sao paulo";
-const EUCLIDES_GONZAGA_QUERY: &str = "rua euclides da cunha, gonzaga, santos, sao paulo";
+pub(crate) const EUCLIDES_GONZAGA_QUERY: &str = "rua euclides da cunha, gonzaga, santos, sao paulo";
 const EUCLIDES_JOSE_MENINO_QUERY: &str = "rua euclides da cunha, jose menino, santos, sao paulo";
 
 pub(crate) fn way(osm_id: u64) -> i64 {
@@ -110,7 +110,7 @@ pub(crate) fn resolved(w: &world, name: &str) -> scratch {
   s
 }
 
-fn geometry_of(conn: &rusqlite::Connection, id: i64) -> Geometry<f64> {
+pub(crate) fn geometry_of(conn: &rusqlite::Connection, id: i64) -> Geometry<f64> {
   let wkb: Vec<u8> = conn
     .query_row("SELECT wkb FROM admin_levels WHERE id = ?1", [id], |r| {
       r.get(0)
