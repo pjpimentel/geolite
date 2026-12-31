@@ -17,7 +17,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "avenida calle 26 69d-91, bogota, colombia","Avenida Calle 26, 69d-91, Localidad Fontibón, Bogotá Distrito Capital - Municipio, Bogotá, Distrito Capital, Colombia, 11001","4.6615645,-74.1098478",23,1,1,0,0,0,9,0,0
 "calle del sargento mayor 6-87, cartagena de indias, colombia","Calle del Sargento Mayor, 6-87, Cartagena de Indias, Bolívar, Colombia","10.4270531,-75.5488118",4,0,0,0,0,0,4,0,0
 "carrera 37 10a-29, medellin, colombia","Carrera 37, 10a-29, Comuna 14 - El Poblado, Medellín, Antioquia, Colombia, 0500","6.2104392,-75.5664834",518,1,1,0,0,0,4,0,0
-"avenida 30 de agosto 46-81, pereira, colombia","Avenida 30 de Agosto, 46-81, El Jardín, Pereira, Risaralda, Colombia","4.8154808,-75.7182932",5,1,1,0,0,0,1,0,0
+"avenida 30 de agosto 46-81, pereira, colombia","Avenida 30 de Agosto, 46-81, El Jardín, Pereira, Risaralda, Colombia","4.8154808,-75.7182932",4,1,1,0,0,0,1,0,0
 "carrera 4 1a-12, palestina, colombia","Carrera 4, 1a-12, Palestina, Huila, Colombia","1.72232,-76.1313917",1,0,0,0,0,0,1,0,0
 "calle real del cabrero 41-89, cartagena de indias, colombia","Calle Real del Cabrero, 41-89, Cartagena de Indias, Bolívar, Colombia","10.4311363,-75.5440975",2,0,0,0,0,0,2,0,0
 "calle 51 45-57, medellin, colombia","Calle 51, 45-57, Comuna 10 - La Candelaria, Medellín, Antioquia, Colombia, 0500","6.2488395,-75.5643379",190,1,1,0,0,1,1,0,0

@@ -10,7 +10,6 @@ use crate::progress_report;
 
 const TILE_SIZE: f64 = 2.0;
 const WKB_BATCH: usize = 500;
-const CHUNK_SIZE: usize = 500;
 
 type tile = (i64, i64);
 
@@ -52,13 +51,15 @@ impl house_number_link {
     }
     let mut processed: u64 = 0;
     for (base, links) in bases.iter().zip(by_base) {
-      for chunk in links.chunks(CHUNK_SIZE) {
-        processed += repository::batch_insert_links(base, chunk) as u64;
+      let country = crate::database::store::country_of_base(base);
+      let precision = crate::presets::for_country(country).geometry_precision;
+      repository::append_links(base, links, precision, |appended| {
+        processed += appended;
         on_progress(progress_report {
           total: Some(total),
           processed,
         });
-      }
+      });
     }
     processed
   }
@@ -79,18 +80,28 @@ fn load_meta(bases: &[&Connection]) -> street_meta {
 // a value that means "no number" is the country's to name (`s/n` in portuguese and spanish), and
 // the country of a node is the one of the street it was linked to
 fn drop_non_values(links: &mut Vec<house_number_link>, meta: &[street_centre_row]) {
-  let country_of: HashMap<i64, Option<&str>> = meta
-    .iter()
-    .map(|m| (m.id, m.country_iso_code.as_deref()))
-    .collect();
+  let countries = countries_of(meta);
   links.retain(|link| {
-    let iso = country_of
-      .get(&(link.street_id.raw() as i64))
-      .copied()
-      .flatten();
-    let policy = crate::presets::for_country(iso).house_numbers;
+    let policy = crate::presets::for_country(country_of(&countries, link)).house_numbers;
     !link.number.is_dropped(policy.drop_values)
   });
+}
+
+fn countries_of(meta: &[street_centre_row]) -> HashMap<i64, Option<&str>> {
+  meta
+    .iter()
+    .map(|m| (m.id, m.country_iso_code))
+    .collect()
+}
+
+fn country_of<'a>(
+  countries: &HashMap<i64, Option<&'a str>>,
+  link: &house_number_link,
+) -> Option<&'a str> {
+  countries
+    .get(&(link.street_id.raw() as i64))
+    .copied()
+    .flatten()
 }
 
 fn tile_of(lon: f64, lat: f64) -> tile {
@@ -131,7 +142,7 @@ fn load_streets(
         .map(|m| m.id),
     );
   }
-  let names: HashMap<i64, &str> = meta.rows.iter().map(|m| (m.id, m.name.as_str())).collect();
+  let rows: HashMap<i64, &street_centre_row> = meta.rows.iter().map(|m| (m.id, m)).collect();
   let mut by_base: Vec<Vec<i64>> = (0..bases.len()).map(|_| Vec::new()).collect();
   for id in needed {
     by_base[meta.base_of[&id]].push(id);
@@ -140,7 +151,7 @@ fn load_streets(
   for (base, ids) in bases.iter().zip(by_base) {
     for chunk in ids.chunks(WKB_BATCH) {
       for (id, wkb) in crate::admin_level::repository::geometry_by_ids(base, chunk) {
-        if let Some(street) = street::from_geometry(id, names[&id].to_string(), wkb.geometry()) {
+        if let Some(street) = street::from_geometry(rows[&id], wkb.geometry()) {
           streets.insert(id, Arc::new(street));
         }
       }

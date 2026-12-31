@@ -58,8 +58,10 @@ pub struct preset {
   // the position of a kind in the list is the id `admin_levels.street_kind` stores: a kind is only
   // ever appended, since a reorder or a removal renames the streets of every base built before it
   pub street_kinds: &'static [(&'static str, &'static [&'static str])],
+  pub merge_admin_levels_segments: segments_merge,
   pub index_addresses: index_addresses_preset,
   pub suppress_equal_admin_level_names: bool,
+  pub geometry_precision: u8,
 }
 
 #[derive(Clone, Copy)]
@@ -68,11 +70,26 @@ pub struct extract_osm_admin_levels_preset {
   pub name_priority: &'static [&'static str],
 }
 
+#[allow(dead_code)]
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum segments_merge {
+  no_merge,
+  name_only,
+  kind_and_name,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum text_transformation {
+  lowercase,
+  fold_accents,
+}
+
 #[derive(Clone, Copy)]
 pub struct index_addresses_preset {
   pub abbreviations: &'static [(&'static str, &'static str)],
   pub level_aliases: &'static [(crate::admin_level::level, &'static str, &'static str)],
   pub spelled_numbers: &'static [(&'static str, &'static str)],
+  pub text_transformations: &'static [text_transformation],
   pub boosts: crate::admin_level_hierarchy::tantivy_boosts,
 }
 
@@ -118,6 +135,15 @@ pub const COUNTRY_PRESETS: &[&preset] = &[
   &vc::PRESET,
   &ve::PRESET,
 ];
+
+const _: () = {
+  assert!(DEFAULT.geometry_precision <= crate::admin_level::twkb::OSM_PRECISION);
+  let mut at = 0;
+  while at < COUNTRY_PRESETS.len() {
+    assert!(COUNTRY_PRESETS[at].geometry_precision <= crate::admin_level::twkb::OSM_PRECISION);
+    at += 1;
+  }
+};
 
 pub fn for_country(iso: Option<&str>) -> preset {
   let Some(iso) = iso else {

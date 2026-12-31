@@ -4,23 +4,27 @@ use geo::{Centroid, Closest, ClosestPoint, Geometry, Point};
 use rusqlite::Connection;
 
 use super::entity::{leaf, match_sources, query_match, round5};
-use super::house_number;
+use super::house_number::{self, placed_number};
 use super::{filter, query_opts};
-use crate::admin_level::level;
+use crate::admin_level::{admin_levels_by_location, level};
 use crate::admin_level::repository::admin_area_row;
 use crate::admin_level_hierarchy::search_index::{self, search_hit, search_tier, tantivy_index};
-use crate::house_number::{house_number_resolution, house_number_scenario, policy, token};
+use crate::house_number::{house_numbers, policy, token};
 
 const MAX_FTS_HITS: u8 = 50;
 
 // a region restricts the ranking inside tantivy rather than filtering after the fts cut, so a
 // match of the region ranked below the global cap is not lost; the exact containment of the
 // polygon runs in the filters
-pub(super) fn region_of(conn: &Connection, opts: &query_opts) -> Option<Vec<i64>> {
+pub(super) fn region_of(
+  conn: &Connection,
+  admin_levels_by_location: &admin_levels_by_location,
+  opts: &query_opts,
+) -> Option<Vec<i64>> {
   opts
     .bounding
     .as_ref()
-    .map(|b| crate::admin_level::spatial_index::ids_in_bounding_box(conn, b.envelope))
+    .map(|b| admin_levels_by_location.ids_in_bounding_box(conn, b.envelope))
 }
 
 // the fts runs on the full text: a number can be part of the street name ("25" in
@@ -49,6 +53,7 @@ pub(super) fn hits_at(
 
 pub(super) fn matches_of(
   conn: &Connection,
+  house_numbers: &house_numbers,
   iso: &str,
   text: &str,
   query_tokens: &[String],
@@ -60,14 +65,14 @@ pub(super) fn matches_of(
   ids.dedup();
   let mut sources = match_sources::load(conn, iso, &ids);
   sources.load_leaf_boxes(conn);
-  let records = crate::admin_level::repository::load_full_by_ids(conn, &ids);
+  let records = crate::admin_level::repository::load_full_by_ids(conn, sources.country, &ids);
   let record_map: HashMap<i64, &admin_area_row> = records.iter().map(|r| (r.id, r)).collect();
   let streets: Vec<&admin_area_row> = records
     .iter()
     .filter(|r| r.admin_level == level::street)
     .collect();
   let numbers =
-    house_number::from_query(conn, text, &streets, |id| sources.house_number_policy_of(id));
+    house_number::from_query(house_numbers, text, &streets, |_| sources.house_number_policy());
 
   // one match per hit: a hit is one path of an area, and its ordinal names the path
   let mut matches: Vec<query_match> = hits
@@ -82,13 +87,11 @@ pub(super) fn matches_of(
         );
         return None;
       };
-      build_match(record, &sources, query_tokens, hit, path, numbers.get(&record.id), opts)
+      let number = numbers.get(&record.id);
+      build_match(record, &sources, query_tokens, hit, path, number, opts)
     })
     .collect();
 
-  // bm25 first; among the segments of one street, which share a score, the one that placed the
-  // number wins the tie through the similarity nudge, and the rest keep the collector's order,
-  // which is by area id
   matches.sort_by(|a, b| {
     b.score
       .partial_cmp(&a.score)
@@ -130,12 +133,12 @@ fn build_match(
   query_tokens: &[String],
   hit: &search_hit,
   path: &[i64],
-  resolution: Option<&house_number_resolution>,
+  number: Option<&placed_number>,
   opts: &query_opts,
 ) -> Option<query_match> {
   let geom = record.wkb.as_ref()?.geometry();
   let centroid = resting_point(record, geom, sources, path)?;
-  let point = resolution.map_or(centroid, |placed| placed.point);
+  let point = number.map_or(centroid, |placed| placed.resolution.point);
 
   let ancestors = sources.ancestors_of(path.iter());
   let leaf = leaf {
@@ -152,19 +155,9 @@ fn build_match(
     ancestors.iter().map(|a| (a.name.as_str(), a.post_code.as_deref())),
   );
 
-  let mut similarity = round5(coverage as f64) as f32;
-  // nudge similarity so a match whose number came from the street's own numbers outranks the
-  // bare street and the ones that presumed it from less
-  if resolution.is_some_and(|placed| {
-    matches!(
-      placed.origin.scenario(),
-      house_number_scenario::from_osm_data
-        | house_number_scenario::presumed_from_multiple_references_from_street
-    )
-  }) {
-    similarity = round5(similarity as f64 + 0.01) as f32;
-  }
-  let reported = resolution.map(house_number::reported);
+  let bonus = number.map_or(0.0, |placed| placed.similarity_bonus);
+  let similarity = round5(coverage as f64 + bonus) as f32;
+  let reported = number.map(|placed| house_number::reported(&placed.resolution));
 
   Some(query_match {
     similarity: Some(similarity),

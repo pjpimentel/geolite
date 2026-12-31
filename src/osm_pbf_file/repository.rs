@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 use rusqlite::Connection;
 
 use crate::database::table;
@@ -445,8 +447,12 @@ pub fn count_admin_levels_per_file(conn: &Connection) -> Vec<(u32, i64)> {
       COALESCE(way_to_file.file_id, relation_to_file.file_id) AS file_id,
       COUNT(*)
     FROM base.admin_levels
-    LEFT JOIN way_to_file ON way_to_file.osm_id = base.admin_levels.way_id
-    LEFT JOIN relation_to_file ON relation_to_file.osm_id = base.admin_levels.relation_id
+    LEFT JOIN way_to_file
+      ON way_to_file.osm_id = (base.admin_levels.id >> 1)
+      AND (base.admin_levels.id & 1) = 0
+    LEFT JOIN relation_to_file
+      ON relation_to_file.osm_id = (base.admin_levels.id >> 1)
+      AND (base.admin_levels.id & 1) = 1
     WHERE base.admin_levels.wkb IS NOT NULL
       AND COALESCE(way_to_file.file_id, relation_to_file.file_id) IS NOT NULL
     GROUP BY 1
@@ -455,7 +461,26 @@ pub fn count_admin_levels_per_file(conn: &Connection) -> Vec<(u32, i64)> {
   counts_per_file(conn, SQL_COUNT_ADMIN_LEVELS_PER_FILE)
 }
 
-pub fn count_house_numbers_per_file(conn: &Connection) -> Vec<(u32, i64)> {
+pub fn count_house_numbers_per_file(
+  conn: &Connection,
+  by_admin_level: &HashMap<i64, u64>,
+) -> Vec<(u32, i64)> {
+  const SQL_CREATE_NUMBERED: &str = "
+    CREATE TEMP TABLE numbered_admin_levels (
+      admin_level_id INTEGER PRIMARY KEY,
+      numbers INTEGER NOT NULL
+    )
+  ";
+  const SQL_INSERT_NUMBERED: &str = "
+    INSERT INTO numbered_admin_levels (
+      admin_level_id,
+      numbers
+    ) VALUES (
+      ?1,
+      ?2
+    )
+  ";
+  const SQL_DROP_NUMBERED: &str = "DROP TABLE numbered_admin_levels";
   const SQL_COUNT_HOUSE_NUMBERS_PER_FILE: &str = "
     WITH way_to_file AS (
       SELECT
@@ -478,19 +503,42 @@ pub fn count_house_numbers_per_file(conn: &Connection) -> Vec<(u32, i64)> {
         base.admin_levels.id AS admin_id,
         COALESCE(way_to_file.file_id, relation_to_file.file_id) AS file_id
       FROM base.admin_levels
-      LEFT JOIN way_to_file ON way_to_file.osm_id = base.admin_levels.way_id
-      LEFT JOIN relation_to_file ON relation_to_file.osm_id = base.admin_levels.relation_id
+      LEFT JOIN way_to_file
+        ON way_to_file.osm_id = (base.admin_levels.id >> 1)
+        AND (base.admin_levels.id & 1) = 0
+      LEFT JOIN relation_to_file
+        ON relation_to_file.osm_id = (base.admin_levels.id >> 1)
+        AND (base.admin_levels.id & 1) = 1
     )
     SELECT
       admin_to_file.file_id,
-      COUNT(*)
-    FROM base.house_numbers
-    JOIN admin_to_file ON admin_to_file.admin_id = base.house_numbers.admin_level_id
+      SUM(numbered_admin_levels.numbers)
+    FROM numbered_admin_levels
+    JOIN admin_to_file ON admin_to_file.admin_id = numbered_admin_levels.admin_level_id
     WHERE admin_to_file.file_id IS NOT NULL
     GROUP BY admin_to_file.file_id
   ";
 
-  counts_per_file(conn, SQL_COUNT_HOUSE_NUMBERS_PER_FILE)
+  let tx = conn
+    .unchecked_transaction()
+    .expect("failed to begin transaction");
+  tx.execute_batch(SQL_CREATE_NUMBERED)
+    .expect("failed to create the numbered admin levels");
+  {
+    let mut stmt = tx
+      .prepare(SQL_INSERT_NUMBERED)
+      .expect("failed to prepare the numbered admin levels");
+    for (id, numbers) in by_admin_level {
+      stmt
+        .execute(rusqlite::params![id, numbers])
+        .expect("failed to insert a numbered admin level");
+    }
+  }
+  let counts = counts_per_file(&tx, SQL_COUNT_HOUSE_NUMBERS_PER_FILE);
+  tx.execute_batch(SQL_DROP_NUMBERED)
+    .expect("failed to drop the numbered admin levels");
+  tx.commit().expect("failed to commit");
+  counts
 }
 
 fn counts_per_file(conn: &Connection, sql: &str) -> Vec<(u32, i64)> {

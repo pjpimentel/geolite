@@ -17,7 +17,7 @@ admin_level/    a named administrative area — the `admin_levels` table
   geometry          the wkb column codec, the envelope of a shape, the bounding box, the region of `--bounding-wkt` and its parse, the ring assembly, the folding of lines, and the outline of a shape
   repository        the ddl, the index, the reads every consumer of the table goes through, and the upsert
   twkb              the TWKB encoding of a geometry, the bytes of the wkb column
-  spatial_index     the rtree of every level's bounding box, the pass that fills it, and the nearest streets to a point
+  spatial_index     the pass that writes `admin_levels_by_location.pbf`, the areas inside a region and the nearest streets to a point
   point_in_polygon  the ring index and the point test the resolver and the country index share
   country_index     the boundary of every preset as polygons, and the preset whose boundary holds an element
   rules             which ways each level includes or excludes
@@ -25,7 +25,7 @@ admin_level/    a named administrative area — the `admin_levels` table
   relations         the stage that assembles boundary relations into areas
   place_ways        the stage that reads `place=neighbourhood|suburb` ways at level 10
   streets           the stage that reads the named roads and squares at level 12
-admin_level_hierarchy/  which area contains which — the `admin_levels_hierarchy` table
+admin_level_hierarchy/  which area contains which — the `admin_levels_other_parents` table
   entity            the row as it is written: one edge, child to parent
   paths             the paths of an area up to the roots, enumerated from the edges
   repository        the ddl, the pending and the isolated queries, the reads of the tree and the insert
@@ -33,16 +33,18 @@ admin_level_hierarchy/  which area contains which — the `admin_levels_hierarch
   isolated          the pass that deletes a country without children and a street without parents
   street_merge      the pass that folds the ways of one street into one row, and the areas it keeps
   search_index      the tantivy index, one document per path, the search over it, and the coverage of a query over a document
-house_number/   a door number placed on a street — the `house_numbers` table
-  entity            the row as it is written: node, street id, number, point, strategy
+house_number/   a door number placed on a street — the `house_numbers.pbf` of a base
+  entity            the row as it is written: node, street id, number, point
   value             the number itself: `normalize` (extraction), `recognize` (query), one comparison key
   policy            per-country rules: non-values, digit cap, written forms, `#` prefix, metres per number; the tags of the candidates and the policy of the pre-search
-  strategy          how the number was attached to its street: by_proximity | by_name, and the stored codes
+  file              the file of the numbers: append, read, optimize
+  block             the numbers of a run of admin levels as columns, encoded and decoded
+  message           the messages of `house_numbers.proto`
   scenario          where a number came from: the osm data, or presumed from the street's references, from one, or from the constants — the four values of `house_number.kind`
   axis              the street as one line: the distance along it of a point, and the point at a distance
   token             finding the number inside a free-text query, skipping the street's own name
   resolution        placing a typed number on a street and reading the number at a point, by the scenario the street's references allow
-  repository        the ddl, the index, the candidate scan, the street reads, the numbers of a street, the count, the insert and the move of a way's numbers
+  repository        the candidate scan, the numbers of a set of admin levels, the writes of the stages over the file, and the counts
   extract           `house_number_link::extract`: candidates, tiles of 2°, the streets of every base, the fan-out and the link landing in the base of its street
   linker            the pass over one tile: by name first, then the nearest street within 0.15°, projected onto it
 address/        an address resolved from a text or from a coordinate — not a table
@@ -115,11 +117,8 @@ take their persistence out of `src/database`, which owns no table any more.
   a query says who runs it.
 - **the ddl is the exception on purpose.** it is the schema rather than a query: it is what you open
   the file to find, and it is the anchor a release is compared against, byte for byte, with
-  `sed -n '/^const SQL_CREATE: /,/^";$/p'`: a difference there is a schema change. one that only
-  adds a nullable column is applied to existing databases by the connection lifecycle — an
-  `ALTER TABLE` guarded by `database::has_column`, as `add_origin_wkt` and `add_merged_way_ids` do
-  — and keeps
-  `SCHEMA_VERSION`; a change that makes builds incompatible bumps it.
+  `sed -n '/^const SQL_CREATE: /,/^";$/p'`: a difference there is a schema change, and one
+  that makes builds incompatible bumps `SCHEMA_VERSION`.
 - `table` is `pub(crate)`: only the connection lifecycle creates tables, and only the stage that
   fills a table creates its indexes. everything else a repository exposes is `pub`.
 - an index is named `<table>_search_by_<purpose>`.

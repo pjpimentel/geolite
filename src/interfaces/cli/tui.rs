@@ -30,7 +30,7 @@ pub fn command_handler_tui(data_path: &str, single: Option<&base_files>, path: O
 fn require_data(sqlite_path: &str) -> rusqlite::Connection {
   if std::path::Path::new(sqlite_path).exists() {
     let conn = crate::database::store::open_base_immutable(sqlite_path);
-    if crate::admin_level_hierarchy::repository::count(&conn) > 0 {
+    if crate::admin_level_hierarchy::repository::any(&conn) {
       return conn;
     }
   }

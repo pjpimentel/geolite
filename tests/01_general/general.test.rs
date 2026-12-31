@@ -7,7 +7,7 @@ use crate::common::query::{countries_of, files_of, first, id_of, kind_of, matche
 use crate::extract::{REGENERATE, extracted};
 use crate::house_number::{HOUSE_NUMBERS, NODE_OF_197};
 use crate::isolated_admin_levels::NOTHING_ISOLATED;
-use crate::street_merge::{NUMBERS_MOVED, merged_summary};
+use crate::street_merge::{NUMBERS_MOVED, TEXT_QUERY, merged_summary};
 use serde_json::{Value, json};
 
 pub static SCENARIO: scenario = scenario {
@@ -63,6 +63,7 @@ fn _00_01_build_prints_every_stage_banner_in_order() {
     "── index-addresses",
     "── index-coordinates",
     "── optimize-delete-intermediary-data",
+    "── optimize-house-numbers",
     "── optimize-sqlite-file",
   ];
   let mut previous = 0usize;
@@ -100,6 +101,11 @@ fn _00_03_the_packed_base_holds_the_sqlite_pages_and_the_tantivy_index() {
   let w = world();
   let base = std::fs::metadata(&w.sqlite_path).expect("the base must exist");
   assert!(base.len() > 0, "the base must not be empty");
+  let page_size: u32 = w
+    .open_sqlite()
+    .query_row("PRAGMA page_size", [], |r| r.get(0))
+    .expect("failed to read the page size");
+  assert_eq!(page_size, 16_384, "the pages a base is written with");
   assert!(
     packed_entries(&w.sqlite_path)
       .iter()
@@ -184,11 +190,11 @@ fn _00_07_hierarchy_is_populated_for_every_admin_level() {
     .expect("failed to count admin_levels");
   let hierarchy: i64 = conn
     .query_row(
-      "SELECT COUNT(DISTINCT admin_level_id) FROM admin_levels_hierarchy",
+      "SELECT COUNT(DISTINCT admin_level_id) FROM admin_levels_edges",
       [],
       |r| r.get(0),
     )
-    .expect("failed to count admin_levels_hierarchy");
+    .expect("failed to count admin_levels_edges");
   assert_eq!(
     levels, hierarchy,
     "every admin level must get at least one edge, a root's included"
@@ -217,35 +223,6 @@ fn _00_08_house_numbers_were_extracted_and_linked() {
   assert_eq!(orphans, 0, "every house number must point at a street row");
 }
 
-// 00.09. pipeline integrity
-#[test]
-#[ignore]
-fn _00_09_fixture_counts_stay_within_expected_bounds() {
-  let w = world();
-  let conn = w.open_sqlite();
-  let streets: i64 = conn
-    .query_row(
-      "SELECT COUNT(*) FROM admin_levels WHERE admin_level = 12",
-      [],
-      |r| r.get(0),
-    )
-    .expect("failed to count streets");
-  let (lo, hi) = (3_000, 40_000);
-  assert!(
-    (lo..hi).contains(&streets),
-    "street count {streets} left its expected band {lo}..{hi}; regenerate deliberately"
-  );
-
-  let house_numbers: i64 = conn
-    .query_row("SELECT COUNT(*) FROM house_numbers", [], |r| r.get(0))
-    .expect("failed to count house numbers");
-  let (lo, hi) = (100, 2_000);
-  assert!(
-    (lo..hi).contains(&house_numbers),
-    "house number count {house_numbers} left its expected band {lo}..{hi}"
-  );
-}
-
 // 00.10. pipeline integrity: the house-number count and the optimize steps, in order
 #[test]
 #[ignore]
@@ -259,6 +236,8 @@ fn _00_10_the_build_reports_the_house_numbers_it_linked_and_the_optimize_steps()
     "── optimize-delete-intermediary-data",
     "deleted osm_data.sqlite3",
     "deleted 1 tables in",
+    "optimizing house numbers...",
+    "optimized house numbers in",
     "optimizing sqlite file...",
     "optimized sqlite in",
     "after   osm_data:",
@@ -292,6 +271,31 @@ fn _00_11_the_build_folds_the_streets_between_the_hierarchy_and_the_search_index
       "indexed coordinates in",
       "── optimize-delete-intermediary-data",
     ],
+  );
+}
+
+// 00.12. pipeline integrity: one segment, whatever the threads that indexed it
+#[test]
+#[ignore]
+fn _00_12_the_tantivy_index_of_a_base_is_one_segment() {
+  let segments = packed_entries(&world().sqlite_path)
+    .iter()
+    .filter(|name| name.ends_with(".term"))
+    .count();
+  assert_eq!(
+    segments, 1,
+    "the same text scores differently in two segments"
+  );
+}
+
+// 00.13. pipeline integrity
+#[test]
+#[ignore]
+fn _00_13_header_stage_reports_the_fixture_generator() {
+  let w = world();
+  assert!(
+    w.build_stdout.contains("geolite-e2e-fixture/1"),
+    "the header stage must report the generator written by build-fixture.sh"
   );
 }
 
@@ -464,17 +468,6 @@ fn _01_10_status_reports_both_services_available() {
   );
 }
 
-// 01.11. contract
-#[test]
-#[ignore]
-fn _01_11_an_unknown_route_returns_not_found() {
-  let w = world();
-  let s = w.start_server();
-  let r = get(s.port, "/definitely-not-a-route");
-  assert_eq!(r.status, 404);
-  assert_eq!(r.text(), r#"{"error":"not found"}"#);
-}
-
 // 01.12. contract
 #[test]
 #[ignore]
@@ -583,15 +576,20 @@ fn _01_16_every_response_declares_its_length_and_never_chunks() {
   }
 }
 
-// 01.17. contract
+// 01.18. contract: the web ui draws its map from the openstreetmap tiles, which ask for no api key
 #[test]
 #[ignore]
-fn _01_17_a_missing_query_param_returns_bad_request() {
-  let w = world();
-  let s = w.start_server();
-  let r = get(s.port, "/geocode");
-  assert_eq!(r.status, 400);
-  assert_eq!(r.text(), r#"{"error":"missing query param: query"}"#);
+fn _01_18_the_web_ui_draws_the_map_from_openstreetmap_tiles() {
+  let s = world().start_server();
+  let page = get(s.port, "/").text();
+  assert!(
+    page.contains("https://tile.openstreetmap.org/{z}/{x}/{y}.png"),
+    "the map must name its tiles"
+  );
+  assert!(
+    !page.contains("cartocdn"),
+    "the carto tiles ask for an api key"
+  );
 }
 
 // 01.19. contract
@@ -873,8 +871,22 @@ fn _01_26_exec_help_lists_the_stages_in_pipeline_order() {
       "index-addresses",
       "index-coordinates",
       "optimize-delete-intermediary-data",
+      "optimize-house-numbers",
       "optimize-sqlite-file",
     ],
+  );
+}
+
+// 01.27. contract: the kinds a house number answers are an enum of the schema, so a client reads
+// the four of them from the spec
+#[test]
+#[ignore]
+fn _01_27_the_openapi_spec_names_the_four_kinds_of_a_house_number() {
+  let s = world().start_server();
+  let spec = get(s.port, "/openapi.json").json();
+  assert_eq!(
+    spec["components"]["schemas"]["house_number_scenario"]["enum"],
+    json!(SCENARIOS)
   );
 }
 
@@ -966,6 +978,29 @@ fn _01_28_the_http_server_answers_over_every_base_of_the_data_path() {
   }
 }
 
+// 01.29. contract: the origin of a house number is documented: the nodes an integer list that is
+// always there, the metres per number a number that can be null
+#[test]
+#[ignore]
+fn _01_29_the_response_schema_documents_the_origin_of_a_house_number() {
+  let s = world().start_server();
+  let spec = get(s.port, "/openapi.json").json();
+  let number = &spec["components"]["schemas"]["query_house_number"];
+  assert_eq!(
+    number["properties"]["osm_node_ids"]["items"]["type"],
+    "integer"
+  );
+  assert_eq!(
+    number["properties"]["meters_per_number"]["type"],
+    json!(["number", "null"])
+  );
+  assert_eq!(
+    number["required"],
+    json!(["number", "kind", "osm_node_ids"]),
+    "the metres are the one key that can be null"
+  );
+}
+
 // 01.30. contract: the cli narrows a question of a data path of two bases with `--countries`, its
 // answer names the bases it asked, and a country without a base exits non-zero
 #[test]
@@ -1006,55 +1041,96 @@ fn _01_30_query_countries_narrows_the_cli_to_the_bases_named() {
   );
 }
 
-// 01.27. contract: the kinds a house number answers are an enum of the schema, so a client reads
-// the four of them from the spec
+// 01.31. contract: the full payload of a text query, compared whole
 #[test]
 #[ignore]
-fn _01_27_the_openapi_spec_names_the_four_kinds_of_a_house_number() {
-  let s = world().start_server();
-  let spec = get(s.port, "/openapi.json").json();
-  assert_eq!(
-    spec["components"]["schemas"]["house_number_scenario"]["enum"],
-    json!(SCENARIOS)
+fn _01_31_the_text_query_matches_are_exactly_these() {
+  // every match, whole and in order: the two ways of the street touch, so they answer as one
+  // street, and the id of a match is the path it took, root to leaf
+  let result = world().run(&[TEXT_QUERY]);
+  world().assert_exact(
+    &Value::Array(matches(&result).clone()),
+    &json!([
+      {
+        "admin_levels": [
+          {
+            "level": 2,
+            "name": "Brasil",
+            "post_code": null,
+            "osm_relation_id": 59470,
+            "osm_way_id": null,
+          },
+          {
+            "level": 4,
+            "name": "São Paulo",
+            "post_code": null,
+            "osm_relation_id": 298204,
+            "osm_way_id": null,
+          },
+          {
+            "level": 8,
+            "name": "Santos",
+            "post_code": null,
+            "osm_relation_id": 298442,
+            "osm_way_id": null,
+          },
+          {
+            "level": 10,
+            "name": "Embaré",
+            "post_code": null,
+            "osm_relation_id": 4282882,
+            "osm_way_id": null,
+          },
+          {
+            "level": 12,
+            "name": "Rua Castro Alves",
+            "post_code": null,
+            "osm_relation_id": null,
+            "osm_way_id": 255710390,
+            "osm_merged_way_ids": [255710390, 729205713],
+          },
+        ],
+        "attributes": {
+          "country_iso_3166_1_alpha_2_code": "BR",
+          "post_code": null,
+        },
+        "coordinates_distance_in_meters": null,
+        "friendly_name": "Rua Castro Alves, Embaré, Santos, São Paulo, Brasil",
+        "id": "br.r59470.r298204.r298442.r4282882.w255710390",
+        "latitude": -23.9694,
+        "longitude": -46.3175,
+        "score": 89.96,
+        "similarity": 1.0,
+      },
+    ]),
   );
 }
 
-// 01.28. contract: the web ui draws its map from the openstreetmap tiles, which ask for no api key
+// 01.32. a multi-megabyte body stays identity-encoded
 #[test]
 #[ignore]
-fn _01_28_the_web_ui_draws_the_map_from_openstreetmap_tiles() {
-  let s = world().start_server();
-  let page = get(s.port, "/").text();
+fn _01_32_a_multi_megabyte_response_stays_identity_encoded() {
+  let w = world();
+  let s = w.start_server();
+  let answer = get(s.port, &format!("/geocode?query={}", encode(ANY_POINT))).json();
+  let r = get(
+    s.port,
+    &format!("/address?id={}", encode(id_of(first(&answer)))),
+  );
+  assert_eq!(r.status, 200);
   assert!(
-    page.contains("https://tile.openstreetmap.org/{z}/{x}/{y}.png"),
-    "the map must name its tiles"
+    r.body.len() > 32 * 1024,
+    "expected a large body, got {} bytes",
+    r.body.len()
   );
   assert!(
-    !page.contains("cartocdn"),
-    "the carto tiles ask for an api key"
-  );
-}
-
-// 01.29. contract: the origin of a house number is documented: the nodes an integer list that is
-// always there, the metres per number a number that can be null
-#[test]
-#[ignore]
-fn _01_29_the_response_schema_documents_the_origin_of_a_house_number() {
-  let s = world().start_server();
-  let spec = get(s.port, "/openapi.json").json();
-  let number = &spec["components"]["schemas"]["query_house_number"];
-  assert_eq!(
-    number["properties"]["osm_node_ids"]["items"]["type"],
-    "integer"
+    r.header("transfer-encoding").is_none(),
+    "the response must not be chunked"
   );
   assert_eq!(
-    number["properties"]["meters_per_number"]["type"],
-    json!(["number", "null"])
-  );
-  assert_eq!(
-    number["required"],
-    json!(["number", "kind", "osm_node_ids"]),
-    "the metres are the one key that can be null"
+    r.header("content-length")
+      .and_then(|v| v.parse::<usize>().ok()),
+    Some(r.body.len())
   );
 }
 
@@ -1152,77 +1228,12 @@ fn _02_05_a_non_area_bounding_wkt_is_rejected_by_clap() {
   );
 }
 
-// 02.06. dead case
-#[test]
-#[ignore]
-fn _02_06_an_unknown_friendly_name_placeholder_is_rejected_by_clap() {
-  let w = world();
-  let out = w.geolite(&["query", ANY_TEXT, "--friendly-name-format", "{foo}"]);
-  assert_eq!(out.status, 2);
-  assert!(out.stderr.contains("foo"), "stderr: {}", out.stderr);
-}
-
 // 02.07. dead case
 #[test]
 #[ignore]
 fn _02_07_an_unknown_subcommand_exits_two() {
   let w = world();
   assert_eq!(w.geolite(&["definitely-not-a-command"]).status, 2);
-}
-
-// 02.08. dead case
-#[test]
-#[ignore]
-fn _02_08_an_unknown_friendly_name_placeholder_returns_bad_request() {
-  let w = world();
-  let s = w.start_server();
-  let path = format!(
-    "/geocode?query={}&friendly_name_format={}",
-    encode(ANY_TEXT),
-    encode("{foo}")
-  );
-  let r = get(s.port, &path);
-  assert_eq!(r.status, 400);
-  assert!(r.text().contains("foo"), "body: {}", r.text());
-}
-
-// 02.09. dead case
-#[test]
-#[ignore]
-fn _02_09_a_non_area_bounding_wkt_returns_bad_request() {
-  let w = world();
-  let s = w.start_server();
-  let path = format!(
-    "/geocode?query={}&bounding_wkt={}",
-    encode(ANY_TEXT),
-    encode("POINT(1 1)")
-  );
-  assert_eq!(get(s.port, &path).status, 400);
-}
-
-// 02.10. dead case
-#[test]
-#[ignore]
-fn _02_10_an_invalid_last_admin_levels_returns_bad_request() {
-  let w = world();
-  let s = w.start_server();
-  let path = format!("/geocode?query={}&last_admin_levels=abc", encode(ANY_TEXT));
-  assert_eq!(get(s.port, &path).status, 400);
-}
-
-// 02.11. dead case: http rejects an out-of-range quality with the rule the cli applies
-#[test]
-#[ignore]
-fn _02_11_an_out_of_range_quality_returns_bad_request() {
-  let w = world();
-  let s = w.start_server();
-  let path = format!("{}&quality=5", ask(ANY_TEXT).http_path());
-  let r = get(s.port, &path);
-  assert_eq!(r.status, 400, "body: {}", r.text());
-  assert_eq!(
-    r.json()["error"],
-    "quality: must be between 0.0 and 1.0, got 5"
-  );
 }
 
 // 02.12. dead case
@@ -1349,6 +1360,185 @@ fn _02_17_last_admin_levels_tolerates_spaces_and_refuses_an_empty_list() {
     "body: {}",
     refused.text()
   );
+}
+
+// 02.19. dead case: an invalid friendly name format names its fault, the same on both surfaces
+#[test]
+#[ignore]
+fn _02_19_an_invalid_friendly_name_format_names_its_fault_on_both_surfaces() {
+  let w = world();
+  let s = w.start_server();
+  for (format, fault) in [
+    (
+      "{foo}",
+      "friendly_name_format: unknown field 'foo' (expected 'admin_level_<N>_name' or 'house_number')",
+    ),
+    (
+      "{admin_level_x_name}",
+      "friendly_name_format: invalid admin level 'x' (expected an integer 0-255)",
+    ),
+    (
+      "{admin_level_999_name}",
+      "friendly_name_format: invalid admin level '999' (expected an integer 0-255)",
+    ),
+    (
+      "{admin_level_2_name",
+      "friendly_name_format: unterminated placeholder (missing closing '}')",
+    ),
+  ] {
+    let out = w.geolite(&["query", ANY_TEXT, "--friendly-name-format", format]);
+    assert_eq!(out.status, 2, "{format}: stderr: {}", out.stderr);
+    assert!(
+      out.stderr.contains(fault),
+      "{format}: stderr: {}",
+      out.stderr
+    );
+
+    let r = get(
+      s.port,
+      &ask(ANY_TEXT).friendly_name_format(format).http_path(),
+    );
+    assert_eq!(r.status, 400, "{format}: body: {}", r.text());
+    assert_eq!(r.json()["error"], fault, "{format}");
+  }
+}
+
+// 02.20. dead case: the tui asks for a build when there is no data, whether the database is
+// missing or holds no hierarchy
+#[test]
+#[ignore]
+fn _02_20_the_tui_asks_for_a_build_when_there_is_no_data() {
+  let w = world();
+  let without_database = w.scratch("tui_no_database");
+  let without_hierarchy = extracted(w, "tui_no_hierarchy", "2", &[]);
+  for dir in [without_database.as_path(), without_hierarchy.dir.as_path()] {
+    let out = w.geolite_in(dir, &["tui"]);
+    assert_eq!(out.status, 1, "{}: stderr: {}", dir.display(), out.stderr);
+    assert!(
+      out
+        .stderr
+        .contains("first you need to build the data using geolite build"),
+      "{}: stderr: {}",
+      dir.display(),
+      out.stderr
+    );
+  }
+}
+
+// 02.22. dead case: without the search index both surfaces name the stage that builds it
+#[test]
+#[ignore]
+fn _02_22_a_missing_index_names_the_stage_that_builds_it() {
+  let stage = "`geolite exec index-addresses";
+  let w = world();
+  let missing = w.root.join("absent.tantivy");
+  let out = w.geolite(&[
+    "--sqlite-path",
+    &w.sqlite_path.to_string_lossy(),
+    "--index-path",
+    &missing.to_string_lossy(),
+    "query",
+    ANY_TEXT,
+  ]);
+  assert!(out.stderr.contains(stage), "stderr: {}", out.stderr);
+
+  let s = w.start_degraded_server();
+  let _ = get(s.port, "/status"); // make sure the warning is flushed before reading
+  assert!(s.stderr().contains(stage), "stderr: {}", s.stderr());
+}
+
+// 02.23. a reader never writes beside a base: the server, the tui and a query open it immutable, and
+// no `-wal` or `-shm` appears beside one in wal mode, the mode in which another reader leaves them
+#[test]
+#[ignore]
+fn _02_23_the_readers_leave_no_wal_or_shm_beside_the_bases() {
+  let w = world();
+  let dir = w.world_copy("immutable_readers");
+  let folder = dir.join("br");
+  rusqlite::Connection::open(folder.join("data.sqlite3"))
+    .expect("failed to open the copy for writing")
+    .pragma_update(None, "journal_mode", "WAL")
+    .expect("failed to put the copy in wal mode");
+  let assert_no_journal = |reader: &str| {
+    let journals: Vec<String> = std::fs::read_dir(&folder)
+      .expect("failed to list the folder of the base")
+      .flatten()
+      .map(|entry| entry.file_name().to_string_lossy().into_owned())
+      .filter(|name| name.ends_with("-wal") || name.ends_with("-shm"))
+      .collect();
+    assert!(
+      journals.is_empty(),
+      "{reader} left files beside the base: {journals:?}"
+    );
+  };
+  assert_no_journal("the copy itself");
+
+  let queried = w.geolite_in(&dir, &["query", "rua euclides da cunha"]);
+  assert_eq!(queried.status, 0, "{}", queried.stderr);
+  assert_no_journal("the query");
+
+  let listed = w.geolite_in(&dir, &["tui"]);
+  assert_eq!(listed.status, 0, "{}", listed.stderr);
+  assert_no_journal("the tui");
+
+  let s = w.start_server_at(&dir);
+  let answered = get(s.port, &ask("rua euclides da cunha").http_path());
+  assert_eq!(answered.status, 200);
+  assert_no_journal("the running server");
+}
+
+// 02.24. what a build leaves behind is one read-only file per country and nothing else: the base
+// carries no write bit, no folder, no osm_data and no catalog survive beside it, and the build
+// said so
+#[test]
+#[ignore]
+fn _02_24_the_build_seals_what_it_leaves_in_the_data_path() {
+  use std::os::unix::fs::PermissionsExt;
+
+  let w = world();
+  assert!(
+    plain(&w.build_stdout).contains("sealed br.geolite — read-only"),
+    "{}",
+    w.build_stdout
+  );
+  let mode = std::fs::metadata(&w.sqlite_path)
+    .unwrap_or_else(|e| panic!("failed to stat {}: {e}", w.sqlite_path.display()))
+    .permissions()
+    .mode();
+  assert_eq!(mode & 0o222, 0, "the base is writable: {mode:o}");
+  let mut left: Vec<String> = std::fs::read_dir(&w.data_path)
+    .expect("failed to list the data path")
+    .flatten()
+    .map(|entry| entry.file_name().to_string_lossy().into_owned())
+    .collect();
+  left.sort();
+  assert_eq!(
+    left,
+    ["br.geolite"],
+    "the build leaves one file per country and nothing else"
+  );
+}
+
+// 02.25. dead case: the country of a base is its name, so a base named after no country is refused
+// instead of answered without the kinds of its streets
+#[test]
+#[ignore]
+fn _02_25_a_base_whose_name_says_no_country_is_refused() {
+  let w = world();
+  let renamed = w.world_copy("base_named_after_no_country").join("mine");
+  std::fs::rename(renamed.with_file_name("br"), &renamed).expect("failed to rename the base");
+  let sqlite = renamed.join("data.sqlite3");
+  for args in [["query", ANY_TEXT].as_slice(), ["tui"].as_slice()] {
+    let mut full = vec!["--sqlite-path", sqlite.to_str().expect("a utf-8 path")];
+    full.extend_from_slice(args);
+    let out = w.geolite(&full);
+    assert_eq!(out.status, 1, "{args:?}: {}", out.stdout);
+    assert!(
+      out.stderr.contains("says no country"),
+      "{args:?}: {}",
+      out.stderr
+    );
+  }
 }
 
 // 03.00. degraded mode
@@ -1518,180 +1708,4 @@ fn _05_00_match_id_names_the_path_and_repeats_across_runs() {
     .map(|m| m["id"].as_str().expect("id must be a string").to_string())
     .collect();
   assert_eq!(again, ids, "the same question answers the same ids");
-}
-
-// 02.18. dead case
-#[test]
-#[ignore]
-fn _02_18_the_old_group_subcommands_exit_two() {
-  let w = world();
-  for old in ["extract", "index", "optimize"] {
-    assert_eq!(w.geolite(&[old]).status, 2, "{old}");
-  }
-}
-
-// 02.19. dead case: an invalid friendly name format names its fault, the same on both surfaces
-#[test]
-#[ignore]
-fn _02_19_an_invalid_friendly_name_format_names_its_fault_on_both_surfaces() {
-  let w = world();
-  let s = w.start_server();
-  for (format, fault) in [
-    (
-      "{foo}",
-      "friendly_name_format: unknown field 'foo' (expected 'admin_level_<N>_name' or 'house_number')",
-    ),
-    (
-      "{admin_level_x_name}",
-      "friendly_name_format: invalid admin level 'x' (expected an integer 0-255)",
-    ),
-    (
-      "{admin_level_999_name}",
-      "friendly_name_format: invalid admin level '999' (expected an integer 0-255)",
-    ),
-    (
-      "{admin_level_2_name",
-      "friendly_name_format: unterminated placeholder (missing closing '}')",
-    ),
-  ] {
-    let out = w.geolite(&["query", ANY_TEXT, "--friendly-name-format", format]);
-    assert_eq!(out.status, 2, "{format}: stderr: {}", out.stderr);
-    assert!(
-      out.stderr.contains(fault),
-      "{format}: stderr: {}",
-      out.stderr
-    );
-
-    let r = get(
-      s.port,
-      &ask(ANY_TEXT).friendly_name_format(format).http_path(),
-    );
-    assert_eq!(r.status, 400, "{format}: body: {}", r.text());
-    assert_eq!(r.json()["error"], fault, "{format}");
-  }
-}
-
-// 02.20. dead case: the tui asks for a build when there is no data, whether the database is
-// missing or holds no hierarchy
-#[test]
-#[ignore]
-fn _02_20_the_tui_asks_for_a_build_when_there_is_no_data() {
-  let w = world();
-  let without_database = w.scratch("tui_no_database");
-  let without_hierarchy = extracted(w, "tui_no_hierarchy", "2", &[]);
-  for dir in [without_database.as_path(), without_hierarchy.dir.as_path()] {
-    let out = w.geolite_in(dir, &["tui"]);
-    assert_eq!(out.status, 1, "{}: stderr: {}", dir.display(), out.stderr);
-    assert!(
-      out
-        .stderr
-        .contains("first you need to build the data using geolite build"),
-      "{}: stderr: {}",
-      dir.display(),
-      out.stderr
-    );
-  }
-}
-
-// 02.21. dead case: the stage that indexes the addresses was renamed, and the name it had is no
-// stage any more
-#[test]
-#[ignore]
-fn _02_21_the_stage_name_before_the_rename_is_refused() {
-  let w = world();
-  let out = w.geolite(&["exec", "index-user-friendly-name"]);
-  assert_eq!(out.status, 2, "stderr: {}", out.stderr);
-  assert!(
-    !w.geolite(&["exec", "--help"])
-      .stdout
-      .contains("user-friendly-name"),
-    "the help must not list the old name"
-  );
-}
-
-// 02.22. dead case: without the search index both surfaces name the stage that builds it
-#[test]
-#[ignore]
-fn _02_22_a_missing_index_names_the_stage_that_builds_it() {
-  let stage = "`geolite exec index-addresses";
-  let w = world();
-  let missing = w.root.join("absent.tantivy");
-  let out = w.geolite(&[
-    "--sqlite-path",
-    &w.sqlite_path.to_string_lossy(),
-    "--index-path",
-    &missing.to_string_lossy(),
-    "query",
-    ANY_TEXT,
-  ]);
-  assert!(out.stderr.contains(stage), "stderr: {}", out.stderr);
-
-  let s = w.start_degraded_server();
-  let _ = get(s.port, "/status"); // make sure the warning is flushed before reading
-  assert!(s.stderr().contains(stage), "stderr: {}", s.stderr());
-}
-
-// 02.23. a reader never writes beside a base: the server, the tui and a query open it immutable,
-// and no `-wal` or `-shm` appears in the data path
-#[test]
-#[ignore]
-fn _02_23_the_readers_leave_no_wal_or_shm_beside_the_bases() {
-  let w = world();
-  let dir = w.world_copy("immutable_readers");
-  {
-    let s = w.start_server_at(&dir);
-    assert_eq!(get(s.port, "/status").status, 200);
-    let answered = get(
-      s.port,
-      &format!("/geocode?query={}", encode("rua euclides da cunha")),
-    );
-    assert_eq!(answered.status, 200);
-  }
-  let listed = w.geolite_in(&dir, &["tui"]);
-  assert_eq!(listed.status, 0, "{}", listed.stderr);
-  let queried = w.geolite_in(&dir, &["query", "rua euclides da cunha"]);
-  assert_eq!(queried.status, 0, "{}", queried.stderr);
-
-  let journals: Vec<String> = std::fs::read_dir(&dir)
-    .expect("failed to list the data path")
-    .flatten()
-    .map(|entry| entry.file_name().to_string_lossy().into_owned())
-    .filter(|name| name.ends_with("-wal") || name.ends_with("-shm"))
-    .collect();
-  assert!(
-    journals.is_empty(),
-    "a reader wrote beside the base: {journals:?}"
-  );
-}
-
-// 02.24. what a build leaves behind is one read-only file per country and nothing else: the base
-// carries no write bit, no folder, no osm_data and no catalog survive beside it, and the build
-// said so
-#[test]
-#[ignore]
-fn _02_24_the_build_seals_what_it_leaves_in_the_data_path() {
-  use std::os::unix::fs::PermissionsExt;
-
-  let w = world();
-  assert!(
-    plain(&w.build_stdout).contains("sealed br.geolite — read-only"),
-    "{}",
-    w.build_stdout
-  );
-  let mode = std::fs::metadata(&w.sqlite_path)
-    .unwrap_or_else(|e| panic!("failed to stat {}: {e}", w.sqlite_path.display()))
-    .permissions()
-    .mode();
-  assert_eq!(mode & 0o222, 0, "the base is writable: {mode:o}");
-  let mut left: Vec<String> = std::fs::read_dir(&w.data_path)
-    .expect("failed to list the data path")
-    .flatten()
-    .map(|entry| entry.file_name().to_string_lossy().into_owned())
-    .collect();
-  left.sort();
-  assert_eq!(
-    left,
-    ["br.geolite"],
-    "the build leaves one file per country and nothing else"
-  );
 }

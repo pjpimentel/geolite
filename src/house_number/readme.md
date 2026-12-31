@@ -24,7 +24,7 @@ dropped after the link (`is_dropped`), under the policy of the country of the st
 linked to, because a node has no country before it has a street. `recognize`
 is the reading side, what the query path asks of every token: a single trailing comma tolerated,
 the shape checked against the policy, the digits capped at `max_digits` so a postcode never reads
-as a number. `from_stored` is the third way in, for what the table hands back. the two forms are
+as a number. `from_stored` is the third way in, for what the file hands back. the two forms are
 what let the colombian nomenclature be fixed **without a rebuild**: the comparison between a typed
 number and the stored ones already happened in rust, never in sql, so the key can be computed in
 memory on both sides while the bytes on disk stay exactly as they were written.
@@ -61,18 +61,15 @@ before a street is known the query has no country either: the words of the text 
 optional tokens of the search; the number of each street is then read under the policy of the
 street's own country.
 
-## the link — `entity` and `strategy`
+## the link — `entity`
 
-`house_number_link` is the row as it is written: the osm node, the street it was attached to (an
-`admin_level_id`), the number, the point on the street and how the attachment was decided.
-`link_strategy` is that decision — `by_name` when the node's `addr:street` named a street of the
-tile, `by_proximity` otherwise — and `code()` pins the two to the `0` and `1` the column stores;
-nothing reads the column back yet, so there is no reading of the code.
+`house_number_link` is what the extraction decides: the osm node, the street it was attached to
+(an `admin_level_id`), the number and the point on the street.
 
 the link is not final: `optimize-merge-admin-levels` moves the numbers of a way it folds into
-another street to the street that survives (`repository::repoint_streets`), before the way's row
-goes, and the numbers of a street that `optimize-delete-isolated-admin-levels` deletes leave with
-its row.
+another street to the street that survives (`repository::repoint_admin_levels`), before the way's
+row goes, and the numbers of a street that `optimize-delete-isolated-admin-levels` deletes leave
+before its row (`repository::remove_admin_levels`).
 
 ## the number in the query — `token`
 
@@ -168,35 +165,71 @@ reads both into the response.
 
 ## the extraction — `extract` and `linker`
 
-`house_number_link::extract(conn, policy, on_progress)` is the one way rows get into the table. it
+`house_number_link::extract(conn, policy, on_progress)` is the one way numbers get into a base. it
 reads every node of `osm_data.osm_nodes` that carries one of the policy's number tags, keeps the
 ones `normalize` accepts, and groups them into tiles of 2°; for every tile it loads the streets
 (level 12 rows with a geometry) whose envelope centre falls in the tile or its eight neighbours,
 and hands the
 tiles round-robin to as many threads as the machine has. `linker` is the work of one tile: an
 rtree over the streets' envelopes; for each candidate the street named by its `addr:street`, the
-nearest of them when several share the name, and otherwise the nearest street within 0.15°; the
-stored point is the candidate projected onto that street, and a street whose geometry is neither
-a line nor an area is skipped. the links come back in batches of 500 through
-`batch_insert_links`, with a `progress_report { total, processed }` after each — `total` counts
-candidates and `processed` the rows inserted, and the count the cli prints is the rows inserted,
-not the candidates: a rerun reports `0`, because `INSERT OR IGNORE` on the node id inserts nothing.
+nearest of them when several share the name, and otherwise the nearest street within 0.15°. the word
+of the kind may be missing on one side, up to 0.005° (some 500 m) from the street: a number of
+`Cais do Apolo` is linked to `Avenida Cais do Apolo` when that is the nearer one, and never one of
+`Rua X` to `Avenida X`. the choice has to be right here, before the street merge, because the point
+is written on the street chosen and the merge moves the number and not its point. the stored point is the candidate projected onto that street, and a street whose geometry is neither
+a line nor an area is skipped. the links land in records of up to
+8,192 numbers through `append_links`, with a `progress_report { total, processed }` after each —
+`total` counts candidates and `processed` the numbers written, and the count the cli prints is the
+numbers written, not the candidates: a rerun reports `0`, because a node already in the file is
+skipped.
 
-the tiles are sorted before the fan-out and the links are sorted by node id before the insert, so
-the rows land in node id order on every machine, whatever the thread count; the streets are read
+the tiles are sorted before the fan-out and the links are sorted by node id before the append, so
+the file is the same on every machine, whatever the thread count; the streets are read
 in id order too, so the winner of an exact tie between two streets of the same name is the same on
-every run. what the cli keeps is the run: the `--recreate` wipe before it, the index and the count
-on the ledger after it.
+every run. what the cli keeps is the run: the `--recreate` wipe before it and the count on the
+ledger after it.
+
+## the file — `file`, `block` and `message`
+
+the numbers of a base are one file, `house_numbers.pbf`, beside its `data.sqlite3` or inside the
+packed base. `house_numbers.proto` is the contract, for any tool to read it: protobuf, in the
+spirit of `.osm.pbf`, with the columns of a block written as differences and nothing compressed.
+the file has two states, of the same messages:
+
+```
+under construction   [header] [record] [record] …
+optimized            [header] [block] [block] … [index] [offset of the index] [GEOHNUM1]
+```
+
+- **under construction**, the file only grows. a record is numbers, admin levels that moved, or
+  admin levels that left, and the last two act on what was written before them. `appender` syncs
+  its records before the rows change in sqlite, and repeating a move or a removal changes nothing,
+  so a stage cut short is completed by running it again. half a record at the end is not read, and
+  the next append takes its place. `read_all` is the one place where the records are applied.
+- **optimized** (`exec optimize-house-numbers`, the end of a build), the numbers are sorted by admin
+  level and node, in blocks of 32 admin levels, and the index names the first admin level and the
+  length of each block. it is written aside and renamed. an append to it cuts the index and puts it
+  back under construction, its blocks being records like any other.
+
+32 is measured on half of the streets of the united states: a block per admin level takes a quarter
+more disk, and blocks of 128 or 512 save 1% while a query decodes more to read one street.
+
+a number is stored as a value when its digits read back the same (`written_number`); any other
+(`12A`, `82-52`, `007`) keeps its text. the point is at the precision of the header, the one the
+preset of the country had when the file was created.
+
+`reader` answers the numbers of a set of admin levels. over an optimized file it maps the bytes,
+reads the index once and decodes the blocks asked, each one once; a file under construction is read
+whole when it opens.
 
 ## the repository — `repository`
 
-the ddl, the one index (`house_numbers_search_by_admin_level_id`, the read of every query), the
-candidate scan of `osm_data.osm_nodes` (`load_all_candidates`, where `normalize` runs), the
-numbers of a set of streets (`numbers_by_street`, one `stored_number` per row — the osm node, the
-number and its point — in node id order, the order the first-match rules of the resolution see,
-whatever the insertion order, where `from_stored` runs) and the insert. the candidates come from
-the shared osm_data and the streets from every base of the data path, through
+the candidate scan of `osm_data.osm_nodes` (`load_all_candidates`, where `normalize` runs), the
+writes of the stages over the file of a base, its counts, and `house_numbers`, what a query holds of
+a base: the numbers of a set of admin levels (`numbers_by_admin_level`, one `stored_number` each —
+the osm node, the number and its point — in node id order, the order the first-match rules of the
+resolution see, where `from_stored` runs). a base without a number has no file. the candidates come
+from the shared osm_data and the streets from every base of the data path, through
 `admin_level::repository` — `streets_with_centroid` for the tiles, `geometry_by_ids` for the
 linker — so only the owner writes sql over `admin_levels`; each link lands in the base of its
-street. `osm_pbf_file::repository::count_house_numbers_of_file` reads the table the other way
-round, one base at a time, for the ledger.
+street. `count_by_admin_level` is what the ledger reads, one base at a time.

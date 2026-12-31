@@ -8,17 +8,18 @@ use super::entity::hierarchy_edges;
 use super::paths::paths_of;
 use super::repository;
 use crate::admin_level::geometry::{fold_lines, lines_of, merged_way_ids, nearby_pairs};
-use crate::admin_level::repository::{self as admin_level_repository, name_row};
-use crate::admin_level::{admin_level, admin_level_id, level};
+use crate::admin_level::repository::{self as admin_level_repository, street_name_row};
+use crate::admin_level::{admin_level, admin_level_id, level, street_kind};
 use crate::house_number::repository as house_number_repository;
+use crate::presets::segments_merge;
 use crate::progress_report;
 
 pub(super) const IDS_PER_READ: usize = 30_000;
 const REACH_IN_METERS: f64 = 20.0;
 
 pub struct piece {
+  street_kind: Option<u8>,
   name: String,
-  country_iso_code: Option<String>,
   post_code: Option<String>,
   road_ref: Option<String>,
   members: Vec<i64>,
@@ -43,7 +44,7 @@ pub struct fold_report {
   pub numbers_moved: u64,
 }
 
-fn post_code_of(street: &name_row) -> Option<&str> {
+fn post_code_of(street: &street_name_row) -> Option<&str> {
   street
     .post_code
     .as_deref()
@@ -86,19 +87,24 @@ fn union_of_parents<'a>(
 }
 
 fn candidate_groups<'a>(
-  streets: &'a [name_row],
+  streets: &'a [street_name_row],
   edges: &HashMap<i64, Vec<i64>>,
-) -> Vec<Vec<&'a name_row>> {
-  let mut by_name: HashMap<&str, Vec<&name_row>> = HashMap::new();
-  for street in streets.iter().filter(|row| row.admin_level == level::street) {
+  merge: segments_merge,
+) -> Vec<Vec<&'a street_name_row>> {
+  let mut by_name: HashMap<(Option<u8>, &str), Vec<&street_name_row>> = HashMap::new();
+  for street in streets {
     if edges
       .get(&street.id)
       .is_some_and(|parents| !parents.is_empty())
     {
-      by_name.entry(street.name.as_str()).or_default().push(street);
+      let kind = match merge {
+        segments_merge::kind_and_name => street.street_kind,
+        segments_merge::name_only | segments_merge::no_merge => None,
+      };
+      by_name.entry((kind, street.name.as_str())).or_default().push(street);
     }
   }
-  let mut groups: Vec<Vec<&name_row>> = by_name
+  let mut groups: Vec<Vec<&street_name_row>> = by_name
     .into_values()
     .filter(|group| group.len() > 1)
     .collect();
@@ -226,9 +232,14 @@ fn load_traced_lines(
 }
 
 pub fn find(conn: &Connection, progress: impl Fn(progress_report)) -> Vec<piece> {
-  let streets = admin_level_repository::load_all_names(conn);
+  let country = crate::database::store::country_of_base(conn);
+  let merge = crate::presets::for_country(country).merge_admin_levels_segments;
+  if merge == segments_merge::no_merge {
+    return Vec::new();
+  }
+  let streets = admin_level_repository::load_street_names(conn);
   let edges = repository::load_all_edges(conn);
-  let groups = candidate_groups(&streets, &edges);
+  let groups = candidate_groups(&streets, &edges, merge);
 
   let total = groups.len() as u64;
   progress(progress_report {
@@ -256,11 +267,11 @@ pub fn find(conn: &Connection, progress: impl Fn(progress_report)) -> Vec<piece>
         .filter(|grown| grown.members.len() > 1)
       {
         pieces.push(piece {
-          name: group[0].name.clone(),
-          country_iso_code: grown
+          street_kind: grown
             .members
             .iter()
-            .find_map(|&member| group[member].country_iso_code.clone()),
+            .find_map(|&member| group[member].street_kind),
+          name: group[0].name.clone(),
           post_code: grown
             .members
             .iter()
@@ -291,6 +302,8 @@ pub fn fold(conn: &Connection, pieces: &[piece], progress: impl Fn(progress_repo
     total: Some(total),
     processed: 0,
   });
+  let country = crate::database::store::country_of_base(conn);
+  let house_numbers = house_number_repository::count_of_base(conn);
   let mut report = fold_report::default();
   let mut processed: u64 = 0;
   for range in batches(pieces, |piece| piece.members.len()) {
@@ -316,8 +329,8 @@ pub fn fold(conn: &Connection, pieces: &[piece], progress: impl Fn(progress_repo
           id: admin_level_id::from_raw(piece.survivor() as u64),
           level: level::street,
           wkb: geometry.into(),
-          name: piece.name.clone(),
-          country_iso_code: piece.country_iso_code.clone(),
+          name: street_kind::read(piece.name.clone(), piece.street_kind, country),
+          country_iso_code: country.map(str::to_owned),
           post_code: piece.post_code.clone(),
           road_ref: piece.road_ref.clone(),
         },
@@ -334,8 +347,10 @@ pub fn fold(conn: &Connection, pieces: &[piece], progress: impl Fn(progress_repo
 
     admin_level_repository::batch_upsert_folded(conn, &survivors);
     repository::replace_parents(conn, &rewired);
-    report.numbers_moved += house_number_repository::repoint_streets(conn, &moves) as u64;
-    // the numbers move before the rows go: house_numbers.admin_level_id cascades on delete
+    // the numbers move before the rows go: a merge cut short between the two is one a second run
+    // completes
+    report.numbers_moved +=
+      house_number_repository::repoint_admin_levels(conn, &house_numbers, &moves);
     let absorbed: Vec<i64> = moves.iter().map(|&(id, _)| id).collect();
     report.absorbed += admin_level_repository::delete_by_ids(conn, &absorbed) as u64;
 

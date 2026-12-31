@@ -31,6 +31,7 @@ pub struct data_opts {
   #[allow(dead_code)]
   pub ignore_info: bool,
   pub tags: tag_policy,
+  pub geometry_precision: u8,
   pub buffer_bytes: usize,
 }
 
@@ -300,6 +301,7 @@ fn decode_blob(blob_data: &[u8], opts: &data_opts) -> decoded_blob_output {
     granularity: block.granularity.unwrap_or(100) as i64,
     lat_offset: block.lat_offset.unwrap_or(0),
     lon_offset: block.lon_offset.unwrap_or(0),
+    precision: opts.geometry_precision,
   };
 
   let mut nodes = Vec::new();

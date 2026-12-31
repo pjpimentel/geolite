@@ -2,7 +2,7 @@
 
 the `admin_levels` table and everything around it: a country, a state, a city, a neighborhood, a
 street — each one a named area with a shape, sitting somewhere on a scale. the ddl, the queries and
-the upsert live in `repository`, the rtree in `spatial_index`, the three stages that produce the
+the upsert live in `repository`, the areas by location in `spatial_index`, the three stages that produce the
 rows behind `admin_level::extract(level)`, and the connection lifecycle in `src/database/mod.rs`
 calls into the first two; `src/database/admin_levels.rs`, `src/index/coordinates.rs` and
 `src/extract/admin_levels/` are gone.
@@ -47,30 +47,27 @@ an area's id is the osm id of the way or relation it came from, shifted left one
 low bit set for relations: a way and a relation that share an osm id stay distinct, the id is a
 pure function of the source and never an insert-order rowid, and `osm_id()` and `kind()` read it
 back. the row carries it from the stage that builds it (`from_way` or `from_relation`), so a row
-without an origin cannot be built; `batch_upsert` writes the `relation_id`/`way_id` columns back
-from `kind()` and `osm_id()`. a street folded from several ways (`optimize-merge-admin-levels`, in
-`admin_level_hierarchy`) keeps the id of the smallest of them and its `way_id`, and the rows of the
-others are gone.
+without an origin cannot be built, and `relation_id()` and `way_id()` read it from the id, so no
+column repeats it. a street folded from several ways (`optimize-merge-admin-levels`, in
+`admin_level_hierarchy`) keeps the id of the smallest of them, and the rows of the others are gone.
 
-the ways stay named in `merged_way_ids`, a jsonb array aligned by position with the lines of the
+the ways stay named in `merged_way_ids`, a list aligned by position with the lines of the
 geometry: element `i` is the osm way line `i` came from, the street's own way first. it is `NULL` on
 a row that was never folded, and there is no relation counterpart because only ways fold. it
 describes the `wkb`, so the two are written by the same statement: `batch_upsert` writes `NULL`
 beside the geometry and `batch_upsert_folded`, which only the street merge calls, writes the ways,
-and a row a stage writes again loses the fold and its trace together. `add_merged_way_ids` gives the
-column to a database built before it on the next writable open, and `merged_way_ids_by_ids` answers
-nothing over a read-only database that never got it, so a query keeps answering there.
+and a row a stage writes again loses the fold and its trace together.
 
 ## the kind of a street — `street_kind`
 
 a street is stored without the word of its kind: `Rua São José` is the name `São José` and the
-kind `0`, the position of `rua` in the `street_kinds` of the preset of its `country_iso_code`. the
+kind `0`, the position of `rua` in the `street_kinds` of the preset of the country of its base. the
 upsert splits it (`stored`): the first word, in any case, names a kind when it is the kind's word
 or one of its abbreviations and a name is left after it, so `R. São José` is stored the same way.
-every read of `admin_levels` puts the word back (`read`), always the full one with a capital, so
-what a reader gets is `Rua São José` whatever was written, and nothing downstream (the street merge,
-the house-number linker, the search index, the answers) sees the split. a kind is found only at
-level 12, and only under a preset that lists kinds; the column is `NULL` everywhere else.
+the street merge and the house-number linker compare the two columns as they are stored
+(`load_street_names`, `streets_with_centroid`). every other read puts the word back (`read`), always
+the full one with a capital, so what the search index and the answers get is `Rua São José` whatever
+was written. a kind is found only at level 12, and only under a preset that lists kinds; the column is `NULL` everywhere else.
 
 the preset is the only place the kinds are named: a base holds the position and no table of the
 words, so the position is part of the format. a kind is only ever appended to the list; a reorder
@@ -79,17 +76,19 @@ country reads its kinds from that country's list.
 
 ## the shape — `geometry`
 
-`admin_geometry` is the `wkb` column, written and read by `twkb`: the TWKB layout at precision 7,
-every coordinate a fixed-point integer of 1e-7 degree written as the zigzag varint of its delta to
-the previous one. 1e-7 is the grid of osm itself, so a coordinate of the source comes back as it
-went in, at about a quarter of the bytes of a blob of `f64` pairs; the blob carries no bounding
-box, and `envelope_of` takes it from the decoded geometry. `twkb` depends on `geo` alone, so the
-tests read the column with the same file. a blob that cannot be read degrades to an empty geometry
-with a warning instead of failing the query.
-`bounding_box` is the envelope the rtree indexes; it moved here from `query` because the
+`admin_geometry` is the `wkb` column, written and read by `twkb`: the TWKB layout, every coordinate
+a fixed-point integer written as the zigzag varint of its delta to the previous one. an area, a
+street and a house number are written at the `geometry_precision` of the preset of their country,
+5 unless the preset says otherwise, and the blob names its own precision. the coordinates were already rounded by
+`extract-osm-pbf-data --geometry-precision`, which runs before a country is known, so a preset
+above that precision has no detail left to keep. the blob carries no bounding box, and
+`envelope_of` takes it from the decoded geometry. `twkb` depends on `geo` alone, so the tests read
+the column with the same file. a blob that cannot be read degrades to an empty geometry with a
+warning instead of failing the query.
+`bounding_box` is the envelope the grid is built from; it moved here from `query` because the
 persistence imported it, and a repository importing from the query layer is the wrong direction.
 `bounding_geometry` is the region of `--bounding-wkt` and of the http `bounding_wkt`: the polygon
-for the exact test, its `bounding_box` for the rtree and the `wkt` it was parsed from, the text
+for the exact test, its `bounding_box` for the search by location and the `wkt` it was parsed from, the text
 the etag of an http answer is derived from. `parse_bounding_wkt` is its one parse, the cli
 `value_parser` and the http check alike, and it takes only a polygon or a multipolygon.
 `nearby_pairs` finds which lines touch or come
@@ -97,26 +96,31 @@ within a reach of each other, and `fold_lines` puts the lines of the members of 
 multi-line — always a multi-line, each line as its way has it, never stitched and never dropped —
 and answers the way of each line beside it: the two pieces of the street merge. a way the geometry
 already holds is told by its id, not by its coordinates, and is not folded again. `merged_way_ids`
-is that answer and the type of the column: json text on the way in, under `JSONB(?n)`, and read back
-through `JSON(merged_way_ids)`.
+is that answer and the type of the column: the zigzag varint of the delta of each id to the previous
+one (`twkb::encode_ids`), zigzag because the ids follow the lines and not their own order.
 
-## the rtree — `spatial_index`
+## the areas by location — `spatial_index`
 
-`admin_levels_rtree` is a second table subordinate to the first, the same arrangement
-`osm_pbf_blob_chunks` has with `osm_pbf_files`: a box means nothing without the row it bounds. it
-is a virtual table with no indexes of its own, dropped and recreated by every run, which is why it
-has functions rather than an `impl table`. `run` pages through every row with a geometry and
-inserts one box per row; on a file database up to eight readers scan disjoint id ranges in
-parallel while the connection that owns the table writes, and an in-memory database is scanned on
-the calling thread, because `conn.path()` is empty for it and a worker could not reopen it.
+`admin_levels_by_location.pbf` stands beside the `data.sqlite3` of a base, or inside the packed
+one, and says which areas are in each place of the map; its layout is
+[`admin_levels_by_location.proto`](admin_levels_by_location.proto). the map is a grid of cells of
+0.05° (`location_grid`), an area is listed in every cell its box touches, and the ids of a cell are
+differences, which is why the file takes a twentieth of the rtree it replaced. a square of 10 × 10
+cells is one block, the unit of a read, and `location_file` finds it by the index at the end. the
+few areas with a side of 1° or more would fill hundreds of cells each, so they are listed apart
+with their boxes. `run` replaces the file whole: up to eight readers scan disjoint id ranges in
+parallel, and the file is written to a `.part` and renamed. `clear` removes it, and a base without
+it answers no coordinate, which `coordinates_to_address` says.
 
-the rtree's two reads live here too. `nearest(conn, point, envelope)` is what the coordinate
-service asks: the rtree narrows the streets to a window of 0.1° around the point inside the
-envelope, each candidate's closest point is measured on the ground, and the answer comes most
-specific level first, closest first within a level, and by id when two are at the same distance; a
-street whose blob is missing, is not a line, or is empty is dropped, and the debug output counts
-why. `ids_in_bounding_box` is the region filter of the text search. neither `address` nor
-`repository` writes sql over the rtree any more.
+a cell holds ids and no box, so it answers more than what was asked, and the two reads check the
+rest on the geometry. `nearest(conn, point, envelope)` is what the coordinate service asks: the
+cells narrow the streets to a window of 0.1° around the point inside the envelope, a street whose
+own box is outside it is dropped, each candidate's closest point is measured on the ground, and the
+answer comes most specific level first, closest first within a level, and by id when two are at the
+same distance; a street that is not a line, or is empty, is dropped, and the debug output counts
+why. `ids_in_bounding_box` is the region filter of the text search: an id in a cell strictly inside
+the region is in it for sure, and only the ids seen in the cells of the edge have their geometry
+read, because one more id would dispute the cut of the text search with the ones of the region.
 
 ## the extraction — `extract`
 
@@ -142,9 +146,9 @@ the countries of the base.
 ## the country of a row — `country_index`
 
 every row is written under the preset of the country whose boundary holds it
-(`presets::for_country`), and carries that country in `country_iso_code`, so the index and the
-query read the preset back from the row, the default one for a country without a preset of its
-own. the boundary is the country's, compiled into the binary, one per country of the geofabrik
+(`presets::for_country`), into the base named after that country, so the index and the query read
+the preset back from the name of the base (`store::country_of_base`), the default one for a country
+without a preset of its own. the boundary is the country's, compiled into the binary, one per country of the geofabrik
 index ([`presets/boundaries`](../presets/readme.md)), never the level 2 relation of the extract:
 a sub-region extract carries no closed boundary of its country, and a clipped relation never closes
 into a polygon, so a base built from either would have gone under the default preset. `country_index`

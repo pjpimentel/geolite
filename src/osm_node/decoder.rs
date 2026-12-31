@@ -7,13 +7,16 @@ pub struct block_scale {
   pub granularity: i64,
   pub lat_offset: i64,
   pub lon_offset: i64,
+  pub precision: u8,
 }
 
 impl block_scale {
   fn to_degrees(self, lat: i64, lon: i64) -> (f64, f64) {
+    let grid = 10f64.powi(i32::from(self.precision));
+    let rounded = |nanodegrees: i64| (nanodegrees as f64 * 1e-9 * grid).round() / grid;
     (
-      (self.lat_offset + self.granularity * lat) as f64 * 1e-9,
-      (self.lon_offset + self.granularity * lon) as f64 * 1e-9,
+      rounded(self.lat_offset + self.granularity * lat),
+      rounded(self.lon_offset + self.granularity * lon),
     )
   }
 }

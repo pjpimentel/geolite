@@ -4,6 +4,7 @@ use std::path::Path;
 
 use rusqlite::Connection;
 
+use super::pack::{packed_base, packed_bytes};
 use super::table;
 
 pub const OSM_DATA_FILE: &str = "osm_data.sqlite3";
@@ -17,7 +18,11 @@ pub fn osm_data_path(data_path: &str) -> String {
 
 pub const BASE_FILE: &str = "data.sqlite3";
 pub const INDEX_DIR: &str = "index.tantivy";
+pub const HOUSE_NUMBERS_FILE: &str = "house_numbers.pbf";
+pub const ADMIN_LEVELS_BY_LOCATION_FILE: &str = "admin_levels_by_location.pbf";
+pub const FILES_BESIDE_BASE: [&str; 2] = [HOUSE_NUMBERS_FILE, ADMIN_LEVELS_BY_LOCATION_FILE];
 pub const PACKED_EXTENSION: &str = "geolite";
+const BASE_PAGE_SIZE: u32 = 16_384;
 
 pub fn base_path(data_path: &str, iso: &str) -> String {
   Path::new(data_path)
@@ -44,10 +49,39 @@ pub fn index_path_of(base_path: &str) -> String {
   if is_packed_path(base_path) {
     return base_path.to_string();
   }
+  beside_base(base_path, INDEX_DIR)
+}
+
+pub fn house_numbers_path_of(base_path: &str) -> String {
+  beside_base(base_path, HOUSE_NUMBERS_FILE)
+}
+
+pub fn admin_levels_by_location_path_of(base_path: &str) -> String {
+  beside_base(base_path, ADMIN_LEVELS_BY_LOCATION_FILE)
+}
+
+pub fn bytes_of(base_path: &str, name: &str) -> Option<packed_bytes> {
+  if !is_packed_path(base_path) {
+    return packed_bytes::of_file(Path::new(&beside_base(base_path, name)));
+  }
+  let packed = packed_base::open(Path::new(base_path))?;
+  let range = packed.entry(name)?;
+  Some(packed.bytes(range))
+}
+
+pub fn sizes_beside_base(base_path: &str) -> u64 {
+  FILES_BESIDE_BASE
+    .iter()
+    .filter_map(|name| std::fs::metadata(beside_base(base_path, name)).ok())
+    .map(|metadata| metadata.len())
+    .sum()
+}
+
+pub(super) fn beside_base(base_path: &str, name: &str) -> String {
   Path::new(base_path)
     .parent()
     .unwrap_or(Path::new(""))
-    .join(INDEX_DIR)
+    .join(name)
     .to_string_lossy()
     .into_owned()
 }
@@ -61,7 +95,10 @@ pub struct base_files {
 
 impl base_files {
   pub fn of(sqlite: &str) -> Self {
-    let iso = iso_of_base(sqlite).unwrap_or_else(|| {
+    let absolute = std::path::absolute(sqlite)
+      .map(|path| path.to_string_lossy().into_owned())
+      .unwrap_or_else(|_| sqlite.to_string());
+    let iso = iso_of_base(&absolute).unwrap_or_else(|| {
       Path::new(sqlite)
         .file_stem()
         .and_then(OsStr::to_str)
@@ -77,6 +114,10 @@ impl base_files {
 
   pub fn label(&self) -> String {
     label_of(&self.sqlite)
+  }
+
+  pub fn is_named_by_country(&self) -> bool {
+    iso_of_name(&self.iso).is_some()
   }
 
   pub fn is_sealed(&self) -> bool {
@@ -119,6 +160,10 @@ pub fn iso_of_base(path: &str) -> Option<String> {
   iso_of_folder(path.parent()?)
 }
 
+pub fn country_of_base(conn: &Connection) -> Option<&'static str> {
+  crate::presets::iso_key(&iso_of_base(conn.path()?)?)
+}
+
 pub fn bases(data_path: &str) -> Vec<base_files> {
   let Ok(entries) = std::fs::read_dir(data_path) else {
     return vec![];
@@ -147,7 +192,7 @@ pub fn bases(data_path: &str) -> Vec<base_files> {
 }
 
 pub fn open_ledger(data_path: &str) -> Connection {
-  let conn = super::open_writable(&osm_data_path(data_path));
+  let conn = super::open_writable(&osm_data_path(data_path), None);
   crate::osm_pbf_file::osm_pbf_files::create_table(&conn);
   conn
 }
@@ -187,12 +232,9 @@ pub fn open_osm_data_write(data_path: &str) -> Connection {
 }
 
 pub fn open_base_write(path: &str) -> Connection {
-  let conn = super::open_writable(path);
+  let conn = super::open_writable(path, Some(BASE_PAGE_SIZE));
   crate::admin_level::admin_levels::create_table(&conn);
-  crate::admin_level::repository::add_merged_way_ids(&conn);
-  crate::admin_level_hierarchy::admin_levels_hierarchy::create_table(&conn);
-  crate::admin_level::spatial_index::create_table(&conn);
-  crate::house_number::house_numbers::create_table(&conn);
+  crate::admin_level_hierarchy::admin_levels_other_parents::create_table(&conn);
   conn
 }
 
@@ -255,11 +297,25 @@ pub fn remove_base(base: &base_files) {
   if base.is_packed() {
     return;
   }
+  for name in FILES_BESIDE_BASE {
+    remove_beside_base(&base.sqlite, name);
+  }
   if Path::new(&base.index).exists() {
     std::fs::remove_dir_all(&base.index).expect("failed to remove the index of a base");
   }
   if let Some(folder) = Path::new(&base.sqlite).parent() {
     let _ = std::fs::remove_dir(folder);
+  }
+}
+
+pub fn remove_admin_levels_by_location(base_path: &str) {
+  remove_beside_base(base_path, ADMIN_LEVELS_BY_LOCATION_FILE);
+}
+
+fn remove_beside_base(base_path: &str, name: &str) {
+  let path = beside_base(base_path, name);
+  if Path::new(&path).exists() {
+    std::fs::remove_file(&path).expect("failed to remove a file of a base");
   }
 }
 
@@ -293,16 +349,17 @@ pub fn destroy_source(conn: &Connection, file_id: u32, osm_pbf_blob_chunks: bool
 }
 
 pub fn destroy_base(path: &str, admin_levels: bool, house_numbers: bool) {
+  if admin_levels || house_numbers {
+    remove_beside_base(path, HOUSE_NUMBERS_FILE);
+  }
+  if admin_levels {
+    remove_admin_levels_by_location(path);
+  }
   {
     let conn = open_base_write(path);
-    if house_numbers {
-      crate::house_number::repository::drop_table(&conn);
-    }
     if admin_levels {
       crate::admin_level_hierarchy::repository::drop_table(&conn);
-      crate::admin_level::spatial_index::drop_table(&conn);
       crate::admin_level::repository::drop_table(&conn);
-      crate::house_number::repository::drop_table(&conn);
     }
     conn.execute_batch("VACUUM;").expect("failed to vacuum");
   }

@@ -120,9 +120,7 @@ that belongs to someone lives with them.
 
 ## the byte layout — `blob_index`
 
-`osm_data.osm_pbf_blob_chunks` is a second table subordinate to the first, the same arrangement
-`admin_levels` has with `admin_levels_rtree` in `admin_level/spatial_index.rs`: a chunk is a byte
-range **of a file** and means nothing without one, and the chunks of every source share the table,
+`osm_data.osm_pbf_blob_chunks` is a second table subordinate to the first: a chunk is a byte range **of a file** and means nothing without one, and the chunks of every source share the table,
 each row naming its file. `blob_scanner` fills it by walking the file front
 to back, reading only the length-prefixed blob headers and skipping every body — the one pass that
 never decompresses anything. `osm_data` then reads it to know which ranges to hand each decoder

@@ -6,18 +6,13 @@ states, cities and neighbourhoods, the way a directory is walked. the folder too
 `src/index/hierarchy.rs`, `src/database/admin_levels_hierarchy.rs`, the tantivy index and the pass
 that built it; `src/index/` is gone with them.
 
-## why it is not two columns of `admin_level`
+## where a parent is stored
 
 an area has any number of parents — a street crossing two neighbourhoods belongs to both, a
-neighbourhood straddling two cities to both — so the row is an **edge**, `(admin_level_id,
-parent_id)`, and an area has one row per parent. that is a table of its own and not two columns of
-`admin_levels`, which holds one row per area. the same test that kept the rtree inside
-`admin_level` keeps this out of it:
-
-| | `admin_levels_rtree` | `admin_levels_hierarchy` |
-|---|---|---|
-| what it stores | a bounding box, recomputable in milliseconds | which area contains which, answered by sampled geometry |
-| who reads it | only `admin_level`'s own coordinate query | the tantivy index, the query path, the street merge, the cli's `optimize-*` stages and the tui |
+neighbourhood straddling two cities to both — but nearly every one has a single parent. so the
+smallest id is the `parent_id` of the row in `admin_levels`, and only the others, when there are any,
+are rows of `admin_levels_other_parents`. the smallest is a place to store it and not a main parent:
+the two are always read together, and only the `repository` of this folder reads either.
 
 the tantivy document is one per **path**, not per admin level — a path, not the area, is the unit
 of search and the unit of an answer, which is why the search index lives here and not in
@@ -25,11 +20,9 @@ of search and the unit of an answer, which is why the search index lives here an
 
 ## the edge points upward, the read goes down
 
-the table stores nothing but the edge, `WITHOUT ROWID`, so the primary key is the table and no
-rowid b-tree repeats it. a root has one row with a `parent_id` of `0`, an id no area has (a key of
-a `WITHOUT ROWID` table cannot be `NULL`), so an area that is resolved always has a row and
-`roots()` is a read of the index rather than a scan for absence. the index `admin_levels_hierarchy_search_by_parent` covers both directions of the walk:
-`children_of(id)` and `roots()` read it, for the tui that walks the tree like folders, `parents_of(id)` reads the primary key.
+an edge is an area and one of its parents. a root has a `parent_id` of `0`, an id no area has, and an
+area not resolved yet has `NULL`. there is no index the other way, since only the tui walks down: it
+reads every edge once when it opens (`load_children_by_parent`) and keeps the children in memory.
 
 everything longer than one step is derived. `paths::paths_of(id, edges)` enumerates the paths of
 an area up to the roots — most specific first and without the area itself — taking the parents in
@@ -40,14 +33,14 @@ query rebuilds. the enumeration stops at `MAX_PATHS`, counting what it dropped, 
 ends a cycle instead of looping.
 
 the query climbs with `repository::ancestry_of`, one statement per layer up to the roots, and the
-index build reads the whole table once with `load_all_edges`.
+index build reads every edge once with `load_all_edges`.
 
 the tree is **sparse and not strictly ranked**: a street inside no neighbourhood attaches straight
 to its city, and an area may sit inside another at the same level when that one is larger.
 
 ## the resolver — `resolver`
 
-`run` answers "who contains whom" for every area the table does not know yet. it loads every area
+`run` answers "who contains whom" for every area without a `parent_id` yet. it loads every area
 below street level with its rings, centroid and area into memory, builds an in-memory rtree over
 their boxes, then walks the levels in ascending order so that a parent is always finished before
 its children look it up. each level runs in two phases: the geometry of the whole level in
@@ -102,9 +95,10 @@ parents are left alone. the rule runs once and not to a fixed point — a countr
 child of another goes, and the outer one is without children only for the next run. it has no floor
 either: where every row is isolated the base ends empty, and the stage after it refuses.
 
-the edges and the house numbers of a row leave with it, because both reference `admin_levels(id)`
-and cascade on delete, and a row that goes is the parent of none that stays, so the hierarchy still
-covers every row. the search index and the rtree are cleared before the first write, as the street
+the house numbers of the streets leave before the rows do, and the edges of a row leave with it,
+because its parent is in the row and the others reference `admin_levels(id)` and cascade on delete,
+and a row that goes is the parent of none that stays, so the hierarchy still
+covers every row. the search index and the areas by location are cleared before the first write, as the street
 merge clears them; a run that finds nothing isolated touches neither.
 
 ## the street merge — `street_merge`
@@ -124,6 +118,13 @@ the pieces as they grow, so two pieces that share an area only through what each
 absorbed still join, which is what a second run would find: a second run finds nothing. a street
 with no area never folds, since nothing says it is one street.
 
+the preset of the country says how much of the name has to be the same
+(`merge_admin_levels_segments`): the kind and the name under `kind_and_name`, the name alone under
+`name_only`, the default, and under `no_merge` nothing folds. under `name_only` the kind does not
+count, missing or different: under the same three conditions `Cais do Apolo` folds into `Avenida
+Cais do Apolo`, and `Travessa Tiradentes` into `Rua Tiradentes`. the street takes the kind of its
+smallest id that has one.
+
 the row that survives is the one with the smallest id of the piece, and it keeps that way. its
 geometry is always a multi-line holding the line of every way as the way has it, its own first and
 the others in id order, and `merged_way_ids` names the way of each line by position, so the ways
@@ -132,21 +133,21 @@ coordinates, and is not folded again: two ways drawn over the same points both s
 again what was folded changes nothing. its areas are the reduced union of the areas of its ways, which is what the
 resolver answers on the folded geometry. a street across two neighbourhoods is one row with two
 parents and answers once under each. the numbers of a way move to the survivor before its row goes,
-because `house_numbers.admin_level_id` cascades on delete, and the edges of the ways that go leave
-with them.
+so a merge cut short leaves no number on a street that is gone, and the edges of the ways that go
+leave with them.
 
-the search index and the rtree hold one entry per row, so the command clears both before its first
+the search index and the areas by location hold every row, so the command clears both before its first
 write and says so; a run that finds nothing to fold touches neither. it needs the hierarchy to be
 complete, and it refuses otherwise.
 
 ## the search index — `search_index`
 
 one tantivy document per hierarchy row: the area's own name with its post code in both forms
-(`01310-100` and `01310100`), and the names of every ancestor concatenated, each of the two in three
-field variants — folded (lower case, no diacritics), strict (as written) and lower (diacritics
-kept). a street's kind is in its name as the full word, once (`admin_level`'s `street_kind`). the
-preset of the country of each row — the one its `country_iso_code` names, or the country on its
-path for a row written before every row carried one — carries the rest of the folded text: its
+(`01310-100` and `01310100`), and the names of every ancestor concatenated, each of the two folded
+(lower case, no diacritics) and transformed, under the `text_transformations` of the preset alone:
+lower case with the diacritics kept by default. a list that folds everything adds no field. a street's
+kind is in its name as the full word, once (`admin_level`'s `street_kind`). the preset of the country
+of the base (`store::country_of_base`) carries the rest of the folded text: its
 `spelled_numbers`, a table of numbers and their words (1 to 31 for brazil, the days of the
 dates streets are named after), add a variant of every name with each whole number of the table in
 the other form, so `vinte e cinco de março` finds `Rua 25 de Março` and `13 de maio` finds `Treze de
@@ -171,9 +172,9 @@ the rua castro alves as the spelled question.
 order of `search_tier::WALK`, each one only when the one before answered nothing — `address`'s
 fan-out, across every base of the data path at once. the strict one demands
 every token exactly, in the name or in the ancestry, and wins when it finds anything — phrase order
-and the strict and lower forms only re-rank that set, never widen it. the second one is the strict
-one without demanding the words the caller names as optional, which the text service fills with
-the words that read as a house number: `11` in `euclides da cunha 11 gonzaga santos` is a word no
+and the transformed form only re-rank that set, never widen it. the
+second one is the strict one without demanding the words the caller names as optional, which the
+text service fills with the words that read as a house number: `11` in `euclides da cunha 11 gonzaga santos` is a word no
 document holds, so the documents covering every other word come back, and one that does hold the
 number (`25` in `rua 25 de marco 100`) ranks above the ones that do not; the phrase is then the
 one the demanded tokens make. it is skipped when no word is optional or none is left to demand.
@@ -202,8 +203,11 @@ scored collector prunes with block-wand and drops a document that merely ties th
 sort after the fact would still see a different set per layout — the ids in the key are what make
 the ranking a contract. `load` refuses an index missing either fast field: one built by an earlier
 version reads as absent, and the cli asks for `geolite exec index-addresses`. the score in that
-key is rounded to three decimals: bm25 separates two identical documents by an ulp, according to the
-segment each one fell in, and the raw value would let that noise decide ahead of the ids.
+key is rounded to three decimals, the precision the api answers. rounding alone does not make two
+identical documents tie: tantivy sums the clauses of a query in an order it picks per segment, which
+separates them by an ulp when they fall in different ones, and that ulp can straddle the edge of the
+rounding. so `build` ends by merging the index into one segment, where the same text always scores
+the same.
 
 `build` reads the names, post codes and levels through `admin_level::repository::load_all_names`,
 so the index knows the table only through its owner. `run` is what the cli's

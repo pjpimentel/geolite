@@ -1,6 +1,6 @@
 input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
 "dr. j.f. nassylaan 23, paramaribo, suriname","Dr. J.F. Nassylaan, 23, Centrum, Paramaribo, Suriname","5.8307018,-55.1614088",3,0,0,0,0,0,3,0,0
-"kleine combeweg 2-4, paramaribo, suriname","Kleine Combéweg, 2-4, Rainville, Paramaribo, Suriname","5.8265294,-55.1492188",6,1,0,0,0,0,6,0,0
+"kleine combeweg 2-4, paramaribo, suriname","Kleine Combéweg, 2-4, Rainville, Paramaribo, Suriname","5.8265294,-55.1492188",6,1,0,0,0,0,5,0,0
 "grote combeweg 2, paramaribo, suriname","Grote Combéweg, 2, Rainville, Paramaribo, Suriname","5.8274085,-55.1515629",7,0,0,0,1,0,3,0,0
 "cederstraat 5, nieuw nickerie, suriname","Cederstraat, 5, Nieuw Nickerie, Nickerie, Suriname","5.9393553,-56.9883473",1,0,0,0,0,0,1,0,0
 "indira gandhiweg 503, de nieuwe grond, suriname","Indira Gandhiweg, 503, De Nieuwe Grond, Wanica, Suriname","5.7545659,-55.2085829",6,0,0,0,0,0,6,0,0

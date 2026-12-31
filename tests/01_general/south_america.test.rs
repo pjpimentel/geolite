@@ -51,9 +51,7 @@ fn assert_nothing(answer: &Value) {
 #[ignore]
 fn _00_00_a_build_of_south_america_writes_one_base_per_country() {
   const SQL_SELECT_LEVELS: &str = "
-    SELECT
-      admin_level,
-      country_iso_code
+    SELECT admin_level
     FROM admin_levels
     ORDER BY admin_level
   ";
@@ -78,17 +76,16 @@ fn _00_00_a_build_of_south_america_writes_one_base_per_country() {
       "{iso} has no index"
     );
     let conn = open_sqlite_at(&base);
-    let rows: Vec<(u8, String)> = conn
+    let levels: Vec<u8> = conn
       .prepare(SQL_SELECT_LEVELS)
       .expect("failed to prepare")
-      .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))
+      .query_map([], |r| r.get(0))
       .expect("failed to query")
-      .map(|r| r.expect("failed to read a row"))
+      .map(|r| r.expect("failed to read a level"))
       .collect();
-    let country = iso.to_ascii_uppercase();
     assert_eq!(
-      rows,
-      vec![(2, country.clone()), (12, country)],
+      levels,
+      vec![2, 12],
       "{iso} holds its country and its street, and nothing else"
     );
   }

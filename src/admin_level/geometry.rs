@@ -1,5 +1,5 @@
 use geo::{
-  BoundingRect, Contains, Coord, Geometry, Line, LineString, MultiLineString, Point, Polygon,
+  BoundingRect, Closest, ClosestPoint, Contains, Coord, Geometry, Line, LineString, MultiLineString, Point, Polygon,
 };
 use geozero::ToGeo;
 use rstar::{RTree, primitives::GeomWithData};
@@ -24,12 +24,6 @@ impl From<Geometry<f64>> for admin_geometry {
   }
 }
 
-impl ToSql for admin_geometry {
-  fn to_sql(&self, out: Assign<'_>) -> rusqlite::Result<()> {
-    out.assign_transient_blob(super::twkb::encode(&self.0))
-  }
-}
-
 impl FromSql for admin_geometry {
   fn column_result(value: ValueRef<'_>) -> FromSqlResult<Self> {
     let blob = value.as_blob()?;
@@ -45,6 +39,15 @@ impl FromSql for admin_geometry {
         Ok(admin_geometry(Geometry::GeometryCollection(geo::GeometryCollection(vec![]))))
       }
     }
+  }
+}
+
+// `geo` names no closest point on a line whose vertices are all one point, which is what a short
+// street is once it is rounded: without its vertex the street would leave the coordinate search
+pub fn closest_on_line(line: &LineString<f64>, point: &Point<f64>) -> Option<Point<f64>> {
+  match line.closest_point(point) {
+    Closest::SinglePoint(closest) | Closest::Intersection(closest) => Some(closest),
+    Closest::Indeterminate => line.0.first().map(|&vertex| Point(vertex)),
   }
 }
 
@@ -184,17 +187,15 @@ pub struct merged_way_ids(pub Vec<u64>);
 
 impl ToSql for merged_way_ids {
   fn to_sql(&self, out: Assign<'_>) -> rusqlite::Result<()> {
-    let text = serde_json::to_string(&self.0)
-      .map_err(|e| rusqlite::Error::ToSqlConversionFailure(Box::new(e)))?;
-    out.assign_transient_text(text)
+    out.assign_transient_blob(super::twkb::encode_ids(&self.0))
   }
 }
 
 impl FromSql for merged_way_ids {
   fn column_result(value: ValueRef<'_>) -> FromSqlResult<Self> {
-    serde_json::from_str(value.as_str()?)
+    super::twkb::decode_ids(value.as_blob()?)
       .map(Self)
-      .map_err(|e| FromSqlError::Other(Box::new(e)))
+      .ok_or_else(|| FromSqlError::Other("merged_way_ids is not a list of varints".into()))
   }
 }
 
@@ -234,6 +235,22 @@ impl bounding_box {
       && (self.min_lat..=self.max_lat).contains(&point.y())
   }
 
+  pub fn intersects(&self, other: &bounding_box) -> bool {
+    self.min_lon <= other.max_lon
+      && self.max_lon >= other.min_lon
+      && self.min_lat <= other.max_lat
+      && self.max_lat >= other.min_lat
+  }
+
+  pub fn intersection(&self, other: &bounding_box) -> Option<bounding_box> {
+    self.intersects(other).then(|| bounding_box {
+      min_lat: self.min_lat.max(other.min_lat),
+      max_lat: self.max_lat.min(other.max_lat),
+      min_lon: self.min_lon.max(other.min_lon),
+      max_lon: self.max_lon.min(other.max_lon),
+    })
+  }
+
   pub fn center(&self) -> Point<f64> {
     Point::new(
       (self.min_lon + self.max_lon) / 2.0,
@@ -256,7 +273,7 @@ impl bounding_geometry {
 }
 
 // wkt orders "x y" = "lon lat". only an area (polygon/multipolygon) is accepted: the envelope only
-// feeds the rtree pre-filter, and `contains` is the exact test
+// feeds the pre-filter by location, and `contains` is the exact test
 pub fn parse_bounding_wkt(s: &str) -> Result<bounding_geometry, String> {
   let geometry = geozero::wkt::Wkt(s)
     .to_geo()

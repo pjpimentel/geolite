@@ -13,7 +13,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "2 avenida 12-74, zona 10, ciudad de guatemala","2a Avenida, 12-74, Zona 10, Ciudad de Guatemala, Departamento de Guatemala, Guatemala, 01010","14.599799,-90.514616",287,1,1,0,0,1,1,0,0
 "18 calle 25-42, zona 10, ciudad de guatemala","Boulevard Los Próceres, 25-42, Zona 10, Ciudad de Guatemala, Departamento de Guatemala, Guatemala, 01010","14.580938,-90.495965",7,1,0,0,0,1,6,0,0
 "calz. aguilar batres 44-22, zona 11, ciudad de guatemala","Calzada Raúl Aguilar Batres, 44-22, Zona 11, Ciudad de Guatemala, Departamento de Guatemala, Guatemala, 01011","14.5812,-90.568099",228,1,0,0,0,0,4,0,0
-"calz. roosevelt 31-55, zona 11, ciudad de guatemala","Calzada Roosevelt, 31-55, Zona 11, Ciudad de Guatemala, Departamento de Guatemala, Guatemala, 01011","14.627286,-90.560531",6,1,0,0,0,0,4,0,0
+"calz. roosevelt 31-55, zona 11, ciudad de guatemala","Calzada Roosevelt, 31-55, Zona 11, Ciudad de Guatemala, Departamento de Guatemala, Guatemala, 01011","14.627286,-90.560531",5,1,0,0,0,0,4,0,0
 "avenida petapa 31-89, zona 12, ciudad de guatemala","Avenida Petapa, 31-89, Zona 12, Ciudad de Guatemala, Departamento de Guatemala, Guatemala, 01012","14.588534,-90.544936",279,1,0,0,0,0,3,0,0
 "boulevard vista hermosa 20-88, zona 15, ciudad de guatemala","Boulevard Vista Hermosa, 20-88, Zona 15, Ciudad de Guatemala, Departamento de Guatemala, Guatemala, 01015","14.588559,-90.490684",10,1,0,0,0,0,4,0,0
 "calz. san juan 16-91, zona 4 de mixco, guatemala","Calzada San Juan, 16-91, Mixco, Departamento de Guatemala, Guatemala","14.640608,-90.566051",109,1,0,0,0,0,7,0,0

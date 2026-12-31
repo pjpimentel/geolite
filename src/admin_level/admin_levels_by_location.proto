@@ -1,0 +1,45 @@
+// the contract of `admin_levels_by_location.pbf`, read and written by `location_message.rs`
+//
+//   header, cells_block, cells_block, ..., index, footer
+//
+// every message is preceded by its length as a varint, but the footer: the offset of the length of
+// the index as 8 little-endian bytes, then the 8 bytes `GEOALOC1`
+//
+// the map is a grid of cells of 0.05 degrees, the rows counted from latitude -90 and the columns
+// from longitude -180. an admin level is in every cell its bounding box touches, and the cells of
+// a square of 10 x 10 are one block
+//
+// a column marked `delta` holds the first value and then the difference to the one before
+syntax = "proto3";
+
+message header {
+  uint32 version = 1;
+}
+
+message cells_block {
+  // delta; 10 * row + column inside the block, the cells that hold no admin level left out
+  repeated uint32 cell = 1;
+  // how many of the admin levels below belong to each cell
+  repeated uint32 admin_level_count = 2;
+  // delta inside a cell, whose first is whole; the id of the row of `admin_levels`
+  repeated uint64 admin_level_id = 3;
+}
+
+message index {
+  // delta; 720 * row + column of each block
+  repeated uint32 block = 1;
+  // the bytes of each block, its length included
+  repeated uint32 length = 2;
+  large_admin_levels large = 3;
+}
+
+// the ones whose bounding box has a side of 1 degree or more, in no cell. the boxes are in units
+// of 0.0000001 degree
+message large_admin_levels {
+  // delta
+  repeated uint64 admin_level_id = 1;
+  repeated sint32 min_lon = 2;
+  repeated sint32 max_lon = 3;
+  repeated sint32 min_lat = 4;
+  repeated sint32 max_lat = 5;
+}

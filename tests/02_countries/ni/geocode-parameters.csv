@@ -12,7 +12,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "calle ruben dario, leon","Calle Rubén Darío, León, Nicaragua, 21000, 21000","12.435374,-86.878123",35,0,0,0,0,0,1,0,0
 "av. pedro arauz palacios, leon","Avenida Pedro Arauz Palacios, León, Nicaragua, 21000, 21000","12.451956,-86.870024",39,0,0,0,0,0,3,0,0
 "carretera a corinto, chinandega","Carretera Chinandega - Corinto, Chinandega, Nicaragua, 25000, 25000","12.622639,-87.121022",8,0,0,0,0,0,5,0,0
-"panamericana norte, esteli","Carretera Panamericana Norte, Villas de la Riviera, Estelí, Nicaragua, 31000","13.106626,-86.356386",106,0,1,0,0,0,4,0,0
+"panamericana norte, esteli","Carretera Panamericana Norte, Villas de la Riviera, Estelí, Nicaragua, 31000","13.106626,-86.356386",106,0,1,0,0,0,3,0,0
 "avenida 4 noreste, esteli","Avenida 4 NE, Jaime Úbeda, Estelí, Nicaragua, 31000","13.098342,-86.353431",1,0,0,0,0,0,1,0,0
 "calle 5 sur, somoto, madriz","Calle 5 Sur, Somoto, Madriz, Nicaragua, 34000, 34000","13.478683,-86.585223",18,0,0,0,0,0,1,0,0
 "calle bosawas, ocotal, nueva segovia","Calle Bosawás, Ocotal, Nueva Segovia, Nicaragua, 37000, 37000","13.630571,-86.478396",29,0,0,0,0,0,1,0,0

@@ -29,12 +29,15 @@ the next answer already has it; `both` needs the build too.
 | `allow_hash_prefix` | reads a number written after `#` | `# 82-52` in colombia | query |
 | `meters_per_number` | the metres between one number and the next, for a street with fewer than two known numbers | with 1.0, number 197 is placed 197 m from the start of a street with no known number | query |
 | **`street_kinds`** | the words that open a street name, each with its abbreviations | `av. central` finds `Avenida Central` | both |
+| **`merge_admin_levels_segments`** | which ways of a street are folded into one: `name_only` folds the near ways of one name whatever their kind, `kind_and_name` only the ones of the same kind and name, `no_merge` none | with `name_only`, `Rua Tiradentes` and the `Travessa Tiradentes` that touches it are one street; with `kind_and_name` they are two | build |
 | **`index_addresses`** | | | |
 | `abbreviations` | any other short form and the word it stands for, either one finds the other | `dr.` finds `Doctor` | query |
 | `level_aliases` | another name of one area, searched and never shown | `rua castro alves, santos, sp`: `sp` is the state of `São Paulo` | build |
 | `spelled_numbers` | the numbers that names write in words | `rua 15 de novembro` finds `Rua Quinze de Novembro` | build |
+| `text_transformations` | what is done to a text before the ranking compares it with the question as typed: `lowercase` makes the case not count, `fold_accents` the accents. the search finds the same addresses under any list | with `lowercase` alone, `são bento` and `SÃO BENTO` rank `São Bento` above `Sao Bento` | build |
 | `boosts` | the weight of each kind of text match in the ranking | only the ones of `default.rs` are read, a country cannot change them yet | query |
 | **`suppress_equal_admin_level_names`** | writes once the name that neighbouring levels share | `Buenos Aires, Buenos Aires, Puntarenas` becomes `Buenos Aires, Puntarenas` | query |
+| **`geometry_precision`** | the decimal places kept of the shape of a street, of an area and of a house number, 7 at most | with 5, a vertex moves 0.8 m at most | build |
 
 `street_kinds` only grows at the end once a base was released: a base stores the position of the
 kind, so a reorder or a removal renames its streets.

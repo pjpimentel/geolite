@@ -10,8 +10,9 @@ mod path;
 mod text;
 
 use crate::admin_level::geometry::bounding_geometry;
-use crate::admin_level::level;
+use crate::admin_level::{admin_levels_by_location, level};
 use crate::admin_level_hierarchy::tantivy_index;
+use crate::house_number::house_numbers;
 
 pub use entity::{
   admin_level, database_status, query_house_number, query_match, query_match_attributes,
@@ -40,13 +41,17 @@ pub fn at_path(
   path::run(conn, iso, id, path, None)
 }
 
-pub fn record(conn: &rusqlite::Connection, id: &address_id) -> Option<query_match> {
+pub fn record(
+  conn: &rusqlite::Connection,
+  house_numbers: &house_numbers,
+  id: &address_id,
+) -> Option<query_match> {
   path::run(
     conn,
     &id.iso,
     id.leaf,
     &id.path,
-    id.house_number.as_deref(),
+    id.house_number.as_deref().map(|number| (house_numbers, number)),
   )
 }
 
@@ -55,11 +60,13 @@ pub fn with_shapes(conn: &rusqlite::Connection, record: &mut query_match) {
 }
 
 // a base a question is asked of: its label, its country, its connection, held alone while the
-// question runs, and its index when it has one
+// question runs, its house numbers, its areas by location, and its index when it has one
 pub struct base<'a> {
   pub file: &'a str,
   pub iso: &'a str,
   pub conn: &'a mut rusqlite::Connection,
+  pub house_numbers: &'a house_numbers,
+  pub admin_levels_by_location: &'a admin_levels_by_location,
   pub index: Option<&'a tantivy_index>,
 }
 

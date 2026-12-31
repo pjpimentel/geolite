@@ -1,15 +1,15 @@
 use std::collections::BTreeSet;
 use std::path::Path;
 
+use crate::common::admin_levels_by_location::located_count;
 use crate::common::harness::{assert_in_order, output, plain, query_at, world};
 use crate::common::query::{first, levels_of, matches, name_at};
 use crate::extract::{REGENERATE, count, extracted, scratch, stage};
 use crate::general::world;
 
-const SANTOS_RELATION: u64 = 298_442;
 const SANTOS_ID: i64 = 596_885;
 const COUNTRY_STATE_CITY: i64 = 40;
-const EVERY_EDGE: i64 = 12_010;
+const EVERY_EDGE: i64 = 12_003;
 
 pub(crate) fn admin_levels_at(w: &world, dir: &Path, levels: &str, extra: &[&str]) -> output {
   let mut args = vec!["exec", "extract-osm-admin-levels", "--admin-level", levels];
@@ -68,7 +68,7 @@ fn hierarchy_rows(conn: &rusqlite::Connection) -> Vec<(i64, Option<i64>)> {
   conn
     .prepare(
       "SELECT admin_level_id, NULLIF(parent_id, 0) \
-       FROM admin_levels_hierarchy ORDER BY admin_level_id, parent_id",
+       FROM admin_levels_edges ORDER BY admin_level_id, parent_id",
     )
     .expect("failed to prepare")
     .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))
@@ -78,11 +78,11 @@ fn hierarchy_rows(conn: &rusqlite::Connection) -> Vec<(i64, Option<i64>)> {
 }
 
 fn hierarchy_count(s: &scratch) -> i64 {
-  count(&s.ledger(), "SELECT COUNT(*) FROM admin_levels_hierarchy")
+  count(&s.ledger(), "SELECT COUNT(*) FROM admin_levels_edges")
 }
 
-fn rtree_count(s: &scratch) -> i64 {
-  count(&s.ledger(), "SELECT COUNT(*) FROM admin_levels_rtree")
+fn located(s: &scratch) -> i64 {
+  located_count(&s.dir.join("br/data.sqlite3"))
 }
 
 fn way_ids(conn: &rusqlite::Connection, sql: &str, params: impl rusqlite::Params) -> BTreeSet<i64> {
@@ -97,10 +97,10 @@ fn way_ids(conn: &rusqlite::Connection, sql: &str, params: impl rusqlite::Params
 
 fn ways_at_level(conn: &rusqlite::Connection, level: u8) -> BTreeSet<i64> {
   const SQL_WAYS_AT_LEVEL: &str = "
-    SELECT way_id
+    SELECT id >> 1
     FROM admin_levels
     WHERE admin_level = ?1
-      AND way_id IS NOT NULL
+      AND (id & 1) = 0
   ";
 
   way_ids(conn, SQL_WAYS_AT_LEVEL, [level])
@@ -199,13 +199,13 @@ fn _00_02_recreate_keeps_only_the_levels_of_the_run() {
 // 00.03. --recreate takes the derived tables down with the areas
 #[test]
 #[ignore]
-fn _00_03_recreate_empties_the_hierarchy_and_the_rtree() {
+fn _00_03_recreate_empties_the_hierarchy_and_the_locations() {
   let w = world();
   let s = extracted(w, "admin_level_recreate_derived", "2", &[]);
   admin_levels_at(w, &s.dir, "2,4,8", &[]);
   indexed(w, &s.dir);
   assert_eq!(hierarchy_count(&s), COUNTRY_STATE_CITY, "{REGENERATE}");
-  assert_eq!(rtree_count(&s), COUNTRY_STATE_CITY);
+  assert_eq!(located(&s), COUNTRY_STATE_CITY);
   assert!(s.dir.join("br/index.tantivy").is_dir());
 
   admin_levels_at(w, &s.dir, "8", &["--recreate"]);
@@ -214,7 +214,7 @@ fn _00_03_recreate_empties_the_hierarchy_and_the_rtree() {
     0,
     "the hierarchy is derived from the areas"
   );
-  assert_eq!(rtree_count(&s), 0, "the rtree is derived from the areas");
+  assert_eq!(located(&s), 0, "the locations are derived from the areas");
   assert_eq!(count(&s.ledger(), "SELECT COUNT(*) FROM admin_levels"), 12);
 }
 
@@ -272,8 +272,8 @@ fn _00_05_a_row_outside_the_scale_is_skipped_with_a_warning() {
       .expect("failed to open the scratch database for writing");
     let changed = conn
       .execute(
-        "UPDATE admin_levels SET admin_level = 11 WHERE relation_id = ?1",
-        [SANTOS_RELATION],
+        "UPDATE admin_levels SET admin_level = 11 WHERE id = ?1",
+        [SANTOS_ID],
       )
       .expect("failed to write the level outside the scale");
     assert_eq!(changed, 1, "{REGENERATE}");
@@ -358,22 +358,22 @@ fn _00_07_level_12_takes_the_named_roads_and_squares_only() {
   }
 }
 
-// 01.00. the rtree is filled by its own stage, one box per row, and rebuilt from scratch each time
+// 01.00. the locations are written by their own stage, every row in them, and rebuilt from scratch each time
 #[test]
 #[ignore]
-fn _01_00_index_coordinates_boxes_every_row_and_is_idempotent() {
+fn _01_00_index_coordinates_locates_every_row_and_is_idempotent() {
   let w = world();
-  let s = extracted(w, "admin_level_rtree", "2", &[]);
+  let s = extracted(w, "admin_level_located", "2", &[]);
   admin_levels_at(w, &s.dir, "2,4,8", &[]);
-  assert_eq!(rtree_count(&s), 0, "extraction leaves the rtree empty");
+  assert_eq!(located(&s), 0, "extraction writes no location");
 
   index_at(w, &s.dir, "coordinates");
-  assert_eq!(rtree_count(&s), COUNTRY_STATE_CITY, "{REGENERATE}");
+  assert_eq!(located(&s), COUNTRY_STATE_CITY, "{REGENERATE}");
   index_at(w, &s.dir, "coordinates");
   assert_eq!(
-    rtree_count(&s),
+    located(&s),
     COUNTRY_STATE_CITY,
-    "a rerun rebuilds the same boxes"
+    "a rerun writes the same locations"
   );
 }
 
@@ -393,28 +393,6 @@ fn _02_00_the_hierarchy_stage_is_deterministic() {
   assert!(
     hierarchy_rows(&s.ledger()) == first_run,
     "the second run must write the same edges"
-  );
-}
-
-// 02.02. each index stage names what it finished, in order
-#[test]
-#[ignore]
-fn _02_02_each_index_stage_names_what_it_finished() {
-  let w = world();
-  let s = extracted(w, "index_every_stage", "2", &[]);
-  admin_levels_at(w, &s.dir, "2,4,8", &[]);
-
-  let stdout = plain(&indexed(w, &s.dir));
-  assert_in_order(
-    &stdout,
-    &[
-      "clearing hierarchy",
-      "indexed hierarchy in",
-      "clearing addresses",
-      "indexed addresses in",
-      "clearing coordinates",
-      "indexed coordinates in",
-    ],
   );
 }
 
@@ -442,6 +420,28 @@ fn _02_01_the_search_index_is_built_from_the_hierarchy_rows() {
   let top = first(&found);
   assert_eq!(levels_of(top).last(), Some(&8));
   assert_eq!(name_at(top, 8).as_deref(), Some("Santos"));
+}
+
+// 02.02. each index stage names what it finished, in order
+#[test]
+#[ignore]
+fn _02_02_each_index_stage_names_what_it_finished() {
+  let w = world();
+  let s = extracted(w, "index_every_stage", "2", &[]);
+  admin_levels_at(w, &s.dir, "2,4,8", &[]);
+
+  let stdout = plain(&indexed(w, &s.dir));
+  assert_in_order(
+    &stdout,
+    &[
+      "clearing hierarchy",
+      "indexed hierarchy in",
+      "clearing addresses",
+      "indexed addresses in",
+      "clearing coordinates",
+      "indexed coordinates in",
+    ],
+  );
 }
 
 // 03.00. a geometry the column cannot read warns and answers nothing, instead of taking the query

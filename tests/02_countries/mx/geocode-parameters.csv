@@ -18,8 +18,8 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Blvd. Felipe Pescador 1900, 34000 Durango, Dgo.","Boulevard Felipe Pescador, 1900, Durango, Municipio de Durango, Durango, México","24.0327495,-104.6400752",14,0,1,0,1,0,6,0,0
 "Blvd. Adolfo López Mateos 1810, La Martinica, León, Gto.","Boulevard Adolfo López Mateos, 1810, León, Guanajuato, México","21.1155454,-101.6577029",29,0,0,0,0,0,12,0,0
 "Luis González Obregón 12, Zona Centro, 36000 Guanajuato, Gto.","Avenida Luis González Obregón, 12, Municipio de Guanajuato, Guanajuato, México","21.0161082,-101.2535965",4,0,0,0,0,0,2,0,0
-"Av. Costera Miguel Alemán 1632, Magallanes, Acapulco, Gro.","Avenida Costera Miguel Alemán, 1632, Acapulco de Juárez, Guerrero, México","16.8611617,-99.8812718",116,0,0,0,1,0,2,0,0
-"Lic. René Juárez Cisneros 23, Chilpancingo, Guerrero","Boulevard Rene Juárez Cisneros, 23, Chilpancingo de los Bravo, Guerrero, México","17.5285524,-99.4947584",195,0,0,0,0,1,4,0,0
+"Av. Costera Miguel Alemán 1632, Magallanes, Acapulco, Gro.","Avenida Costera Miguel Alemán, 1632, Acapulco de Juárez, Guerrero, México","16.8611617,-99.8812718",110,0,0,0,1,0,2,0,0
+"Lic. René Juárez Cisneros 23, Chilpancingo, Guerrero","Boulevard Rene Juárez Cisneros, 23, Chilpancingo de los Bravo, Guerrero, México","17.5285524,-99.4947584",121,0,0,0,0,1,4,0,0
 "Gral. Pedro María Anaya 1, Centro, 42000 Pachuca de Soto, Hgo.","Plaza Gral. Pedro María Anaya, 1, Pachuca de Soto, Hidalgo, México","20.1268184,-98.7301193",3,0,0,0,0,0,3,0,0
 "Av. Ramón Corona 31, Zona Centro, 44100 Guadalajara, Jal.","Avenida Ramón Corona, 31, Guadalajara, Jalisco, México","20.6761701,-103.3463247",11,0,0,0,0,0,3,0,0
 "C. Siete Colinas 1772, Independencia, 44290 Guadalajara, Jal.","Calle Siete Colinas, 1772, Guadalajara, Jalisco, México","20.7049935,-103.3281781",40,0,0,0,1,1,15,0,0
@@ -44,7 +44,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Av. Salvador Nava Martínez 3145, 78294 San Luis Potosí, S.L.P.","Avenida Doctor Salvador Nava Martínez, 3145, Fraccionamiento Rinconada del Parque, Municipio de San Luis Potosí, San Luis Potosí, México, 78294","22.1396294,-101.0042437",17,0,1,0,0,0,1,0,0
 "Blvd. Rotarismo, Desarrollo Urbano Tres Ríos, Culiacán, Sin.","Boulevard Rotarismo, Culiacán Rosales, Culiacán, Sinaloa, México","24.8301849,-107.4043198",75,0,0,0,0,0,10,0,0
 "Comonfort s/n, El Centenario, 83260 Hermosillo, Son.","Calle Ignacio Comonfort, Hermosillo, Sonora, México","29.0748225,-110.9583953",5047,0,0,0,0,1,2,0,0
-"Blvd. El Greco 45, 84066 Heroica Nogales, Son.","Boulevard El Greco, 45, Nogales, Sonora, México","31.2900877,-110.9392853",20,0,0,0,0,0,20,0,0
+"Blvd. El Greco 45, 84066 Heroica Nogales, Son.","Boulevard El Greco, 45, Nogales, Sonora, México","31.2900877,-110.9392853",19,0,0,0,0,0,20,0,0
 "Independencia No. 2, Centro, 86000 Villahermosa, Tab.","Calle Independencia, 2, Centro, Tabasco, México","17.9878643,-92.919504",8,0,0,0,0,0,3,0,0
 "Alberto Carrera Torres 104, Ciudad Victoria, Tamps.","Calle General Alberto Carrera Torres, 104, Victoria, Tamaulipas, México","23.7393713,-99.1524886",92,0,0,0,0,0,11,0,0
 "Plaza de la Constitución 3, Centro, 90000 Tlaxcala, Tlax.","Plaza de la Constitución, 3, Tlaxcala de Xicohténcatl, Municipio de Tlaxcala, Tlaxcala, México","19.3173471,-98.2375437",12,0,0,0,0,0,1,0,0
