@@ -8,7 +8,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Blvd. Belisario Domínguez 1646, 29030 Tuxtla Gutiérrez, Chis.","Boulevard Doctor Belisario Domínguez, 1646, Tuxtla Gutiérrez, Chiapas, México","16.755497,-93.1470108",109,0,0,0,0,0,2,0,0
 "Aldama 901, Centro, 31000 Chihuahua, Chih.","Calle Ignacio Aldama, 901, Municipio de Chihuahua, Chihuahua, México","28.6389836,-106.0733421",6754,0,0,1,1,1,4,0,0
 "Plaza de la Constitución 2, Centro, 06000 Ciudad de México","Plaza de la Constitución, 2, Centro, Cuauhtémoc, Ciudad de México, México","19.4317873,-99.1339286",4,0,0,0,0,0,4,0,0
-"Av. Francisco I. Madero 39, Centro, Cuauhtémoc, 06000 CDMX","Calle Francisco I. Madero, 39, Centro, Cuauhtémoc, Ciudad de México, México","19.4334862,-99.1371488",6,0,0,0,0,0,2,0,0
+"Av. Francisco I. Madero 39, Centro, Cuauhtémoc, 06000 CDMX","Calle Francisco I. Madero, 39, Centro, Cuauhtémoc, Ciudad de México, México","19.4334862,-99.1371488",2,0,0,0,0,0,2,0,0
 "Calle Roma 48, Juárez, 06600 Ciudad de México","Calle Roma, 48, Juárez, Cuauhtémoc, Ciudad de México, México","19.42975,-99.15941",3,0,0,0,0,0,2,0,0
 "Av. Insurgentes Nte. 131, Guerrero, 06300 Ciudad de México","Avenida Insurgentes Norte, 131, Buenavista, Cuauhtémoc, Ciudad de México, México","19.4442141,-99.153788",64033,0,1,1,0,1,2,0,0
 "Calz. de Tlalpan 3465, Sta. Úrsula Coapa, Coyoacán, CDMX","Calzada de Tlalpan, 3465, Ex-ejido de Santa Úrsula Coapa, Coyoacán, Ciudad de México, México","19.3028607,-99.1505277",43,0,1,1,0,0,0,1,0

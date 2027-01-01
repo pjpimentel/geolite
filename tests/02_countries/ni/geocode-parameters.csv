@@ -27,6 +27,6 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "6ta avenida oeste, jinotepe, carazo","6a Avenida Oeste, Jinotepe, Carazo, Nicaragua, 45000, 41000","11.842612,-86.201639",6,0,0,0,0,0,4,0,0
 "calle los millonarios, rivas","Calle Los Millonarios, Rivas, Nicaragua, 47000, 47000","11.439013,-85.82942",21,0,0,0,0,0,1,0,0
 "c. central, nueva guinea","Calle Central, Nueva Guinea, Costa Caribe Sur, Nicaragua, 82500, 82500","11.688897,-84.454754",20,0,0,0,0,0,1,0,0
-"calle central, el rama","Calle Central, El Rama, Costa Caribe Sur, Nicaragua, 82300, 82300","12.158514,-84.219529",27,0,0,0,0,0,2,0,0
+"calle central, el rama","Calle Central, El Rama, Costa Caribe Sur, Nicaragua, 82300, 82300","12.158514,-84.219529",16,0,0,0,0,0,2,0,0
 "avenida hospital, bluefields","Avenida Hospital, Bluefields, Costa Caribe Sur, Nicaragua, 81000, 81000","12.013547,-83.766745",17,0,0,0,0,0,1,0,0
 "1era avenida ne, bilwi, puerto cabezas","1era Avenida NE, Bilwi, Puerto Cabezas, Costa Caribe Norte, Nicaragua, 71000, 71000","14.032108,-83.379324",21,0,0,0,0,0,2,0,0
