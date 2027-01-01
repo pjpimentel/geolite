@@ -270,3 +270,59 @@ fn _00_03_a_neighbourhood_over_two_cities_hangs_from_both_and_its_street_from_it
     assert_eq!(parents_of(&conn, relation(city)), vec![relation(COUNTRY)]);
   }
 }
+
+// 00.04. a city larger than the boroughs it covers holds them: a borough with half of its samples
+// inside is a part of the city, and one that keeps most of itself outside is beside it
+#[test]
+#[ignore]
+fn _00_04_a_borough_much_smaller_than_the_city_is_a_part_of_it() {
+  let w = world();
+  let conn = resolved(
+    w,
+    "hierarchy_part_of_a_city",
+    &[
+      area(COUNTRY, 2, "Country", [-10.0, -10.0], [20.0, 10.0]),
+      area(2, 4, "State", [-5.0, -5.0], [15.0, 9.0]),
+      area(3, 8, "City", [0.0, 0.0], [8.0, 4.0]),
+      area(4, 6, "Small Borough", [0.0, 0.0], [2.0, 2.0]),
+      area(5, 6, "Large Borough", [4.0, 0.0], [8.0, 2.0]),
+      area(6, 6, "Outer Borough", [7.0, 2.0], [11.0, 4.0]),
+      area(7, 10, "Neighbourhood", [0.5, 0.5], [1.5, 1.5]),
+      street(10, "Street", &[[0.8, 0.8], [1.2, 0.8]]),
+    ],
+  );
+
+  assert_eq!(parents_of(&conn, relation(3)), vec![relation(2)]);
+  for borough in [4, 5] {
+    assert_eq!(parents_of(&conn, relation(borough)), vec![relation(3)]);
+  }
+  assert_eq!(parents_of(&conn, relation(6)), vec![relation(2)]);
+  assert_eq!(parents_of(&conn, relation(7)), vec![relation(4)]);
+  assert_eq!(parents_of(&conn, way(10)), vec![relation(7)]);
+}
+
+// 00.05. a city of two states stays under its municipalities, which tell the state of a street
+#[test]
+#[ignore]
+fn _00_05_a_city_of_two_states_stays_under_its_municipalities() {
+  let w = world();
+  let conn = resolved(
+    w,
+    "hierarchy_city_of_two_states",
+    &[
+      area(COUNTRY, 2, "Country", [-10.0, -10.0], [20.0, 10.0]),
+      area(2, 4, "West State", [-5.0, -5.0], [4.0, 9.0]),
+      area(3, 4, "East State", [4.0, -5.0], [15.0, 9.0]),
+      area(4, 8, "City", [0.0, 0.0], [8.0, 4.0]),
+      area(5, 6, "West Municipality", [1.0, 0.0], [4.0, 4.0]),
+      area(6, 6, "East Municipality", [4.0, 0.0], [7.0, 4.0]),
+    ],
+  );
+
+  assert_eq!(
+    parents_of(&conn, relation(4)),
+    vec![relation(5), relation(6)]
+  );
+  assert_eq!(parents_of(&conn, relation(5)), vec![relation(2)]);
+  assert_eq!(parents_of(&conn, relation(6)), vec![relation(3)]);
+}

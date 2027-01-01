@@ -11,7 +11,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Av. Francisco I. Madero 39, Centro, Cuauhtémoc, 06000 CDMX","Calle Francisco I. Madero, 39, Centro, Cuauhtémoc, Ciudad de México, México","19.4334862,-99.1371488",6,0,0,0,0,0,2,0,0
 "Calle Roma 48, Juárez, 06600 Ciudad de México","Calle Roma, 48, Juárez, Cuauhtémoc, Ciudad de México, México","19.42975,-99.15941",3,0,0,0,0,0,2,0,0
 "Av. Insurgentes Nte. 131, Guerrero, 06300 Ciudad de México","Avenida Insurgentes Norte, 131, Buenavista, Cuauhtémoc, Ciudad de México, México","19.4442141,-99.153788",64033,0,1,1,0,1,2,0,0
-"Calz. de Tlalpan 3465, Sta. Úrsula Coapa, Coyoacán, CDMX","Calzada de Tlalpan, 3465, Ex-ejido de Santa Úrsula Coapa, Coyoacán, Ciudad de México, México","19.3028607,-99.1505277",43,0,1,1,0,0,0,1,0
+"Calz. de Tlalpan 3465, Sta. Úrsula Coapa, Coyoacán, CDMX","Calzada de Tlalpan, 3465, Ex-ejido de Santa Úrsula Coapa, Coyoacán, Ciudad de México, México","19.3028607,-99.1505277",43,0,0,0,0,0,0,1,0
 "Calle Ignacio Zaragoza 200, Zona Centro, 25000 Saltillo, Coah.","Calle Ignacio Zaragoza, 200, Saltillo, Coahuila, México","25.421901,-101.0010079",100,0,0,0,0,0,5,0,0
 "Guadalupe Victoria 312, Zona Centro, Saltillo, Coahuila","Calle Guadalupe Victoria, 312, Saltillo, Coahuila, México","25.4235847,-101.004441",3,0,0,0,0,0,2,0,0
 "Reforma 37, Centro, 28000 Colima, Col.","Calle Reforma, 37, Municipio de Colima, Colima, México","19.2429258,-103.7282216",2,0,0,0,0,0,2,0,0
@@ -19,7 +19,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Blvd. Adolfo López Mateos 1810, La Martinica, León, Gto.","Boulevard Adolfo López Mateos, 1810, León, Guanajuato, México","21.1155454,-101.6577029",29,0,0,0,0,0,12,0,0
 "Luis González Obregón 12, Zona Centro, 36000 Guanajuato, Gto.","Avenida Luis González Obregón, 12, Municipio de Guanajuato, Guanajuato, México","21.0161082,-101.2535965",4,0,0,0,0,0,2,0,0
 "Av. Costera Miguel Alemán 1632, Magallanes, Acapulco, Gro.","Avenida Costera Miguel Alemán, 1632, Acapulco de Juárez, Guerrero, México","16.8611617,-99.8812718",116,0,0,0,1,0,2,0,0
-"Lic. René Juárez Cisneros 23, Chilpancingo, Guerrero","Boulevard Rene Juárez Cisneros, 23, Chilpancingo de los Bravo, Guerrero, México","17.5285524,-99.4947584",195,0,0,0,0,1,4,0,0
+"Lic. René Juárez Cisneros 23, Chilpancingo, Guerrero","Boulevard Rene Juárez Cisneros, 23, Chilpancingo de los Bravo, Guerrero, México","17.5285524,-99.4947584",121,0,0,0,0,1,4,0,0
 "Gral. Pedro María Anaya 1, Centro, 42000 Pachuca de Soto, Hgo.","Plaza Gral. Pedro María Anaya, 1, Pachuca de Soto, Hidalgo, México","20.1268184,-98.7301193",3,0,0,0,0,0,3,0,0
 "Av. Ramón Corona 31, Zona Centro, 44100 Guadalajara, Jal.","Avenida Ramón Corona, 31, Guadalajara, Jalisco, México","20.6761701,-103.3463247",11,0,0,0,0,0,3,0,0
 "C. Siete Colinas 1772, Independencia, 44290 Guadalajara, Jal.","Calle Siete Colinas, 1772, Guadalajara, Jalisco, México","20.7049935,-103.3281781",40,0,0,0,1,1,15,0,0
@@ -43,7 +43,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Calle 22 de Enero 1, Centro, 77000 Chetumal, Quintana Roo","Calzada 22 de Enero, 1, Othón P. Blanco, Quintana Roo, México","18.4937799,-88.2978718",66,0,0,0,0,0,1,0,0
 "Av. Salvador Nava Martínez 3145, 78294 San Luis Potosí, S.L.P.","Avenida Doctor Salvador Nava Martínez, 3145, Fraccionamiento Rinconada del Parque, Municipio de San Luis Potosí, San Luis Potosí, México, 78294","22.1396294,-101.0042437",17,0,1,0,0,0,1,0,0
 "Blvd. Rotarismo, Desarrollo Urbano Tres Ríos, Culiacán, Sin.","Boulevard Rotarismo, Culiacán Rosales, Culiacán, Sinaloa, México","24.8301849,-107.4043198",75,0,0,0,0,0,10,0,0
-"Comonfort s/n, El Centenario, 83260 Hermosillo, Son.","Calle Ignacio Comonfort, Hermosillo, Sonora, México","29.0748225,-110.9583953",5047,0,0,0,0,1,2,0,0
+"Comonfort s/n, El Centenario, 83260 Hermosillo, Son.","Calle Ignacio Comonfort, Hermosillo, Sonora, México","29.0748225,-110.9583953",69,0,0,0,0,1,2,0,0
 "Blvd. El Greco 45, 84066 Heroica Nogales, Son.","Boulevard El Greco, 45, Nogales, Sonora, México","31.2900877,-110.9392853",20,0,0,0,0,0,20,0,0
 "Independencia No. 2, Centro, 86000 Villahermosa, Tab.","Calle Independencia, 2, Centro, Tabasco, México","17.9878643,-92.919504",8,0,0,0,0,0,3,0,0
 "Alberto Carrera Torres 104, Ciudad Victoria, Tamps.","Calle General Alberto Carrera Torres, 104, Victoria, Tamaulipas, México","23.7393713,-99.1524886",92,0,0,0,0,0,11,0,0

@@ -26,7 +26,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "111 2e Rue O, Rimouski, QC G5L 7H9","2e Rue Ouest, 111, Rimouski, Rimouski-Neigette, Québec, Canada","48.441596,-68.5210981",7,0,0,0,0,0,6,0,0
 "706 Queen Street, Fredericton, NB E3B 1C5","Rue Queen Street, 706, Fredericton, City of Fredericton, New Brunswick / Nouveau-Brunswick, Canada","45.9592497,-66.636276",96,0,0,0,1,1,7,0,0
 "150 Canada Street, Moncton, NB E1C 0V2","Rue Canada Street, 150, Moncton, Moncton Parish, City of Moncton, New Brunswick / Nouveau-Brunswick, Canada","46.0855311,-64.7844706",403,0,0,0,1,1,9,0,0
-"900 Mountain Rd, Moncton, NB E1C 2S2","Chemin Mountain Road, 900, Moncton, Moncton Parish, City of Moncton, New Brunswick / Nouveau-Brunswick, Canada","46.1010798,-64.8125991",5,0,0,0,0,0,4,0,0
+"900 Mountain Rd, Moncton, NB E1C 2S2","Chemin Mountain Road, 900, Moncton, City of Moncton, Moncton Parish, New Brunswick / Nouveau-Brunswick, Canada","46.1010798,-64.8125991",5,0,0,0,0,0,4,0,0
 "1726 Hollis Street, Halifax, NS B3J 2Y3","Hollis Street, 1726, Downtown Halifax, Halifax, Halifax Regional Municipality, Nova Scotia, Canada","44.6478834,-63.5732895",3,0,0,0,0,1,3,0,0
 "1800 Argyle Street, Halifax, NS B3J 2V9","Argyle Street, 1800, Downtown Halifax, Halifax, Halifax Regional Municipality, Nova Scotia, Canada","44.6482493,-63.5767567",11,0,0,0,0,0,0,1,0
 "5675 Spring Garden Rd, Halifax, NS B3J 1G9","Spring Garden Road, 5675, Downtown Halifax, Halifax, Halifax Regional Municipality, Nova Scotia, Canada","44.6426729,-63.5791452",3,0,0,0,0,0,3,0,0

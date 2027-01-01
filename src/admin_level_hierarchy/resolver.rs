@@ -104,25 +104,35 @@ pub fn run(conn: &Connection, progress: impl Fn(progress_report)) {
     progress: &progress,
   };
 
-  // levels ascend so that every parent is final before its children look it up
+  // levels ascend so that the ancestors of an area are known before its children look it up
   let mut entries = entries;
+  let mut containers: Vec<Vec<usize>> = vec![Vec::new(); entries.len()];
   for indices in by_level.values() {
-    // the geometry runs in parallel against the entries as they are; the reduction that follows
-    // reads the finished ancestors of a parent, so it runs alone, largest area first
-    let qualified = resolve_level(&entries, indices, &tree, n_workers);
-    for (position, &idx) in indices.iter().enumerate() {
-      let parents = reduce_to_parents(&qualified[position], &entries);
-      let mut ancestors: HashSet<i64> = HashSet::new();
-      for &p in &parents {
-        ancestors.insert(entries[p].id);
-        ancestors.extend(entries[p].ancestors.iter().copied());
+    // the geometry runs in parallel against the entries as they are; the ancestors that follow
+    // read the finished ones of a container, so they are climbed alone
+    let resolved = resolve_level(&entries, indices, &tree, n_workers);
+    let gained_a_part = resolved.iter().any(|of| !of.parts.is_empty());
+    for (&idx, of) in indices.iter().zip(resolved) {
+      containers[idx] = of.containers;
+      for part in of.parts {
+        containers[part].push(idx);
       }
-      entries[idx].ancestors = ancestors;
-      sink.push(hierarchy_edges {
-        admin_level_id: entries[idx].id,
-        parents: parents.iter().map(|&p| entries[p].id).collect(),
-      });
     }
+    if gained_a_part {
+      let every_idx: Vec<usize> = (0..entries.len()).collect();
+      climb_ancestors(&every_idx, &mut containers, &mut entries);
+    } else {
+      climb_ancestors(indices, &mut containers, &mut entries);
+    }
+  }
+  for &idx in by_level.values().flatten() {
+    sink.push(hierarchy_edges {
+      admin_level_id: entries[idx].id,
+      parents: reduce_to_parents(&containers[idx], &entries)
+        .iter()
+        .map(|&p| entries[p].id)
+        .collect(),
+    });
     sink.flush_if_full();
   }
   sink.flush();
@@ -162,6 +172,55 @@ fn indices_by_level(entries: &[ancestor_entry]) -> BTreeMap<level, Vec<usize>> {
   by_level
 }
 
+#[derive(Clone, Copy, PartialEq)]
+enum climb_state {
+  pending,
+  climbing,
+  done,
+}
+
+fn climb_ancestors(
+  indices: &[usize],
+  containers: &mut [Vec<usize>],
+  entries: &mut [ancestor_entry],
+) {
+  let mut states = vec![climb_state::done; entries.len()];
+  for &idx in indices {
+    states[idx] = climb_state::pending;
+  }
+  for &idx in indices {
+    climb_area(idx, containers, entries, &mut states);
+  }
+}
+
+fn climb_area(
+  idx: usize,
+  containers: &mut [Vec<usize>],
+  entries: &mut [ancestor_entry],
+  states: &mut [climb_state],
+) {
+  if states[idx] != climb_state::pending {
+    return;
+  }
+  states[idx] = climb_state::climbing;
+  // three areas that only straddle each other can close a cycle, and a path would never end
+  containers[idx].retain(|&container| states[container] != climb_state::climbing);
+  let mut ancestors: HashSet<i64> = HashSet::new();
+  for container in containers[idx].clone() {
+    climb_area(container, containers, entries, states);
+    ancestors.insert(entries[container].id);
+    ancestors.extend(entries[container].ancestors.iter().copied());
+  }
+  entries[idx].ancestors = ancestors;
+  states[idx] = climb_state::done;
+}
+
+#[derive(Clone, Default)]
+struct resolved_area {
+  containers: Vec<usize>,
+  parts: Vec<usize>,
+}
+
 // the candidates each area qualifies under, by position in `indices`: the workers answer in
 // whatever order they finish, so the position is what puts the answer back in place
 fn resolve_level(
@@ -169,10 +228,10 @@ fn resolve_level(
   indices: &[usize],
   tree: &RTree<spatial_entry>,
   n_workers: usize,
-) -> Vec<Vec<usize>> {
+) -> Vec<resolved_area> {
   let chunk_size = indices.len().div_ceil(n_workers).max(1);
-  let (tx, rx) = mpsc::channel::<(usize, Vec<usize>)>();
-  let mut results: Vec<Vec<usize>> = vec![Vec::new(); indices.len()];
+  let (tx, rx) = mpsc::channel::<(usize, resolved_area)>();
+  let mut results = vec![resolved_area::default(); indices.len()];
 
   thread::scope(|s| {
     for (chunk_index, chunk) in indices.chunks(chunk_size).enumerate() {
@@ -180,14 +239,14 @@ fn resolve_level(
       let base = chunk_index * chunk_size;
       s.spawn(move || {
         for (offset, &idx) in chunk.iter().enumerate() {
-          tx.send((base + offset, qualifying_candidates(&entries[idx], tree, entries)))
+          tx.send((base + offset, resolve_area(&entries[idx], tree, entries)))
             .ok();
         }
       });
     }
     drop(tx);
-    for (position, qualifying) in rx {
-      results[position] = qualifying;
+    for (position, resolved) in rx {
+      results[position] = resolved;
     }
   });
   results
@@ -433,7 +492,12 @@ fn qualifying_candidates(
     if covered.contains(&c.id) {
       continue;
     }
-    match containment(e, c) {
+    let fraction = if c.admin_level == e.admin_level {
+      NESTING_FRACTION
+    } else {
+      STRADDLE_FRACTION
+    };
+    match containment(e, c, fraction) {
       point_class::inside => {
         covered.extend(c.ancestors.iter().copied());
         inside.push(idx);
@@ -454,6 +518,82 @@ fn qualifying_candidates(
     }
   }
   qualifying
+}
+
+fn resolve_area(
+  e: &ancestor_entry,
+  tree: &RTree<spatial_entry>,
+  entries: &[ancestor_entry],
+) -> resolved_area {
+  let containers = qualifying_candidates(e, tree, entries);
+  if e.admin_level > level::city || sits_in_many_states(e, &containers, tree, entries) {
+    return resolved_area { containers, parts: Vec::new() };
+  }
+  let parts = parts_of(e, tree, entries);
+  let (smaller, mut larger): (Vec<usize>, Vec<usize>) = containers
+    .into_iter()
+    .partition(|&c| can_be_part_of(&entries[c], e));
+  // the smaller areas stood for the ones above them, which the search for candidates then skipped
+  larger.extend(smaller.iter().flat_map(|&c| {
+    tree
+      .locate_in_envelope_intersecting(envelope_of(e))
+      .map(|se| se.idx)
+      .filter(move |&above| {
+        entries[c].ancestors.contains(&entries[above].id)
+          && !can_be_part_of(&entries[above], e)
+          && entries[above].id != e.id
+      })
+  }));
+  larger.sort_unstable();
+  larger.dedup();
+  resolved_area { containers: larger, parts }
+}
+
+fn sits_in_many_states(
+  e: &ancestor_entry,
+  containers: &[usize],
+  tree: &RTree<spatial_entry>,
+  entries: &[ancestor_entry],
+) -> bool {
+  tree
+    .locate_in_envelope_intersecting(envelope_of(e))
+    .map(|se| &entries[se.idx])
+    .filter(|c| c.admin_level == level::state)
+    .filter(|c| {
+      containers
+        .iter()
+        .any(|&held| entries[held].id == c.id || entries[held].ancestors.contains(&c.id))
+    })
+    .count()
+    > 1
+}
+
+fn parts_of(
+  whole: &ancestor_entry,
+  tree: &RTree<spatial_entry>,
+  entries: &[ancestor_entry],
+) -> Vec<usize> {
+  if whole.polys.is_empty() {
+    return Vec::new();
+  }
+  let mut parts: Vec<usize> = tree
+    .locate_in_envelope_intersecting(envelope_of(whole))
+    .map(|se| se.idx)
+    .filter(|&idx| {
+      let c = &entries[idx];
+      !c.polys.is_empty()
+        && can_be_part_of(c, whole)
+        && containment(c, whole, NESTING_FRACTION) == point_class::inside
+    })
+    .collect();
+  parts.sort_unstable();
+  parts
+}
+
+fn can_be_part_of(area: &ancestor_entry, whole: &ancestor_entry) -> bool {
+  area.admin_level > level::state
+    && area.admin_level < whole.admin_level
+    && area.area < whole.area * NESTING_FRACTION
 }
 
 // an area that another qualifying area already hangs from is not a parent: the street inside a
@@ -483,12 +623,11 @@ fn envelope_of(e: &ancestor_entry) -> AABB<[f64; 2]> {
 
 // a street belongs to every area it enters, so one point inside is enough; an area belongs where
 // enough of it falls, whether it closed into a polygon or was clipped into a line by the extract
-fn containment(child: &ancestor_entry, candidate: &ancestor_entry) -> point_class {
-  let fraction = if candidate.admin_level == child.admin_level {
-    NESTING_FRACTION
-  } else {
-    STRADDLE_FRACTION
-  };
+fn containment(
+  child: &ancestor_entry,
+  candidate: &ancestor_entry,
+  fraction: f64,
+) -> point_class {
   let needed = if child.admin_level == level::street {
     1
   } else {

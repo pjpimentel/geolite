@@ -17,6 +17,5 @@ the lines are the ones of `geocode-parameters.csv`.
 5. `poniente`, not in the name of the street in the map, makes another street answer first (line 29)
 6. a street name with a number followed by a comma, such as `calle 8,`, or the number of the street that crosses it, such as `x 61`, is read as the house number (lines 7, 53)
 7. a street asked without its kind answers as the municipality of that name (line 9)
-8. an address of mexico city can answer with `Ciudad de México` twice, once as a city that the map draws inside one borough (line 14)
-9. a street that crosses areas answers first in another one, or in none of its neighbourhoods (lines 6, 18, 41, 44, 54)
-10. the street of the address is not among the ones answered for the place, too far from it (lines 4, 14, 31)
+8. a street that crosses areas answers first in another one, or in none of its neighbourhoods (lines 6, 18, 41, 44, 54)
+9. the street of the address is not among the ones answered for the place, too far from it (lines 4, 14, 31)

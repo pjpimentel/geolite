@@ -49,8 +49,8 @@ to its city, and an area may sit inside another at the same level when that one 
 
 `run` answers "who contains whom" for every area the table does not know yet. it loads every area
 below street level with its rings, centroid and area into memory, builds an in-memory rtree over
-their boxes, then walks the levels in ascending order so that a parent is always finished before
-its children look it up. each level runs in two phases: the geometry of the whole level in
+their boxes, then walks the levels in ascending order so that the ancestors of an area are known
+before its children look it up, and climbed again when a level brings a city with parts. each level runs in two phases: the geometry of the whole level in
 parallel against the entries as they are, then a sequential pass, largest area first, that reduces
 the candidates and records what sits above each area. a same-level parent is always strictly
 larger, so that order is topological and nothing is read before it is written. streets never
@@ -71,6 +71,13 @@ neighbours, not one inside the other.
 a street folded from several ways (below) is asked one line at a time: what a line that runs along
 a border is promoted to depends on what that line entered, and asking the whole would let its
 neighbours change the answer, so resolving a folded street again writes the edges folding wrote.
+
+a city can be larger than the areas of a more general level it covers: mexico city covers whole
+boroughs, chicago whole townships. an area below the state with less than half the size of a city is
+never above it, and with half of its samples inside the city it is a **part** of it: the borough
+hangs from the city and the street from the borough, so a street of cuauhtémoc is not one of
+coyoacán. no neighbourhood holds parts, and a city that sits in two states keeps hanging from its
+municipalities, because they are what tells in which state a street of it is, as in caracas.
 
 what survives is every area the child sits in, at any level, minus the ones another survivor
 already hangs from — the street inside a neighbourhood hangs from the neighbourhood, not from its

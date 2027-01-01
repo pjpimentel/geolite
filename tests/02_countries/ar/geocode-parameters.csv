@@ -14,8 +14,8 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "montevideo 919, ciudad autonoma de buenos aires, argentina","Montevideo, 919, Comuna 2, Ciudad Autónoma de Buenos Aires, Argentina","-34.5980366,-58.3895532",2,0,1,1,0,0,2,0,0
 "necochea 456, resistencia, argentina","Necochea, 456, Resistencia, Departamento San Fernando, Chaco, Argentina","-27.4522216,-58.9933229",3,0,0,0,0,0,3,0,0
 "maipu 13, rio gallegos, argentina","Maipú, 13, Río Gallegos, Güer Aike, Santa Cruz, Argentina","-51.6240391,-69.2175328",8,0,0,0,0,0,8,0,0
-"aime paine 1130, ciudad autonoma de buenos aires, argentina","Aimé Painé, 1130, Comuna 1, Ciudad Autónoma de Buenos Aires, Argentina","-34.6105793,-58.3615872",4,0,1,1,0,0,4,0,0
-"tucuman 535, buenos aires, argentina","Tucumán, 535, Comuna 1, Ciudad Autónoma de Buenos Aires, Argentina","-34.600781,-58.3745171",3,0,1,1,0,0,3,0,0
+"aime paine 1130, ciudad autonoma de buenos aires, argentina","Aimé Painé, 1130, Comuna 1, Ciudad Autónoma de Buenos Aires, Argentina","-34.6105793,-58.3615872",4,0,0,1,0,0,4,0,0
+"tucuman 535, buenos aires, argentina","Tucumán, 535, Comuna 1, Ciudad Autónoma de Buenos Aires, Argentina","-34.600781,-58.3745171",3,0,0,1,0,0,3,0,0
 "20 de junio 20, rio grande, argentina","20 de Junio, 20, Municipio de Río Grande, Departamento Río Grande, Tierra del Fuego, Argentina","-53.7721893,-67.7034501",61,0,0,1,0,0,2,0,0
 "avenida patricio peralta ramos 2657, mar del plata, argentina","Avenida Patricio Peralta Ramos, 2657, Mar del Plata, Partido de General Pueyrredón, Buenos Aires, Argentina","-38.0079087,-57.5402263",5,0,0,0,0,0,5,0,0
 "miguel azcuenaga 100, chilecito, argentina","Miguel Azcuénaga, 100, Departamento Chilecito, La Rioja, Argentina, F5360","-29.1848787,-67.4768834",1,0,0,0,0,0,1,0,0

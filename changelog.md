@@ -27,6 +27,7 @@
 1. MODIFIED the text index to keep the area id only as a fast field and no norms of numbers (not backward compatible), so a base takes less disk.
 1. MODIFIED the text index to a single segment, so streets with the same text rank in the same order in every build.
 1. MODIFIED the similarity of a match to grow with the quality of its number, 0.02 when the street stores the number typed and 0.01 when its numbers place it, so a street split in pieces answers first with the piece that holds the number.
+1. MODIFIED the hierarchy so an area smaller than half of a city is a part of the city and never above it (not backward compatible), so a street of cuauhtémoc no longer answers as one of coyoacán.
 1. ADDED `text_transformations` to the presets, the list of what the ranking does to a text before comparing it, `lowercase` by default (not backward compatible), so the same question ranks the same in any case, the accents typed still count and a base takes less disk.
 1. ADDED `search_compound_numbers` to the presets, off in colombia, so the halves of a number such as `1a-12` no longer bring another street.
 
