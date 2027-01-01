@@ -47,6 +47,8 @@ pub struct way_coord_row {
   pub names: Vec<Option<String>>,
   pub post_code: Option<String>,
   pub road_ref: Option<String>,
+  pub oneway: Option<String>,
+  pub junction: Option<String>,
   pub lon: f64,
   pub lat: f64,
 }
@@ -118,6 +120,8 @@ pub fn way_coords_chunk(
   // stored in clear (rust/cleartext-storage-database), and this is a column expression
   let postal_code_select = select::normalized_coalesce(PAYLOAD, key::POST_CODE);
   let road_ref_select = select::normalized_coalesce(PAYLOAD, key::ROAD_REF);
+  let oneway_select = select::normalized_coalesce(PAYLOAD, key::ONEWAY);
+  let junction_select = select::normalized_coalesce(PAYLOAD, key::JUNCTION);
   let sql = format!(
     "
     SELECT
@@ -125,6 +129,8 @@ pub fn way_coords_chunk(
       {name_selects}
       {postal_code_select} AS post_code,
       {road_ref_select} AS road_ref,
+      {oneway_select} AS oneway,
+      {junction_select} AS junction,
       CAST(JSON_EXTRACT(osm_nodes.payload, '$.lon') AS REAL) AS lon,
       CAST(JSON_EXTRACT(osm_nodes.payload, '$.lat') AS REAL) AS lat
     FROM osm_ways,
@@ -143,8 +149,10 @@ pub fn way_coords_chunk(
         .collect::<rusqlite::Result<Vec<_>>>()?,
       post_code: row.get(after_names)?,
       road_ref: row.get(after_names + 1)?,
-      lon: row.get(after_names + 2)?,
-      lat: row.get(after_names + 3)?,
+      oneway: row.get(after_names + 2)?,
+      junction: row.get(after_names + 3)?,
+      lon: row.get(after_names + 4)?,
+      lat: row.get(after_names + 5)?,
     })
   })
 }

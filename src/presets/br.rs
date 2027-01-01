@@ -1,6 +1,8 @@
 use crate::admin_level::level;
 
-use super::{DEFAULT, extract_osm_admin_levels_preset, index_addresses_preset, preset};
+use super::{
+  DEFAULT, extract_osm_admin_levels_preset, index_addresses_preset, preset, street_suffixes_preset,
+};
 
 pub const PRESET: preset = preset {
   iso_3166_1_alpha_2: Some("BR"),
@@ -22,6 +24,13 @@ pub const PRESET: preset = preset {
     ("rodovia", &["rod."]),
     ("alameda", &["al."]),
   ],
+  street_suffixes: street_suffixes_preset {
+    northbound: "sentido norte",
+    eastbound: "sentido leste",
+    southbound: "sentido sul",
+    westbound: "sentido oeste",
+    part: "parte",
+  },
   index_addresses: index_addresses_preset {
     abbreviations: &[
       ("alm.", "almirante"),

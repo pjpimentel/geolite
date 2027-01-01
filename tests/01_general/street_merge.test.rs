@@ -31,9 +31,9 @@ pub(crate) const EMBARE: i64 = 8_565_765;
 const GONZAGA: i64 = 8_565_769;
 pub(crate) const JOSE_MENINO: i64 = 8_565_771;
 pub(crate) const STREETS: i64 = 11_463;
-const STREETS_AFTER: i64 = 6_272;
-const PIECES: i64 = 1_916;
-pub(crate) const NUMBERS_MOVED: usize = 262;
+const STREETS_AFTER: i64 = 7_254;
+const PIECES: i64 = 1_898;
+pub(crate) const NUMBERS_MOVED: usize = 212;
 pub(crate) const TEXT_QUERY: &str = "rua castro alves, embare, santos, sao paulo";
 pub(crate) const EUCLIDES_GONZAGA_QUERY: &str = "rua euclides da cunha, gonzaga, santos, sao paulo";
 const EUCLIDES_JOSE_MENINO_QUERY: &str = "rua euclides da cunha, jose menino, santos, sao paulo";
@@ -82,14 +82,18 @@ fn merge_refused(w: &world, dir: &Path) -> output {
   w.geolite_in(dir, &["exec", "optimize-merge-admin-levels"])
 }
 
-pub(crate) fn merged_summary() -> String {
+fn summary_of(streets_after: i64, pieces: i64) -> String {
   format!(
-    "merged {} street ways into {PIECES} streets in",
-    STREETS - STREETS_AFTER + PIECES
+    "merged {} street ways into {pieces} streets in",
+    STREETS - streets_after + pieces
   )
 }
 
-fn merged_at(w: &world, dir: &Path) -> output {
+pub(crate) fn merged_summary() -> String {
+  summary_of(STREETS_AFTER, PIECES)
+}
+
+pub(crate) fn merged_at(w: &world, dir: &Path) -> output {
   stage(w, dir, &["exec", "optimize-merge-admin-levels"])
 }
 
@@ -119,7 +123,7 @@ pub(crate) fn geometry_of(conn: &rusqlite::Connection, id: i64) -> Geometry<f64>
   decode_wkb(&wkb)
 }
 
-fn lines_of(conn: &rusqlite::Connection, id: i64) -> Vec<LineString<f64>> {
+pub(crate) fn lines_of(conn: &rusqlite::Connection, id: i64) -> Vec<LineString<f64>> {
   match geometry_of(conn, id) {
     Geometry::LineString(line) => vec![line],
     Geometry::MultiLineString(lines) => lines.0,
@@ -313,6 +317,14 @@ fn set_post_codes(dir: &Path, codes: [(u64, Option<&str>); 2]) {
   }
 }
 
+// the lower way of the street is driven both ways and the upper one only one way, which keeps a row
+// for each: the scenarios of one street folded out of the two drive both the same way
+fn drive_both_ways(dir: &Path, ways: [u64; 2]) {
+  for osm_id in ways {
+    set_column(dir, osm_id, "two_way", true);
+  }
+}
+
 pub(crate) fn set_street_kind(dir: &Path, osm_id: u64, kind: Option<u8>) {
   set_column(dir, osm_id, "street_kind", kind);
 }
@@ -327,6 +339,7 @@ fn street_kind_of(conn: &rusqlite::Connection, osm_id: u64) -> Option<u8> {
 fn _00_00_ways_that_touch_fold_into_the_smallest_id() {
   let w = world();
   let s = resolved(w, "street_merge_fold");
+  drive_both_ways(&s.dir, [LOWER_WAY, UPPER_WAY]);
   let (lower, upper) = {
     let conn = s.ledger();
     (
@@ -337,7 +350,7 @@ fn _00_00_ways_that_touch_fold_into_the_smallest_id() {
 
   let stdout = plain(&merged_at(w, &s.dir).stdout);
   assert!(
-    stdout.contains(&merged_summary()),
+    stdout.contains(&summary_of(STREETS_AFTER - 1, PIECES + 1)),
     "{REGENERATE}:\n{stdout}"
   );
 
@@ -368,7 +381,7 @@ fn _00_00_ways_that_touch_fold_into_the_smallest_id() {
       &conn,
       "SELECT COUNT(*) FROM admin_levels WHERE admin_level = 12"
     ),
-    STREETS_AFTER,
+    STREETS_AFTER - 1,
     "{REGENERATE}"
   );
   assert_eq!(
@@ -376,7 +389,7 @@ fn _00_00_ways_that_touch_fold_into_the_smallest_id() {
       &conn,
       "SELECT COUNT(*) FROM admin_levels WHERE merged_way_ids IS NOT NULL"
     ),
-    PIECES,
+    PIECES + 1,
     "every folded street is traced, and nothing else is"
   );
   let traced: Vec<i64> = conn
@@ -444,7 +457,7 @@ fn _00_02_the_same_name_under_another_chain_stays_apart() {
     .collect();
   assert_eq!(
     per_parent,
-    vec![(SAO_PAULO, 2), (GUARUJA, 1), (EMBARE, 1)],
+    vec![(SAO_PAULO, 2), (GUARUJA, 1), (EMBARE, 2)],
     "{REGENERATE}"
   );
 }
@@ -512,11 +525,11 @@ fn _00_04_house_numbers_follow_the_street_they_were_folded_into() {
       &conn,
       &format!(
         "SELECT COUNT(*) FROM house_numbers WHERE number = '35' AND admin_level_id = {}",
-        way(LOWER_WAY)
+        way(UPPER_WAY)
       )
     ),
     1,
-    "number 35 was on the way that was absorbed"
+    "number 35 stays on the row of its own way"
   );
 }
 
@@ -543,9 +556,9 @@ fn _00_06_the_indexes_after_it_are_cleared_and_have_to_be_recreated() {
   let w = world();
   let s = resolved(w, "street_merge_clears");
 
-  assert_the_indexes_are_cleared_and_recreated(w, &s, merged_at, TEXT_QUERY);
+  assert_the_indexes_are_cleared_and_recreated(w, &s, merged_at, EUCLIDES_GONZAGA_QUERY);
 
-  let result = query_at(w, &s.dir, TEXT_QUERY);
+  let result = query_at(w, &s.dir, EUCLIDES_GONZAGA_QUERY);
   assert_eq!(matches(&result).len(), 1, "the street answers once");
 }
 
@@ -844,6 +857,7 @@ fn _01_00_two_different_post_codes_keep_two_streets() {
 fn _01_01_a_missing_post_code_does_not_split_a_street() {
   let w = world();
   let s = resolved(w, "street_merge_post_code_missing");
+  drive_both_ways(&s.dir, [LOWER_WAY, UPPER_WAY]);
   set_post_codes(&s.dir, [(LOWER_WAY, None), (UPPER_WAY, Some("11000-001"))]);
 
   merged_at(w, &s.dir);
@@ -873,6 +887,7 @@ fn _01_01_a_missing_post_code_does_not_split_a_street() {
 fn _01_02_a_missing_street_kind_does_not_split_a_street() {
   let w = world();
   let s = resolved(w, "street_merge_kind_missing");
+  drive_both_ways(&s.dir, [LOWER_WAY, UPPER_WAY]);
   set_street_kind(&s.dir, LOWER_WAY, None);
 
   merged_at(w, &s.dir);
@@ -895,6 +910,7 @@ fn _01_02_a_missing_street_kind_does_not_split_a_street() {
 fn _01_03_two_street_kinds_of_one_name_fold_into_one_street() {
   let w = world();
   let s = resolved(w, "street_merge_two_kinds");
+  drive_both_ways(&s.dir, [LOWER_WAY, UPPER_WAY]);
   set_street_kind(&s.dir, LOWER_WAY, Some(AVENIDA));
 
   merged_at(w, &s.dir);
@@ -919,6 +935,7 @@ fn _01_04_a_street_takes_the_road_number_of_the_way_that_had_one() {
 
   let w = world();
   let s = resolved(w, "street_merge_road_ref");
+  drive_both_ways(&s.dir, [LOWER_WAY, UPPER_WAY]);
   set_column(&s.dir, LOWER_WAY, "road_ref", None::<&str>);
   set_column(&s.dir, UPPER_WAY, "road_ref", ROAD);
 
@@ -1020,7 +1037,7 @@ fn _02_03_a_way_with_an_unreadable_geometry_is_left_alone_and_the_rest_fold() {
     1,
     "the way that cannot be read keeps its row"
   );
-  assert_eq!(traced_rows(&conn), PIECES - 1, "{REGENERATE}");
+  assert_eq!(traced_rows(&conn), PIECES, "{REGENERATE}");
 }
 
 // 03.00. the answer names the ways of a folded street and of nothing else
@@ -1031,16 +1048,13 @@ fn _03_00_the_answer_names_the_ways_of_a_folded_street_and_of_nothing_else() {
   let s = resolved(w, "street_merge_answer_trace");
   indexed_and_merged(w, &s.dir);
   let trace_at = |level: u64| -> Option<serde_json::Value> {
-    let result = query_at(w, &s.dir, TEXT_QUERY);
+    let result = query_at(w, &s.dir, EUCLIDES_GONZAGA_QUERY);
     level_at(&matches(&result)[0], level)
       .unwrap_or_else(|| panic!("the top match has no level {level}; {REGENERATE}"))
       .get("osm_merged_way_ids")
       .cloned()
   };
-  assert_eq!(
-    trace_at(12),
-    Some(serde_json::json!([LOWER_WAY, UPPER_WAY]))
-  );
+  assert_eq!(trace_at(12), Some(serde_json::json!(EUCLIDES_WAYS)));
   assert_eq!(
     trace_at(10),
     None,

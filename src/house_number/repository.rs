@@ -65,6 +65,7 @@ pub fn load_all_candidates(conn: &Connection) -> Vec<candidate_row> {
     .collect()
 }
 
+#[derive(Clone)]
 pub struct stored_number {
   pub node_id: u64,
   pub number: house_number,

@@ -1,16 +1,16 @@
 input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
-"Av. José María Chávez 104, Zona Centro, Aguascalientes, Ags.","Boulevard José María Chávez, 104, Municipio de Aguascalientes, Aguascalientes, México","21.8797893,-102.2960281",6,0,0,0,1,1,3,0,0
+"Av. José María Chávez 104, Zona Centro, Aguascalientes, Ags.","Boulevard José María Chávez (northbound), 104, Municipio de Aguascalientes, Aguascalientes, México","21.8797893,-102.2960281",6,0,0,0,1,1,3,0,0
 "Manuel Zavala Madrigal 101, Héroes, 20190 Aguascalientes, Ags.","Calle Manuel Madrigal, 101, Municipio de Aguascalientes, Aguascalientes, México","21.8809109,-102.2757317",1655,0,0,1,1,1,12,0,0
-"Blvd. Agua Caliente 12027, Hipódromo, 22020 Tijuana, B.C.","Boulevard Agua Caliente, 12027, Municipio de Tijuana, Baja California, México","32.5059817,-116.9930726",66,0,0,0,1,0,0,1,0
-"Blvd. Agua Caliente 11999, Tijuana, Baja California","Boulevard Agua Caliente, 11999, Municipio de Tijuana, Baja California, México","32.508495,-116.992052",54,0,0,0,1,0,7,0,0
+"Blvd. Agua Caliente 12027, Hipódromo, 22020 Tijuana, B.C.","Boulevard Agua Caliente (eastbound), 12027, Municipio de Tijuana, Baja California, México","32.5059817,-116.9930726",66,0,0,0,1,0,0,1,0
+"Blvd. Agua Caliente 11999, Tijuana, Baja California","Boulevard Agua Caliente (eastbound), 11999, Municipio de Tijuana, Baja California, México","32.508495,-116.992052",54,0,0,0,1,0,7,0,0
 "5 de Mayo 1055, Zona Central, 23000 La Paz, B.C.S.","Avenida 5 de Mayo, 1055, Centro, Municipio de La Paz, Baja California Sur, México","24.1563787,-110.3044057",156,0,1,0,0,0,3,0,0
-"Calle 8, Zona Centro, 24000 San Francisco de Campeche, Camp.","Calle 8 de la Muralla, Municipio de Campeche, Campeche, México","19.8453252,-90.5396883",59,0,0,0,1,0,3,0,0
-"Blvd. Belisario Domínguez 1646, 29030 Tuxtla Gutiérrez, Chis.","Boulevard Doctor Belisario Domínguez, 1646, Tuxtla Gutiérrez, Chiapas, México","16.755497,-93.1470108",109,0,0,0,0,0,2,0,0
+"Calle 8, Zona Centro, 24000 San Francisco de Campeche, Camp.","Calle 8 de la Muralla (eastbound), Municipio de Campeche, Campeche, México","19.8453252,-90.5396883",59,0,0,0,1,0,3,0,0
+"Blvd. Belisario Domínguez 1646, 29030 Tuxtla Gutiérrez, Chis.","Boulevard Doctor Belisario Domínguez (westbound), 1646, Tuxtla Gutiérrez, Chiapas, México","16.755497,-93.1470108",109,0,0,0,0,1,2,0,0
 "Aldama 901, Centro, 31000 Chihuahua, Chih.","Calle Ignacio Aldama, 901, Municipio de Chihuahua, Chihuahua, México","28.6389836,-106.0733421",6754,0,0,1,1,1,4,0,0
 "Plaza de la Constitución 2, Centro, 06000 Ciudad de México","Plaza de la Constitución, 2, Centro, Cuauhtémoc, Ciudad de México, México","19.4317873,-99.1339286",4,0,0,0,0,0,4,0,0
 "Av. Francisco I. Madero 39, Centro, Cuauhtémoc, 06000 CDMX","Calle Francisco I. Madero, 39, Centro, Cuauhtémoc, Ciudad de México, México","19.4334862,-99.1371488",2,0,0,0,0,0,2,0,0
 "Calle Roma 48, Juárez, 06600 Ciudad de México","Calle Roma, 48, Juárez, Cuauhtémoc, Ciudad de México, México","19.42975,-99.15941",3,0,0,0,0,0,2,0,0
-"Av. Insurgentes Nte. 131, Guerrero, 06300 Ciudad de México","Avenida Insurgentes Norte, 131, Buenavista, Cuauhtémoc, Ciudad de México, México","19.4442141,-99.153788",64033,0,1,1,0,1,2,0,0
+"Av. Insurgentes Nte. 131, Guerrero, 06300 Ciudad de México","Avenida Insurgentes Norte (northbound), 131, Buenavista, Cuauhtémoc, Ciudad de México, México","19.4442141,-99.153788",64033,0,1,1,0,1,2,0,0
 "Calz. de Tlalpan 3465, Sta. Úrsula Coapa, Coyoacán, CDMX","Calzada de Tlalpan, 3465, Ex-ejido de Santa Úrsula Coapa, Coyoacán, Ciudad de México, México","19.3028607,-99.1505277",43,0,1,1,0,0,0,1,0
 "Calle Ignacio Zaragoza 200, Zona Centro, 25000 Saltillo, Coah.","Calle Ignacio Zaragoza, 200, Saltillo, Coahuila, México","25.421901,-101.0010079",100,0,0,0,0,0,5,0,0
 "Guadalupe Victoria 312, Zona Centro, Saltillo, Coahuila","Calle Guadalupe Victoria, 312, Saltillo, Coahuila, México","25.4235847,-101.004441",3,0,0,0,0,0,2,0,0
@@ -18,38 +18,38 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Blvd. Felipe Pescador 1900, 34000 Durango, Dgo.","Boulevard Felipe Pescador, 1900, Durango, Municipio de Durango, Durango, México","24.0327495,-104.6400752",14,0,1,0,1,0,6,0,0
 "Blvd. Adolfo López Mateos 1810, La Martinica, León, Gto.","Boulevard Adolfo López Mateos, 1810, León, Guanajuato, México","21.1155454,-101.6577029",29,0,0,0,0,0,12,0,0
 "Luis González Obregón 12, Zona Centro, 36000 Guanajuato, Gto.","Avenida Luis González Obregón, 12, Municipio de Guanajuato, Guanajuato, México","21.0161082,-101.2535965",4,0,0,0,0,0,2,0,0
-"Av. Costera Miguel Alemán 1632, Magallanes, Acapulco, Gro.","Avenida Costera Miguel Alemán, 1632, Acapulco de Juárez, Guerrero, México","16.8611617,-99.8812718",110,0,0,0,1,0,2,0,0
-"Lic. René Juárez Cisneros 23, Chilpancingo, Guerrero","Boulevard Rene Juárez Cisneros, 23, Chilpancingo de los Bravo, Guerrero, México","17.5285524,-99.4947584",121,0,0,0,0,1,4,0,0
+"Av. Costera Miguel Alemán 1632, Magallanes, Acapulco, Gro.","Avenida Costera Miguel Alemán (westbound), 1632, Acapulco de Juárez, Guerrero, México","16.8611617,-99.8812718",110,0,0,0,1,1,2,0,0
+"Lic. René Juárez Cisneros 23, Chilpancingo, Guerrero","Boulevard Rene Juárez Cisneros (southbound), 23, Chilpancingo de los Bravo, Guerrero, México","17.5285524,-99.4947584",121,0,0,0,0,1,4,0,0
 "Gral. Pedro María Anaya 1, Centro, 42000 Pachuca de Soto, Hgo.","Plaza Gral. Pedro María Anaya, 1, Pachuca de Soto, Hidalgo, México","20.1268184,-98.7301193",3,0,0,0,0,0,3,0,0
-"Av. Ramón Corona 31, Zona Centro, 44100 Guadalajara, Jal.","Avenida Ramón Corona, 31, Guadalajara, Jalisco, México","20.6761701,-103.3463247",11,0,0,0,0,0,3,0,0
+"Av. Ramón Corona 31, Zona Centro, 44100 Guadalajara, Jal.","Avenida Ramón Corona (northbound), 31, Guadalajara, Jalisco, México","20.6761701,-103.3463247",11,0,0,0,0,0,3,0,0
 "C. Siete Colinas 1772, Independencia, 44290 Guadalajara, Jal.","Calle Siete Colinas, 1772, Guadalajara, Jalisco, México","20.7049935,-103.3281781",40,0,0,0,1,1,15,0,0
-"Cto. JVC 2800, El Bajío, Zapopan, Jalisco","Circuito JVC, 2800, Zapopan, Jalisco, México","20.6817764,-103.4626455",28,0,0,0,1,0,22,0,0
-"Av. Mariano Otero 2691, 44560 Guadalajara, Jal.","Avenida Mariano Otero, 2691, Guadalajara, Jalisco, México","20.650618,-103.398625",2,0,0,0,0,0,2,0,0
+"Cto. JVC 2800, El Bajío, Zapopan, Jalisco","Circuito JVC (westbound), 2800, Zapopan, Jalisco, México","20.6817764,-103.4626455",28,0,0,0,1,1,22,0,0
+"Av. Mariano Otero 2691, 44560 Guadalajara, Jal.","Avenida Mariano Otero (eastbound), 2691, Guadalajara, Jalisco, México","20.650618,-103.398625",2,0,0,0,0,0,2,0,0
 "Av. Sebastián Lerdo de Tejada 300, Centro, 50000 Toluca, Edo. Méx.","Avenida Sebastián Lerdo de Tejada, 300, Toluca, Estado de México, México","19.2934678,-99.6571436",7,0,0,0,0,0,5,0,0
-"Constituyentes Pte. 1000, San Bernardino, Toluca, Méx.","Calle Constituyentes, 1000, Toluca, Estado de México, México","19.2874041,-99.6669277",12,0,0,0,1,1,11,0,0
+"Constituyentes Pte. 1000, San Bernardino, Toluca, Méx.","Calle Constituyentes (eastbound), 1000, Toluca, Estado de México, México","19.2874041,-99.6669277",12,0,0,0,1,1,11,0,0
 "Av. Francisco I. Madero Pte. 63, Centro, 58000 Morelia, Mich.","Avenida Francisco I Madero Poniente, 63, Centro Histórico, Morelia, Michoacán, México","19.7029951,-101.1920332",12,0,0,0,0,0,7,0,0
 "Av. Morelos Sur 14, Chipitlán, 62070 Cuernavaca, Mor.","Avenida Morelos Sur, 14, Cuernavaca, Morelos, México","18.8903359,-99.2273576",2301,0,0,1,1,1,0,1,0
 "Av. México Nte. 38, Centro, 63000 Tepic, Nay.","Avenida México Norte, 38, Tepic, Nayarit, México","21.5089762,-104.8925538",8,0,0,0,0,0,2,0,0
-"Paseo de los Cocoteros 85, 63731 Nuevo Nayarit, Nayarit","Avenida Paseo de los Cocoteros, 85, Bahía de Banderas, Nayarit, México","20.6944434,-105.2942907",5,0,0,0,0,0,5,0,0
+"Paseo de los Cocoteros 85, 63731 Nuevo Nayarit, Nayarit","Avenida Paseo de los Cocoteros (northbound, part 1), 85, Bahía de Banderas, Nayarit, México","20.6944434,-105.2942907",5,0,0,0,0,0,5,0,0
 "5 de Mayo s/n, Centro, 64000 Monterrey, N.L.","Calle 5 de Mayo, Monterrey, Nuevo León, México","25.6724092,-100.3093727",39,0,0,0,0,1,8,0,0
-"Av. Pablo Livas 2011, La Pastora, 67140 Guadalupe, N.L.","Avenida Pablo Livas, 2011, Guadalupe, Nuevo León, México","25.6691508,-100.2444429",53,0,0,0,1,0,25,0,0
-"Miguel Hidalgo y Costilla 333, Centro, Monterrey, Nuevo León","Calle Miguel Hidalgo y Costilla, 333, Monterrey, Nuevo León, México","25.6684494,-100.3199234",35,0,0,0,0,0,3,0,0
-"Valerio Trujano s/n, Centro, 68000 Oaxaca de Juárez, Oax.","Calle de Valerio Trujano, Oaxaca de Juárez, Oaxaca, México","17.060086,-96.7254959",61,0,0,0,0,0,5,0,0
-"Av. 5 Pte. 128, Centro, 72000 Puebla, Pue.","Avenida 5 Poniente, 128, Municipio de Puebla, Puebla, México","19.0435029,-98.2005378",1,0,0,0,0,0,1,0,0
-"Calz. Ignacio Zaragoza 666, 72220 Puebla, Pue.","Calzada Ignacio Zaragoza, 666, Municipio de Puebla, Puebla, México","19.0780317,-98.1643338",32,0,0,0,0,0,23,0,0
-"Av. 5 de Mayo 1622, San Andrés Cholula, Puebla","Avenida 5 de Mayo, 1622, San Andrés Cholula, Puebla, México","19.059271,-98.294874",28,0,0,0,0,0,5,0,0
+"Av. Pablo Livas 2011, La Pastora, 67140 Guadalupe, N.L.","Avenida Pablo Livas (westbound), 2011, Guadalupe, Nuevo León, México","25.6691508,-100.2444429",53,0,0,0,1,0,25,0,0
+"Miguel Hidalgo y Costilla 333, Centro, Monterrey, Nuevo León","Calle Miguel Hidalgo y Costilla (eastbound), 333, Monterrey, Nuevo León, México","25.6684494,-100.3199234",35,0,0,0,0,0,3,0,0
+"Valerio Trujano s/n, Centro, 68000 Oaxaca de Juárez, Oax.","Calle de Valerio Trujano (eastbound), Oaxaca de Juárez, Oaxaca, México","17.060086,-96.7254959",61,0,0,0,0,0,5,0,0
+"Av. 5 Pte. 128, Centro, 72000 Puebla, Pue.","Avenida 5 Poniente (eastbound), 128, Municipio de Puebla, Puebla, México","19.0435029,-98.2005378",1,0,0,0,0,0,1,0,0
+"Calz. Ignacio Zaragoza 666, 72220 Puebla, Pue.","Calzada Ignacio Zaragoza (eastbound), 666, Municipio de Puebla, Puebla, México","19.0780317,-98.1643338",32,0,0,0,0,1,23,0,0
+"Av. 5 de Mayo 1622, San Andrés Cholula, Puebla","Avenida 5 de Mayo (eastbound), 1622, San Andrés Cholula, Puebla, México","19.059271,-98.294874",28,0,0,0,0,1,5,0,0
 "Av. 5 de Febrero 9200, Jurica, 76127 Querétaro, Qro.","Avenida 5 de Febrero, 9200, Delegación Félix Osores, Santiago de Querétaro, Municipio de Querétaro, Querétaro, México","20.6483606,-100.4321643",90,0,1,0,1,0,6,0,0
 "Av. Tulum 5, 77500 Cancún, Q. Roo","Avenida Tulum, 5, Supermanzana 5, Cancún, Benito Juárez, Quintana Roo, México","21.1614556,-86.8247638",7,0,0,0,0,1,9,0,0
 "Calle 22 de Enero 1, Centro, 77000 Chetumal, Quintana Roo","Calzada 22 de Enero, 1, Othón P. Blanco, Quintana Roo, México","18.4937799,-88.2978718",66,0,0,0,0,0,1,0,0
-"Av. Salvador Nava Martínez 3145, 78294 San Luis Potosí, S.L.P.","Avenida Doctor Salvador Nava Martínez, 3145, Fraccionamiento Rinconada del Parque, Municipio de San Luis Potosí, San Luis Potosí, México, 78294","22.1396294,-101.0042437",17,0,1,0,0,0,1,0,0
-"Blvd. Rotarismo, Desarrollo Urbano Tres Ríos, Culiacán, Sin.","Boulevard Rotarismo, Culiacán Rosales, Culiacán, Sinaloa, México","24.8301849,-107.4043198",75,0,0,0,0,0,10,0,0
+"Av. Salvador Nava Martínez 3145, 78294 San Luis Potosí, S.L.P.","Avenida Doctor Salvador Nava Martínez (eastbound, part 1), 3145, Fraccionamiento Rinconada del Parque, Municipio de San Luis Potosí, San Luis Potosí, México, 78294","22.1396294,-101.0042437",13,0,1,0,0,0,1,0,0
+"Blvd. Rotarismo, Desarrollo Urbano Tres Ríos, Culiacán, Sin.","Boulevard Rotarismo (eastbound), Culiacán Rosales, Culiacán, Sinaloa, México","24.8301849,-107.4043198",75,0,0,0,0,1,10,0,0
 "Comonfort s/n, El Centenario, 83260 Hermosillo, Son.","Calle Ignacio Comonfort, Hermosillo, Sonora, México","29.0748225,-110.9583953",5047,0,0,0,0,1,2,0,0
-"Blvd. El Greco 45, 84066 Heroica Nogales, Son.","Boulevard El Greco, 45, Nogales, Sonora, México","31.2900877,-110.9392853",19,0,0,0,0,0,20,0,0
+"Blvd. El Greco 45, 84066 Heroica Nogales, Son.","Boulevard El Greco (eastbound), 45, Nogales, Sonora, México","31.2900877,-110.9392853",19,0,0,0,0,0,20,0,0
 "Independencia No. 2, Centro, 86000 Villahermosa, Tab.","Calle Independencia, 2, Centro, Tabasco, México","17.9878643,-92.919504",8,0,0,0,0,0,3,0,0
 "Alberto Carrera Torres 104, Ciudad Victoria, Tamps.","Calle General Alberto Carrera Torres, 104, Victoria, Tamaulipas, México","23.7393713,-99.1524886",92,0,0,0,0,0,11,0,0
-"Plaza de la Constitución 3, Centro, 90000 Tlaxcala, Tlax.","Plaza de la Constitución, 3, Tlaxcala de Xicohténcatl, Municipio de Tlaxcala, Tlaxcala, México","19.3173471,-98.2375437",12,0,0,0,0,0,1,0,0
+"Plaza de la Constitución 3, Centro, 90000 Tlaxcala, Tlax.","Plaza de la Constitución, 3, Tlaxcala de Xicohténcatl, Municipio de Tlaxcala, Tlaxcala, México","19.3173471,-98.2375437",4,0,0,0,0,1,1,0,0
 "Juan de la Luz Enríquez s/n, Centro, 91000 Xalapa, Ver.","Calle Juan de la Luz Enríquez, Xalapa, Veracruz, México","19.5270311,-96.9226581",4,0,0,0,0,0,4,0,0
 "Calle España 327, Virginia, 94294 Boca del Río, Ver.","Calle España, 327, Boca del Río, Veracruz, México","19.1642987,-96.1250821",524,0,0,0,1,1,15,0,0
 "C. 60 s/n x 61, Centro, 97000 Mérida, Yuc.","Calle 60, Centro, Mérida, Yucatán, México","20.9676,-89.6232694",81,0,0,0,1,1,3,0,0
-"Paseo de Montejo 454, Itzimná, 97100 Mérida, Yucatán","Paseo Montejo (Calle 56 A), 454, Mérida, Yucatán, México","20.989209,-89.616571",98,0,1,0,0,1,4,0,0
-"Av. Hidalgo, Centro, 98000 Zacatecas, Zac.","Avenida Hidalgo, Municipio de Zacatecas, Zacatecas, México","22.7766134,-102.5714886",25,0,0,0,0,0,6,0,0
+"Paseo de Montejo 454, Itzimná, 97100 Mérida, Yucatán","Paseo Montejo (Calle 56 A) (northbound), 454, Mérida, Yucatán, México","20.989209,-89.616571",98,0,1,0,0,1,4,0,0
+"Av. Hidalgo, Centro, 98000 Zacatecas, Zac.","Avenida Hidalgo (eastbound, part 2), Municipio de Zacatecas, Zacatecas, México","22.7766134,-102.5714886",25,0,0,0,0,1,6,0,0

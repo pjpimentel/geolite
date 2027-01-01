@@ -1,6 +1,6 @@
 input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
-"1 Bridge Street, Castries, LC04 101, Saint Lucia","Bridge Street, 1, Castries, Saint Lucia","14.0094277,-60.9916359",18,0,0,0,1,0,1,0,0
-"Bridge St, Castries, St. Lucia","Bridge Street, Castries, Saint Lucia","14.0088779,-60.9916229",2,0,0,0,0,0,1,0,0
+"1 Bridge Street, Castries, LC04 101, Saint Lucia","Bridge Street (southbound), 1, Castries, Saint Lucia","14.0094277,-60.9916359",18,0,0,0,1,1,1,0,0
+"Bridge St, Castries, St. Lucia","Bridge Street (southbound), Castries, Saint Lucia","14.0088779,-60.9916229",2,0,0,0,0,1,1,0,0
 "Peynier St, Castries, St. Lucia","Peynier Street, Castries, Saint Lucia","14.0098124,-60.9897053",4,0,0,0,0,0,2,0,0
 "Waterfront, Castries, St. Lucia","John Compton Highway, Castries, Saint Lucia","14.0143877,-60.991374",66,0,0,0,0,0,2,0,0
 "John Compton Hwy, Castries, St. Lucia","John Compton Highway, Castries, Saint Lucia","14.0139436,-60.9907417",70,0,0,0,0,0,3,0,0
@@ -9,13 +9,13 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Clarke Ave, Vigie, Castries, St. Lucia","Clarke Avenue, Castries, Saint Lucia","14.0193609,-60.9985211",27,0,0,0,0,0,2,0,0
 "Beausejour Rd, Gros Islet, St. Lucia","Beausejour Road, Gros Islet, Saint Lucia","14.0704981,-60.9318249",43,0,0,0,0,0,14,0,0
 "Marchand Road, Castries, St. Lucia","Marchand Road, Castries, Saint Lucia","14.0042097,-60.9846461",21,0,0,0,0,0,8,0,0
-"Micoud St, Castries, St. Lucia","Micoud Street, Castries, Saint Lucia","14.0092133,-60.9898416",5,0,0,0,0,0,1,0,0
+"Micoud St, Castries, St. Lucia","Micoud Street (westbound), Castries, Saint Lucia","14.0092133,-60.9898416",5,0,0,0,0,0,1,0,0
 "Jeremie St, Castries, St. Lucia","Jeremie Street, Castries, Saint Lucia","14.0109116,-60.9907711",9,0,0,0,0,0,2,0,0
-"New Dock Rd, Vieux Fort, St. Lucia","New Dock Road, Vieux Fort, Saint Lucia","13.730714,-60.9513227",29,0,0,0,0,0,4,0,0
-"6 Wm Peter Boulevard, Castries, St. Lucia","William Peter Boulevard, 6, Castries, Saint Lucia","14.0102058,-60.9908688",6,0,0,0,0,0,2,0,0
+"New Dock Rd, Vieux Fort, St. Lucia","New Dock Road (part 1), Vieux Fort, Saint Lucia","13.730714,-60.9513227",29,0,0,0,0,1,4,0,0
+"6 Wm Peter Boulevard, Castries, St. Lucia","William Peter Boulevard (eastbound), 6, Castries, Saint Lucia","14.0102058,-60.9908688",6,0,0,0,0,1,2,0,0
 "Chausee Rd, Castries, St. Lucia","Chaussée Road, Castries, Saint Lucia","14.0087438,-60.987479",1,0,0,0,0,0,1,0,0
 "Tapion Rd, Castries, St. Lucia","Tapion Road, Castries, Saint Lucia","14.0127665,-61.0062083",20,0,0,0,0,0,5,0,0
-"Hospital Rd, Castries, St. Lucia","Hospital Road, Castries, Saint Lucia","14.0101076,-60.9986286",32,0,0,0,0,0,8,0,0
+"Hospital Rd, Castries, St. Lucia","Hospital Road, Castries, Saint Lucia","14.0101076,-60.9986286",32,0,0,0,0,1,8,0,0
 "Chef Harry Drive, The Morne, Castries","Chef Harry Drive, Castries, Saint Lucia","13.9981084,-60.9929448",28,0,0,0,0,0,1,0,0
 "Reduit Beach Ave, Rodney Bay, Gros Islet, St. Lucia","Reduit Beach Avenue, Gros Islet, Saint Lucia","14.07567,-60.9539846",25,0,0,0,0,0,3,0,0
 "Castries-Gros Islet Highway, Rodney Bay, St. Lucia","Sir Julian R. Hunte Highway, Gros Islet, Saint Lucia","14.0689605,-60.9503013",9,0,0,0,0,0,3,0,0
@@ -24,12 +24,12 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Dauphin St, Gros Islet, St. Lucia","Dauphin Street, Gros Islet, Saint Lucia","14.0816388,-60.9502186",9,0,0,0,0,0,8,0,0
 "Front Street, Anse La Raye, St. Lucia","Front Street, Anse La Raye, Saint Lucia","13.9395906,-61.0437059",13,0,0,0,0,0,3,0,0
 "Church Street, Anse La Raye, St. Lucia","Church Street, Anse La Raye, Saint Lucia","13.9392036,-61.0432222",15,0,0,0,0,0,2,0,0
-"1 Church St, Soufriere, St. Lucia","Church Street, 1, Soufrière, Saint Lucia","13.855874,-61.05905",1,0,0,0,0,0,1,0,0
-"W Quinlan St, Soufriere, St. Lucia","West Quinian Street, Soufrière, Saint Lucia","13.8560457,-61.0591059",1,0,0,0,0,0,1,0,0
-"Maurice Mason St, Soufriere, LC09 101, St. Lucia","Maurice Mason Street, Soufrière, Saint Lucia","13.8546203,-61.05965",14,0,0,0,0,0,1,0,0
+"1 Church St, Soufriere, St. Lucia","Church Street (southbound), 1, Soufrière, Saint Lucia","13.855874,-61.05905",1,0,0,0,0,0,1,0,0
+"W Quinlan St, Soufriere, St. Lucia","West Quinian Street (eastbound), Soufrière, Saint Lucia","13.8560457,-61.0591059",1,0,0,0,0,1,1,0,0
+"Maurice Mason St, Soufriere, LC09 101, St. Lucia","Maurice Mason Street (northbound), Soufrière, Saint Lucia","13.8546203,-61.05965",14,0,0,0,0,1,1,0,0
 "Clarke Street, Vieux Fort, LC12 201, Saint Lucia","Clarke Street, Vieux Fort, Saint Lucia","13.7307921,-60.9524757",28,0,0,0,0,0,1,0,0
-"New Dock Road, Vieux Fort","New Dock Road, Vieux Fort, Saint Lucia","13.7313826,-60.9513723",36,0,0,0,0,0,3,0,0
-"Allan Louisy Street, Laborie, St. Lucia","Allan Louisy Street, Laborie, Saint Lucia","13.7508593,-60.9952833",10,0,0,0,0,0,2,0,0
+"New Dock Road, Vieux Fort","New Dock Road (part 1), Vieux Fort, Saint Lucia","13.7313826,-60.9513723",36,0,0,0,0,1,3,0,0
+"Allan Louisy Street, Laborie, St. Lucia","Allan Louisy Street (southbound), Laborie, Saint Lucia","13.7508593,-60.9952833",10,0,0,0,0,1,2,0,0
 "Lady Mico St, Micoud, St. Lucia","Lady Mico Street, Micoud, Saint Lucia","13.8181106,-60.8997055",18,0,0,0,0,0,1,0,0
 "Sesenne Descartes Drive, Praslin, St. Lucia","Sesenne Descartes Drive, Micoud, Saint Lucia","13.850159,-60.908222",7,0,0,0,0,0,3,0,0
 "High St, Dennery, St. Lucia","High Street, Dennery, Saint Lucia","13.9108989,-60.8888428",23,0,0,0,0,0,1,0,0

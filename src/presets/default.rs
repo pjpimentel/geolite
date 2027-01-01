@@ -2,7 +2,7 @@ use crate::admin_level::level;
 
 use super::{
   extract_osm_admin_levels_preset, index_addresses_preset, preset, segments_merge,
-  text_transformation,
+  street_suffixes_preset, text_transformation,
 };
 
 pub const DEFAULT: preset = preset {
@@ -19,6 +19,13 @@ pub const DEFAULT: preset = preset {
     meters_per_number: 3.0,
   },
   street_kinds: &[],
+  street_suffixes: street_suffixes_preset {
+    northbound: "northbound",
+    eastbound: "eastbound",
+    southbound: "southbound",
+    westbound: "westbound",
+    part: "part",
+  },
   merge_admin_levels_segments: segments_merge::name_only,
   index_addresses: index_addresses_preset {
     abbreviations: &[],

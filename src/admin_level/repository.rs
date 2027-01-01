@@ -1,11 +1,13 @@
 use rusqlite::{Connection, OptionalExtension};
 
+use super::course::heading;
 use super::entity::admin_level;
 use geozero::ToWkt;
 
 use super::geometry::{admin_geometry, bounding_box, envelope_of, merged_way_ids};
 use super::id::admin_level_id;
 use super::scale::level;
+use super::sides::street_side;
 use super::street_kind;
 use crate::database::store::country_of_base;
 use crate::database::table;
@@ -25,6 +27,16 @@ const SQL_CREATE: &str = "
     post_code VARCHAR(12),
     -- road_ref: the osm `ref` of a street, its road number (e.g. 'BR-116'), NULL when it has none
     road_ref VARCHAR(32),
+    -- two_way: 0 for a street driven only in the order of the points of wkb
+    two_way INTEGER NOT NULL DEFAULT 1,
+    -- street_id: the smallest id of the rows of a street kept in more than one, NULL when it is one
+    street_id INTEGER,
+    -- heading: where the traffic of a one way row of such a street goes, 0 north, 1 east, 2 south and
+    -- 3 west
+    heading INTEGER,
+    -- part: the position of the row among the ones of its street with the same heading, from 1, NULL
+    -- when it is the only one
+    part INTEGER,
     wkb BLOB NOT NULL,
     -- merged_way_ids: zigzag delta varints where element i is the osm way of line i of wkb (NULL
     -- unless folded)
@@ -38,6 +50,10 @@ const SQL_CREATE_INDEXES: &str = "
   CREATE INDEX IF NOT EXISTS admin_levels_search_by_level_above_street
     ON admin_levels (admin_level)
     WHERE admin_level < 12;
+
+  CREATE INDEX IF NOT EXISTS admin_levels_search_by_street_id
+    ON admin_levels (street_id)
+    WHERE street_id IS NOT NULL;
 ";
 
 const SQL_DROP: &str = "DROP TABLE IF EXISTS admin_levels;";
@@ -61,6 +77,20 @@ pub(crate) fn drop_table(conn: &Connection) {
   conn
     .execute_batch(SQL_DROP)
     .expect("failed to drop admin_levels");
+}
+
+pub(crate) fn street_side_at(
+  row: &rusqlite::Row,
+  first_column: usize,
+) -> rusqlite::Result<Option<street_side>> {
+  let Some(street_id) = row.get::<_, Option<i64>>(first_column)? else {
+    return Ok(None);
+  };
+  Ok(Some(street_side {
+    street_id,
+    heading: row.get::<_, Option<u8>>(first_column + 1)?.and_then(heading::from_value),
+    part: row.get(first_column + 2)?,
+  }))
 }
 
 pub struct admin_level_geom_row {
@@ -180,6 +210,7 @@ pub struct admin_meta_row {
   pub relation_id: Option<u64>,
   pub way_id: Option<u64>,
   pub post_code: Option<String>,
+  pub street_side: Option<street_side>,
 }
 
 pub fn load_metadata_by_ids(
@@ -188,7 +219,15 @@ pub fn load_metadata_by_ids(
   ids: &[i64],
 ) -> std::collections::HashMap<i64, admin_meta_row> {
   const SQL_LOAD_METADATA_BY_IDS: &str = "
-    SELECT id, name, admin_level, post_code, street_kind
+    SELECT
+      id,
+      name,
+      admin_level,
+      post_code,
+      street_kind,
+      street_id,
+      heading,
+      part
     FROM admin_levels
     WHERE id IN
   ";
@@ -206,6 +245,7 @@ pub fn load_metadata_by_ids(
       relation_id: osm.relation_id(),
       way_id: osm.way_id(),
       post_code: row.get(3)?,
+      street_side: street_side_at(row, 5)?,
     }))
   })
   .into_iter()
@@ -270,6 +310,75 @@ pub fn geometry_by_ids(conn: &Connection, ids: &[i64]) -> Vec<(i64, admin_geomet
   ";
 
   by_ids(conn, SQL_GEOMETRY_BY_IDS, ids, |row| Ok((row.get(0)?, row.get(1)?)))
+}
+
+pub struct street_row {
+  pub id: i64,
+  pub street_id: i64,
+  pub wkb: admin_geometry,
+}
+
+pub fn rows_of_streets(conn: &Connection, street_ids: &[i64]) -> Vec<street_row> {
+  const SQL_ROWS_OF_STREETS: &str = "
+    SELECT id, street_id, wkb
+    FROM admin_levels
+    WHERE street_id IN
+  ";
+
+  by_ids(conn, SQL_ROWS_OF_STREETS, street_ids, |row| {
+    Ok(street_row {
+      id: row.get(0)?,
+      street_id: row.get(1)?,
+      wkb: row.get(2)?,
+    })
+  })
+}
+
+pub fn street_ids_by_row(
+  conn: &Connection,
+  ids: &[i64],
+) -> std::collections::HashMap<i64, i64> {
+  const SQL_STREET_IDS_BY_ROW: &str = "
+    SELECT id, street_id
+    FROM admin_levels
+    WHERE street_id IS NOT NULL
+      AND id IN
+  ";
+
+  by_ids(conn, SQL_STREET_IDS_BY_ROW, ids, |row| Ok((row.get(0)?, row.get(1)?)))
+    .into_iter()
+    .collect()
+}
+
+pub fn set_street_sides(conn: &Connection, sides: &[(i64, Option<street_side>)]) {
+  const SQL_SET_STREET_SIDE: &str = "
+    UPDATE admin_levels
+    SET
+      street_id = ?2,
+      heading   = ?3,
+      part      = ?4
+    WHERE id = ?1
+  ";
+
+  let tx = conn
+    .unchecked_transaction()
+    .expect("failed to begin transaction");
+  {
+    let mut stmt = tx
+      .prepare(SQL_SET_STREET_SIDE)
+      .expect("failed to prepare the street side update");
+    for (id, side) in sides {
+      stmt
+        .execute(rusqlite::params![
+          id,
+          side.map(|side| side.street_id),
+          side.and_then(|side| side.heading).map(heading::value),
+          side.and_then(|side| side.part),
+        ])
+        .expect("failed to update the side of a street");
+    }
+  }
+  tx.commit().expect("failed to commit transaction");
 }
 
 pub fn merged_way_ids_by_ids(
@@ -360,11 +469,12 @@ pub struct name_row {
   pub admin_level: level,
   pub post_code: Option<String>,
   pub road_ref: Option<String>,
+  pub street_id: Option<i64>,
 }
 
 pub fn load_all_names(conn: &Connection) -> Vec<name_row> {
   const SQL_LOAD_ALL_NAMES: &str = "
-    SELECT id, name, post_code, admin_level, road_ref, street_kind
+    SELECT id, name, post_code, admin_level, road_ref, street_kind, street_id
     FROM admin_levels
   ";
 
@@ -378,12 +488,14 @@ pub fn load_all_names(conn: &Connection) -> Vec<name_row> {
       let post_code: Option<String> = row.get(2)?;
       let name = street_kind::read(row.get(1)?, row.get(5)?, country);
       let road_ref: Option<String> = row.get(4)?;
+      let street_id: Option<i64> = row.get(6)?;
       Ok(level_of(id, row.get(3)?).map(|admin_level| name_row {
         id,
         name,
         admin_level,
         post_code,
         road_ref,
+        street_id,
       }))
     })
     .expect("failed to query all names")
@@ -397,11 +509,22 @@ pub struct street_name_row {
   pub name: String,
   pub post_code: Option<String>,
   pub road_ref: Option<String>,
+  pub two_way: bool,
+  pub side: Option<street_side>,
 }
 
 pub fn load_street_names(conn: &Connection) -> Vec<street_name_row> {
   const SQL_STREET_NAMES: &str = "
-    SELECT id, street_kind, name, post_code, road_ref
+    SELECT
+      id,
+      street_kind,
+      name,
+      post_code,
+      road_ref,
+      two_way,
+      street_id,
+      heading,
+      part
     FROM admin_levels
     WHERE admin_level = ?1
   ";
@@ -416,6 +539,8 @@ pub fn load_street_names(conn: &Connection) -> Vec<street_name_row> {
         name: row.get(2)?,
         post_code: row.get(3)?,
         road_ref: row.get(4)?,
+        two_way: row.get(5)?,
+        side: street_side_at(row, 6)?,
       })
     })
     .expect("failed to query the street names")
@@ -570,8 +695,8 @@ pub fn batch_upsert(conn: &Connection, rows: &[admin_level]) -> i64 {
   upsert(conn, rows.iter().map(|row| (row, None)))
 }
 
-pub fn batch_upsert_folded(conn: &Connection, rows: &[(admin_level, merged_way_ids)]) -> i64 {
-  upsert(conn, rows.iter().map(|(row, way_ids)| (row, Some(way_ids))))
+pub fn batch_upsert_folded(conn: &Connection, rows: &[(admin_level, Option<merged_way_ids>)]) -> i64 {
+  upsert(conn, rows.iter().map(|(row, way_ids)| (row, way_ids.as_ref())))
 }
 
 fn upsert<'a>(
@@ -586,6 +711,7 @@ fn upsert<'a>(
       name,
       post_code,
       road_ref,
+      two_way,
       wkb,
       merged_way_ids
     ) VALUES (
@@ -596,7 +722,8 @@ fn upsert<'a>(
       ?5,
       ?6,
       ?7,
-      ?8
+      ?8,
+      ?9
     )
     ON CONFLICT (id)
     DO UPDATE SET
@@ -604,6 +731,7 @@ fn upsert<'a>(
       name           = excluded.name,
       post_code      = excluded.post_code,
       road_ref       = excluded.road_ref,
+      two_way        = excluded.two_way,
       wkb            = excluded.wkb,
       merged_way_ids = excluded.merged_way_ids
   ";
@@ -626,6 +754,7 @@ fn upsert<'a>(
           name,
           row.post_code,
           row.road_ref,
+          row.two_way,
           super::twkb::encode(row.wkb.geometry(), precision),
           way_ids,
         ])

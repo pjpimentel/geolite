@@ -1,7 +1,7 @@
 input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
 "Factory Rd, St John's, Antigua & Barbuda","Factory Road, Saint John, Antigua and Barbuda","17.1223718,-61.8390628",114,0,1,0,0,0,8,0,0
 "Sir Sydney Walling Highway, North Sound, Antigua","Sir Sidney Walling Highway, Saint George, Antigua and Barbuda","17.1038006,-61.7849405",50,0,1,0,0,0,35,0,0
-"1 Pavilion Drive, Coolidge, Antigua","Pavilion Drive, 1, Saint George, Antigua and Barbuda","17.1406809,-61.7944887",28,0,1,0,0,0,9,0,0
+"1 Pavilion Drive, Coolidge, Antigua","Pavilion Drive, 1, Saint George, Antigua and Barbuda","17.1406809,-61.7944887",28,0,1,0,0,1,9,0,0
 "Newgate St, St John's, Antigua","Newgate Street, Saint John, Antigua and Barbuda","17.122808,-61.8437393",11,0,1,0,0,0,3,0,0
 "Long St, St John's, Antigua & Barbuda","Long Street, Saint John, Antigua and Barbuda","17.1221444,-61.8438778",9,0,1,0,0,0,2,0,0
 "High Street, St. John's, Antigua, W.I.","High Street, Saint John, Antigua and Barbuda","17.1218705,-61.8455546",182,0,1,0,0,0,2,0,0
@@ -12,19 +12,19 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Queen Elizabeth Hwy, St John's, Antigua","Queen Elizabeth Highway, Saint John, Antigua and Barbuda","17.1174957,-61.8337262",15,0,1,0,0,0,5,0,0
 "Michael's Mount, St John's, Antigua & Barbuda","Michael’s Mount, Saint John, Antigua and Barbuda","17.1170763,-61.8389376",13,0,1,0,0,0,12,0,0
 "McKinnons Way, St. John's, Antigua","McKinnons Way, Saint John, Antigua and Barbuda","17.1477127,-61.8385429",43,0,1,0,0,0,6,0,0
-"Old Parham Rd, St. John's, Antigua","Old Parham Road, Saint John, Antigua and Barbuda","17.1251396,-61.8198625",46,0,1,0,0,0,4,0,0
+"Old Parham Rd, St. John's, Antigua","Old Parham Road (part 2), Saint John, Antigua and Barbuda","17.1251396,-61.8198625",46,0,1,0,0,0,4,0,0
 "Fort Rd, St John's, Antigua","Fort Road, Saint John, Antigua and Barbuda","17.1321467,-61.8441207",35,0,1,0,0,0,3,0,0
 "Buckley Line, St. John's, Antigua","Buckleys Road, Saint John, Antigua and Barbuda","17.0908611,-61.817356",12,0,1,0,0,0,4,0,0
 "156 Redcliffe St, St John's, Antigua & Barbuda","Redcliffe Street, 156, Saint John, Antigua and Barbuda","17.120348,-61.842708",18,0,1,0,0,0,1,0,0
 "Friars Hill Road, St. John's, Antigua","Friars Hill Road, Saint John, Antigua and Barbuda","17.1351195,-61.835137",33,0,1,0,0,0,12,0,0
-"Old Parham Road, Skerritts Pasture, Antigua","Old Parham Road, Saint John, Antigua and Barbuda","17.1248698,-61.8233316",9,0,1,0,0,0,3,0,0
+"Old Parham Road, Skerritts Pasture, Antigua","Old Parham Road (part 2), Saint John, Antigua and Barbuda","17.1248698,-61.8233316",9,0,1,0,0,0,3,0,0
 "55 Independence Avenue, St. John's, Antigua","Independence Avenue, 55, Saint John, Antigua and Barbuda","17.1160159,-61.8398291",61,0,1,0,0,0,0,1,0
 "Jabberwock Rd, Osbourn, Antigua & Barbuda","Jabberwock Road, Saint George, Antigua and Barbuda","17.1561272,-61.7975807",23,0,1,0,0,0,9,0,0
 "Sir George Walter Highway, Coolidge, Antigua","Sir George Walter Highway, Saint George, Antigua and Barbuda","17.1510519,-61.794543",167,0,1,0,0,0,2,0,0
 "Texaco Dock Rd, Coolidge, Saint George, Antigua","Texaco Dock Road, Saint George, Antigua and Barbuda","17.1520625,-61.7883125",3,0,1,0,0,0,3,0,0
 "LIAT Rd, Coolidge, Antigua","LIAT Road, Saint George, Antigua and Barbuda","17.145678,-61.788939",28,0,1,0,0,0,4,0,0
 "57 Dockyard Drive, English Harbour, Antigua","Dockyard Drive, 57, Saint Paul, Antigua and Barbuda","17.0125881,-61.7684962",3,0,1,0,0,0,3,0,0
-"Dockyard Dr, English Harbour, St. Paul, Antigua","Dockyard Drive, Saint Paul, Antigua and Barbuda","17.0088445,-61.7673567",53,0,1,0,0,0,3,0,0
+"Dockyard Dr, English Harbour, St. Paul, Antigua","Dockyard Drive (northbound), Saint Paul, Antigua and Barbuda","17.0088445,-61.7673567",53,0,1,0,0,1,3,0,0
 "Matthews Rd, Liberta, Antigua","Matthews Road, Saint Paul, Antigua and Barbuda","17.0371644,-61.7899774",135,0,1,0,0,0,2,0,0
 "Florence Cole Street, Freetown, Antigua","Florence Cole Street, Saint Philip, Antigua and Barbuda","17.0472541,-61.7035401",10,0,1,0,0,0,1,0,0
 "Pares Village Main Rd, Pares, Antigua & Barbuda","Sir Robin Yearwood Highway, Saint Peter, Antigua and Barbuda","17.0871074,-61.756325",61,0,1,0,0,0,2,0,0

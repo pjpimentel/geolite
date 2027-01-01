@@ -132,6 +132,7 @@ pub fn run(conn: &Connection, progress: impl Fn(progress_report)) {
     None => run_streets_sequential(&tree, &entries, &street_ids, &mut sink),
   }
   sink.flush();
+  super::street_merge::share_parents(conn);
 }
 
 fn worker_count() -> usize {

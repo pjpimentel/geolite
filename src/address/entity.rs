@@ -8,7 +8,7 @@ use utoipa::ToSchema;
 use super::id::address_id;
 use super::label;
 use crate::admin_level::geometry::bounding_box;
-use crate::admin_level::{admin_levels_by_location, level};
+use crate::admin_level::{admin_levels_by_location, level, street_side};
 use crate::admin_level::repository::admin_meta_row;
 use crate::admin_level_hierarchy::paths::paths_of;
 use crate::admin_level_hierarchy::tantivy_index;
@@ -156,6 +156,23 @@ impl match_sources {
     self.merged_way_ids.get(&id).map(|ways| ways.0.clone())
   }
 
+  pub(super) fn side_of(&self, id: i64) -> Option<street_side> {
+    self.meta.get(&id).and_then(|row| row.street_side)
+  }
+
+  pub(super) fn street_id_of(&self, id: i64) -> Option<i64> {
+    self.side_of(id).map(|side| side.street_id)
+  }
+
+  fn displayed_name_of(&self, leaf: &leaf) -> String {
+    match self.side_of(leaf.id) {
+      Some(side) => {
+        side.named(leaf.name, &crate::presets::for_country(self.country).street_suffixes)
+      }
+      None => leaf.name.to_string(),
+    }
+  }
+
   pub(super) fn load_leaf_boxes(&mut self, conn: &Connection) {
     let leaves: BTreeSet<i64> = self
       .paths
@@ -272,6 +289,11 @@ impl match_sources {
     house_number: Option<&query_house_number>,
     format: Option<&str>,
   ) -> query_match {
+    let name = self.displayed_name_of(leaf);
+    let leaf = &super::entity::leaf {
+      name: &name,
+      ..*leaf
+    };
     let (admin_levels, ladder_ids) = self.level_ladder(ancestors, leaf);
     let number = house_number.map(|house_number| house_number.number.as_str());
     let friendly_name = friendly_name_of(

@@ -1,3 +1,5 @@
+use std::cell::OnceCell;
+
 use geo::{Distance, Geometry, Haversine, Point};
 
 use super::axis::street_axis;
@@ -5,6 +7,7 @@ use super::policy::house_number_policy;
 use super::repository::stored_number;
 use super::scenario::house_number_scenario;
 use super::value::{house_number, house_number_shape};
+use crate::admin_level::geometry::{closest_on_line, outline_of};
 
 // house numbers are precise points; 50m is intentionally tighter than the 100m used for
 // streets, which are lines with a broader snap area
@@ -37,12 +40,64 @@ pub struct house_number_resolution {
   pub number: house_number,
   pub origin: house_number_origin,
   pub point: Point<f64>,
+  pub off_the_ruler_in_meters: f64,
+}
+
+// a street kept in one row per direction: its numbers are known by every row, and where a row has
+// none around the number asked, the whole street is the ruler
+pub struct divided_street<'a> {
+  known: Vec<stored_number>,
+  geometry: &'a Geometry<f64>,
+  ruler: OnceCell<Option<scale>>,
+}
+
+impl<'a> divided_street<'a> {
+  pub fn of(geometry: &'a Geometry<f64>, known: Vec<stored_number>) -> Self {
+    divided_street {
+      known,
+      geometry,
+      ruler: OnceCell::new(),
+    }
+  }
+
+  fn ruler(&self) -> Option<&scale> {
+    self.ruler.get_or_init(|| scale::of(self.geometry, &self.known)).as_ref()
+  }
+}
+
+pub struct numbered_row<'a> {
+  pub known: &'a [stored_number],
+  pub geometry: &'a Geometry<f64>,
+  pub street: Option<&'a divided_street<'a>>,
 }
 
 struct reference {
   node_id: u64,
   value: u32,
   chainage: f64,
+}
+
+struct scale {
+  axis: street_axis,
+  references: Vec<reference>,
+}
+
+impl scale {
+  fn of(geometry: &Geometry<f64>, known: &[stored_number]) -> Option<Self> {
+    let axis = street_axis::of(geometry)?;
+    Some(scale {
+      references: references(known, &axis),
+      axis,
+    })
+  }
+
+  fn numbering(&self, policy: &house_number_policy) -> numbering<'_> {
+    numbering {
+      references: &self.references,
+      axis_length: self.axis.length(),
+      meters_per_number: policy.meters_per_number,
+    }
+  }
 }
 
 struct numbering<'a> {
@@ -94,69 +149,128 @@ impl numbering<'_> {
   }
 }
 
+fn holds(references: &[reference], value: u32) -> bool {
+  match references {
+    [lowest, .., highest] => (lowest.value..=highest.value).contains(&value),
+    _ => false,
+  }
+}
+
+fn surround(references: &[reference], along: f64) -> bool {
+  references.iter().any(|reference| reference.chainage <= along)
+    && references.iter().any(|reference| reference.chainage >= along)
+    && references.len() > 1
+}
+
+fn closest_on(geometry: &Geometry<f64>, point: &Point<f64>) -> Option<Point<f64>> {
+  outline_of(geometry)
+    .into_iter()
+    .filter_map(|line| closest_on_line(line, point))
+    .min_by(|a, b| Haversine.distance(*point, *a).total_cmp(&Haversine.distance(*point, *b)))
+}
+
 pub fn place(
   wanted: &house_number,
-  known: &[stored_number],
-  geometry: &Geometry<f64>,
+  row: &numbered_row,
   policy: &house_number_policy,
 ) -> Option<house_number_resolution> {
-  if let Some(stored) = known.iter().find(|stored| stored.number == *wanted) {
+  if let Some(stored) = row.known.iter().find(|stored| stored.number == *wanted) {
     return Some(house_number_resolution {
       number: wanted.clone(),
       origin: house_number_origin::osm_node(stored.node_id),
       point: stored.point,
+      off_the_ruler_in_meters: 0.0,
     });
   }
   if wanted.shape() == house_number_shape::compound {
     return None;
   }
   let value = wanted.leading_value()?;
-  let axis = street_axis::of(geometry)?;
-  let references = references(known, &axis);
-  let numbering = numbering {
-    references: &references,
-    axis_length: axis.length(),
-    meters_per_number: policy.meters_per_number,
+  let Some(street) = row.street else {
+    return Some(place_along(wanted, value, &scale::of(row.geometry, row.known)?, policy));
   };
+  let own = scale::of(row.geometry, &street.known)?;
+  if holds(&own.references, value) {
+    return Some(place_along(wanted, value, &own, policy));
+  }
+  let ruler = street.ruler()?;
+  if ruler.references.is_empty() && !own.references.is_empty() {
+    return Some(place_along(wanted, value, &own, policy));
+  }
+  let on_the_ruler = place_along(wanted, value, ruler, policy);
+  let point = closest_on(row.geometry, &on_the_ruler.point)?;
+  let off_the_ruler_in_meters = Haversine.distance(point, on_the_ruler.point);
+  if off_the_ruler_in_meters <= REFERENCE_MAX_DISTANCE_FROM_AXIS_IN_METERS {
+    return Some(house_number_resolution {
+      point,
+      off_the_ruler_in_meters,
+      ..on_the_ruler
+    });
+  }
+  Some(house_number_resolution {
+    off_the_ruler_in_meters,
+    ..read_along(point, ruler, policy)
+  })
+}
+
+fn place_along(
+  wanted: &house_number,
+  value: u32,
+  scale: &scale,
+  policy: &house_number_policy,
+) -> house_number_resolution {
+  let (axis, numbering) = (&scale.axis, scale.numbering(policy));
   let chainage = numbering.chainage_of(value);
   let number = if (0.0..=axis.length()).contains(&chainage) {
     wanted.clone()
   } else {
     numbering.number_at(chainage.clamp(0.0, axis.length()))
   };
-  Some(house_number_resolution {
+  house_number_resolution {
     number,
     origin: numbering.origin(),
     point: axis.point_at(chainage),
-  })
+    off_the_ruler_in_meters: 0.0,
+  }
+}
+
+fn read_along(
+  on_street: Point<f64>,
+  scale: &scale,
+  policy: &house_number_policy,
+) -> house_number_resolution {
+  let numbering = scale.numbering(policy);
+  house_number_resolution {
+    number: numbering.number_at(scale.axis.chainage_of(&on_street).along),
+    origin: numbering.origin(),
+    point: on_street,
+    off_the_ruler_in_meters: 0.0,
+  }
 }
 
 pub fn number_at(
   point: Point<f64>,
   on_street: Point<f64>,
-  known: &[stored_number],
-  geometry: &Geometry<f64>,
+  row: &numbered_row,
   policy: &house_number_policy,
 ) -> Option<house_number_resolution> {
+  let known = row.street.map_or(row.known, |street| street.known.as_slice());
   if let Some(stored) = nearest(point, known) {
     return Some(house_number_resolution {
       number: stored.number.clone(),
       origin: house_number_origin::osm_node(stored.node_id),
       point: on_street,
+      off_the_ruler_in_meters: 0.0,
     });
   }
-  let axis = street_axis::of(geometry)?;
-  let references = references(known, &axis);
-  let numbering = numbering {
-    references: &references,
-    axis_length: axis.length(),
-    meters_per_number: policy.meters_per_number,
-  };
-  Some(house_number_resolution {
-    number: numbering.number_at(axis.chainage_of(&on_street).along),
-    origin: numbering.origin(),
-    point: on_street,
-  })
+  let own = scale::of(row.geometry, known)?;
+  let ruler = row
+    .street
+    .filter(|_| !surround(&own.references, own.axis.chainage_of(&on_street).along))
+    .and_then(divided_street::ruler)
+    .filter(|ruler| own.references.is_empty() || !ruler.references.is_empty())
+    .unwrap_or(&own);
+  Some(read_along(on_street, ruler, policy))
 }
 
 fn nearest(point: Point<f64>, known: &[stored_number]) -> Option<&stored_number> {

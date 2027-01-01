@@ -62,8 +62,9 @@ country reads as a number, a compound `82-52` or a postcode without a leading ze
 the second query of the search, which widens the tail of the ranking and never its top. with a
 region, the ranking is
 restricted inside tantivy to the ids of the region's envelope instead of being filtered after the
-fts cut, so a match of the region ranked below the global cap of fifty is not lost. each hit becomes
-one match: the level ladder from `match_sources`, the point of the number when one was typed and
+fts cut, so a match of the region ranked below the global cap of fifty is not lost. the suffix of a
+direction (`(sentido leste)`) is taken out of the text before the search. each hit becomes one match,
+and a street with a row per direction one match for each, the row that holds the number first: the level ladder from `match_sources`, the point of the number when one was typed and
 placed, else the street's resting point, `score` as the raw bm25 and `similarity` as the token
 coverage — the fraction of the query's tokens found exactly in the document's text, a house number
 counting as uncovered, so `rua x 100` scores below 1.0. the house number of each street is placed
@@ -72,7 +73,7 @@ still ties keeps the order of the index, by area id. the filters come last.
 
 `coordinates` asks `admin_levels_by_location` for the streets around the point (`NEAREST_DELTA_DEG`), keeps
 the lines only, projects the point onto each one (`ClosestPoint`, haversine) and sorts by level and
-distance. there is no distance cap on streets: the region, `min_quality` and `last_admin_levels`
+distance. a street with a row per direction answers once, by its nearest row. there is no distance cap on streets: the region, `min_quality` and `last_admin_levels`
 run on the candidates, whose leaf is the street itself, and the cut at ten happens before the
 loads. the match carries the closest point and the distance in metres, and every street answers a
 number: the stored one within 50 m of the point, else the one read at the closest point from the
@@ -167,7 +168,8 @@ sees a bad template. a placeholder without a value — a level the ladder lacks,
 the label is `place_label` over the match's own path: the names from the area outward, the house
 number right after the area's own name, then the post codes from the root inward — one rule with
 or without a number, following the path rather than the ladder, so both services write the same
-label for the same path. where the preset of the country sets `suppress_equal_admin_level_names`,
+label for the same path. a street with a row per direction is named with the suffix of its row, in
+the label and in the ladder, in the words of `street_suffixes` of the preset. where the preset of the country sets `suppress_equal_admin_level_names`,
 equal names of neighbouring ancestors are written once; the area's own name, the post codes, the
 ladder and a template are left whole.
 

@@ -7,6 +7,7 @@ mod id;
 mod input;
 mod label;
 mod path;
+mod street;
 mod text;
 
 use crate::admin_level::geometry::bounding_geometry;

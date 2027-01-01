@@ -50,6 +50,7 @@ back. the row carries it from the stage that builds it (`from_way` or `from_rela
 without an origin cannot be built, and `relation_id()` and `way_id()` read it from the id, so no
 column repeats it. a street folded from several ways (`optimize-merge-admin-levels`, in
 `admin_level_hierarchy`) keeps the id of the smallest of them, and the rows of the others are gone.
+a street with more than one direction of traffic has one row for each, tied by `street_id`.
 
 the ways stay named in `merged_way_ids`, a list aligned by position with the lines of the
 geometry: element `i` is the osm way line `i` came from, the street's own way first. it is `NULL` on
@@ -185,7 +186,9 @@ the member ways of each relation into rings (`geometry::assemble_rings`), closes
 comes back to its start into a polygon wound clockwise, the way spatialite's `st_buildarea` does,
 and falls back to a multi-line when nothing closes; a place way closes into one polygon by the same
 rule; a street is a line, even when the way is a ring, and always a multi-line, one line per way,
-once its ways are folded.
+once its ways are folded. the points of a street run the way the traffic goes: a way tagged
+`oneway=-1` is stored reversed, and `two_way` is true where the traffic goes both ways, and there the
+order of the points says nothing.
 
 ## the rules — `rules`
 

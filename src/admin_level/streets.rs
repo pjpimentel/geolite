@@ -7,6 +7,7 @@ use super::id::admin_level_id;
 use super::rules::rules_of;
 use super::scale::level;
 use crate::database::store::base_pool;
+use crate::osm_way::traffic;
 use crate::progress_report;
 
 struct way_work {
@@ -14,6 +15,7 @@ struct way_work {
   names: Vec<Option<String>>,
   post_code: Option<String>,
   road_ref: Option<String>,
+  traffic: traffic,
   coords: Vec<Coord<f64>>,
 }
 
@@ -69,46 +71,33 @@ pub(super) fn run(
 }
 
 fn load_chunk(conn: &Connection, chunk: &[u64], name_tags: &[&str]) -> Vec<way_work> {
-  let raw_rows = crate::osm_way::repository::way_coords_chunk(conn, chunk, name_tags);
-
-  type way_name_tuple = (Vec<Option<String>>, Option<String>, Option<String>);
-
-  let mut way_order: Vec<u64> = Vec::new();
-  let mut way_names: std::collections::HashMap<u64, way_name_tuple> =
-    std::collections::HashMap::new();
-  let mut way_coords: std::collections::HashMap<u64, Vec<Coord<f64>>> =
-    std::collections::HashMap::new();
-
-  for row in &raw_rows {
-    if let std::collections::hash_map::Entry::Vacant(e) = way_names.entry(row.way_id) {
-      way_order.push(row.way_id);
-      e.insert((row.names.clone(), row.post_code.clone(), row.road_ref.clone()));
-      way_coords.insert(row.way_id, Vec::new());
-    }
-    way_coords.get_mut(&row.way_id).unwrap().push(Coord {
+  let mut works: Vec<way_work> = Vec::new();
+  for row in crate::osm_way::repository::way_coords_chunk(conn, chunk, name_tags) {
+    let coord = Coord {
       x: row.lon,
       y: row.lat,
-    });
-  }
-
-  let mut works = Vec::with_capacity(way_order.len());
-  for way_id in way_order {
-    let (names, post_code, road_ref) = way_names.remove(&way_id).unwrap();
-    let coords = way_coords.remove(&way_id).unwrap();
-    works.push(way_work {
-      way_id,
-      names,
-      post_code,
-      road_ref,
-      coords,
-    });
+    };
+    match works.last_mut().filter(|work| work.way_id == row.way_id) {
+      Some(work) => work.coords.push(coord),
+      None => works.push(way_work {
+        way_id: row.way_id,
+        traffic: traffic::of(row.oneway.as_deref(), row.junction.as_deref()),
+        names: row.names,
+        post_code: row.post_code,
+        road_ref: row.road_ref,
+        coords: vec![coord],
+      }),
+    }
   }
   works
 }
 
-fn process_one_way(w: way_work, opts: &extract_opts) -> Option<admin_level> {
+fn process_one_way(mut w: way_work, opts: &extract_opts) -> Option<admin_level> {
   if w.coords.is_empty() {
     return None;
+  }
+  if w.traffic == traffic::against_the_points {
+    w.coords.reverse();
   }
 
   // streets are always lines — never polygon, even if the ring is closed
@@ -122,6 +111,7 @@ fn process_one_way(w: way_work, opts: &extract_opts) -> Option<admin_level> {
     country_iso_code: Some(identity.iso.to_string()),
     post_code: w.post_code,
     road_ref: w.road_ref,
+    two_way: w.traffic == traffic::both_ways,
     wkb: geom.into(),
   })
 }

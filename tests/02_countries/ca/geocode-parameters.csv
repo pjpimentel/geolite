@@ -1,47 +1,47 @@
 input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
 "501 Belleville Street, Victoria, BC V8V 1X4","Belleville Street, 501, James Bay, Victoria, Capital Regional District, British Columbia, Canada","48.4196283,-123.3702583",13,0,0,0,0,0,13,0,0
-"777 Pacific Boulevard, Vancouver, BC V6B 4Y8","Pacific Boulevard, 777, Downtown, Vancouver, Metro Vancouver Regional District, British Columbia, Canada","49.27675,-123.111999",14,0,0,0,0,0,14,0,0
-"3444 E Hastings St, Vancouver, BC V5K 2A6","East Hastings Street, 3444, Hastings-Sunrise, Vancouver, Metro Vancouver Regional District, British Columbia, Canada","49.280857,-123.0305412",3,0,0,0,0,0,3,0,0
+"777 Pacific Boulevard, Vancouver, BC V6B 4Y8","Pacific Boulevard (eastbound), 777, Downtown, Vancouver, Metro Vancouver Regional District, British Columbia, Canada","49.27675,-123.111999",14,0,0,0,0,0,14,0,0
+"3444 E Hastings St, Vancouver, BC V5K 2A6","East Hastings Street (eastbound), 3444, Hastings-Sunrise, Vancouver, Metro Vancouver Regional District, British Columbia, Canada","49.280857,-123.0305412",3,0,0,0,0,0,3,0,0
 "10800 97 Avenue NW, Edmonton, AB T5K 2B6","97 Avenue NW, 10800, Downtown, Central Core, Edmonton, Alberta, Canada","53.5334764,-113.5066378",25,0,1,0,0,0,10,0,0
 "555 Saddledome Rise SE, Calgary, AB T2G 2W1","Saddledome Rise SE, 555, Beltline, Calgary, Alberta, Canada","51.0374336,-114.0519341",10,0,0,0,1,0,9,0,0
 "1422 17 Ave SW, Calgary, AB T2T 0C3","17 Avenue SW, 1422, Beltline, Calgary, Alberta, Canada","51.0380874,-114.0941397",17,0,1,0,1,0,3,0,0
 "2405 Legislative Drive, Regina, SK S4S 0B3","Legislative Drive, 2405, Regina, Saskatchewan, Canada","50.4328381,-104.6151769",23,0,0,0,1,0,3,0,0
 "1700 Elphinstone Street, Regina, SK S4P 2Z6","Elphinstone Street, 1700, Regina, Saskatchewan, Canada","50.4504947,-104.6329603",17,0,0,0,0,0,13,0,0
 "2225 22nd St W, Saskatoon, SK S7M 0V5","22nd Street West, 2225, Pleasant Hill, Core Neighbourhoods Sector, Saskatoon, Saskatchewan, Canada","52.1289538,-106.7048336",6,0,1,0,0,0,4,0,0
-"450 Broadway, Winnipeg, MB R3C 0V8","Broadway, 450, Legislature, Winnipeg, Manitoba, Canada","49.8845079,-97.146879",66,0,1,0,0,1,16,0,0
-"315 Chancellor Matheson Road, Winnipeg, MB R3T 1Z2","Chancellor Matheson Road, 315, Winnipeg, Manitoba, Canada","49.8078708,-97.142968",32,0,0,0,0,0,17,0,0
+"450 Broadway, Winnipeg, MB R3C 0V8","Broadway (eastbound), 450, Legislature, Winnipeg, Manitoba, Canada","49.8845079,-97.146879",66,0,1,0,0,1,16,0,0
+"315 Chancellor Matheson Road, Winnipeg, MB R3T 1Z2","Chancellor Matheson Road (westbound), 315, Winnipeg, Manitoba, Canada","49.8078708,-97.142968",32,0,0,0,0,0,17,0,0
 "1301 McPhillips St, Winnipeg, MB R2X 2L9","McPhillips Street, 1301, Robertson, Winnipeg, Manitoba, Canada","49.93828,-97.1603033",564,0,1,0,0,1,4,0,0
-"111 Wellington Street, Ottawa, ON K1A 0A4","Wellington Street, 111, Somerset, Ottawa, Ontario, Canada","45.4231325,-75.7004419",70,0,0,0,0,0,7,0,0
+"111 Wellington Street, Ottawa, ON K1A 0A4","Wellington Street, 111, Somerset, Ottawa, Ontario, Canada","45.4231325,-75.7004419",70,0,0,0,0,1,7,0,0
 "1 Blue Jays Way, Toronto, ON M5V 1J4","Blue Jays Way, 1, Harbourfront-CityPlace, Spadina—Fort York, Toronto, Ontario, Canada","43.641804,-79.3891419",25,0,1,0,1,0,15,0,0
 "710 King St W, Toronto, ON M5V 2Y6","King Street West, 710, West Queen West, Spadina—Fort York, Toronto, Ontario, Canada","43.6439647,-79.4031316",2,0,0,0,0,0,2,0,0
 "1194 Kingsway, Sudbury, ON P3B 2E8","Kingsway, 1194, Sudbury, Greater Sudbury, Sudbury District, Ontario, Canada","46.5023467,-80.957654",618,0,0,0,1,1,5,0,0
 "1045 rue des Parlementaires, Québec, QC G1A 1A3","Rue des Parlementaires, 1045, Vieux-Québec–Cap-Blanc–Colline-Parlementaire, La Cité-Limoilou, Québec, Agglomération de Québec, Québec, Canada","46.808706,-71.2141788",9,0,0,0,0,0,9,0,0
-"4545 avenue Pierre-De Coubertin, Montréal, QC H1V 0B2","Avenue Pierre-De Coubertin, 4545, Mercier–Hochelaga-Maisonneuve, Montréal, Agglomération de Montréal, Québec, Canada","45.5577438,-73.5515478",25,0,0,0,0,0,17,0,0
+"4545 avenue Pierre-De Coubertin, Montréal, QC H1V 0B2","Avenue Pierre-De Coubertin (part 2), 4545, Mercier–Hochelaga-Maisonneuve, Montréal, Agglomération de Montréal, Québec, Canada","45.5577438,-73.5515478",25,0,0,0,0,0,17,0,0
 "5252 ch. de la Côte-des-Neiges, Montréal, QC H3T 1X8","Chemin de la Côte-des-Neiges, 5252, Côte-des-Neiges–Notre-Dame-de-Grâce, Montréal, Agglomération de Montréal, Québec, Canada","45.4958624,-73.6216535",2,0,0,0,0,0,1,0,0
 "275 rue Notre-Dame Est, Montréal, QC H2Y 1C6","Rue Notre-Dame Est, 275, Ville-Marie, Montréal, Agglomération de Montréal, Québec, Canada","45.5089192,-73.5543325",6,0,0,0,0,0,7,0,0
 "1909 av. des Canadiens-de-Montréal, Montréal, QC H3B 5E8","Avenue des Canadiens-de-Montréal, 1909, Ville-Marie, Montréal, Agglomération de Montréal, Québec, Canada","45.4960667,-73.5693153",8,0,0,0,0,0,8,0,0
 "1950 rue Claude-Gagné, Laval, QC H7N 0E4","Rue Claude-Gagné, 1950, Laval-des-Rapides, Laval, Québec, Canada","45.556137,-73.7212295",9,0,0,0,0,0,9,0,0
-"4857 boul. Bourque, Sherbrooke, QC J1N 1E3","Boulevard Bourque, 4857, Rock Forest–Saint-Élie–Deauville, Brompton–Rock Forest–Saint-Élie–Deauville, Sherbrooke, Québec, Canada","45.3708931,-71.989992",21,0,0,0,0,0,5,0,0
+"4857 boul. Bourque, Sherbrooke, QC J1N 1E3","Boulevard Bourque (westbound), 4857, Rock Forest–Saint-Élie–Deauville, Brompton–Rock Forest–Saint-Élie–Deauville, Sherbrooke, Québec, Canada","45.3708931,-71.989992",21,0,0,0,0,0,5,0,0
 "3475 boul. Sainte-Anne, Québec, QC G1E 3L5","Boulevard Sainte-Anne, 3475, Vieux-Bourg, Beauport, Québec, Agglomération de Québec, Québec, Canada","46.8536582,-71.1956059",12,0,0,0,0,0,4,0,0
 "111 2e Rue O, Rimouski, QC G5L 7H9","2e Rue Ouest, 111, Rimouski, Rimouski-Neigette, Québec, Canada","48.441596,-68.5210981",7,0,0,0,0,0,6,0,0
-"706 Queen Street, Fredericton, NB E3B 1C5","Rue Queen Street, 706, Fredericton, City of Fredericton, New Brunswick / Nouveau-Brunswick, Canada","45.9592497,-66.636276",96,0,0,0,1,1,7,0,0
+"706 Queen Street, Fredericton, NB E3B 1C5","Rue Queen Street (northbound, part 1), 706, Fredericton, City of Fredericton, New Brunswick / Nouveau-Brunswick, Canada","45.9592497,-66.636276",96,0,0,0,1,1,7,0,0
 "150 Canada Street, Moncton, NB E1C 0V2","Rue Canada Street, 150, Moncton, Moncton Parish, City of Moncton, New Brunswick / Nouveau-Brunswick, Canada","46.0855311,-64.7844706",403,0,0,0,1,1,9,0,0
 "900 Mountain Rd, Moncton, NB E1C 2S2","Chemin Mountain Road, 900, Moncton, Moncton Parish, City of Moncton, New Brunswick / Nouveau-Brunswick, Canada","46.1010798,-64.8125991",5,0,0,0,0,0,4,0,0
-"1726 Hollis Street, Halifax, NS B3J 2Y3","Hollis Street, 1726, Downtown Halifax, Halifax, Halifax Regional Municipality, Nova Scotia, Canada","44.6478834,-63.5732895",3,0,0,0,0,1,3,0,0
+"1726 Hollis Street, Halifax, NS B3J 2Y3","Hollis Street (southbound), 1726, Downtown Halifax, Halifax, Halifax Regional Municipality, Nova Scotia, Canada","44.6478834,-63.5732895",3,0,0,0,0,1,3,0,0
 "1800 Argyle Street, Halifax, NS B3J 2V9","Argyle Street, 1800, Downtown Halifax, Halifax, Halifax Regional Municipality, Nova Scotia, Canada","44.6482493,-63.5767567",11,0,0,0,0,0,0,1,0
 "5675 Spring Garden Rd, Halifax, NS B3J 1G9","Spring Garden Road, 5675, Downtown Halifax, Halifax, Halifax Regional Municipality, Nova Scotia, Canada","44.6426729,-63.5791452",3,0,0,0,0,0,3,0,0
-"165 Richmond Street, Charlottetown, PE C1A 1J1","Richmond Street, 165, Charlottetown, City of Charlottetown, Prince Edward Island, Canada","46.2349746,-63.1261811",351,0,0,0,1,1,6,0,0
+"165 Richmond Street, Charlottetown, PE C1A 1J1","Richmond Street (eastbound, part 2), 165, Charlottetown, City of Charlottetown, Prince Edward Island, Canada","46.2349746,-63.1261811",351,0,0,0,1,1,6,0,0
 "46 Kensington Road, Charlottetown, PE C1A 5H6","Kensington Road, 46, Charlottetown, City of Charlottetown, Prince Edward Island, Canada","46.245193,-63.1174029",13,0,0,0,0,0,7,0,0
 "2 Stratford Rd, Stratford, PE C1B 1T5","Stratford Road, 2, Stratford, Town of Stratford, Prince Edward Island, Canada","46.2291393,-63.1007097",5,0,0,0,0,0,6,0,0
-"100 Prince Philip Drive, St. John's, NL A1B 3R4","Prince Phillip Drive, 100, Pippy Park, St. John's, Newfoundland and Labrador, Canada","47.5834267,-52.7238629",75,0,1,0,0,0,13,0,0
-"50 New Gower Street, St. John's, NL A1C 1J3","New Gower Street, 50, Downtown, St. John's, Newfoundland and Labrador, Canada","47.5601324,-52.7131868",45,0,1,0,0,0,3,0,0
+"100 Prince Philip Drive, St. John's, NL A1B 3R4","Prince Phillip Drive (southbound), 100, Pippy Park, St. John's, Newfoundland and Labrador, Canada","47.5834267,-52.7238629",75,0,1,0,0,1,13,0,0
+"50 New Gower Street, St. John's, NL A1C 1J3","New Gower Street (westbound), 50, Downtown, St. John's, Newfoundland and Labrador, Canada","47.5601324,-52.7131868",45,0,1,0,0,1,3,0,0
 "54 Kenmount Rd, St. John's, NL A1B 1W2","Kenmount Road, 54, St. John's, Newfoundland and Labrador, Canada","47.5593353,-52.7536056",22,0,0,0,0,0,7,0,0
 "2071 2nd Avenue, Whitehorse, YT Y1A 1A9","Second Avenue, 2071, Whitehorse, Yukon, Canada","60.7167655,-135.0488551",7,0,0,0,0,0,7,0,0
-"200 Hamilton Boulevard, Whitehorse, YT Y1A 0A6","Hamilton Boulevard, 200, Whitehorse, Yukon, Canada","60.7315385,-135.098468",29,0,0,0,0,0,10,0,0
+"200 Hamilton Boulevard, Whitehorse, YT Y1A 0A6","Hamilton Boulevard (westbound), 200, Whitehorse, Yukon, Canada","60.7315385,-135.098468",29,0,0,0,0,0,10,0,0
 "4227 4th Ave, Whitehorse, YT Y1A 1K1","Fourth Avenue, 4227, Whitehorse, Yukon, Canada","60.7275331,-135.0649515",4,0,0,0,0,0,4,0,0
 "4570 48 Street, Yellowknife, NT X1A 3A5","48th Street, 4570, Yellowknife, Northwest Territories, Canada","62.4594409,-114.3820003",0,0,0,0,0,0,0,0,1
-"41 Kam Lake Road, Yellowknife, NT X1A 2N4","Kam Lake Road, 41, Yellowknife, Northwest Territories, Canada","62.4412834,-114.3990097",10,0,0,0,0,0,8,0,0
-"202 Old Airport Rd, Yellowknife, NT X1A 3T4","Old Airport Road, 202, Yellowknife, Northwest Territories, Canada","62.4452983,-114.4048458",50,0,0,0,1,0,4,0,0
+"41 Kam Lake Road, Yellowknife, NT X1A 2N4","Kam Lake Road (eastbound), 41, Yellowknife, Northwest Territories, Canada","62.4412834,-114.3990097",10,0,0,0,0,1,8,0,0
+"202 Old Airport Rd, Yellowknife, NT X1A 3T4","Old Airport Road (eastbound), 202, Yellowknife, Northwest Territories, Canada","62.4452983,-114.4048458",50,0,0,0,1,0,4,0,0
 "926 Federal Road, Iqaluit, NU X0A 0A1","Federal Road, 926, Iqaluit ᐃᖃᓗᐃᑦ, ᓄᓇᕗᑦ Nunavut, Canada","63.7502386,-68.5232394",0,0,0,0,0,0,0,0,1
 "1085 Mivvik Street, Iqaluit, NU X0A 3H0","ᒥᕝᕕᒃ Mivvik Street, 1085, Iqaluit ᐃᖃᓗᐃᑦ, ᓄᓇᕗᑦ Nunavut, Canada","63.7498125,-68.5289367",17,0,0,0,0,0,3,0,0
 "2804 Niaqunngusiariaq, Iqaluit, NU X0A 2H0","ᓂᐊᖁᓐᖑᓯᐊᕆᐊᖅ Niaqunngusiariaq, 2804, Iqaluit ᐃᖃᓗᐃᑦ, ᓄᓇᕗᑦ Nunavut, Canada","63.7400562,-68.4787317",116,0,0,0,0,0,10,0,0

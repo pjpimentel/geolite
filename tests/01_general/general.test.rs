@@ -1045,8 +1045,9 @@ fn _01_30_query_countries_narrows_the_cli_to_the_bases_named() {
 #[test]
 #[ignore]
 fn _01_31_the_text_query_matches_are_exactly_these() {
-  // every match, whole and in order: the two ways of the street touch, so they answer as one
-  // street, and the id of a match is the path it took, root to leaf
+  // every match, whole and in order: the two ways of the street touch, one driven one way and the
+  // other both ways, so the street answers once for each, and the id of a match is the path it took,
+  // root to leaf
   let result = world().run(&[TEXT_QUERY]);
   world().assert_exact(
     &Value::Array(matches(&result).clone()),
@@ -1083,11 +1084,60 @@ fn _01_31_the_text_query_matches_are_exactly_these() {
           },
           {
             "level": 12,
+            "name": "Rua Castro Alves (sentido norte)",
+            "post_code": null,
+            "osm_relation_id": null,
+            "osm_way_id": 729205713,
+          },
+        ],
+        "attributes": {
+          "country_iso_3166_1_alpha_2_code": "BR",
+          "post_code": null,
+        },
+        "coordinates_distance_in_meters": null,
+        "friendly_name": "Rua Castro Alves (sentido norte), Embaré, Santos, São Paulo, Brasil",
+        "id": "br.r59470.r298204.r298442.r4282882.w729205713",
+        "latitude": -23.9694,
+        "longitude": -46.3175,
+        "score": 89.96,
+        "similarity": 1.0,
+      },
+      {
+        "admin_levels": [
+          {
+            "level": 2,
+            "name": "Brasil",
+            "post_code": null,
+            "osm_relation_id": 59470,
+            "osm_way_id": null,
+          },
+          {
+            "level": 4,
+            "name": "São Paulo",
+            "post_code": null,
+            "osm_relation_id": 298204,
+            "osm_way_id": null,
+          },
+          {
+            "level": 8,
+            "name": "Santos",
+            "post_code": null,
+            "osm_relation_id": 298442,
+            "osm_way_id": null,
+          },
+          {
+            "level": 10,
+            "name": "Embaré",
+            "post_code": null,
+            "osm_relation_id": 4282882,
+            "osm_way_id": null,
+          },
+          {
+            "level": 12,
             "name": "Rua Castro Alves",
             "post_code": null,
             "osm_relation_id": null,
             "osm_way_id": 255710390,
-            "osm_merged_way_ids": [255710390, 729205713],
           },
         ],
         "attributes": {
@@ -1097,8 +1147,8 @@ fn _01_31_the_text_query_matches_are_exactly_these() {
         "coordinates_distance_in_meters": null,
         "friendly_name": "Rua Castro Alves, Embaré, Santos, São Paulo, Brasil",
         "id": "br.r59470.r298204.r298442.r4282882.w255710390",
-        "latitude": -23.9694,
-        "longitude": -46.3175,
+        "latitude": -23.9716,
+        "longitude": -46.3193,
         "score": 89.96,
         "similarity": 1.0,
       },

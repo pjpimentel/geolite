@@ -1,18 +1,18 @@
 input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
 "Church Street, Basseterre, St. Kitts","Church Street, Saint George Basseterre, Saint Kitts, Saint Kitts and Nevis","17.2963725,-62.7248616",5,0,0,0,0,0,1,0,0
-"Cayon St, Basseterre, St. Kitts & Nevis","Cayon Street, Saint George Basseterre, Saint Kitts, Saint Kitts and Nevis","17.2971152,-62.7225449",13,0,0,0,0,0,2,0,0
+"Cayon St, Basseterre, St. Kitts & Nevis","Cayon Street (part 1), Saint George Basseterre, Saint Kitts, Saint Kitts and Nevis","17.2971152,-62.7225449",13,0,0,0,0,0,2,0,0
 "East Independence Square Street, Basseterre, St Kitts","East Independence Square Street, Saint George Basseterre, Saint Kitts, Saint Kitts and Nevis","17.2958512,-62.721504",4,0,0,0,0,0,3,0,0
 "Bay Road, Basseterre, St. Kitts, West Indies","Bay Road, Saint George Basseterre, Saint Kitts, Saint Kitts and Nevis","17.2946684,-62.7230461",8,0,0,0,0,0,2,0,0
 "Treasury Building, Bay Rd, Basseterre, Saint Kitts and Nevis","Bay Road, Saint George Basseterre, Saint Kitts, Saint Kitts and Nevis","17.2945712,-62.7237301",16,0,0,0,0,0,2,0,0
 "Taylor's Range, P.O. Box 119, Basseterre, St. Kitts","Taylors Road, Saint George Basseterre, Saint Kitts, Saint Kitts and Nevis","17.3022103,-62.7241848",29,0,0,0,1,0,2,0,0
 "Horsfords Road, Fortlands, Basseterre, St. Kitts","Horsfords Road, Saint George Basseterre, Saint Kitts, Saint Kitts and Nevis","17.2920299,-62.7326298",7,0,0,0,0,0,2,0,0
-"Bird Rock Road, Basseterre, KN","Bird Rock Road, Saint George Basseterre, Saint Kitts, Saint Kitts and Nevis","17.2985182,-62.7081132",52,0,0,0,0,0,8,0,0
+"Bird Rock Road, Basseterre, KN","Bird Rock Road (southbound), Saint George Basseterre, Saint Kitts, Saint Kitts and Nevis","17.2985182,-62.7081132",52,0,0,0,0,1,8,0,0
 "Victoria Road, Basseterre, Saint Kitts and Nevis","Victoria Road, Saint George Basseterre, Saint Kitts, Saint Kitts and Nevis","17.298608,-62.723388",15,0,0,0,0,0,8,0,0
 "Lozack Road, Basseterre, Saint Kitts","Lozack Road, Saint George Basseterre, Saint Kitts, Saint Kitts and Nevis","17.2985727,-62.7221439",10,0,0,0,0,0,9,0,0
 "Bay Rd, Basseterre, St. Kitts & Nevis","Bay Road, Saint George Basseterre, Saint Kitts, Saint Kitts and Nevis","17.2945149,-62.7247248",26,0,0,0,0,0,1,0,0
 "Bird Rock Rd, Bird Rock, Basseterre, St. Kitts","Bird Rock Road, Saint George Basseterre, Saint Kitts, Saint Kitts and Nevis","17.29392,-62.7076075",6,0,0,0,0,0,6,0,0
 "Central St, Basseterre, St. Kitts & Nevis","Central Street, Saint George Basseterre, Saint Kitts, Saint Kitts and Nevis","17.2960478,-62.7243785",27,0,0,0,0,0,1,0,0
-"Fort St, Basseterre, St. Kitts & Nevis","Fort Street, Saint George Basseterre, Saint Kitts, Saint Kitts and Nevis","17.295206,-62.7235319",9,0,0,0,0,0,3,0,0
+"Fort St, Basseterre, St. Kitts & Nevis","Fort Street, Saint George Basseterre, Saint Kitts, Saint Kitts and Nevis","17.295206,-62.7235319",9,0,0,0,0,1,3,0,0
 "65 Rectory Road, Basseterre, St. Kitts","Rectory Road, 65, Saint George Basseterre, Saint Kitts, Saint Kitts and Nevis","17.299031,-62.7268946",2,0,0,0,0,0,2,0,0
 "Burdon Street, Basseterre, St. Kitts","Burdon Street, Saint George Basseterre, Saint Kitts, Saint Kitts and Nevis","17.2966507,-62.7311604",5,0,0,0,0,0,5,0,0
 "Bernard Audain Drive, Taylor's, Basseterre, St. Kitts","Bernard Audain Drive, Saint George Basseterre, Saint Kitts, Saint Kitts and Nevis","17.3028829,-62.7217871",14,0,0,0,0,0,2,0,0
@@ -26,12 +26,12 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Black Street, St. Paul's, St. Kitts","Black Street, Saint Paul Capisterre, Saint Kitts, Saint Kitts and Nevis","17.4034056,-62.8384612",22,0,0,0,0,0,2,0,0
 "Island Main Road, Cayon, St. Kitts","Island Main Road, Saint Mary Cayon, Saint Kitts, Saint Kitts and Nevis","17.3508637,-62.7317579",52,0,0,0,0,0,3,0,0
 "Main St, Charlestown, Nevis, St. Kitts & Nevis","Main Street, Saint Paul Charlestown, Nevis, Saint Kitts and Nevis","17.1373756,-62.6277257",12,0,0,0,0,0,3,0,0
-"A. L. Evelyn Building, Main Street, Charlestown, Nevis","Main Street, Saint Paul Charlestown, Nevis, Saint Kitts and Nevis","17.1389643,-62.6290139",12,0,0,0,0,0,2,0,0
+"A. L. Evelyn Building, Main Street, Charlestown, Nevis","Main Street (southbound), Saint Paul Charlestown, Nevis, Saint Kitts and Nevis","17.1389643,-62.6290139",12,0,0,0,0,1,2,0,0
 "Government Rd, Charlestown, Nevis","Government Road, Saint Paul Charlestown, Nevis, Saint Kitts and Nevis","17.1373265,-62.6212476",22,0,0,0,0,0,4,0,0
 "Low Street, Charlestown, Nevis, W.I.","Low Street, Saint Paul Charlestown, Nevis, Saint Kitts and Nevis","17.1411258,-62.6296184",9,0,0,0,0,0,2,0,0
 "Market Street, Charlestown, Nevis","Market Street, Saint Paul Charlestown, Nevis, Saint Kitts and Nevis","17.1382364,-62.6293405",1,0,0,0,0,0,1,0,0
-"High School Road, Charlestown, Nevis","High School Road, Saint Paul Charlestown, Nevis, Saint Kitts and Nevis","17.1347981,-62.625863",78,0,0,0,0,0,5,0,0
-"Four Seasons Road, Pinney's Beach, Charlestown, Nevis","Four Seasons Road, Saint Thomas Lowland, Nevis, Saint Kitts and Nevis","17.1577367,-62.6288295",39,0,0,0,0,0,8,0,0
+"High School Road, Charlestown, Nevis","High School Road, Saint Paul Charlestown, Nevis, Saint Kitts and Nevis","17.1347981,-62.625863",78,0,0,0,0,1,5,0,0
+"Four Seasons Road, Pinney's Beach, Charlestown, Nevis","Four Seasons Road (westbound, part 2), Saint Thomas Lowland, Nevis, Saint Kitts and Nevis","17.1577367,-62.6288295",39,0,0,0,0,1,8,0,0
 "Oualie Beach Road, Nevis","Oualie Beach Road, Saint James Windward, Nevis, Saint Kitts and Nevis","17.2003448,-62.610652",10,0,0,0,0,0,5,0,0
 "Airport Terminal Road, Newcastle, Nevis","Airport Terminal Road, Saint James Windward, Nevis, Saint Kitts and Nevis","17.2052436,-62.5923146",12,0,0,0,0,0,12,0,0
 "Prospect Road, Church Ground, Nevis","Prospect Road, Saint John Figtree, Nevis, Saint Kitts and Nevis","17.1248669,-62.6042802",80,0,0,0,0,0,3,0,0

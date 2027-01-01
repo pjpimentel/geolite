@@ -27,6 +27,8 @@ struct asked_base<'a> {
 // a text does not, so a text is ordered by the coverage of its tokens and the score only breaks
 // the tie
 pub(super) fn by_text(bases: &mut [base], text: &str, opts: &query_opts) -> query_output {
+  let text = crate::admin_level::sides::without_suffixes(text);
+  let text = text.as_str();
   let databases = databases_of(bases);
   let mut indexed: Vec<&mut base> = bases.iter_mut().filter(|b| b.index.is_some()).collect();
   let regions: Vec<Option<Vec<i64>>> = if opts.bounding.is_some() {
