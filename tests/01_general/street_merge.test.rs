@@ -11,7 +11,7 @@ use geo::{Contains, Geometry, LineString, Point};
 
 pub(crate) const LOWER_WAY: u64 = 255_710_390;
 pub(crate) const UPPER_WAY: u64 = 729_205_713;
-const APART_WAYS: [u64; 2] = [169_924_327, 489_092_642];
+pub(crate) const APART_WAYS: [u64; 2] = [169_924_327, 489_092_642];
 const EUCLIDES_CROSSING: u64 = 38_791_238;
 const EUCLIDES_WAYS: [u64; 5] = [
   EUCLIDES_CROSSING,

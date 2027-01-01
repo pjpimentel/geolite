@@ -83,7 +83,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "600 E Boulevard Avenue, Bismarck, ND 58505","East Boulevard Avenue, 600, Bismarck, Burleigh County, North Dakota, United States","46.8207466,-100.7825571",49,0,0,0,0,0,0,1,0
 "1800 N University Drive, Fargo, ND 58102","North University Drive, 1800, Fargo, Cass County, North Dakota, United States","46.9029588,-96.8015719",40,0,1,0,0,0,28,0,0
 "4340 Gateway Dr, Grand Forks, ND 58201","Gateway Drive, 4340, Grand Forks, Grand Forks County, North Dakota, United States, 58203","47.9343164,-97.0918478",14,0,0,0,0,0,14,0,0
-"1445 K Street, Lincoln, NE 68508","K Street, 1445, Original Lincoln, Lincoln, Lancaster County, Nebraska, United States","40.8079243,-96.6997142",162,0,0,0,1,0,14,0,0
+"1445 K Street, Lincoln, NE 68508","K Street, 1445, Original Lincoln, Lincoln, Lancaster County, Nebraska, United States","40.8079243,-96.6997142",21,0,0,0,0,0,14,0,0
 "1200 Mike Fahey Street, Omaha, NE 68102","Mike Fahey Street, 1200, Omaha, Douglas County, Nebraska, United States","41.2672006,-95.9320217",18,0,0,0,0,0,16,0,0
 "2700 S 48th St, Lincoln, NE 68506","South 48th Street, 2700, South 48th, Lincoln, Lancaster County, Nebraska, United States","40.7851667,-96.6530079",8,0,0,0,0,0,7,0,0
 "107 N Main Street, Concord, NH 03301","North Main Street, 107, Concord, Merrimack County, New Hampshire, United States","43.2069126,-71.5380717",13,0,0,0,0,0,13,0,0
@@ -138,9 +138,9 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "287 Colchester Avenue, Burlington, VT 05401","Colchester Avenue, 287, Burlington, Chittenden County, Vermont, United States","44.4815326,-73.1876699",28,0,0,0,0,0,28,0,0
 "1205 Williston Rd, South Burlington, VT 05403","Williston Road, 1205, South Burlington, Chittenden County, Vermont, United States","44.467471,-73.1756482",5,0,0,0,0,0,4,0,0
 "416 Sid Snyder Avenue SW, Olympia, WA 98504","Sid Snyder Avenue Southwest, 416, Olympia, Thurston County, Washington, United States","47.0359422,-122.9044452",19,0,0,0,0,0,8,0,0
-"800 Occidental Avenue S, Seattle, WA 98134","Occidental Avenue South, 800, Seattle, King County, Washington, United States","47.5951518,-122.3316394",55,0,0,0,1,0,13,0,0
+"800 Occidental Avenue S, Seattle, WA 98134","Occidental Avenue South, 800, Seattle, King County, Washington, United States","47.5951518,-122.3316394",26,0,0,0,0,0,13,0,0
 "517 W 3rd Ave, Spokane, WA 99204","West 3rd Avenue, 517, Spokane, Spokane County, Washington, United States, 99204","47.6531957,-117.4205647",7,0,0,0,0,0,4,0,0
-"2 E Main Street, Madison, WI 53703","East Main Street, 2, Madison, Dane County, Wisconsin, United States","43.0747008,-89.3841491",20,0,1,0,1,0,13,0,0
+"2 E Main Street, Madison, WI 53703","East Main Street, 2, Madison, Dane County, Wisconsin, United States","43.0747008,-89.3841491",13,0,1,0,0,0,13,0,0
 "1265 Lombardi Avenue, Green Bay, WI 54304","Lombardi Avenue, 1265, Green Bay, Brown County, Wisconsin, United States","44.5013406,-88.0622083",74,0,1,0,0,0,22,0,0
 "2700 W Capitol Dr, Milwaukee, WI 53216","West Capitol Drive, 2700, Garden Homes, Milwaukee, Milwaukee County, Wisconsin, United States","43.0903105,-87.9474798",6,0,0,0,0,0,5,0,0
 "1900 Kanawha Boulevard E, Charleston, WV 25305","Kanawha Boulevard East, 1900, Charleston, Kanawha County, West Virginia, United States","38.3362107,-81.6122345",14,0,0,0,0,0,10,0,0
@@ -149,6 +149,6 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "200 W 24th Street, Cheyenne, WY 82001","West 24th Street, 200, Cheyenne, Laramie County, Wyoming, United States","41.140267,-104.8202125",7,0,0,0,0,0,6,0,0
 "1 Events Drive, Casper, WY 82601","Events Drive, 1, Casper, Natrona County, Wyoming, United States","42.868337,-106.332829",61,0,0,0,0,0,36,0,0
 "3000 Grand Ave, Laramie, WY 82070","East Grand Avenue, 3000, Laramie, Albany County, Wyoming, United States","41.3086258,-105.5569088",5,0,0,0,0,0,5,0,0
-"1600 Pennsylvania Avenue NW, Washington, DC 20500","Pennsylvania Avenue Northwest, 1600, District of Columbia, United States","38.8976763,-77.0365298",29,0,0,0,1,0,12,0,0
+"1600 Pennsylvania Avenue NW, Washington, DC 20500","Pennsylvania Avenue Northwest, 1600, District of Columbia, United States","38.8976763,-77.0365298",12,0,0,0,0,0,12,0,0
 "1500 S Capitol Street SE, Washington, DC 20003","South Capitol Street Southeast, 1500, District of Columbia, United States","38.8730102,-77.0074329",73,0,0,0,0,0,14,0,0
 "424 Rhode Island Ave NE, Washington, DC 20002","Rhode Island Avenue Northeast, 424, District of Columbia, United States","38.920516,-76.999408",8,0,0,0,0,0,3,0,0

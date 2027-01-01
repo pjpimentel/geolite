@@ -14,7 +14,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "avenida senador carlos jereissati 3000, serrinha, fortaleza","Avenida Senador Carlos Jereissati, 3000, Serrinha, Fortaleza, Ceará, Brasil","-3.7787914,-38.540554",31,0,0,0,0,0,20,0,0
 "rua sao paulo 51, centro, fortaleza","Rua São Paulo, 51, Centro, Fortaleza, Ceará, Brasil","-3.7264702,-38.5266044",2,0,0,0,0,0,2,0,0
 "avenida presidente castelo branco 255, moura brasil, fortaleza","Avenida Presidente Castelo Branco, 255, Moura Brasil, Fortaleza, Ceará, Brasil","-3.7228459,-38.5206545",588,0,0,0,0,0,5,0,0
-"avenida dom luis 500, aldeota, fortaleza","Avenida Dom Luís, 500, Aldeota, Fortaleza, Ceará, Brasil","-3.7336305,-38.4968134",21,0,0,0,0,0,2,0,0
+"avenida dom luis 500, aldeota, fortaleza","Avenida Dom Luís, 500, Aldeota, Fortaleza, Ceará, Brasil","-3.7336305,-38.4968134",3,0,0,0,0,0,2,0,0
 "rua desembargador floriano benevides magalhaes 220, edson queiroz, fortaleza","Rua Desembargador Floriano Benevides de Magalhães, 220, Edson Queiroz, Fortaleza, Ceará, Brasil, 60811-690","-3.7732781,-38.4799522",6,0,0,0,0,0,6,0,0
 "avenida bezerra de menezes 2450, presidente kennedy, fortaleza","Avenida Bezerra de Menezes, 2450, Presidente Kennedy, Fortaleza, Ceará, Brasil, 60325-000","-3.7350579,-38.5660305",13,0,0,0,0,0,9,0,0
 "rua desembargador lauro nogueira 1500, papicu, fortaleza","Rua Desembargador Lauro Nogueira, 1500, Papicu, Fortaleza, Ceará, Brasil","-3.7418914,-38.470132",13,0,0,0,0,0,9,0,0
@@ -149,10 +149,10 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "rua sao paulo 51, fortaleza, brasil","Rua São Paulo, 51, Centro, Fortaleza, Ceará, Brasil","-3.7264365,-38.5265833",239892,0,1,1,0,1,1,0,0
 "largo general osorio 66, sao paulo, brasil","Largo General Osório, 66, São Paulo, São Paulo, Brasil, 01213-010","-23.5347933,-46.6391162",4,0,0,0,0,0,4,0,0
 "rua hermann weege 111, pomerode, brasil","Rua Hermann Weege, 111, Centro, Pomerode, Santa Catarina, Brasil, 89107-000","-26.7379369,-49.1742468",2,0,0,0,0,0,2,0,0
-"rua do catete 153, rio de janeiro, brasil","Rua do Catete, 153, Catete, Rio de Janeiro, Rio de Janeiro, Brasil","-22.9258988,-43.1762145",28,0,0,0,1,0,4,0,0
+"rua do catete 153, rio de janeiro, brasil","Rua do Catete, 153, Catete, Rio de Janeiro, Rio de Janeiro, Brasil","-22.9258988,-43.1762145",4,0,0,0,0,0,4,0,0
 "rua das laranjeiras 28, salvador, brasil","Rua das Laranjeiras, 28, Centro Histórico, Salvador, Bahia, Brasil","-12.9739586,-38.5083454",2,0,0,0,0,0,2,0,0
 "rua martins fontes 71, sao paulo, brasil","Rua Martins Fontes, 71, São Paulo, São Paulo, Brasil","-23.548389,-46.6429249",3,0,0,0,0,0,3,0,0
 "rua senador rocha lagoa 164, ouro preto, brasil","Rua Senador Rocha Lagoa, 164, Centro, Ouro Preto, Minas Gerais, Brasil","-20.3843015,-43.5054296",4,0,0,0,0,0,4,0,0
 "rua macau de baixo 104, diamantina, brasil","Rua Macau de Baixo, 104, Diamantina, Minas Gerais, Brasil","-18.2436178,-43.5981854",1,0,0,0,0,0,1,0,0
 "avenida sete de setembro 628, tres coracoes, brasil","Avenida Sete de Setembro, 628, Centro, Três Corações, Minas Gerais, Brasil","-21.7012123,-45.2580952",12,0,0,0,0,0,4,0,0
-"avenida beira mar 2800, fortaleza, brasil","Avenida Beira Mar, 2800, Meireles, Fortaleza, Ceará, Brasil, 60165-120","-3.7262519,-38.4955101",189,0,0,0,1,0,3,0,0
+"avenida beira mar 2800, fortaleza, brasil","Avenida Beira Mar, 2800, Meireles, Fortaleza, Ceará, Brasil, 60165-120","-3.7262519,-38.4955101",4,0,0,0,0,0,3,0,0

@@ -142,9 +142,10 @@ complete, and it refuses otherwise.
 ## the search index — `search_index`
 
 one tantivy document per hierarchy row: the area's own name with its post code in both forms
-(`01310-100` and `01310100`), and the names of every ancestor concatenated, each of the two in three
-field variants — folded (lower case, no diacritics), strict (as written) and lower (diacritics
-kept). a street's kind is in its name as the full word, once (`admin_level`'s `street_kind`). the
+(`01310-100` and `01310100`), and the names of every ancestor concatenated, each of the two folded
+(lower case, no diacritics) and transformed, under the `text_transformations` of the preset of the
+base alone: lower case with the diacritics kept by default. a list that folds everything adds no
+field. a street's kind is in its name as the full word, once (`admin_level`'s `street_kind`). the
 preset of the country of each row — the one its `country_iso_code` names, or the country on its
 path for a row written before every row carried one — carries the rest of the folded text: its
 `spelled_numbers`, a table of numbers and their words (1 to 31 for brazil, the days of the
@@ -170,10 +171,11 @@ the rua castro alves as the spelled question.
 `search` runs one of three queries, the one `search_tier` names; the caller walks them in the
 order of `search_tier::WALK`, each one only when the one before answered nothing — `address`'s
 fan-out, across every base of the data path at once. the strict one demands
-every token exactly, in the name or in the ancestry, and wins when it finds anything — phrase order
-and the strict and lower forms only re-rank that set, never widen it. the second one is the strict
-one without demanding the words the caller names as optional, which the text service fills with
-the words that read as a house number: `11` in `euclides da cunha 11 gonzaga santos` is a word no
+every token exactly (a compound house number is out of the text of all three where the preset turns
+`search_compound_numbers` off), in the name or in the ancestry, and wins when it finds anything — phrase order
+and the transformed form only re-rank that set, never widen it. the
+second one is the strict one without demanding the words the caller names as optional, which the
+text service fills with the words that read as a house number: `11` in `euclides da cunha 11 gonzaga santos` is a word no
 document holds, so the documents covering every other word come back, and one that does hold the
 number (`25` in `rua 25 de marco 100`) ranks above the ones that do not; the phrase is then the
 one the demanded tokens make. it is skipped when no word is optional or none is left to demand.
@@ -202,8 +204,11 @@ scored collector prunes with block-wand and drops a document that merely ties th
 sort after the fact would still see a different set per layout — the ids in the key are what make
 the ranking a contract. `load` refuses an index missing either fast field: one built by an earlier
 version reads as absent, and the cli asks for `geolite exec index-addresses`. the score in that
-key is rounded to three decimals: bm25 separates two identical documents by an ulp, according to the
-segment each one fell in, and the raw value would let that noise decide ahead of the ids.
+key is rounded to three decimals, the precision the api answers. rounding alone does not make two
+identical documents tie: tantivy sums the clauses of a query in an order it picks per segment, which
+separates them by an ulp when they fall in different ones, and that ulp can straddle the edge of the
+rounding. so `build` ends by merging the index into one segment, where the same text always scores
+the same.
 
 `build` reads the names, post codes and levels through `admin_level::repository::load_all_names`,
 so the index knows the table only through its owner. `run` is what the cli's

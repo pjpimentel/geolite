@@ -15,7 +15,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "237 Old Hope Road, Kingston 6","Old Hope Road, 237, Saint Andrew, Jamaica","18.0181764,-76.7435785",34,0,0,1,0,0,0,1,0
 "3 West Kings House Road, Kingston 10","West Kings House Road, 3, Saint Andrew, Jamaica","18.0211623,-76.7913531",33,0,0,0,0,0,4,0,0
 "28 Trafalgar Road, Kingston 10","Trafalgar Road, 28, Saint Andrew, Jamaica","18.0092924,-76.7841015",12,0,0,0,0,0,5,0,0
-"25C Constant Spring Rd, Kgn 10","Constant Spring Road, 25C, Saint Andrew, Jamaica","18.0161376,-76.7969455",229,0,0,0,1,0,3,0,0
+"25C Constant Spring Rd, Kgn 10","Constant Spring Road, 25C, Saint Andrew, Jamaica","18.0161376,-76.7969455",66,0,0,0,0,0,3,0,0
 "64 Knutsford Blvd, Kingston 5","Knutsford Boulevard, 64, Saint Andrew, Jamaica","18.0064986,-76.7875564",3,0,0,0,0,0,2,0,0
 "81 Knutsford Boulevard, Kingston 5, Jamaica W.I.","Knutsford Boulevard, 81, Saint Andrew, Jamaica","18.0029,-76.788",33,0,0,0,0,0,8,0,0
 "7 Cecelio Avenue, Kingston 10","Cecelio Avenue, 7, Saint Andrew, Jamaica","18.0080611,-76.7949738",19,0,0,0,0,0,5,0,0
@@ -26,7 +26,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "15 Dominica Drive, Kingston 5","Dominica Drive, 15, Saint Andrew, Jamaica","18.0055051,-76.788061",20,0,0,0,0,0,1,0,0
 "170 Old Hope Road, Kingston 6","Old Hope Road, 170, Saint Andrew, Jamaica","18.0182475,-76.7600536",175,0,0,1,0,0,4,0,0
 "16C Half Way Tree Road, Kingston 5","Half Way Tree Road, 16C, Saint Andrew, Jamaica","17.996914,-76.7899091",173,0,0,0,1,0,6,0,0
-"31 Constant Spring Road, Kingston 10","Constant Spring Road, 31, Saint Andrew, Jamaica","18.0173629,-76.7966749",215,0,0,0,1,0,2,0,0
+"31 Constant Spring Road, Kingston 10","Constant Spring Road, 31, Saint Andrew, Jamaica","18.0173629,-76.7966749",54,0,0,0,0,0,2,0,0
 "61 Knutsford Boulevard, New Kingston","Knutsford Boulevard, 61, Saint Andrew, Jamaica","18.0069223,-76.7868006",5,0,0,0,0,0,2,0,0
 "19 Union Street, Montego Bay, St. James","Union Street, 19, Saint James, Jamaica","18.4744184,-77.9217069",10,0,0,0,0,0,2,0,0
 "Howard Cooke Highway, Montego Bay","Howard Cooke Boulevard, Saint James, Jamaica","18.4758695,-77.9242927",56,0,0,0,0,0,3,0,0

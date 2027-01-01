@@ -1,5 +1,5 @@
 use super::value::house_number;
-use super::policy::house_number_policy;
+use super::policy::{COMPOUND_SHAPE, house_number_policy};
 
 pub fn has_house_number(query: &str, policy: &house_number_policy) -> bool {
   query
@@ -12,6 +12,14 @@ pub fn house_number_words<'a>(query: &'a str, policy: &house_number_policy) -> V
     .split_whitespace()
     .filter(|token| house_number::recognize(token, policy).is_some())
     .collect()
+}
+
+pub fn without_compound_numbers(query: &str) -> String {
+  query
+    .split_whitespace()
+    .filter(|token| house_number::recognize(token, &COMPOUND_SHAPE).is_none())
+    .collect::<Vec<_>>()
+    .join(" ")
 }
 
 pub fn first_house_number(

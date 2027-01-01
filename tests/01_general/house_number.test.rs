@@ -2,9 +2,10 @@ use std::path::Path;
 
 use crate::admin_level::{admin_levels_at, index_at};
 use crate::common::harness::{decode_wkb, output, plain, query_at, relabel_country, world};
-use crate::common::query::{first, levels_of};
+use crate::common::query::{first, levels_of, matches, street_way};
 use crate::extract::{REGENERATE, count, extracted, scratch, stage};
 use crate::general::world;
+use crate::street_merge::{APART_WAYS, LOWER_WAY, indexed_and_merged, resolved, way};
 use geo::{Distance, Euclidean, Geometry};
 use serde_json::{Value, json};
 
@@ -591,5 +592,64 @@ fn _01_03_a_compound_number_matches_across_its_letter_case_and_separator() {
       .get("house_number")
       .is_none(),
     "brazil reads no number in '16I56'"
+  );
+}
+
+// 01.04. of the streets of one text, the one that stores the number typed answers first, then the
+// one whose numbers place it, then the ones that only count metres
+#[test]
+#[ignore]
+fn _01_04_the_street_that_knows_the_number_typed_answers_before_its_namesakes() {
+  const NAMESAKES: &str = "rua castro alves";
+  const SQL_INSERT: &str = "
+    INSERT INTO house_numbers (
+      node_id,
+      admin_level_id,
+      number,
+      wkb,
+      strategy
+    )
+    SELECT
+      ?1,
+      ?2,
+      '10',
+      wkb,
+      0
+    FROM house_numbers
+    WHERE node_id = ?3
+  ";
+
+  let [bare, stored] = APART_WAYS;
+  let referenced = LOWER_WAY;
+  let w = world();
+  let s = resolved(w, "house_number_namesakes");
+  indexed_and_merged(w, &s.dir);
+  {
+    let conn = rusqlite::Connection::open(s.dir.join("br/data.sqlite3"))
+      .expect("failed to open the scratch database for writing");
+    let inserted = conn
+      .execute(
+        SQL_INSERT,
+        rusqlite::params![FIRST_INJECTED_NODE, way(stored), NODE_OF_197 as i64],
+      )
+      .expect("failed to insert the number of the street");
+    assert_eq!(inserted, 1, "{REGENERATE}");
+  }
+  let ranked = |text: &str| -> Vec<u64> {
+    matches(&query_at(w, &s.dir, text))
+      .iter()
+      .filter_map(street_way)
+      .filter(|osm_id| [bare, stored, referenced].contains(osm_id))
+      .collect()
+  };
+
+  assert_eq!(
+    ranked(NAMESAKES),
+    [bare, referenced, stored],
+    "without a number the ids decide; {REGENERATE}"
+  );
+  assert_eq!(
+    ranked(&format!("{NAMESAKES} 10")),
+    [stored, referenced, bare]
   );
 }

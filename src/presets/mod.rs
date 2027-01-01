@@ -68,11 +68,19 @@ pub struct extract_osm_admin_levels_preset {
   pub name_priority: &'static [&'static str],
 }
 
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum text_transformation {
+  lowercase,
+  fold_accents,
+}
+
 #[derive(Clone, Copy)]
 pub struct index_addresses_preset {
   pub abbreviations: &'static [(&'static str, &'static str)],
   pub level_aliases: &'static [(crate::admin_level::level, &'static str, &'static str)],
   pub spelled_numbers: &'static [(&'static str, &'static str)],
+  pub text_transformations: &'static [text_transformation],
+  pub search_compound_numbers: bool,
   pub boosts: crate::admin_level_hierarchy::tantivy_boosts,
 }
 

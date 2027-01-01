@@ -295,6 +295,20 @@ fn _00_11_the_build_folds_the_streets_between_the_hierarchy_and_the_search_index
   );
 }
 
+// 00.12. pipeline integrity: one segment, whatever the threads that indexed it
+#[test]
+#[ignore]
+fn _00_12_the_tantivy_index_of_a_base_is_one_segment() {
+  let segments = packed_entries(&world().sqlite_path)
+    .iter()
+    .filter(|name| name.ends_with(".term"))
+    .count();
+  assert_eq!(
+    segments, 1,
+    "the same text scores differently in two segments"
+  );
+}
+
 // 01.00. contract
 #[test]
 #[ignore]

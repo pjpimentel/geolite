@@ -22,6 +22,14 @@
 1. ADDED the united states to the prebuilt images, so north america is run without a build.
 1. ADDED intersections to the text search, the corner words of a country (`e/`, `entre`, `esq.`, `esquina` in cuba) read apart from the street asked, a corner of two streets answered at the point where they cross and a number between two corners checked against them, so `calle 23 esq. 12, vedado` is found as a place and `calle 14 no. 312 e/ 3ra y 5ta, miramar` finds calle 14 and not a street of its corners.
 
+## **2027-01-01** - 0.0.24
+
+1. MODIFIED the text index to keep the area id only as a fast field and no norms of numbers (not backward compatible), so a base takes less disk.
+1. MODIFIED the text index to a single segment, so streets with the same text rank in the same order in every build.
+1. MODIFIED the similarity of a match to grow with the quality of its number, 0.02 when the street stores the number typed and 0.01 when its numbers place it, so a street split in pieces answers first with the piece that holds the number.
+1. ADDED `text_transformations` to the presets, the list of what the ranking does to a text before comparing it, `lowercase` by default (not backward compatible), so the same question ranks the same in any case, the accents typed still count and a base takes less disk.
+1. ADDED `search_compound_numbers` to the presets, off in colombia, so the halves of a number such as `1a-12` no longer bring another street.
+
 ## **2026-12-27** - 0.0.23
 
 1. ADDED presets of antigua and barbuda, the bahamas, barbados, canada, cuba, dominica, the dominican republic, grenada, haiti, jamaica, mexico, puerto rico, saint kitts and nevis, saint lucia, saint vincent and the grenadines, trinidad and tobago and the united states, with e2e tests of each, so an address of north america and the caribbean is found the way each country writes it.

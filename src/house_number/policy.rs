@@ -21,6 +21,11 @@ pub struct house_number_policy {
   pub meters_per_number: f64,
 }
 
+pub const COMPOUND_SHAPE: house_number_policy = house_number_policy {
+  shapes: &[house_number_shape::compound],
+  ..EVERY_SHAPE
+};
+
 pub const EVERY_SHAPE: house_number_policy = house_number_policy {
   shapes: COMPOUND_SHAPES,
   allow_hash_prefix: true,
