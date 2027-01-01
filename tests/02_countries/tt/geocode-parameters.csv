@@ -16,7 +16,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Western Main Road, Carenage","Western Main Road, Diego Martin, Trinidad and Tobago","10.6842624,-61.5913403",468,0,0,0,0,0,5,0,0
 "Saddle Road, Maraval","Saddle Road, Diego Martin, Trinidad and Tobago","10.707938,-61.5112656",5,0,0,0,0,0,4,0,0
 "St. Lucien Road, Diego Martin","Saint Lucien Road, Diego Martin, Trinidad and Tobago","10.7074494,-61.5540968",55,0,0,0,0,0,3,0,0
-"Third Avenue, Barataria, San Juan","3rd Avenue, San Juan-Laventille, Trinidad and Tobago","10.6382482,-61.4587766",36,0,0,0,0,1,5,0,0
+"Third Avenue, Barataria, San Juan","3rd Avenue, San Juan-Laventille, Trinidad and Tobago","10.6382482,-61.4587766",66,0,0,0,0,0,5,0,0
 "Cemetery Street, San Juan","Cemetary Street, San Juan-Laventille, Trinidad and Tobago","10.6539023,-61.4482521",2,0,0,0,0,0,2,0,0
 "Lady Young Avenue, Morvant","Lady Young Avenue, San Juan-Laventille, Trinidad and Tobago","10.6617966,-61.4770411",34,0,0,0,0,0,3,0,0
 "9 Eastern Main Road, Curepe","Eastern Main Road, 9, Tunapuna-Piarco, Trinidad and Tobago","10.6500447,-61.4092396",174,0,0,0,0,0,2,0,0
