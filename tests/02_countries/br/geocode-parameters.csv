@@ -11,7 +11,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "avenida washington soares 85, edson queiroz, fortaleza","Avenida Washington Soares, 85, Edson Queiroz, Fortaleza, Ceará, Brasil","-3.7552905,-38.4886231",34,0,0,0,0,0,26,0,0
 "avenida washington soares 1321, edson queiroz, fortaleza","Avenida Washington Soares, 1321, Edson Queiroz, Fortaleza, Ceará, Brasil","-3.7687753,-38.478061",561,0,0,0,0,0,0,1,0
 "avenida washington soares 999, edson queiroz, fortaleza","Avenida Washington Soares, 999, Edson Queiroz, Fortaleza, Ceará, Brasil","-3.7645871,-38.4811877",17,0,0,0,0,0,15,0,0
-"avenida senador carlos jereissati 3000, serrinha, fortaleza","Avenida Senador Carlos Jereissati, 3000, Serrinha, Fortaleza, Ceará, Brasil","-3.7787914,-38.540554",31,0,0,0,0,0,20,0,0
+"avenida senador carlos jereissati 3000, serrinha, fortaleza","Avenida Senador Carlos Jereissati, 3000, Serrinha, Fortaleza, Ceará, Brasil","-3.7795642,-38.5388446",19,0,0,0,0,0,17,0,0
 "rua sao paulo 51, centro, fortaleza","Rua São Paulo, 51, Centro, Fortaleza, Ceará, Brasil","-3.7264702,-38.5266044",2,0,0,0,0,0,2,0,0
 "avenida presidente castelo branco 255, moura brasil, fortaleza","Avenida Presidente Castelo Branco, 255, Moura Brasil, Fortaleza, Ceará, Brasil","-3.7228459,-38.5206545",588,0,0,0,0,0,5,0,0
 "avenida dom luis 500, aldeota, fortaleza","Avenida Dom Luís, 500, Aldeota, Fortaleza, Ceará, Brasil","-3.7336305,-38.4968134",3,0,0,0,0,0,2,0,0
@@ -97,7 +97,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "rua do comercio 96, valongo, santos","Rua do Comércio, 96, Valongo, Santos, São Paulo, Brasil","-23.9320115,-46.332233",14,0,0,0,0,0,3,0,0
 "rua alexandre martins 80, aparecida, santos","Rua Alexandre Martins, 80, Aparecida, Santos, São Paulo, Brasil","-23.9768023,-46.3106122",8,0,0,0,0,0,4,0,0
 "avenida ana costa 549, gonzaga, santos","Avenida Anna Costa, 549, Gonzaga, Santos, São Paulo, Brasil","-23.9689546,-46.3323939",288,0,1,0,1,1,6,0,0
-"rua conselheiro ribas 136, aparecida, santos","Rua Conselheiro Ribas, 136, Aparecida, Santos, São Paulo, Brasil","-23.9757311,-46.3117249",9,0,0,0,0,0,9,0,0
+"rua conselheiro ribas 136, aparecida, santos","Rua Conselheiro Ribas, 136, Aparecida, Santos, São Paulo, Brasil","-23.9757311,-46.3117249",11,0,0,0,0,0,9,0,0
 "avenida conselheiro nebias 300, vila mathias, santos","Avenida Conselheiro Nébias, 300, Vila Matias, Santos, São Paulo, Brasil","-23.946622,-46.3221712",5,0,0,0,0,0,4,0,0
 "rua silva jardim 136, vila mathias, santos","Rua Silva Jardim, 136, Vila Matias, Santos, São Paulo, Brasil","-23.947169,-46.3193528",41,0,0,0,0,0,3,0,0
 "praca tenente mauro batista de miranda 1, centro, santos","Praça Tenente Mauro Batista de Miranda, 1, Centro, Santos, São Paulo, Brasil","-23.9383966,-46.3262615",3,0,0,0,0,0,3,0,0
@@ -132,7 +132,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "RUA PEDRO BORGES 105 105 FORTALEZA-CE","Rua Pedro Borges, 105, Centro, Fortaleza, Ceará, Brasil","-3.72825,-38.52681",1,0,0,0,0,0,1,0,0
 "RUA CONEGO DE CASTRO 5548 5548 FORTALEZA-CE","Avenida Cônego de Castro, 5548, Canindezinho, Fortaleza, Ceará, Brasil","-3.8117467,-38.5976266",145,0,0,0,0,0,3,0,0
 "R FRANCISCA MARIA DA CNC 1545 360 FORTALEZA-CE","Avenida Francisca Maria Conceição, 1545, Planalto Ayrton Senna, Fortaleza, Ceará, Brasil","-3.8365125,-38.5731304",1421,0,1,0,1,1,2,0,0
-"AV PRESIDENTE COSTA E SILVA 3300 3300 FORTALEZA-CE","Avenida Presidente Costa e Silva, 3300, Barroso, Fortaleza, Ceará, Brasil","-3.8287588,-38.5246416",5,0,0,0,0,0,5,0,0
+"AV PRESIDENTE COSTA E SILVA 3300 3300 FORTALEZA-CE","Avenida Presidente Costa e Silva, 3300, Barroso, Fortaleza, Ceará, Brasil","-3.8289091,-38.5245437",5,0,0,0,0,0,3,0,0
 "RUA SENADOR ALVARO ADOLFO 1789 s/n FORTALEZA-CE","Rua Senador Álvaro Adolfo, 1789, Padre Andrade, Fortaleza, Ceará, Brasil","-3.7340253,-38.583872",3,0,0,0,0,0,3,0,0
 "RUA ROBERT BRAQUEAIS 949 949 MARANGUAPE-CE","Rua Robert Braquehais, 949, Maranguape, Ceará, Brasil","",0,0,0,0,0,0,0,0,1
 "RUA DES LAURO NOGUEIRA 867 s/n FORTALEZA-CE","Rua Desembargador Lauro Nogueira, 867, Papicu, Fortaleza, Ceará, Brasil","-3.73993,-38.47839",23,0,0,0,0,0,2,0,0
