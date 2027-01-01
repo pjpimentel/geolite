@@ -511,11 +511,20 @@ fn qualifying_candidates(
   // neighbours, and reading that border as containment would nest every city in the one beside it
   if e.admin_level == level::street {
     let deepest_entered = qualifying.iter().map(|&idx| entries[idx].admin_level).max();
-    for idx in on_edge {
-      if deepest_entered.is_none_or(|deepest| entries[idx].admin_level > deepest) {
-        qualifying.push(idx);
-      }
-    }
+    let promoted: Vec<usize> = on_edge
+      .into_iter()
+      .filter(|&idx| {
+        let c = &entries[idx];
+        deepest_entered.is_none_or(|deepest| {
+          c.admin_level > deepest
+            || (c.admin_level < deepest
+              && qualifying
+                .iter()
+                .all(|&entered| c.ancestors.contains(&entries[entered].id)))
+        })
+      })
+      .collect();
+    qualifying.extend(promoted);
   }
   qualifying
 }

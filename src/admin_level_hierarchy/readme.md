@@ -65,7 +65,7 @@ passes through; any other area has to put a tenth of its samples inside a more g
 or half of them inside a peer of its own level, or a sloppily drawn neighbourhood would swallow the
 one beside it. a point exactly on a border counts as neither in nor out: it promotes only a
 **street**, and only to an area more specific than everything the street actually entered, which is
-the street traced over the line two neighbourhoods share; two areas sharing a boundary are
+the street traced over the line two neighbourhoods share, or two parts of the city it runs in; two areas sharing a boundary are
 neighbours, not one inside the other.
 
 a street folded from several ways (below) is asked one line at a time: what a line that runs along

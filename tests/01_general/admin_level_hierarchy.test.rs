@@ -326,3 +326,27 @@ fn _00_05_a_city_of_two_states_stays_under_its_municipalities() {
   assert_eq!(parents_of(&conn, relation(5)), vec![relation(2)]);
   assert_eq!(parents_of(&conn, relation(6)), vec![relation(3)]);
 }
+
+// 00.06. a street traced over the border of two parts of a city belongs to both, and one that enters
+// a part is not promoted to the part it only touches
+#[test]
+#[ignore]
+fn _00_06_a_street_on_the_border_of_two_parts_of_a_city_belongs_to_both() {
+  let w = world();
+  let conn = resolved(
+    w,
+    "hierarchy_border_of_two_parts",
+    &[
+      area(COUNTRY, 2, "Country", [-10.0, -10.0], [20.0, 10.0]),
+      area(2, 4, "State", [-5.0, -5.0], [15.0, 9.0]),
+      area(3, 8, "City", [0.0, 0.0], [8.0, 4.0]),
+      area(4, 5, "West Part", [1.0, 1.0], [3.0, 3.0]),
+      area(5, 5, "East Part", [3.0, 1.0], [5.0, 3.0]),
+      street(10, "Border Street", &[[3.0, 1.5], [3.0, 2.5]]),
+      street(11, "West Street", &[[2.0, 2.0], [3.0, 2.0]]),
+    ],
+  );
+
+  assert_eq!(parents_of(&conn, way(10)), vec![relation(4), relation(5)]);
+  assert_eq!(parents_of(&conn, way(11)), vec![relation(4)]);
+}
