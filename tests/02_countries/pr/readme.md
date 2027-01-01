@@ -20,7 +20,7 @@ hold were taken out before the cut.
 the lines are the ones of `geocode-parameters.csv`.
 
 1. a street that crosses neighbourhoods answers in another one when the address does not name it (lines 10, 13, 16, 17, 21, 22, 23, 26, 39, 45, 48, 50, 56), up to 5.8 km away on a long avenue (line 26)
-2. a number the street has no room for answers as another one (lines 11, 12, 13, 46): the map gives almost every number of the island to a building, and only the ones drawn as points are read
+2. a number the street has no room for answers as another one (lines 11, 12, 46): the map gives almost every number of the island to a building, and only the ones drawn as points are read
 3. a kilometre is not read: `Km 1.2` is searched as words, and another road answers (line 38)
 4. a road asked as `Carr. 172` is not found when its street has a name without `carretera` and the address has a house number too (line 55)
 5. two streets share the name or the road number, and the other one answers (lines 49, 57)

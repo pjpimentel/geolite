@@ -653,3 +653,32 @@ fn _01_04_the_street_that_knows_the_number_typed_answers_before_its_namesakes() 
     [stored, referenced, bare]
   );
 }
+
+// 01.05. a number also outweighs a slightly better text: without one the streets of the state come
+// before the one of santos, and with one the only street whose numbers place it comes first
+#[test]
+#[ignore]
+fn _01_05_the_street_that_places_the_number_answers_before_a_slightly_better_text() {
+  const NAMESAKES: &str = "rua castro alves";
+  const STATE: &str = "são paulo";
+
+  let referenced = LOWER_WAY;
+  let w = world();
+  let ranked = |text: &str| -> Vec<u64> {
+    matches(&query_at(w, &w.data_path, text))
+      .iter()
+      .filter_map(street_way)
+      .filter(|osm_id| APART_WAYS.contains(osm_id) || *osm_id == referenced)
+      .collect()
+  };
+
+  assert_eq!(
+    ranked(&format!("{NAMESAKES}, {STATE}")).last(),
+    Some(&referenced),
+    "{REGENERATE}"
+  );
+  assert_eq!(
+    ranked(&format!("{NAMESAKES} 10, {STATE}")).first(),
+    Some(&referenced)
+  );
+}

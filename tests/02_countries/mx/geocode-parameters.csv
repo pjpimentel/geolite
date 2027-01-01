@@ -28,7 +28,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Av. Sebastián Lerdo de Tejada 300, Centro, 50000 Toluca, Edo. Méx.","Avenida Sebastián Lerdo de Tejada, 300, Toluca, Estado de México, México","19.2934678,-99.6571436",7,0,0,0,0,0,5,0,0
 "Constituyentes Pte. 1000, San Bernardino, Toluca, Méx.","Calle Constituyentes, 1000, Toluca, Estado de México, México","19.2874041,-99.6669277",12,0,0,0,1,1,11,0,0
 "Av. Francisco I. Madero Pte. 63, Centro, 58000 Morelia, Mich.","Avenida Francisco I Madero Poniente, 63, Centro Histórico, Morelia, Michoacán, México","19.7029951,-101.1920332",12,0,0,0,0,0,7,0,0
-"Av. Morelos Sur 14, Chipitlán, 62070 Cuernavaca, Mor.","Avenida Morelos Sur, 14, Cuernavaca, Morelos, México","18.8903359,-99.2273576",2301,0,0,1,1,1,0,1,0
+"Av. Morelos Sur 14, Chipitlán, 62070 Cuernavaca, Mor.","Avenida Morelos Sur, 14, Cuernavaca, Morelos, México","18.8903359,-99.2273576",37,0,0,0,0,0,0,1,0
 "Av. México Nte. 38, Centro, 63000 Tepic, Nay.","Avenida México Norte, 38, Tepic, Nayarit, México","21.5089762,-104.8925538",8,0,0,0,0,0,2,0,0
 "Paseo de los Cocoteros 85, 63731 Nuevo Nayarit, Nayarit","Avenida Paseo de los Cocoteros, 85, Bahía de Banderas, Nayarit, México","20.6944434,-105.2942907",5,0,0,0,0,0,5,0,0
 "5 de Mayo s/n, Centro, 64000 Monterrey, N.L.","Calle 5 de Mayo, Monterrey, Nuevo León, México","25.6724092,-100.3093727",39,0,0,0,0,1,8,0,0
@@ -38,7 +38,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Av. 5 Pte. 128, Centro, 72000 Puebla, Pue.","Avenida 5 Poniente, 128, Municipio de Puebla, Puebla, México","19.0435029,-98.2005378",1,0,0,0,0,0,1,0,0
 "Calz. Ignacio Zaragoza 666, 72220 Puebla, Pue.","Calzada Ignacio Zaragoza, 666, Municipio de Puebla, Puebla, México","19.0780317,-98.1643338",32,0,0,0,0,0,23,0,0
 "Av. 5 de Mayo 1622, San Andrés Cholula, Puebla","Avenida 5 de Mayo, 1622, San Andrés Cholula, Puebla, México","19.059271,-98.294874",28,0,0,0,0,0,5,0,0
-"Av. 5 de Febrero 9200, Jurica, 76127 Querétaro, Qro.","Avenida 5 de Febrero, 9200, Delegación Félix Osores, Santiago de Querétaro, Municipio de Querétaro, Querétaro, México","20.6483606,-100.4321643",90,0,1,0,1,0,6,0,0
+"Av. 5 de Febrero 9200, Jurica, 76127 Querétaro, Qro.","Avenida 5 de Febrero, 9200, Delegación Félix Osores, Santiago de Querétaro, Municipio de Querétaro, Querétaro, México","20.6483606,-100.4321643",11,0,0,0,0,0,6,0,0
 "Av. Tulum 5, 77500 Cancún, Q. Roo","Avenida Tulum, 5, Supermanzana 5, Cancún, Benito Juárez, Quintana Roo, México","21.1614556,-86.8247638",7,0,0,0,0,1,9,0,0
 "Calle 22 de Enero 1, Centro, 77000 Chetumal, Quintana Roo","Calzada 22 de Enero, 1, Othón P. Blanco, Quintana Roo, México","18.4937799,-88.2978718",66,0,0,0,0,0,1,0,0
 "Av. Salvador Nava Martínez 3145, 78294 San Luis Potosí, S.L.P.","Avenida Doctor Salvador Nava Martínez, 3145, Fraccionamiento Rinconada del Parque, Municipio de San Luis Potosí, San Luis Potosí, México, 78294","22.1396294,-101.0042437",17,0,1,0,0,0,1,0,0

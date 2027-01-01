@@ -145,7 +145,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "cais do apolo 925, recife, brasil","Avenida Cais do Apolo, 925, Bairro do Recife, Recife, Pernambuco, Brasil, 50030-230","-8.0540718,-34.872502",7,0,0,0,0,0,7,0,0
 "rua bias fortes 30, paulistas, brasil","Rua Bias Fortes, 30, Paulistas, Minas Gerais, Brasil, 39765-000","-18.4283994,-42.868838",1,0,0,0,0,0,1,0,0
 "avenida jose grillo 426, conceicao do castelo, brasil","Avenida José Grillo, 426, Conceição do Castelo, Espírito Santo, Brasil","-20.3575231,-41.2447447",1,0,0,0,0,0,1,0,0
-"avenida afonso pena 3297, campo grande, brasil","Avenida Afonso Pena, 3297, Centro, Campo Grande, Mato Grosso do Sul, Brasil","-20.4614242,-54.6055176",36,0,1,0,1,0,7,0,0
+"avenida afonso pena 3297, campo grande, brasil","Avenida Afonso Pena, 3297, Centro, Campo Grande, Mato Grosso do Sul, Brasil","-20.4614242,-54.6055176",13,0,0,0,0,0,7,0,0
 "rua sao paulo 51, fortaleza, brasil","Rua São Paulo, 51, Centro, Fortaleza, Ceará, Brasil","-3.7264365,-38.5265833",239892,0,1,1,0,1,1,0,0
 "largo general osorio 66, sao paulo, brasil","Largo General Osório, 66, São Paulo, São Paulo, Brasil, 01213-010","-23.5347933,-46.6391162",4,0,0,0,0,0,4,0,0
 "rua hermann weege 111, pomerode, brasil","Rua Hermann Weege, 111, Centro, Pomerode, Santa Catarina, Brasil, 89107-000","-26.7379369,-49.1742468",2,0,0,0,0,0,2,0,0

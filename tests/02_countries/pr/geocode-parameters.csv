@@ -10,7 +10,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "1451 Ave. Ashford, San Juan, PR 00907","Avenida Dr. Ashford, 1451, Santurce, San Juan, Puerto Rico, United States","18.4559501,-66.0654175",14,0,1,0,0,0,13,0,0
 "1462 Calle Prof. Augusto Rodríguez, San Juan, PR 00910","Calle Profesor Augusto Rodríguez / Calle Asia, 1462, Santurce, San Juan, Puerto Rico, United States","18.4449339,-66.0696675",10,0,0,0,1,0,1,0,0
 "299 Ave. de Diego, Santurce, San Juan, PR 00909","Avenida José de Diego, 299, Santurce, San Juan, Puerto Rico, United States","18.448276,-66.066284",50,0,0,0,1,0,6,0,0
-"1220 Ave. Ponce de León, San Juan, PR 00907","Avenida Juan Ponce de León, 1220, Santurce, San Juan, Puerto Rico, United States","18.4499776,-66.0743549",653,0,1,0,1,0,7,0,0
+"1220 Ave. Ponce de León, San Juan, PR 00907","Avenida Juan Ponce de León, 1220, Santurce, San Juan, Puerto Rico, United States","18.4499776,-66.0743549",247,0,1,0,0,0,7,0,0
 "Calle 5, Urb. Villa Nevárez, San Juan, PR 00927","Calle 5, Urbanización Villa Nevárez, El Cinco, San Juan, Puerto Rico, United States","18.3966735,-66.0696982",19,0,0,0,1,0,3,0,0
 "500 Calle Arterial B, San Juan, PR 00918","Avenida Mónica Puig Marchán / Avenida Arterial B, 500, Hato Rey Norte, San Juan, Puerto Rico, United States","18.427731,-66.0613868",36,0,0,0,0,0,16,0,0
 "Ave. F.D. Roosevelt, San Juan, PR 00920","Avenida Franklin Delano Roosevelt, Hato Rey Norte, San Juan, Puerto Rico, United States","18.4165506,-66.0726591",171,0,1,0,0,0,25,0,0

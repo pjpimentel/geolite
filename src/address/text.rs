@@ -156,7 +156,7 @@ fn build_match(
 
   Some(query_match {
     similarity: Some(similarity),
-    score: Some(hit.score),
+    score: Some(hit.score * (1.0 + bonus as f32)),
     ..sources.match_at(
       &leaf,
       &ancestors,

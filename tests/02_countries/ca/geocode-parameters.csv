@@ -4,7 +4,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "3444 E Hastings St, Vancouver, BC V5K 2A6","East Hastings Street, 3444, Hastings-Sunrise, Vancouver, Metro Vancouver Regional District, British Columbia, Canada","49.280857,-123.0305412",3,0,0,0,0,0,3,0,0
 "10800 97 Avenue NW, Edmonton, AB T5K 2B6","97 Avenue NW, 10800, Downtown, Central Core, Edmonton, Alberta, Canada","53.5334764,-113.5066378",25,0,1,0,0,0,10,0,0
 "555 Saddledome Rise SE, Calgary, AB T2G 2W1","Saddledome Rise SE, 555, Beltline, Calgary, Alberta, Canada","51.0374336,-114.0519341",10,0,0,0,1,0,9,0,0
-"1422 17 Ave SW, Calgary, AB T2T 0C3","17 Avenue SW, 1422, Beltline, Calgary, Alberta, Canada","51.0380874,-114.0941397",17,0,1,0,1,0,3,0,0
+"1422 17 Ave SW, Calgary, AB T2T 0C3","17 Avenue SW, 1422, Beltline, Calgary, Alberta, Canada","51.0380874,-114.0941397",4,0,0,0,0,0,3,0,0
 "2405 Legislative Drive, Regina, SK S4S 0B3","Legislative Drive, 2405, Regina, Saskatchewan, Canada","50.4328381,-104.6151769",23,0,0,0,1,0,3,0,0
 "1700 Elphinstone Street, Regina, SK S4P 2Z6","Elphinstone Street, 1700, Regina, Saskatchewan, Canada","50.4504947,-104.6329603",17,0,0,0,0,0,13,0,0
 "2225 22nd St W, Saskatoon, SK S7M 0V5","22nd Street West, 2225, Pleasant Hill, Core Neighbourhoods Sector, Saskatoon, Saskatchewan, Canada","52.1289538,-106.7048336",6,0,1,0,0,0,4,0,0
@@ -12,7 +12,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "315 Chancellor Matheson Road, Winnipeg, MB R3T 1Z2","Chancellor Matheson Road, 315, Winnipeg, Manitoba, Canada","49.8078708,-97.142968",32,0,0,0,0,0,17,0,0
 "1301 McPhillips St, Winnipeg, MB R2X 2L9","McPhillips Street, 1301, Robertson, Winnipeg, Manitoba, Canada","49.93828,-97.1603033",564,0,1,0,0,1,4,0,0
 "111 Wellington Street, Ottawa, ON K1A 0A4","Wellington Street, 111, Somerset, Ottawa, Ontario, Canada","45.4231325,-75.7004419",69,0,0,0,0,0,7,0,0
-"1 Blue Jays Way, Toronto, ON M5V 1J4","Blue Jays Way, 1, Harbourfront-CityPlace, Spadina—Fort York, Toronto, Ontario, Canada","43.641804,-79.3891419",25,0,1,0,1,0,15,0,0
+"1 Blue Jays Way, Toronto, ON M5V 1J4","Blue Jays Way, 1, Harbourfront-CityPlace, Spadina—Fort York, Toronto, Ontario, Canada","43.641804,-79.3891419",16,0,0,0,0,0,15,0,0
 "710 King St W, Toronto, ON M5V 2Y6","King Street West, 710, West Queen West, Spadina—Fort York, Toronto, Ontario, Canada","43.6439647,-79.4031316",2,0,0,0,0,0,2,0,0
 "1194 Kingsway, Sudbury, ON P3B 2E8","Kingsway, 1194, Sudbury, Greater Sudbury, Sudbury District, Ontario, Canada","46.5023467,-80.957654",618,0,0,0,1,1,5,0,0
 "1045 rue des Parlementaires, Québec, QC G1A 1A3","Rue des Parlementaires, 1045, Vieux-Québec–Cap-Blanc–Colline-Parlementaire, La Cité-Limoilou, Québec, Agglomération de Québec, Québec, Canada","46.808706,-71.2141788",9,0,0,0,0,0,9,0,0
@@ -34,7 +34,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "46 Kensington Road, Charlottetown, PE C1A 5H6","Kensington Road, 46, Charlottetown, City of Charlottetown, Prince Edward Island, Canada","46.245193,-63.1174029",13,0,0,0,0,0,6,0,0
 "2 Stratford Rd, Stratford, PE C1B 1T5","Stratford Road, 2, Stratford, Town of Stratford, Prince Edward Island, Canada","46.2291393,-63.1007097",6,0,0,0,0,0,6,0,0
 "100 Prince Philip Drive, St. John's, NL A1B 3R4","Prince Phillip Drive, 100, Pippy Park, St. John's, Newfoundland and Labrador, Canada","47.5834267,-52.7238629",75,0,1,0,0,0,13,0,0
-"50 New Gower Street, St. John's, NL A1C 1J3","New Gower Street, 50, Downtown, St. John's, Newfoundland and Labrador, Canada","47.5601324,-52.7131868",46,0,1,0,0,0,3,0,0
+"50 New Gower Street, St. John's, NL A1C 1J3","New Gower Street, 50, Downtown, St. John's, Newfoundland and Labrador, Canada","47.5601324,-52.7131868",4,0,0,0,0,0,3,0,0
 "54 Kenmount Rd, St. John's, NL A1B 1W2","Kenmount Road, 54, St. John's, Newfoundland and Labrador, Canada","47.5593353,-52.7536056",22,0,0,0,0,0,7,0,0
 "2071 2nd Avenue, Whitehorse, YT Y1A 1A9","Second Avenue, 2071, Whitehorse, Yukon, Canada","60.7167655,-135.0488551",7,0,0,0,0,0,7,0,0
 "200 Hamilton Boulevard, Whitehorse, YT Y1A 0A6","Hamilton Boulevard, 200, Whitehorse, Yukon, Canada","60.7315385,-135.098468",29,0,0,0,0,0,10,0,0

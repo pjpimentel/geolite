@@ -10,12 +10,12 @@ its gate. the name expected is the one of openstreetmap: its street, and the are
 
 the lines are the ones of `geocode-parameters.csv`.
 
-1. most neighbourhoods (colonias) of the country are not in the map, and a word of the question that no name has makes the answer another street, a city or a state (lines 3, 13, 31, 46, 52)
+1. most neighbourhoods (colonias) of the country are not in the map, and a word of the question that no name has makes the answer another street, a city or a state (lines 3, 13, 46, 52)
 2. a number of five digits, usual in tijuana and about 0.5% of the numbers of the map, is not read, and the street answers without it, at its middle: the preset reads four digits at most, because with five the post code of an address without a number is read as its house number (lines 4, 5)
-3. a number the length of the street has no room for answers as another one (lines 18, 21, 26, 35, 41)
+3. a number the length of the street has no room for answers as another one (lines 18, 21, 26, 35)
 4. one street drawn under two names, such as `Calle Siete Colinas` and `7 Colinas`, answers by the other one, or by a cycle track or a street named alike (lines 2, 22, 25, 34, 42, 54)
 5. `poniente`, not in the name of the street in the map, makes another street answer first (line 29)
 6. a street name with a number followed by a comma, such as `calle 8,`, or the number of the street that crosses it, such as `x 61`, is read as the house number (lines 7, 53)
 7. a street asked without its kind answers as the municipality of that name (line 9)
-8. a street that crosses areas answers first in another one, or in none of its neighbourhoods (lines 6, 18, 41, 44, 54)
+8. a street that crosses areas answers first in another one, or in none of its neighbourhoods (lines 6, 18, 44, 54)
 9. the street of the address is not among the ones answered for the place, too far from it (lines 4, 14, 31)

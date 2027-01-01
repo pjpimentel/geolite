@@ -64,8 +64,8 @@ region, the ranking is
 restricted inside tantivy to the ids of the region's envelope instead of being filtered after the
 fts cut, so a match of the region ranked below the global cap of fifty is not lost. each hit becomes
 one match: the level ladder from `match_sources`, the point of the number when one was typed and
-placed, else the street's resting point, `score` as the raw bm25 and `similarity` as the token
-coverage — the fraction of the query's tokens found exactly in the document's text, a house number
+placed, else the street's resting point, `score` as the bm25 raised by the quality of the number and
+`similarity` as the token coverage — the fraction of the query's tokens found exactly in the document's text, a house number
 counting as uncovered, so `rua x 100` scores below 1.0. the house number of each street is placed
 before its matches are built, then comes the sort by score with similarity breaking the tie; what
 still ties keeps the order of the index, by area id. the filters come last.
@@ -102,11 +102,12 @@ a match is composed once and nothing is re-rendered afterwards. on the text path
 `resolution::place` put it on the street's geometry; the match is built on the number's point,
 with the number in `house_number` and in the label — the typed number when the street has room
 for it, the number the street holds at the end it ran past when it has not, so the label and the
-id carry the number answered — and `similarity` gains a bonus by the quality of the number: +0.02
-when the street stores the number typed, +0.01 when it is estimated from one or more numbers of the
+id carry the number answered — and `similarity` and `score` gain a bonus by the quality of the number,
+added to the first and as a share of the second: 0.02 when the street stores the number typed, 0.01 when it is estimated from one or more numbers of the
 street, and nothing, a risk of a poor answer, when it is estimated from no number at all or when the
 street answers another number. a street split into several osm segments shares one score, and the
-bonus is what lifts the segment that holds the number above the ones that estimate it. a text without a number, a
+bonus is what lifts the segment that holds the number above the ones that estimate it, and above a
+street whose text fits only a little better. a text without a number, a
 compound number the street does not store and a hit that is not a street answer bare. on the
 coordinate path `at_point` asks `resolution::number_at` for the number at each candidate's closest
 point, the candidate carrying its geometry from `spatial_index::nearest` so nothing is read twice.
