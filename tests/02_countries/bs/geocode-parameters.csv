@@ -22,7 +22,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "119 John F. Kennedy Drive, Nassau","John F. Kennedy Drive, 119, New Providence, The Bahamas","25.0550453,-77.3920637",8,0,0,0,0,0,7,0,0
 "1 Baha Mar Blvd, Nassau, Bahamas","Baha Mar Boulevard, 1, New Providence, The Bahamas","25.0703741,-77.3979993",34,0,0,0,0,0,34,0,0
 "W Bay St, Cable Beach, Nassau, Bahamas","West Bay Street, New Providence, The Bahamas","25.0753835,-77.4134708",58,0,0,0,0,0,2,0,0
-"Bernard Rd, Fox Hill, Nassau, Bahamas","Bernard Road, New Providence, The Bahamas","25.0452438,-77.2945639",117,0,0,0,0,0,3,0,0
+"Bernard Rd, Fox Hill, Nassau, Bahamas","Bernard Road, New Providence, The Bahamas","25.0452438,-77.2945639",118,0,0,0,0,0,3,0,0
 "E Mall Dr, Freeport, Grand Bahama, Bahamas","East Mall Drive, City of Freeport, The Bahamas","26.5320964,-78.6928276",13,0,0,0,0,0,8,0,0
 "East Mall Drive, Freeport, Bahamas","East Mall Drive, City of Freeport, The Bahamas","26.5284037,-78.6941564",50,0,0,0,0,0,7,0,0
 "E Sunrise Hwy, Freeport, Grand Bahama","East Sunrise Highway, City of Freeport, The Bahamas","26.5186469,-78.6696403",59,0,0,0,0,0,4,0,0

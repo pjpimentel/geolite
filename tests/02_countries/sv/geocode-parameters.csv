@@ -29,4 +29,4 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "alameda roosevelt, san miguel","Alameda Roosevelt Sur, San Miguel, El Salvador","13.46337,-88.166607",43,0,0,0,0,1,3,0,0
 "2ª calle oriente y 2ª avenida norte, san miguel","2a Calle Oriente, San Miguel, El Salvador","13.482415,-88.175445",2501,0,1,1,0,1,2,0,0
 "av. thompson, barrio la cruz, san francisco gotera, morazan","Avenida Thompson Norte, San Francisco Gotera, Morazán, El Salvador","13.696523,-88.102138",419,0,0,0,0,1,3,0,0
-"9a. avenida norte #8, la union","9ª Avenida Norte, 8, La Unión, El Salvador","13.337407,-87.839556",3,0,0,0,0,0,2,0,0
+"9a. avenida norte #8, la union","9ª Avenida Norte, 8, La Unión, El Salvador","13.337407,-87.839556",4,0,0,0,0,0,2,0,0

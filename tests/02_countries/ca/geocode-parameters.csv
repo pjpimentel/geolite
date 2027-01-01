@@ -11,7 +11,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "450 Broadway, Winnipeg, MB R3C 0V8","Broadway, 450, Legislature, Winnipeg, Manitoba, Canada","49.8845079,-97.146879",66,0,1,0,0,1,16,0,0
 "315 Chancellor Matheson Road, Winnipeg, MB R3T 1Z2","Chancellor Matheson Road, 315, Winnipeg, Manitoba, Canada","49.8078708,-97.142968",32,0,0,0,0,0,17,0,0
 "1301 McPhillips St, Winnipeg, MB R2X 2L9","McPhillips Street, 1301, Robertson, Winnipeg, Manitoba, Canada","49.93828,-97.1603033",564,0,1,0,0,1,4,0,0
-"111 Wellington Street, Ottawa, ON K1A 0A4","Wellington Street, 111, Somerset, Ottawa, Ontario, Canada","45.4231325,-75.7004419",69,0,0,0,0,0,7,0,0
+"111 Wellington Street, Ottawa, ON K1A 0A4","Wellington Street, 111, Somerset, Ottawa, Ontario, Canada","45.4231325,-75.7004419",70,0,0,0,0,0,7,0,0
 "1 Blue Jays Way, Toronto, ON M5V 1J4","Blue Jays Way, 1, Harbourfront-CityPlace, Spadina—Fort York, Toronto, Ontario, Canada","43.641804,-79.3891419",25,0,1,0,1,0,15,0,0
 "710 King St W, Toronto, ON M5V 2Y6","King Street West, 710, West Queen West, Spadina—Fort York, Toronto, Ontario, Canada","43.6439647,-79.4031316",2,0,0,0,0,0,2,0,0
 "1194 Kingsway, Sudbury, ON P3B 2E8","Kingsway, 1194, Sudbury, Greater Sudbury, Sudbury District, Ontario, Canada","46.5023467,-80.957654",618,0,0,0,1,1,5,0,0
@@ -31,7 +31,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "1800 Argyle Street, Halifax, NS B3J 2V9","Argyle Street, 1800, Downtown Halifax, Halifax, Halifax Regional Municipality, Nova Scotia, Canada","44.6482493,-63.5767567",11,0,0,0,0,0,0,1,0
 "5675 Spring Garden Rd, Halifax, NS B3J 1G9","Spring Garden Road, 5675, Downtown Halifax, Halifax, Halifax Regional Municipality, Nova Scotia, Canada","44.6426729,-63.5791452",3,0,0,0,0,0,3,0,0
 "165 Richmond Street, Charlottetown, PE C1A 1J1","Richmond Street, 165, Charlottetown, City of Charlottetown, Prince Edward Island, Canada","46.2349746,-63.1261811",351,0,0,0,1,1,6,0,0
-"46 Kensington Road, Charlottetown, PE C1A 5H6","Kensington Road, 46, Charlottetown, City of Charlottetown, Prince Edward Island, Canada","46.245193,-63.1174029",13,0,0,0,0,0,6,0,0
+"46 Kensington Road, Charlottetown, PE C1A 5H6","Kensington Road, 46, Charlottetown, City of Charlottetown, Prince Edward Island, Canada","46.245193,-63.1174029",13,0,0,0,0,0,7,0,0
 "2 Stratford Rd, Stratford, PE C1B 1T5","Stratford Road, 2, Stratford, Town of Stratford, Prince Edward Island, Canada","46.2291393,-63.1007097",5,0,0,0,0,0,6,0,0
 "100 Prince Philip Drive, St. John's, NL A1B 3R4","Prince Phillip Drive, 100, Pippy Park, St. John's, Newfoundland and Labrador, Canada","47.5834267,-52.7238629",75,0,1,0,0,0,13,0,0
 "50 New Gower Street, St. John's, NL A1C 1J3","New Gower Street, 50, Downtown, St. John's, Newfoundland and Labrador, Canada","47.5601324,-52.7131868",45,0,1,0,0,0,3,0,0

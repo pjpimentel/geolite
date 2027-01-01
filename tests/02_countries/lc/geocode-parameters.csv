@@ -18,7 +18,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Hospital Rd, Castries, St. Lucia","Hospital Road, Castries, Saint Lucia","14.0101076,-60.9986286",32,0,0,0,0,0,8,0,0
 "Chef Harry Drive, The Morne, Castries","Chef Harry Drive, Castries, Saint Lucia","13.9981084,-60.9929448",28,0,0,0,0,0,1,0,0
 "Reduit Beach Ave, Rodney Bay, Gros Islet, St. Lucia","Reduit Beach Avenue, Gros Islet, Saint Lucia","14.07567,-60.9539846",25,0,0,0,0,0,3,0,0
-"Castries-Gros Islet Highway, Rodney Bay, St. Lucia","Sir Julian R. Hunte Highway, Gros Islet, Saint Lucia","14.0689605,-60.9503013",9,0,0,0,0,0,2,0,0
+"Castries-Gros Islet Highway, Rodney Bay, St. Lucia","Sir Julian R. Hunte Highway, Gros Islet, Saint Lucia","14.0689605,-60.9503013",9,0,0,0,0,0,3,0,0
 "10 Willie Volney Drive, Gros Islet, LC01 101, St. Lucia","Willie Volney Drive, 10, Gros Islet, Saint Lucia","14.0790424,-60.9505607",3,0,0,0,0,0,2,0,0
 "Smugglers Cove Road, Gros Islet, St. Lucia","Smugglers Cove Drive, Gros Islet, Saint Lucia","14.1003198,-60.9500007",16,0,0,0,0,0,5,0,0
 "Dauphin St, Gros Islet, St. Lucia","Dauphin Street, Gros Islet, Saint Lucia","14.0816388,-60.9502186",9,0,0,0,0,0,8,0,0

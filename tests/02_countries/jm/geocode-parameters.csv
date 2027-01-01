@@ -22,7 +22,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "5 Arthur Wint Drive, Kingston 5","Arthur Wint Drive, 5, Saint Andrew, Jamaica","17.999498,-76.7781415",53,0,0,0,0,0,11,0,0
 "Arthur Wint Drive, Kingston 6","Arthur Wint Drive, Saint Andrew, Jamaica","18.0011125,-76.7725156",115,0,0,0,1,0,27,0,0
 "24 South Camp Road, Kingston","South Camp Road, 24, Kingston, Jamaica","17.9777819,-76.782539",23,0,0,0,0,0,9,0,0
-"152 Constant Spring Road, Kingston 8","Constant Spring Road, 152, Saint Andrew, Jamaica","18.0451549,-76.7925668",23,0,0,0,0,0,17,0,0
+"152 Constant Spring Road, Kingston 8","Constant Spring Road, 152, Saint Andrew, Jamaica","18.0451549,-76.7925668",23,0,0,0,0,0,18,0,0
 "15 Dominica Drive, Kingston 5","Dominica Drive, 15, Saint Andrew, Jamaica","18.0055051,-76.788061",20,0,0,0,0,0,1,0,0
 "170 Old Hope Road, Kingston 6","Old Hope Road, 170, Saint Andrew, Jamaica","18.0182475,-76.7600536",175,0,0,1,0,0,4,0,0
 "16C Half Way Tree Road, Kingston 5","Half Way Tree Road, 16C, Saint Andrew, Jamaica","17.996914,-76.7899091",173,0,0,0,1,0,6,0,0

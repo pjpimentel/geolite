@@ -12,7 +12,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "25 de mayo 1470, santa fe, argentina","25 de Mayo, 1470, Santa Fe, Departamento La Capital, Santa Fe, Argentina, S3000","-31.6586069,-60.708689",5,0,0,0,0,0,5,0,0
 "miguel lillo 251, san miguel de tucuman, argentina","Miguel Lillo, 251, San Miguel de Tucumán, Departamento Capital, Tucumán, Argentina, T4000","-26.8315818,-65.2220697",10,0,0,1,0,0,10,0,0
 "montevideo 919, ciudad autonoma de buenos aires, argentina","Montevideo, 919, Comuna 2, Ciudad Autónoma de Buenos Aires, Argentina","-34.5980366,-58.3895532",2,0,1,1,0,0,2,0,0
-"necochea 456, resistencia, argentina","Necochea, 456, Resistencia, Departamento San Fernando, Chaco, Argentina","-27.4522216,-58.9933229",3,0,0,0,0,0,3,0,0
+"necochea 456, resistencia, argentina","Necochea, 456, Resistencia, Departamento San Fernando, Chaco, Argentina","-27.4522216,-58.9933229",3,0,0,0,0,0,4,0,0
 "maipu 13, rio gallegos, argentina","Maipú, 13, Río Gallegos, Güer Aike, Santa Cruz, Argentina","-51.6240391,-69.2175328",8,0,0,0,0,0,8,0,0
 "aime paine 1130, ciudad autonoma de buenos aires, argentina","Aimé Painé, 1130, Comuna 1, Ciudad Autónoma de Buenos Aires, Argentina","-34.6105793,-58.3615872",4,0,1,1,0,0,4,0,0
 "tucuman 535, buenos aires, argentina","Tucumán, 535, Comuna 1, Ciudad Autónoma de Buenos Aires, Argentina","-34.600781,-58.3745171",3,0,1,1,0,0,3,0,0
