@@ -34,6 +34,7 @@ pub const PRESET: preset = preset {
       ("oe.", "oeste"),
     ],
     level_aliases: &[(level::state, "Bogotá, Distrito Capital", "DC")],
+    search_compound_numbers: false,
     ..DEFAULT.index_addresses
   },
   ..DEFAULT

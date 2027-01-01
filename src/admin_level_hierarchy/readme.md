@@ -49,8 +49,8 @@ to its city, and an area may sit inside another at the same level when that one 
 
 `run` answers "who contains whom" for every area the table does not know yet. it loads every area
 below street level with its rings, centroid and area into memory, builds an in-memory rtree over
-their boxes, then walks the levels in ascending order so that a parent is always finished before
-its children look it up. each level runs in two phases: the geometry of the whole level in
+their boxes, then walks the levels in ascending order so that the ancestors of an area are known
+before its children look it up, and climbed again when a level brings a city with parts. each level runs in two phases: the geometry of the whole level in
 parallel against the entries as they are, then a sequential pass, largest area first, that reduces
 the candidates and records what sits above each area. a same-level parent is always strictly
 larger, so that order is topological and nothing is read before it is written. streets never
@@ -65,12 +65,19 @@ passes through; any other area has to put a tenth of its samples inside a more g
 or half of them inside a peer of its own level, or a sloppily drawn neighbourhood would swallow the
 one beside it. a point exactly on a border counts as neither in nor out: it promotes only a
 **street**, and only to an area more specific than everything the street actually entered, which is
-the street traced over the line two neighbourhoods share; two areas sharing a boundary are
+the street traced over the line two neighbourhoods share, or two parts of the city it runs in; two areas sharing a boundary are
 neighbours, not one inside the other.
 
 a street folded from several ways (below) is asked one line at a time: what a line that runs along
 a border is promoted to depends on what that line entered, and asking the whole would let its
 neighbours change the answer, so resolving a folded street again writes the edges folding wrote.
+
+a city can be larger than the areas of a more general level it covers: mexico city covers whole
+boroughs, chicago whole townships. an area below the state with less than half the size of a city is
+never above it, and with half of its samples inside the city it is a **part** of it: the borough
+hangs from the city and the street from the borough, so a street of cuauhtémoc is not one of
+coyoacán. no neighbourhood holds parts, and a city that sits in two states keeps hanging from its
+municipalities, because they are what tells in which state a street of it is, as in caracas.
 
 what survives is every area the child sits in, at any level, minus the ones another survivor
 already hangs from — the street inside a neighbourhood hangs from the neighbourhood, not from its
@@ -142,9 +149,10 @@ complete, and it refuses otherwise.
 ## the search index — `search_index`
 
 one tantivy document per hierarchy row: the area's own name with its post code in both forms
-(`01310-100` and `01310100`), and the names of every ancestor concatenated, each of the two in three
-field variants — folded (lower case, no diacritics), strict (as written) and lower (diacritics
-kept). a street's kind is in its name as the full word, once (`admin_level`'s `street_kind`). the
+(`01310-100` and `01310100`), and the names of every ancestor concatenated, each of the two folded
+(lower case, no diacritics) and transformed, under the `text_transformations` of the preset of the
+base alone: lower case with the diacritics kept by default. a list that folds everything adds no
+field. a street's kind is in its name as the full word, once (`admin_level`'s `street_kind`). the
 preset of the country of each row — the one its `country_iso_code` names, or the country on its
 path for a row written before every row carried one — carries the rest of the folded text: its
 `spelled_numbers`, a table of numbers and their words (1 to 31 for brazil, the days of the
@@ -170,10 +178,11 @@ the rua castro alves as the spelled question.
 `search` runs one of three queries, the one `search_tier` names; the caller walks them in the
 order of `search_tier::WALK`, each one only when the one before answered nothing — `address`'s
 fan-out, across every base of the data path at once. the strict one demands
-every token exactly, in the name or in the ancestry, and wins when it finds anything — phrase order
-and the strict and lower forms only re-rank that set, never widen it. the second one is the strict
-one without demanding the words the caller names as optional, which the text service fills with
-the words that read as a house number: `11` in `euclides da cunha 11 gonzaga santos` is a word no
+every token exactly (a compound house number is out of the text of all three where the preset turns
+`search_compound_numbers` off), in the name or in the ancestry, and wins when it finds anything — phrase order
+and the transformed form only re-rank that set, never widen it. the
+second one is the strict one without demanding the words the caller names as optional, which the
+text service fills with the words that read as a house number: `11` in `euclides da cunha 11 gonzaga santos` is a word no
 document holds, so the documents covering every other word come back, and one that does hold the
 number (`25` in `rua 25 de marco 100`) ranks above the ones that do not; the phrase is then the
 one the demanded tokens make. it is skipped when no word is optional or none is left to demand.
@@ -202,8 +211,11 @@ scored collector prunes with block-wand and drops a document that merely ties th
 sort after the fact would still see a different set per layout — the ids in the key are what make
 the ranking a contract. `load` refuses an index missing either fast field: one built by an earlier
 version reads as absent, and the cli asks for `geolite exec index-addresses`. the score in that
-key is rounded to three decimals: bm25 separates two identical documents by an ulp, according to the
-segment each one fell in, and the raw value would let that noise decide ahead of the ids.
+key is rounded to three decimals, the precision the api answers. rounding alone does not make two
+identical documents tie: tantivy sums the clauses of a query in an order it picks per segment, which
+separates them by an ulp when they fall in different ones, and that ulp can straddle the edge of the
+rounding. so `build` ends by merging the index into one segment, where the same text always scores
+the same.
 
 `build` reads the names, post codes and levels through `admin_level::repository::load_all_names`,
 so the index knows the table only through its owner. `run` is what the cli's

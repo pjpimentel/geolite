@@ -22,10 +22,10 @@ of `Port of Spain` are in san juan-laventille. `LP 63` is the number of a light 
 the lines are the ones of `geocode-parameters.csv`.
 
 1. the numbers of a main road start again in every town, and the towns have no boundary: the number answers in another town of the region, up to 8.3 km away (lines 22, 39, 52)
-2. a street asked without a number answers at the middle of one of its parts, up to 11.2 km away (lines 4, 6, 11, 12, 15, 16, 18, 21, 34, 36, 38, 40, 41, 43, 47, 50)
+2. a street asked without a number answers at the middle of one of its parts, up to 11.2 km away (lines 4, 6, 11, 12, 15, 16, 18, 19, 21, 34, 36, 38, 40, 41, 43, 47, 50)
 3. a range of numbers, such as `2-4`, is not read as a house number, and the street answers without one (lines 2, 9, 10, 13, 27, 53)
 4. a hole of an area is not cut out of it: geolite does not read the `inner` role of the members of a relation. arima is a hole in the region of tunapuna-piarco, so its streets answer with both names, `Arima, Tunapuna-Piarco`, the state twice (lines 25, 26)
 5. a number glued to the light pole, as `LP#57`, is not read, and the street answers without one (line 55)
-6. a street with two names in the map answers by the one asked, up to 2.8 km away: `Third Avenue` and `3rd Avenue`, `Naparima Mayaro Road` and `High Street: Naparima Mayaro Road`, `Bhagna Trace` and `Bagna Trace` (lines 19, 40, 54)
+6. a street with two names in the map answers by the one asked, up to 2.8 km away: `Naparima Mayaro Road` and `High Street: Naparima Mayaro Road`, `Bhagna Trace` and `Bagna Trace` (lines 40, 54)
 7. the map does not hold the street of three stadiums, `Balmain Main Road`, `Old Race Course Road` and `Brian Lara Boulevard` (lines 30, 32, 33)
 8. on the map of the whole country, `San Fernando`, `Chaguanas` or `Tobago` alone answers a road with that name (no line of the csv)

@@ -39,10 +39,10 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "1401 Bronco Lane, Boise, ID 83706","South Bronco Lane, 1401, Boise, Ada County, Idaho, United States","43.6035805,-116.1989424",31,0,0,0,1,0,14,0,0
 "1460 W Chinden Blvd, Meridian, ID 83646","West Chinden Boulevard, 1460, Eagle, Ada County, Idaho, United States","43.6633896,-116.4110631",10,0,0,1,0,0,6,0,0
 "401 S 2nd Street, Springfield, IL 62701","South 2nd Street, 401, Springfield, Sangamon County, Illinois, United States","39.7985808,-89.6549388",16,0,0,0,0,0,14,0,0
-"1060 W Addison Street, Chicago, IL 60613","West Addison Street, 1060, Lake View, Chicago, Lake View Township, Cook County, Illinois, United States","41.9484384,-87.6553327",18,0,1,0,0,0,14,0,0
-"2317 N Cicero Ave, Chicago, IL 60639","North Cicero Avenue, 2317, Belmont Cragin, Chicago, Jefferson Township, Cook County, Illinois, United States","41.9228189,-87.7459145",5,0,0,0,0,0,4,0,0
-"200 W Washington Street, Indianapolis, IN 46204","West Washington Street, 200, Indianapolis, Center Township, Marion County, Indiana, United States","39.7687106,-86.1628562",21,0,0,0,0,0,18,0,0
-"500 S Capitol Avenue, Indianapolis, IN 46225","South Capitol Avenue, 500, Indianapolis, Center Township, Marion County, Indiana, United States","39.7601007,-86.1638877",17,0,0,0,0,0,17,0,0
+"1060 W Addison Street, Chicago, IL 60613","West Addison Street, 1060, Lake View, Lake View Township, Chicago, Cook County, Illinois, United States","41.9484384,-87.6553327",18,0,0,0,0,0,14,0,0
+"2317 N Cicero Ave, Chicago, IL 60639","North Cicero Avenue, 2317, Belmont Cragin, Jefferson Township, Chicago, Cook County, Illinois, United States","41.9228189,-87.7459145",5,0,0,0,0,0,4,0,0
+"200 W Washington Street, Indianapolis, IN 46204","West Washington Street, 200, Center Township, Indianapolis, Marion County, Indiana, United States","39.7687106,-86.1628562",21,0,0,0,0,0,18,0,0
+"500 S Capitol Avenue, Indianapolis, IN 46225","South Capitol Avenue, 500, Center Township, Indianapolis, Marion County, Indiana, United States","39.7601007,-86.1638877",17,0,0,0,0,0,17,0,0
 "1210 E Dupont Rd, Fort Wayne, IN 46825","Dupont Road, 1210, Fort Wayne, Allen County, Indiana, United States","41.177913,-85.1258112",6,0,0,0,0,0,6,0,0
 "300 SW 10th Avenue, Topeka, KS 66612","Southwest 10th Avenue, 300, Topeka, Shawnee County, Kansas, United States, 66606","39.0478713,-95.678091",27,0,0,0,0,0,15,0,0
 "1 Sporting Way, Kansas City, KS 66111","Sporting Way, 1, Kansas City, Wyandotte County, Kansas, United States","39.1215929,-94.8231767",24,0,0,0,0,0,20,0,0
@@ -83,7 +83,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "600 E Boulevard Avenue, Bismarck, ND 58505","East Boulevard Avenue, 600, Bismarck, Burleigh County, North Dakota, United States","46.8207466,-100.7825571",49,0,0,0,0,0,0,1,0
 "1800 N University Drive, Fargo, ND 58102","North University Drive, 1800, Fargo, Cass County, North Dakota, United States","46.9029588,-96.8015719",40,0,1,0,0,0,28,0,0
 "4340 Gateway Dr, Grand Forks, ND 58201","Gateway Drive, 4340, Grand Forks, Grand Forks County, North Dakota, United States, 58203","47.9343164,-97.0918478",14,0,0,0,0,0,14,0,0
-"1445 K Street, Lincoln, NE 68508","K Street, 1445, Original Lincoln, Lincoln, Lancaster County, Nebraska, United States","40.8079243,-96.6997142",162,0,0,0,1,0,14,0,0
+"1445 K Street, Lincoln, NE 68508","K Street, 1445, Original Lincoln, Lincoln, Lancaster County, Nebraska, United States","40.8079243,-96.6997142",21,0,0,0,0,0,14,0,0
 "1200 Mike Fahey Street, Omaha, NE 68102","Mike Fahey Street, 1200, Omaha, Douglas County, Nebraska, United States","41.2672006,-95.9320217",18,0,0,0,0,0,16,0,0
 "2700 S 48th St, Lincoln, NE 68506","South 48th Street, 2700, South 48th, Lincoln, Lancaster County, Nebraska, United States","40.7851667,-96.6530079",8,0,0,0,0,0,7,0,0
 "107 N Main Street, Concord, NH 03301","North Main Street, 107, Concord, Merrimack County, New Hampshire, United States","43.2069126,-71.5380717",13,0,0,0,0,0,13,0,0
@@ -120,7 +120,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "945 S Main Street, Greenville, SC 29601","South Main Street, 945, Greenville, Greenville County, South Carolina, United States","34.8421855,-82.4081831",14,0,0,0,0,0,13,0,0
 "333 Folly Rd, Charleston, SC 29412","Folly Road, 333, Charleston, Charleston County, South Carolina, United States","32.7593476,-79.9746434",5,0,0,0,0,0,5,0,0
 "500 E Capitol Avenue, Pierre, SD 57501","East Capitol Avenue, 500, Pierre, Buckeye Township, Hughes County, South Dakota, United States","44.3671406,-100.3463686",223,0,0,0,0,0,10,0,0
-"1201 N West Avenue, Sioux Falls, SD 57104","North West Avenue, 1201, Sioux Falls, Sioux Falls Township, Minnehaha County, South Dakota, United States","43.5607516,-96.7515739",53,0,0,0,0,0,36,0,0
+"1201 N West Avenue, Sioux Falls, SD 57104","North West Avenue, 1201, Sioux Falls Township, Sioux Falls, Minnehaha County, South Dakota, United States","43.5607516,-96.7515739",53,0,0,0,0,0,36,0,0
 "720 Cleveland St, Rapid City, SD 57701","Cleveland Street, 720, Rapid City, Pennington County, South Dakota, United States","44.0616532,-103.2313542",7,0,0,0,0,0,3,0,0
 "600 Dr Martin Luther King Jr Boulevard, Nashville, TN 37243","Dr. Martin L. King, Jr. Boulevard, 600, Downtown Nashville, Nashville, Davidson County, Tennessee, United States","36.1657985,-86.7842275",34,0,0,0,0,0,10,0,0
 "200 Union Avenue, Memphis, TN 38103","Union Avenue, 200, Memphis, Shelby County, Tennessee, United States","35.1426784,-90.0499984",48,0,0,0,0,0,5,0,0
@@ -138,9 +138,9 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "287 Colchester Avenue, Burlington, VT 05401","Colchester Avenue, 287, Burlington, Chittenden County, Vermont, United States","44.4815326,-73.1876699",28,0,0,0,0,0,28,0,0
 "1205 Williston Rd, South Burlington, VT 05403","Williston Road, 1205, South Burlington, Chittenden County, Vermont, United States","44.467471,-73.1756482",5,0,0,0,0,0,4,0,0
 "416 Sid Snyder Avenue SW, Olympia, WA 98504","Sid Snyder Avenue Southwest, 416, Olympia, Thurston County, Washington, United States","47.0359422,-122.9044452",19,0,0,0,0,0,8,0,0
-"800 Occidental Avenue S, Seattle, WA 98134","Occidental Avenue South, 800, Seattle, King County, Washington, United States","47.5951518,-122.3316394",55,0,0,0,1,0,13,0,0
+"800 Occidental Avenue S, Seattle, WA 98134","Occidental Avenue South, 800, Seattle, King County, Washington, United States","47.5951518,-122.3316394",26,0,0,0,0,0,13,0,0
 "517 W 3rd Ave, Spokane, WA 99204","West 3rd Avenue, 517, Spokane, Spokane County, Washington, United States, 99204","47.6531957,-117.4205647",7,0,0,0,0,0,4,0,0
-"2 E Main Street, Madison, WI 53703","East Main Street, 2, Madison, Dane County, Wisconsin, United States","43.0747008,-89.3841491",20,0,1,0,1,0,13,0,0
+"2 E Main Street, Madison, WI 53703","East Main Street, 2, Madison, Dane County, Wisconsin, United States","43.0747008,-89.3841491",13,0,1,0,0,0,13,0,0
 "1265 Lombardi Avenue, Green Bay, WI 54304","Lombardi Avenue, 1265, Green Bay, Brown County, Wisconsin, United States","44.5013406,-88.0622083",74,0,1,0,0,0,22,0,0
 "2700 W Capitol Dr, Milwaukee, WI 53216","West Capitol Drive, 2700, Garden Homes, Milwaukee, Milwaukee County, Wisconsin, United States","43.0903105,-87.9474798",6,0,0,0,0,0,5,0,0
 "1900 Kanawha Boulevard E, Charleston, WV 25305","Kanawha Boulevard East, 1900, Charleston, Kanawha County, West Virginia, United States","38.3362107,-81.6122345",14,0,0,0,0,0,10,0,0
@@ -149,6 +149,6 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "200 W 24th Street, Cheyenne, WY 82001","West 24th Street, 200, Cheyenne, Laramie County, Wyoming, United States","41.140267,-104.8202125",7,0,0,0,0,0,6,0,0
 "1 Events Drive, Casper, WY 82601","Events Drive, 1, Casper, Natrona County, Wyoming, United States","42.868337,-106.332829",61,0,0,0,0,0,36,0,0
 "3000 Grand Ave, Laramie, WY 82070","East Grand Avenue, 3000, Laramie, Albany County, Wyoming, United States","41.3086258,-105.5569088",5,0,0,0,0,0,5,0,0
-"1600 Pennsylvania Avenue NW, Washington, DC 20500","Pennsylvania Avenue Northwest, 1600, District of Columbia, United States","38.8976763,-77.0365298",29,0,0,0,1,0,12,0,0
+"1600 Pennsylvania Avenue NW, Washington, DC 20500","Pennsylvania Avenue Northwest, 1600, District of Columbia, United States","38.8976763,-77.0365298",12,0,0,0,0,0,12,0,0
 "1500 S Capitol Street SE, Washington, DC 20003","South Capitol Street Southeast, 1500, District of Columbia, United States","38.8730102,-77.0074329",73,0,0,0,0,0,14,0,0
 "424 Rhode Island Ave NE, Washington, DC 20002","Rhode Island Avenue Northeast, 424, District of Columbia, United States","38.920516,-76.999408",8,0,0,0,0,0,3,0,0

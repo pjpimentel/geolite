@@ -451,7 +451,9 @@ fn observed_by_the_address(country: &country, expected: &parameter, answer: &Val
   } else {
     quality_factor_of(distance_to_the_reference(top, expected))
   };
-  let flag = |observed: bool| checkbox::from(observed) as u32;
+  // a label that writes equal names once cannot say at which level each one stands
+  let reads_as_expected = friendly_name_of(top) == expected.expected_first_friendly_name;
+  let flag = |observed: bool| checkbox::from(observed && !reads_as_expected) as u32;
   vec![
     ("quality_factor", factor),
     ("compound_number", flag(number_differs && is_compound)),

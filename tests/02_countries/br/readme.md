@@ -8,7 +8,7 @@ the lines are the ones of `geocode-parameters.csv`.
 2. a number that openstreetmap does not hold is estimated too (lines 90, 104, 138)
 3. a street with two numberings is estimated on the wrong one, kilometres away (lines 12, 16)
 4. a large place, or a road with no number, is answered far from its point (lines 10, 11, 14, 21, 115, 116)
-5. a stretch of the street without the number answers before the one that holds it (lines 17, 131, 148, 152, 158)
+5. a stretch of the street without the number answers before the one that holds it (lines 17, 131, 152, 158)
 6. a street in two neighbourhoods answers the wrong one first (line 142)
 7. a name that openstreetmap spells another way is not found (lines 91, 92, 94, 99, 133)
 8. an abbreviation out of the preset is not understood (line 134)
