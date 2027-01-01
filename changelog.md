@@ -24,12 +24,10 @@
 
 ## **2027-01-01** - 0.0.24
 
-1. MODIFIED the text index to keep the area id only as a fast field and no norms of numbers (not backward compatible), so a base takes less disk.
-1. MODIFIED the text index to a single segment, so streets with the same text rank in the same order in every build.
-1. MODIFIED the similarity and the score of a match to grow with the quality of its number, 0.02 (2% of the score) when the street stores the number typed and 0.01 (1%) when its numbers place it, so the street that holds the number answers before its other pieces and before a street whose text fits only a little better.
-1. MODIFIED the hierarchy so an area smaller than half of a city is a part of the city and never above it (not backward compatible), so a street of cuauhtémoc no longer answers as one of coyoacán.
-1. MODIFIED the hierarchy so a street on the border of two parts of a city belongs to both, so the stretches of one street stay together and the one that holds the number answers.
-1. ADDED `text_transformations` to the presets, the list of what the ranking does to a text before comparing it, `lowercase` by default (not backward compatible), so the same question ranks the same in any case, the accents typed still count and a base takes less disk.
+1. MODIFIED the text index to one segment and fewer fields (not backward compatible), so a base takes less disk and ranks the same in every build.
+1. MODIFIED the similarity and the score of a match to grow with the quality of its number, so the street that holds the number answers first.
+1. MODIFIED the hierarchy to keep a borough inside its city and a street on a border in both areas (not backward compatible), so an address answers in the right part of the city.
+1. ADDED `text_transformations` to the presets, `lowercase` by default (not backward compatible), so the same question ranks the same in any case.
 1. ADDED `search_compound_numbers` to the presets, off in colombia, so the halves of a number such as `1a-12` no longer bring another street.
 
 ## **2026-12-27** - 0.0.23
