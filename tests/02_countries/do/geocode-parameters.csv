@@ -2,7 +2,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Av. México esq. Dr. Delgado, Gazcue, Santo Domingo","Avenida México, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4746783,-69.897808",19,0,0,0,0,1,13,0,0
 "Av. México No. 45, Gazcue, Santo Domingo","Avenida México, 45, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4745059,-69.9052252",15,0,0,0,0,0,2,0,0
 "Av. Independencia No. 752, Estancia San Gerónimo, Santo Domingo","Avenida Independencia, 752, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4539274,-69.9198466",152,0,0,0,0,0,14,0,0
-"Av. Máximo Gómez esq. Santiago No. 02, Gazcue, Santo Domingo","Avenida Máximo Gómez, 2, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4632496,-69.9086405",52,0,0,0,1,0,5,0,0
+"Av. Máximo Gómez esq. Santiago No. 02, Gazcue, Santo Domingo","Avenida Máximo Gómez, 2, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4632496,-69.9086405",147,0,1,0,1,0,5,0,0
 "Av. Pedro Henríquez Ureña esq. Leopoldo Navarro, Santo Domingo","Avenida Pedro Henríquez Ureña, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4733593,-69.906298",165,0,1,0,0,0,2,0,0
 "Av. Enrique Jiménez Moya, Centro de los Héroes, Santo Domingo","Avenida Comandante Enrique Jiménez Moya, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4479791,-69.9249737",110,0,0,0,0,0,5,0,0
 "C/ Hipólito Herrera Billini, Centro de los Héroes, Distrito Nacional","Calle Hipólito Herrera Billini, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4488344,-69.9256222",19,0,0,0,0,0,10,0,0
@@ -13,7 +13,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "C/ Eduardo Jenner No. 5, Santo Domingo","Calle Eduardo Jenner, 5, La Esperilla, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201, 10107","18.4661377,-69.9222999",1,0,0,0,0,0,1,0,0
 "Av. José Núñez de Cáceres No. 11, Bella Vista, Santo Domingo","Avenida José Núñez de Cáceres, 11, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4509384,-69.9519337",5,0,0,0,0,0,5,0,0
 "Av. Winston Churchill 1099, Piantini, Santo Domingo, R.D.","Avenida Winston Churchill, 1099, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4698758,-69.9395281",5,0,0,0,0,0,5,0,0
-"Av. Máximo Gómez No. 35, Santo Domingo","Avenida Máximo Gómez, 35, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4709818,-69.9111808",42,0,0,0,1,0,10,0,0
+"Av. Máximo Gómez No. 35, Santo Domingo","Avenida Máximo Gómez, 35, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4709818,-69.9111808",54,0,1,0,0,0,10,0,0
 "Av. Máximo Gómez No. 72, El Vergel, Santo Domingo","Avenida Máximo Gómez, 72, El Vergel, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201, 10107","18.4735006,-69.9137028",18,0,0,0,0,0,9,0,0
 "C/ Las Damas, Zona Colonial, Santo Domingo","Calle Las Damas, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4758714,-69.8830009",28,0,0,0,0,0,5,0,0
 "C/ Isabel La Católica, Ciudad Colonial, Santo Domingo","Calle Isabel La Católica, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4729597,-69.8840951",39,0,0,0,0,0,7,0,0

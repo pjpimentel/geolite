@@ -11,7 +11,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "g.g. maynardstraat 34, nieuw nickerie, suriname","G. G. Maynardstraat, 34, Nieuw Nickerie, Nickerie, Suriname","5.9475344,-56.995151",1,0,0,0,0,0,1,0,0
 "henck arronstraat 22-24, paramaribo, suriname","Henck Arronstraat, 22-24, Rainville, Paramaribo, Suriname","5.8287263,-55.1539404",47,1,0,0,0,0,6,0,0
 "prinsessestraat 43, paramaribo, suriname","Prinsessestraat, 43, Rainville, Paramaribo, Suriname","5.8334186,-55.1574203",1,0,0,0,0,0,1,0,0
-"commewijnestraat 18, paramaribo, suriname","Commewijnestraat, 18, Beekhuizen, Paramaribo, Suriname","5.8130355,-55.1835507",13,0,0,0,0,0,4,0,0
+"commewijnestraat 18, paramaribo, suriname","Commewijnestraat, 18, Beekhuizen, Paramaribo, Suriname","5.8130355,-55.1835507",44,0,0,0,0,0,4,0,0
 "keizerstraat 83, paramaribo, suriname","Keizerstraat, 83, Centrum, Paramaribo, Suriname","5.8288986,-55.1611358",3,0,0,0,0,0,3,0,0
 "wilhelminastraat, nieuw amsterdam, suriname","Wilhelminastraat, Nieuw Amsterdam, Commewijne, Suriname","5.8873094,-55.0922428",23,0,0,0,0,0,1,0,0
 "kleine waterstraat 15, paramaribo, suriname","Kleine Waterstraat, 15, Rainville, Paramaribo, Suriname","5.8285767,-55.147242",5,0,0,0,0,0,4,0,0
