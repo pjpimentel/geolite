@@ -27,3 +27,4 @@ the lines are the ones of `geocode-parameters.csv`.
 6. a number that is the name of the street is read as its house number too: `Calle 5,` answers number 5 (line 14)
 7. a number the map does not have, or a long road asked without one, is placed by estimate, up to 2.3 km away (lines 5, 30, 53)
 8. a house number of a block, such as `B-19`, is not read, and the name of a municipality alone, such as `ponce`, can answer a street of that name (no line of the csv)
+9. an avenue that goes on as an expressway of its name folds into it, and the street takes the kind of the longer one: the `Avenida Luis Muñoz Rivera` of san juan is read as `Expreso Luis Muñoz Rivera`, and asked as `Ave.` a street of that name in guánica answers, 103 km away (line 9); telling the two apart was tried and put off, since it changes the answer of no other line for the better

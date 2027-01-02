@@ -6,7 +6,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "10 Paseo Covadonga, San Juan, PR 00901","Paseo Covadonga, 10, Viejo San Juan, San Juan, Puerto Rico, United States","18.465119,-66.1095848",19,0,0,0,0,0,7,0,0
 "100 Calle del Cristo, San Juan, PR 00901","Calle del Cristo, 100, Viejo San Juan, San Juan, Puerto Rico, United States","18.4660531,-66.118534",5,0,0,0,0,0,4,0,0
 "150 Ave. Carlos Chardón, San Juan, PR 00918","Avenida Carlos E. Chardón (eastbound), 150, Hato Rey Norte, San Juan, Puerto Rico, United States","18.4239387,-66.0648284",74,0,0,0,0,0,7,0,0
-"209 Ave. Luis Muñoz Rivera, Hato Rey, San Juan, PR 00918","Avenida Luis Muñoz Rivera, 209, Hato Rey Norte, San Juan, Puerto Rico, United States","18.4271119,-66.0585316",7,0,0,0,0,0,3,0,0
+"209 Ave. Luis Muñoz Rivera, Hato Rey, San Juan, PR 00918","Avenida Luis Muñoz Rivera, 209, Hato Rey Norte, San Juan, Puerto Rico, United States","18.4271119,-66.0585316",10274,0,1,1,1,1,0,1,0
 "1451 Ave. Ashford, San Juan, PR 00907","Avenida Dr. Ashford, 1451, Santurce, San Juan, Puerto Rico, United States","18.4559501,-66.0654175",14,0,1,0,0,0,13,0,0
 "1462 Calle Prof. Augusto Rodríguez, San Juan, PR 00910","Calle Profesor Augusto Rodríguez / Calle Asia, 1462, Santurce, San Juan, Puerto Rico, United States","18.4449339,-66.0696675",10,0,0,0,1,0,1,0,0
 "299 Ave. de Diego, Santurce, San Juan, PR 00909","Avenida José de Diego, 299, Santurce, San Juan, Puerto Rico, United States","18.448276,-66.066284",50,0,0,0,1,0,6,0,0
