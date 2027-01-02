@@ -5,7 +5,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "calle 14 no. 312 e/ 3ra y 5ta, miramar, la habana","Calle 14, 312, Miramar, Playa, La Habana, Cuba","23.1252451,-82.4190903",76,0,0,0,1,1,2,0,0
 "5ta ave. # 402 esq. 4, miramar, playa, la habana","5ta Avenida (westbound), 402, Miramar, Playa, La Habana, Cuba","23.1276832,-82.4144044",198,0,0,0,0,0,3,0,0
 "calle 34 no. 510 e/ 5ta y 7ma, miramar, la habana","Calle 34, 510, Miramar, Playa, La Habana, Cuba","23.1170629,-82.4259372",5,0,0,0,0,0,5,0,0
-"calle 21 no. 307 e/ h e i, vedado, la habana","Calle 21, 307, Rampa, Plaza de la Revolución, La Habana, Cuba","23.1382348,-82.3873175",60,0,1,0,1,1,2,0,0
+"calle 21 no. 307 e/ h e i, vedado, la habana","Calle 21, 307, Rampa, Plaza de la Revolución, La Habana, Cuba","23.1382348,-82.3873175",119,0,1,0,1,1,2,0,0
 "calle 21 no. 202 esq. k, vedado, la habana","Calle 21, 202, Rampa, Plaza de la Revolución, La Habana, Cuba","23.1400137,-82.3855919",269,0,1,0,1,1,3,0,0
 "calle g no. 458 e/ 19 y 21, vedado, la habana","Avenida de los Presidentes (Calle G) (southbound), 458, Vedado, Plaza de la Revolución, La Habana, Cuba","23.1376822,-82.3896916",185,0,1,0,1,1,3,0,0
 "calle 34 no. 702 e/ 7ma y 17, miramar, playa, la habana","Calle 34, 702, Miramar, Playa, La Habana, Cuba","23.1160983,-82.4247687",29,0,0,0,1,0,3,0,0
@@ -17,7 +17,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "calle carcel nº 51 esquina a zulueta, habana vieja, la habana","Capdevila (Cárcel), 51, Prado, La Habana Vieja, La Habana, Cuba","23.1436847,-82.3569311",175,0,1,0,1,1,3,0,0
 "zequeira 312, cerro, la habana","Zequeira, 312, Latinoaméricano, Cerro, La Habana, Cuba","23.1186726,-82.3759999",43,0,0,0,0,0,0,1,0
 "calzada no. 360 e/ g y h, vedado, la habana","Calzada (7), 360, Rampa, Plaza de la Revolución, La Habana, Cuba","23.1435521,-82.3938751",154,0,1,0,1,1,5,0,0
-"calle 23 no. 1155 e/ 10 y 12, vedado, la habana","Calle 23, 1155, Colón – Nuevo Vedado, Plaza de la Revolución, La Habana, Cuba","23.127395,-82.39896",127,0,1,0,1,1,3,0,0
+"calle 23 no. 1155 e/ 10 y 12, vedado, la habana","Calle 23, 1155, Colón – Nuevo Vedado, Plaza de la Revolución, La Habana, Cuba","23.127395,-82.39896",178,0,1,0,1,1,3,0,0
 "san lazaro no. 701 e/ belascoain y marques gonzalez, centro habana","San Lázaro, 701, Cayo Hueso, Centro Habana, La Habana, Cuba","23.1391434,-82.3711912",56,0,1,0,1,1,0,1,0
 "calle l e/ 23 y 25, vedado, la habana","Calle L, Príncipe, Plaza de la Revolución, La Habana, Cuba","23.139167,-82.382778",284,0,1,0,1,0,2,0,0
 "paseo del prado no. 458 e/ san rafael y san jose, la habana","Paseo de Martí (Paseo del Prado), 458, Colón, Centro Habana, La Habana, Cuba","23.1369143,-82.3592448",62,0,1,1,0,1,2,0,0
@@ -44,7 +44,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "calle maximo gomez, ciego de avila, cuba","Máximo Gómez, Ciego de Ávila, Cuba","21.8475361,-78.7699353",25,0,0,0,0,0,10,0,0
 "ave. 26 de julio, camaguey, cuba","Avenida 26 de Julio (northbound), Camagüey, Cuba","21.3787484,-77.9113892",27,0,0,0,0,0,9,0,0
 "cornelio porro no. 102, camaguey, cuba","Cornelio Porro, 102, Camagüey, Cuba","21.3770109,-77.9051396",49,0,0,0,0,0,6,0,0
-"maceo no. 64 e/ ignacio agramonte y general gomez, camaguey","Maceo, 64, Camagüey, Cuba","21.3818358,-77.9172936",83,0,0,0,1,1,2,0,0
+"maceo no. 64 e/ ignacio agramonte y general gomez, camaguey","Maceo, 64, Camagüey, Cuba","21.3818358,-77.9172936",112,0,0,0,0,1,2,0,0
 "calle 1ro de enero, las tunas, cuba","Primero de Enero, Las Tunas, Cuba","20.9637068,-76.9446812",36,0,0,0,0,0,13,0,0
 "francisco varona esq. lucas ortiz, las tunas, cuba","Francisco Varona, Las Tunas, Cuba","20.9572963,-76.953345",18,0,0,0,0,1,2,0,0
 "ave. xx aniversario, holguin, cuba","Avenida XX Aniversario (southbound), Holguín, Cuba","20.8872231,-76.2450917",54,0,0,0,0,0,13,0,0
