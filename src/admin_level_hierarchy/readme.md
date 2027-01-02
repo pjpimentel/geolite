@@ -141,9 +141,12 @@ resolving the hierarchy again gives the areas of the street back to all its rows
 the preset of the country says how much of the name has to be the same
 (`merge_admin_levels_segments`): the kind and the name under `kind_and_name`, the name alone under
 `name_only`, the default, and under `no_merge` nothing folds. under `name_only` the kind does not
-count, missing or different: under the same three conditions `Cais do Apolo` folds into `Avenida
-Cais do Apolo`, and `Travessa Tiradentes` into `Rua Tiradentes`. the street takes the kind of its
-smallest id that has one.
+count between two ways when **one goes on from the other**, beside the three conditions: an end of
+one is within 20 m of an end of the other and the turn between them is 45° at most, so `Cais do
+Apolo` folds into the `Avenida Cais do Apolo` it continues, and the `Calle 5` and the `Carrera 5` of
+a numbered city, which cross, stay two streets. a way drawn over a line the street already holds goes back
+to it under any kind. the street takes the kind of most of its length, and none when most of it has
+none.
 
 the row that survives is the one with the smallest id of its direction, and it keeps that way. its
 geometry is always a multi-line holding the line of every way as the way has it, its own first and

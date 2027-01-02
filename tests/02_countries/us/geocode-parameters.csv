@@ -53,7 +53,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "900 N 3rd Street, Baton Rouge, LA 70802","North 3rd Street, 900, Capitol Park Complex, Downtown Development District, Baton Rouge, East Baton Rouge Parish, Louisiana, United States","30.4571189,-91.1874321",103,0,1,0,0,0,12,0,0
 "1500 Sugar Bowl Drive, New Orleans, LA 70112","Sugar Bowl Drive, 1500, New Orleans, Orleans Parish, Louisiana, United States","29.9511442,-90.0810909",21,0,0,0,0,0,14,0,0
 "1100 Kings Hwy, Shreveport, LA 71104","Kings Highway, 1100, Shreveport, Caddo Parish, Louisiana, United States","32.4822719,-93.7525927",49,0,0,0,0,0,5,0,0
-"24 Beacon Street, Boston, MA 02133","Beacon Street, 24, Boston, Suffolk County, Massachusetts, United States","42.3587772,-71.0638101",229,0,0,0,1,0,0,1,0
+"24 Beacon Street, Boston, MA 02133","Beacon Street (westbound), 24, Boston, Suffolk County, Massachusetts, United States","42.3587772,-71.0638101",229,0,0,0,1,0,0,1,0
 "4 Jersey Street, Boston, MA 02215","Jersey Street, 4, Boston, Suffolk County, Massachusetts, United States","42.3466764,-71.0972178",14,0,0,0,0,0,14,0,0
 "995 Main St, Worcester, MA 01603","Main Street, 995, Main South, Worcester, Worcester County, Massachusetts, United States","42.2477159,-71.8261214",4,0,0,0,0,0,4,0,0
 "100 State Circle, Annapolis, MD 21401","State Circle, 100, Annapolis, Anne Arundel County, Maryland, United States","38.9787739,-76.4908889",9,0,0,0,0,0,5,0,0

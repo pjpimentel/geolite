@@ -33,7 +33,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "165 Richmond Street, Charlottetown, PE C1A 1J1","Richmond Street, 165, Charlottetown, City of Charlottetown, Prince Edward Island, Canada","46.2349746,-63.1261811",351,0,0,0,1,1,6,0,0
 "46 Kensington Road, Charlottetown, PE C1A 5H6","Kensington Road, 46, Charlottetown, City of Charlottetown, Prince Edward Island, Canada","46.245193,-63.1174029",13,0,0,0,0,0,7,0,0
 "2 Stratford Rd, Stratford, PE C1B 1T5","Stratford Road, 2, Stratford, Town of Stratford, Prince Edward Island, Canada","46.2291393,-63.1007097",5,0,0,0,0,0,6,0,0
-"100 Prince Philip Drive, St. John's, NL A1B 3R4","Prince Phillip Drive, 100, Pippy Park, St. John's, Newfoundland and Labrador, Canada","47.5834267,-52.7238629",78,0,1,0,0,0,13,0,0
+"100 Prince Philip Drive, St. John's, NL A1B 3R4","Prince Phillip Drive (southbound), 100, Pippy Park, St. John's, Newfoundland and Labrador, Canada","47.5834267,-52.7238629",76,0,1,0,0,0,13,0,0
 "50 New Gower Street, St. John's, NL A1C 1J3","New Gower Street (southbound), 50, Downtown, St. John's, Newfoundland and Labrador, Canada","47.5601324,-52.7131868",4,0,0,0,0,0,3,0,0
 "54 Kenmount Rd, St. John's, NL A1B 1W2","Kenmount Road, 54, St. John's, Newfoundland and Labrador, Canada","47.5593353,-52.7536056",22,0,0,0,0,0,7,0,0
 "2071 2nd Avenue, Whitehorse, YT Y1A 1A9","Second Avenue, 2071, Whitehorse, Yukon, Canada","60.7167655,-135.0488551",7,0,0,0,0,0,7,0,0

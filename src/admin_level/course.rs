@@ -43,13 +43,17 @@ impl heading {
 }
 
 pub(crate) fn heading_out(points: &[Point<f64>]) -> (f64, f64) {
+  vector(start_of_last_stretch(points), points[points.len() - 1])
+}
+
+pub(crate) fn start_of_last_stretch(points: &[Point<f64>]) -> Point<f64> {
   let mut walked = 0.0;
   let mut index = points.len() - 1;
   while index > 0 && walked < HEADING_SAMPLE_IN_METERS {
     walked += Haversine.distance(points[index - 1], points[index]);
     index -= 1;
   }
-  vector(points[index], points[points.len() - 1])
+  points[index]
 }
 
 pub(crate) fn heading_in(points: &[Point<f64>]) -> (f64, f64) {

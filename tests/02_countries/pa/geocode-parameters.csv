@@ -9,7 +9,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "calle 82 este, parque lefevre, panama","Calle 82 Este, Parque Lefevre, Distrito de Panamá, Provincia de Panamá, Panamá","9.00861,-79.50636",19,0,0,0,0,0,3,0,0
 "via españa, bella vista, panama","Avenida Central España, El Cangrejo, Bella Vista, Distrito de Panamá, Provincia de Panamá, Panamá","8.98366,-79.5268",27,0,1,0,0,0,6,0,0
 "via españa, pueblo nuevo, panama","Avenida Central España, Pueblo Nuevo, Distrito de Panamá, Provincia de Panamá, Panamá","9.00278,-79.51651",120,0,0,0,0,1,6,0,0
-"transistmica, bella vista, panama","Avenida Simón Bolívar, Bella Vista, Distrito de Panamá, Provincia de Panamá, Panamá","8.99574,-79.52749",93,0,0,0,0,0,5,0,0
+"transistmica, bella vista, panama","Avenida Simón Bolívar (northbound), Bella Vista, Distrito de Panamá, Provincia de Panamá, Panamá","8.99574,-79.52749",93,0,0,0,0,0,5,0,0
 "via ricardo j alfaro, bethania, panama","Vía Ricardo Joaquín Alfaro, Las Mercedes, Bethania, Distrito de Panamá, Provincia de Panamá, Panamá","9.00702,-79.53398",57,0,1,0,0,0,3,0,0
 "avenida central, santa ana, panama","Avenida Central, Santa Ana, Distrito de Panamá, Provincia de Panamá, Panamá","8.95858,-79.541",17,0,0,0,0,0,2,0,0
 "via porras, san francisco, panama","Avenida Doctor Belisario Porras, San Francisco, Distrito de Panamá, Provincia de Panamá, Panamá","8.996537,-79.511901",143,0,0,0,0,0,4,0,0

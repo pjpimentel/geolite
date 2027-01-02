@@ -11,7 +11,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "primera constituyente 20-12, riobamba, ecuador","Primera Constituyente, 20-12, Riobamba, Chimborazo, Ecuador","-1.6734862,-78.6477068",30,1,0,0,0,0,3,0,0
 "avenida de las americas 317, guayaquil, ecuador","Avenida de las Américas, 317, Guayaquil, Guayas, Ecuador","-2.1649268,-79.8924352",27,0,0,0,0,0,3,0,0
 "via al mariposario 36, mindo, ecuador","Vía al Mariposario, 36, San Miguel de Los Bancos, Pichincha, Ecuador","-0.0569888,-78.7747004",6,0,0,0,0,0,6,0,0
-"10 de agosto 160-84, loja, ecuador","10 de Agosto, 160-84, Loja, Loja, Ecuador","-3.9972712,-79.2006526",47,1,0,0,0,0,3,0,0
+"10 de agosto 160-84, loja, ecuador","10 de Agosto, 160-84, Loja, Loja, Ecuador","-3.9972712,-79.2006526",9,1,0,0,0,0,3,0,0
 "hermano miguel 6-33, cuenca, ecuador","Hermano Miguel, 6-33, Cuenca, Azuay, Ecuador","-2.900144,-79.0025257",1,0,0,0,0,0,1,0,0
 "avenida de los shyris 23, quito, ecuador","Avenida de los Shyris (southbound), 23, Distrito Metropolitano de Quito, Pichincha, Ecuador","-0.1703661,-78.4801837",4,0,0,0,0,0,4,0,0
 "hermano miguel 9 - 58, cuenca, ecuador","Hermano Miguel, 9 - 58, Cuenca, Azuay, Ecuador","-2.8968964,-79.0017771",1,1,0,0,0,0,1,0,0

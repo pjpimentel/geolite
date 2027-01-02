@@ -22,6 +22,9 @@ const EUCLIDES_WAYS: [u64; 5] = [
   858_402_098,
 ];
 const EUCLIDES_ACROSS_THE_GAP: u64 = 482_330_396;
+const CROSSED_WAY: u64 = 48_489_554;
+const CROSSING_WAY: u64 = 367_258_160;
+const NAME_OF_THE_CROSSED_WAY: &str = "Eduardo Ferreira";
 const PRACA_DA_PAZ: u64 = 92_741_038;
 const RUA: u8 = 0;
 const AVENIDA: u8 = 1;
@@ -31,8 +34,8 @@ pub(crate) const EMBARE: i64 = 8_565_765;
 const GONZAGA: i64 = 8_565_769;
 pub(crate) const JOSE_MENINO: i64 = 8_565_771;
 pub(crate) const STREETS: i64 = 11_463;
-const STREETS_AFTER: i64 = 6_740;
-const PIECES: i64 = 2_038;
+const STREETS_AFTER: i64 = 6_761;
+const PIECES: i64 = 2_030;
 pub(crate) const NUMBERS_MOVED: usize = 245;
 pub(crate) const TEXT_QUERY: &str = "rua castro alves, embare, santos, sao paulo";
 pub(crate) const EUCLIDES_GONZAGA_QUERY: &str = "rua euclides da cunha, gonzaga, santos, sao paulo";
@@ -903,7 +906,8 @@ fn _01_02_a_missing_street_kind_does_not_split_a_street() {
   );
 }
 
-// 01.03. brazil merges by the name only: ways of two kinds are one street, and it takes one kind
+// 01.03. brazil merges by the name only: ways of two kinds are one street when one goes on from the
+// other, and it takes the kind of most of its length
 #[test]
 #[ignore]
 fn _01_03_two_street_kinds_of_one_name_fold_into_one_street() {
@@ -921,8 +925,8 @@ fn _01_03_two_street_kinds_of_one_name_fold_into_one_street() {
   );
   assert_eq!(
     street_kind_of(&conn, LOWER_WAY),
-    Some(AVENIDA),
-    "the street takes the kind of its smallest id that has one"
+    Some(RUA),
+    "the street takes the kind of its longest stretch, not the one of its smallest id"
   );
 }
 
@@ -944,6 +948,100 @@ fn _01_04_a_street_takes_the_road_number_of_the_way_that_had_one() {
   assert_eq!(rows_of(&conn, &[UPPER_WAY]), 0, "{REGENERATE}");
   let road: Option<String> = column_of(&conn, LOWER_WAY, "road_ref");
   assert_eq!(road.as_deref(), Some(ROAD));
+}
+
+// 01.05. two streets of one name that cross are one street under one kind and two under two kinds,
+// as the calle 5 and the carrera 5 of a numbered city are
+#[test]
+#[ignore]
+fn _01_05_two_kinds_of_one_name_that_cross_stay_two_streets() {
+  let w = world();
+  for (scratch_name, kind, rows) in [
+    ("street_merge_crossing_one_kind", RUA, 1),
+    ("street_merge_crossing_two_kinds", AVENIDA, 2),
+  ] {
+    let s = resolved(w, scratch_name);
+    drive_both_ways(&s.dir, [CROSSED_WAY, CROSSING_WAY]);
+    set_column(&s.dir, CROSSING_WAY, "name", NAME_OF_THE_CROSSED_WAY);
+    set_street_kind(&s.dir, CROSSING_WAY, Some(kind));
+
+    merged_at(w, &s.dir);
+
+    let conn = s.ledger();
+    assert_eq!(
+      rows_of(&conn, &[CROSSED_WAY, CROSSING_WAY]),
+      rows,
+      "the crossing way under the kind {kind}"
+    );
+    assert_eq!(street_kind_of(&conn, CROSSED_WAY), Some(RUA));
+  }
+}
+
+// 01.06. a street mapped mostly without the word of its kind goes without it
+#[test]
+#[ignore]
+fn _01_06_a_street_mostly_without_a_kind_takes_none() {
+  let w = world();
+  let s = resolved(w, "street_merge_kind_mostly_missing");
+  drive_both_ways(&s.dir, [LOWER_WAY, UPPER_WAY]);
+  set_street_kind(&s.dir, UPPER_WAY, None);
+
+  merged_at(w, &s.dir);
+
+  let conn = s.ledger();
+  assert_eq!(
+    merged_way_ids_of(&conn, way(LOWER_WAY)),
+    Some(vec![LOWER_WAY, UPPER_WAY])
+  );
+  assert_eq!(street_kind_of(&conn, LOWER_WAY), None);
+}
+
+// 01.07. a way extracted again under another kind than its street goes back to the street, which
+// keeps its kind
+#[test]
+#[ignore]
+fn _01_07_a_way_extracted_again_under_another_kind_is_absorbed_again() {
+  let w = world();
+  let s = resolved(w, "street_merge_reextracted_two_kinds");
+  drive_both_ways(&s.dir, [LOWER_WAY, UPPER_WAY]);
+  set_street_kind(&s.dir, UPPER_WAY, Some(AVENIDA));
+  merged_at(w, &s.dir);
+  assert_eq!(street_kind_of(&s.ledger(), LOWER_WAY), Some(AVENIDA));
+
+  admin_levels_at(w, &s.dir, "12", &[]);
+  assert_eq!(street_kind_of(&s.ledger(), UPPER_WAY), Some(RUA));
+  drive_both_ways(&s.dir, [LOWER_WAY, UPPER_WAY]);
+  index_at(w, &s.dir, "admin-levels-hierarchy");
+  merged_at(w, &s.dir);
+
+  let conn = s.ledger();
+  assert_eq!(rows_of(&conn, &[UPPER_WAY]), 0);
+  assert_eq!(street_kind_of(&conn, LOWER_WAY), Some(AVENIDA));
+}
+
+// 01.08. a way that crosses the rest of its street goes back to it when extracted again, even if the
+// street has taken another kind since: the street still holds its line
+#[test]
+#[ignore]
+fn _01_08_a_crossing_way_extracted_again_goes_back_to_a_street_of_another_kind() {
+  let w = world();
+  let s = resolved(w, "street_merge_reextracted_crossing");
+  let ways = [CROSSED_WAY, CROSSING_WAY];
+  drive_both_ways(&s.dir, ways);
+  set_column(&s.dir, CROSSING_WAY, "name", NAME_OF_THE_CROSSED_WAY);
+  merged_at(w, &s.dir);
+  assert_eq!(rows_of(&s.ledger(), &ways), 1, "{REGENERATE}");
+
+  admin_levels_at(w, &s.dir, "12", &[]);
+  drive_both_ways(&s.dir, ways);
+  set_column(&s.dir, CROSSING_WAY, "name", NAME_OF_THE_CROSSED_WAY);
+  set_street_kind(&s.dir, CROSSED_WAY, Some(AVENIDA));
+  index_at(w, &s.dir, "admin-levels-hierarchy");
+  merged_at(w, &s.dir);
+
+  let conn = s.ledger();
+  assert_eq!(rows_of(&conn, &ways), 1);
+  assert_eq!(street_kind_of(&conn, CROSSED_WAY), Some(AVENIDA));
 }
 
 // 02.00. it needs a resolved hierarchy: without one it says so and changes nothing

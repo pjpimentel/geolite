@@ -292,13 +292,13 @@ fn _00_05_the_tui_lists_the_roots_and_the_folders_of_a_path_when_stdout_is_not_a
   let rows = listed(&state.stdout);
   assert_eq!(
     rows.first(),
-    Some(&row("city", "2188", "no city")),
+    Some(&row("city", "2196", "no city")),
     "the places lacking a city come first, in a folder of their own; {REGENERATE}"
   );
   assert_eq!(rows.len() - 1, 12, "{REGENERATE}");
   assert!(rows[1..].iter().all(|(level, _, _)| level == "city"));
   assert!(
-    rows.contains(&row("city", "207", "Santos")),
+    rows.contains(&row("city", "208", "Santos")),
     "a city counts the places directly inside it; {REGENERATE}"
   );
 
@@ -307,7 +307,7 @@ fn _00_05_the_tui_lists_the_roots_and_the_folders_of_a_path_when_stdout_is_not_a
   let rows = listed(&santos.stdout);
   assert_eq!(
     rows.first(),
-    Some(&row("neighborhood", "174", "no neighborhood")),
+    Some(&row("neighborhood", "175", "no neighborhood")),
     "the streets lacking a neighbourhood come first, in a folder of their own; {REGENERATE}"
   );
   assert_eq!(rows.len() - 1, 33, "{REGENERATE}");
@@ -326,7 +326,7 @@ fn _00_05_the_tui_lists_the_roots_and_the_folders_of_a_path_when_stdout_is_not_a
   let outside = w.geolite(&["tui", "Brasil/São Paulo/Santos/no neighborhood"]);
   assert_eq!(outside.status, 0, "stderr: {}", outside.stderr);
   let rows = listed(&outside.stdout);
-  assert_eq!(rows.len(), 174, "{REGENERATE}");
+  assert_eq!(rows.len(), 175, "{REGENERATE}");
   assert!(
     rows
       .iter()

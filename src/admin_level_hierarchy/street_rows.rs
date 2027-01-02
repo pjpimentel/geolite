@@ -1,12 +1,15 @@
 use geo::{Coord, Distance, Euclidean, Haversine, Length, Line, LineString, Point};
 use std::collections::BTreeMap;
 
-use crate::admin_level::course::{MAX_TURN_IN_DEGREES, heading_in, heading_out, turn_between};
+use crate::admin_level::course::{
+  MAX_TURN_IN_DEGREES, heading_in, heading_out, start_of_last_stretch, turn_between,
+};
 use crate::admin_level::geometry::projected;
 use crate::admin_level::{heading, street_side};
 
 const SHORTEST_ROW_IN_METERS: f64 = 50.0;
 const OPPOSITE_TURN_IN_DEGREES: f64 = 135.0;
+const MAX_TURN_BETWEEN_KINDS_IN_DEGREES: f64 = 45.0;
 const SHARED_STRETCH_OF_CARRIAGEWAYS: f64 = 0.5;
 
 pub(super) struct way<'a> {
@@ -51,8 +54,52 @@ pub(super) struct row {
   pub two_way: bool,
 }
 
-fn share_a_line(a: &way, b: &way) -> bool {
-  a.lines.iter().any(|line| b.lines.contains(line))
+fn share_a_line(a: &[LineString<f64>], b: &[LineString<f64>]) -> bool {
+  a.iter().any(|line| b.contains(line))
+}
+
+pub(super) fn is_one_course(
+  a: &[LineString<f64>],
+  b: &[LineString<f64>],
+  reach_in_meters: f64,
+) -> bool {
+  share_a_line(a, b) || goes_on(a, b, reach_in_meters)
+}
+
+fn goes_on(a: &[LineString<f64>], b: &[LineString<f64>], reach_in_meters: f64) -> bool {
+  let ends_of_b = ends_drawn_by(b);
+  ends_drawn_by(a).iter().any(|from| {
+    ends_of_b.iter().any(|to| {
+      Haversine.distance(from.at, to.at) <= reach_in_meters
+        && turn_between(from.outwards, (-to.outwards.0, -to.outwards.1))
+          <= MAX_TURN_BETWEEN_KINDS_IN_DEGREES
+    })
+  })
+}
+
+struct drawn_end {
+  at: Point<f64>,
+  outwards: (f64, f64),
+}
+
+fn ends_drawn_by(lines: &[LineString<f64>]) -> Vec<drawn_end> {
+  lines
+    .iter()
+    .filter(|line| line.0.len() > 1)
+    .flat_map(|line| {
+      let onwards: Vec<Point<f64>> = line.points().collect();
+      let backwards: Vec<Point<f64>> = onwards.iter().rev().copied().collect();
+      [onwards, backwards]
+    })
+    .map(|points| {
+      let at = points[points.len() - 1];
+      let before = start_of_last_stretch(&points);
+      drawn_end {
+        at,
+        outwards: from_origin(&before.0, &at.0).x_y(),
+      }
+    })
+    .collect()
 }
 
 fn go_the_same_way(a: &way, b: &way, reach_in_meters: f64) -> bool {
@@ -87,7 +134,7 @@ pub(super) fn rows_of(
 ) -> Vec<row> {
   let mut row_of_way: Vec<usize> = (0..ways.len()).collect();
   let (held, apart): (Vec<pair>, Vec<pair>) =
-    nearby.partition(|&(a, b)| share_a_line(&ways[a], &ways[b]));
+    nearby.partition(|&(a, b)| share_a_line(ways[a].lines, ways[b].lines));
   // a way extracted again is a line its row already holds: it goes back there and nowhere else
   let mut is_held = vec![false; ways.len()];
   for (a, b) in held {

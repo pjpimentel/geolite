@@ -19,7 +19,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "avenida bezerra de menezes 2450, presidente kennedy, fortaleza","Avenida Bezerra de Menezes, 2450, Presidente Kennedy, Fortaleza, Ceará, Brasil, 60325-000","-3.7350579,-38.5660305",13,0,0,0,0,0,9,0,0
 "rua desembargador lauro nogueira 1500, papicu, fortaleza","Rua Desembargador Lauro Nogueira, 1500, Papicu, Fortaleza, Ceará, Brasil","-3.7418914,-38.470132",13,0,0,0,0,0,9,0,0
 "avenida godofredo maciel 2900, maraponga, fortaleza","Avenida Godofredo Maciel (sentido norte), 2900, Maraponga, Fortaleza, Ceará, Brasil","-3.8000938,-38.5732462",25,0,0,0,0,0,23,0,0
-"avenida presidente castelo branco 6417, barra do ceara, fortaleza","Avenida Presidente Castelo Branco, 6417, Barra do Ceará, Fortaleza, Ceará, Brasil","-3.7005764,-38.5869972",4,0,0,0,0,0,3,0,0
+"avenida presidente castelo branco 6417, barra do ceara, fortaleza","Avenida Presidente Castelo Branco (sentido leste), 6417, Barra do Ceará, Fortaleza, Ceará, Brasil","-3.7005764,-38.5869972",4,0,0,0,0,0,3,0,0
 "avenida da universidade 2853, benfica, fortaleza","Avenida da Universidade, 2853, Benfica, Fortaleza, Ceará, Brasil","-3.7418088,-38.5390327",9,0,0,0,0,0,8,0,0
 "avenida beira mar 3980, mucuripe, fortaleza","Avenida Beira Mar, 3980, Mucuripe, Fortaleza, Ceará, Brasil, 60165-121","-3.7233902,-38.4853796",47,0,0,0,0,0,2,0,0
 "avenida santos dumont 3131, aldeota, fortaleza","Avenida Santos Dumont (sentido leste), 3131, Aldeota, Fortaleza, Ceará, Brasil","-3.736223,-38.49676",7,0,0,0,0,0,6,0,0

@@ -1,13 +1,13 @@
-use geo::{Geometry, LineString, MultiLineString};
+use geo::{Geometry, Haversine, Length, LineString, MultiLineString};
 use rusqlite::Connection;
 use std::cmp::Ordering;
-use std::collections::{BTreeSet, HashMap, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::ops::Range;
 
 use super::entity::hierarchy_edges;
 use super::paths::paths_of;
 use super::repository;
-use super::street_rows::{rows_of, sides_of, way};
+use super::street_rows::{is_one_course, rows_of, sides_of, way};
 use crate::admin_level::geometry::{fold_lines, lines_of, merged_way_ids, nearby_pairs};
 use crate::admin_level::repository::{self as admin_level_repository, street_name_row};
 use crate::admin_level::{admin_level, admin_level_id, level, street_kind, street_side};
@@ -159,12 +159,16 @@ fn known_pairs(street_ids: &[Option<i64>]) -> Vec<(usize, usize)> {
 
 fn streets_of(
   lines: &[Vec<LineString<f64>>],
+  kinds: &[Option<u8>],
   street_ids: &[Option<i64>],
   parents: &[&[i64]],
   codes: &[Option<&str>],
   edges: &HashMap<i64, Vec<i64>>,
 ) -> Vec<grown_street> {
-  let pairs = nearby_pairs(lines, REACH_IN_METERS);
+  let mut pairs = nearby_pairs(lines, REACH_IN_METERS);
+  pairs.retain(|&(a, b)| {
+    kinds[a] == kinds[b] || is_one_course(&lines[a], &lines[b], REACH_IN_METERS)
+  });
   let known = known_pairs(street_ids);
   let mut root: Vec<usize> = (0..lines.len()).collect();
   let mut root_parents: Vec<Vec<i64>> = parents.iter().map(|parents| parents.to_vec()).collect();
@@ -227,6 +231,22 @@ fn streets_of(
   streets
 }
 
+fn longest_kind(
+  members: &[usize],
+  lines: &[Vec<LineString<f64>>],
+  kinds: &[Option<u8>],
+) -> Option<u8> {
+  let mut meters_of: BTreeMap<Option<u8>, f64> = BTreeMap::new();
+  for &member in members {
+    *meters_of.entry(kinds[member]).or_default() +=
+      lines[member].iter().map(|line| Haversine.length(line)).sum::<f64>();
+  }
+  meters_of
+    .into_iter()
+    .max_by(|a, b| a.1.total_cmp(&b.1))
+    .and_then(|(kind, _)| kind)
+}
+
 // what every row of a street carries, whichever way its traffic goes: the index holds the street
 // once, by its first row, and the others answer for the same words
 struct whole_street {
@@ -240,13 +260,14 @@ impl whole_street {
   fn of(
     members: &[usize],
     group: &[&street_name_row],
+    street_kind: Option<u8>,
     parents: &[&[i64]],
     codes: &[Option<&str>],
     edges: &HashMap<i64, Vec<i64>>,
   ) -> Self {
     let first = parents[members[0]];
     whole_street {
-      street_kind: members.iter().find_map(|&member| group[member].street_kind),
+      street_kind,
       post_code: members.iter().find_map(|&member| codes[member]).map(str::to_owned),
       road_ref: members.iter().find_map(|&member| group[member].road_ref.clone()),
       parents: if members.iter().all(|&member| parents[member] == first) {
@@ -368,11 +389,13 @@ pub fn find(conn: &Connection, progress: impl Fn(progress_report)) -> found_stre
         .map(|street| edges[&street.id].as_slice())
         .collect();
       let codes: Vec<Option<&str>> = group.iter().map(|&street| post_code_of(street)).collect();
+      let kinds: Vec<Option<u8>> = group.iter().map(|street| street.street_kind).collect();
       let street_ids: Vec<Option<i64>> = group
         .iter()
         .map(|street| street.side.map(|side| side.street_id))
         .collect();
-      for grown in streets_of(&member_lines, &street_ids, &parents, &codes, &edges) {
+      for grown in streets_of(&member_lines, &kinds, &street_ids, &parents, &codes, &edges)
+      {
         let ways: Vec<way> = grown
           .members
           .iter()
@@ -385,7 +408,8 @@ pub fn find(conn: &Connection, progress: impl Fn(progress_report)) -> found_stre
           .collect();
         let rows = rows_of(&ways, grown.nearby.iter().copied(), REACH_IN_METERS);
         let sides = sides_of(&ways, &rows);
-        let whole = whole_street::of(&grown.members, group, &parents, &codes, &edges);
+        let kind = longest_kind(&grown.members, &member_lines, &kinds);
+        let whole = whole_street::of(&grown.members, group, kind, &parents, &codes, &edges);
         for (row, side) in rows.iter().zip(sides) {
           let members: Vec<usize> = row.members.iter().map(|&at| grown.members[at]).collect();
           let first = members[0];
