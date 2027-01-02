@@ -142,7 +142,7 @@ fn load_streets(
         .map(|m| m.id),
     );
   }
-  let names: HashMap<i64, &str> = meta.rows.iter().map(|m| (m.id, m.name.as_str())).collect();
+  let rows: HashMap<i64, &street_centre_row> = meta.rows.iter().map(|m| (m.id, m)).collect();
   let mut by_base: Vec<Vec<i64>> = (0..bases.len()).map(|_| Vec::new()).collect();
   for id in needed {
     by_base[meta.base_of[&id]].push(id);
@@ -151,7 +151,7 @@ fn load_streets(
   for (base, ids) in bases.iter().zip(by_base) {
     for chunk in ids.chunks(WKB_BATCH) {
       for (id, wkb) in crate::admin_level::repository::geometry_by_ids(base, chunk) {
-        if let Some(street) = street::from_geometry(id, names[&id].to_string(), wkb.geometry()) {
+        if let Some(street) = street::from_geometry(rows[&id], wkb.geometry()) {
           streets.insert(id, Arc::new(street));
         }
       }

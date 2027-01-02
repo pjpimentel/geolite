@@ -29,6 +29,8 @@ the next answer already has it; `both` needs the build too.
 | `allow_hash_prefix` | reads a number written after `#` | `# 82-52` in colombia | query |
 | `meters_per_number` | the metres between one number and the next, for a street with fewer than two known numbers | with 1.0, number 197 is placed 197 m from the start of a street with no known number | query |
 | **`street_kinds`** | the words that open a street name, each with its abbreviations | `av. central` finds `Avenida Central` | both |
+| **`street_suffixes`** | the words that tell apart the rows of one street: the way the traffic goes, and the number of the part when two rows go the same way | `Avenida 13 de Maio (sentido leste)` in brazil | query |
+| **`merge_admin_levels_segments`** | which ways of a street are folded into one: `name_only` folds the near ways of one name, of two kinds only when one goes on from the other, `kind_and_name` only the ones of the same kind and name, `no_merge` none | with `name_only`, `Rua Tiradentes` and the `Avenida Tiradentes` that continues it are one street, and a `Travessa Tiradentes` that crosses it is another; with `kind_and_name` they are three | build |
 | **`index_addresses`** | | | |
 | `abbreviations` | any other short form and the word it stands for, either one finds the other | `dr.` finds `Doctor` | query |
 | `level_aliases` | another name of one area, searched and never shown | `rua castro alves, santos, sp`: `sp` is the state of `São Paulo` | build |

@@ -2,7 +2,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Marlborough Street, Nassau, Bahamas","Marlborough Street, New Providence, The Bahamas","25.0776035,-77.3463791",3,0,0,0,0,0,3,0,0
 "Madeira St, Palmdale, Nassau, Bahamas","Madeira Street, New Providence, The Bahamas","25.0657019,-77.3270834",19,0,0,0,0,0,2,0,0
 "Russell Road, Oakes Field, Nassau, Bahamas","Russel Road, New Providence, The Bahamas","25.0625295,-77.3557586",7,0,0,0,0,0,2,0,0
-"Bahamas Games Blvd, Nassau, Bahamas","Bahamas Games Boulevard, New Providence, The Bahamas","25.0543008,-77.3602027",25,0,0,0,0,0,23,0,0
+"Bahamas Games Blvd, Nassau, Bahamas","Bahamas Games Boulevard (northbound), New Providence, The Bahamas","25.0543008,-77.3602027",25,0,0,0,0,0,23,0,0
 "42 Queen St, Nassau, Bahamas","Queen Street, 42, New Providence, The Bahamas","25.0773091,-77.3468078",4,0,0,0,0,0,2,0,0
 "West Hill Street, Nassau, N.P., Bahamas","West Hill Street, New Providence, The Bahamas","25.0755678,-77.3473607",9,0,0,0,0,0,4,0,0
 "Shirley St, Nassau, Bahamas","Shirley Street, New Providence, The Bahamas","25.0764769,-77.3405225",165,0,0,0,0,0,3,0,0
@@ -16,16 +16,16 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "308 E Bay St, Nassau, Bahamas","East Bay Street, 308, New Providence, The Bahamas","25.0739615,-77.3152898",200,0,0,0,0,0,3,0,0
 "101 East Hill Street, Nassau, Bahamas","East Hill Street, 101, New Providence, The Bahamas","25.0751723,-77.3427552",21,0,0,0,0,0,3,0,0
 "20 Village Rd, Nassau, Bahamas","Village Road, 20, New Providence, The Bahamas","25.0673496,-77.3098802",39,0,0,0,0,0,3,0,0
-"21 Wulff Rd, Nassau, Bahamas","Wulff Road, 21, New Providence, The Bahamas","25.057535,-77.321263",48,0,0,0,0,0,6,0,0
-"99 Wulff Road, Nassau, Bahamas","Wulff Road, 99, New Providence, The Bahamas","25.0585598,-77.3334076",146,0,0,0,0,0,4,0,0
+"21 Wulff Rd, Nassau, Bahamas","Wulff Road, 21, New Providence, The Bahamas","25.057535,-77.321263",45,0,0,0,0,0,6,0,0
+"99 Wulff Road, Nassau, Bahamas","Wulff Road, 99, New Providence, The Bahamas","25.0585598,-77.3334076",143,0,0,0,0,0,4,0,0
 "87 Thompson Blvd, Oakes Field, Nassau","University Boulevard, 87, New Providence, The Bahamas","25.0580518,-77.3598797",62,0,0,0,0,0,4,0,0
-"119 John F. Kennedy Drive, Nassau","John F. Kennedy Drive, 119, New Providence, The Bahamas","25.0550453,-77.3920637",8,0,0,0,0,0,7,0,0
+"119 John F. Kennedy Drive, Nassau","John F. Kennedy Drive (westbound), 119, New Providence, The Bahamas","25.0550453,-77.3920637",8,0,0,0,0,0,7,0,0
 "1 Baha Mar Blvd, Nassau, Bahamas","Baha Mar Boulevard, 1, New Providence, The Bahamas","25.0703741,-77.3979993",34,0,0,0,0,0,34,0,0
 "W Bay St, Cable Beach, Nassau, Bahamas","West Bay Street, New Providence, The Bahamas","25.0753835,-77.4134708",58,0,0,0,0,0,2,0,0
 "Bernard Rd, Fox Hill, Nassau, Bahamas","Bernard Road, New Providence, The Bahamas","25.0452438,-77.2945639",118,0,0,0,0,0,3,0,0
 "E Mall Dr, Freeport, Grand Bahama, Bahamas","East Mall Drive, City of Freeport, The Bahamas","26.5320964,-78.6928276",13,0,0,0,0,0,8,0,0
-"East Mall Drive, Freeport, Bahamas","East Mall Drive, City of Freeport, The Bahamas","26.5284037,-78.6941564",50,0,0,0,0,0,7,0,0
-"E Sunrise Hwy, Freeport, Grand Bahama","East Sunrise Highway, City of Freeport, The Bahamas","26.5186469,-78.6696403",59,0,0,0,0,0,4,0,0
+"East Mall Drive, Freeport, Bahamas","East Mall Drive (northbound), City of Freeport, The Bahamas","26.5284037,-78.6941564",50,0,0,0,0,0,7,0,0
+"E Sunrise Hwy, Freeport, Grand Bahama","East Sunrise Highway (eastbound), City of Freeport, The Bahamas","26.5186469,-78.6696403",59,0,0,0,0,0,4,0,0
 "Sea Horse Rd, Port Lucaya, Freeport, Bahamas","Seahorse Road, City of Freeport, The Bahamas","26.512821,-78.642311",85,0,0,0,0,0,6,0,0
 "Pioneers Way, Freeport, Grand Bahama, Bahamas","Pioneer's Way, City of Freeport, The Bahamas","26.5306466,-78.6941547",68,0,0,0,0,0,3,0,0
 "Don Mackay Blvd, Marsh Harbour, Abaco, Bahamas","Don Mackay Boulevard, Central Abaco, The Bahamas","26.5429646,-77.059972",55,0,0,0,0,0,6,0,0

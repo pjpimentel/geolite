@@ -2,33 +2,33 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "rua sao jose 1, centro, fortaleza","Rua São José, 1, Centro, Fortaleza, Ceará, Brasil","-3.7252515,-38.5236484",2,0,0,0,0,0,1,0,0
 "rua doutor thompson bulcao 830, engenheiro luciano cavalcante, fortaleza","Rua Doutor Thompson Bulcão, 830, Engenheiro Luciano Cavalcante, Fortaleza, Ceará, Brasil","-3.7681126,-38.4961203",15,0,0,0,0,0,1,0,0
 "rua liberato barroso 525, centro, fortaleza","Rua Liberato Barroso, 525, Centro, Fortaleza, Ceará, Brasil, 60030-160","-3.7277159,-38.5316706",15,0,0,0,0,0,6,0,0
-"avenida alberto nepomuceno 199, centro, fortaleza","Avenida Alberto Nepomuceno, 199, Centro, Fortaleza, Ceará, Brasil","-3.7234137,-38.5241365",3,0,0,0,0,0,2,0,0
+"avenida alberto nepomuceno 199, centro, fortaleza","Avenida Alberto Nepomuceno (sentido sul), 199, Centro, Fortaleza, Ceará, Brasil","-3.7234137,-38.5241365",5,0,0,0,0,0,2,0,0
 "rua dragao do mar 81, praia de iracema, fortaleza","Rua Dragão do Mar, 81, Praia de Iracema, Fortaleza, Ceará, Brasil, 60060-390","-3.7211225,-38.5200885",12,0,0,0,0,0,12,0,0
 "rua senador pompeu 350, centro, fortaleza","Rua Senador Pompeu, 350, Centro, Fortaleza, Ceará, Brasil","-3.7218928,-38.528635",6,0,0,0,0,0,6,0,0
-"avenida barao de studart 505, meireles, fortaleza","Avenida Barão de Studart, 505, Meireles, Fortaleza, Ceará, Brasil, 60120-013","-3.72836,-38.5044512",2,0,0,0,0,0,1,0,0
+"avenida barao de studart 505, meireles, fortaleza","Avenida Barão de Studart (sentido norte), 505, Meireles, Fortaleza, Ceará, Brasil, 60120-013","-3.72836,-38.5044512",2,0,0,0,0,0,1,0,0
 "avenida desembargador moreira 2807, dionisio torres, fortaleza","Avenida Desembargador Moreira, 2807, Dionísio Torres, Fortaleza, Ceará, Brasil, 60170-173","-3.7505331,-38.5021556",9,0,0,0,0,0,8,0,0
-"avenida alberto craveiro 2901, castelao, fortaleza","Avenida Alberto Craveiro, 2901, Boa Vista/Castelão, Fortaleza, Ceará, Brasil","-3.8072834,-38.5224331",24,0,0,0,0,0,20,0,0
-"avenida washington soares 85, edson queiroz, fortaleza","Avenida Washington Soares, 85, Edson Queiroz, Fortaleza, Ceará, Brasil","-3.7552905,-38.4886231",34,0,0,0,0,0,26,0,0
-"avenida washington soares 1321, edson queiroz, fortaleza","Avenida Washington Soares, 1321, Edson Queiroz, Fortaleza, Ceará, Brasil","-3.7687753,-38.478061",561,0,0,0,0,0,0,1,0
-"avenida washington soares 999, edson queiroz, fortaleza","Avenida Washington Soares, 999, Edson Queiroz, Fortaleza, Ceará, Brasil","-3.7645871,-38.4811877",17,0,0,0,0,0,15,0,0
+"avenida alberto craveiro 2901, castelao, fortaleza","Avenida Alberto Craveiro (sentido norte), 2901, Boa Vista/Castelão, Fortaleza, Ceará, Brasil","-3.8072834,-38.5224331",24,0,0,0,0,0,20,0,0
+"avenida washington soares 85, edson queiroz, fortaleza","Avenida Washington Soares (sentido norte), 85, Edson Queiroz, Fortaleza, Ceará, Brasil","-3.7552905,-38.4886231",34,0,0,0,0,0,26,0,0
+"avenida washington soares 1321, edson queiroz, fortaleza","Avenida Washington Soares (sentido sul), 1321, Edson Queiroz, Fortaleza, Ceará, Brasil","-3.7687753,-38.478061",561,0,0,0,0,0,0,1,0
+"avenida washington soares 999, edson queiroz, fortaleza","Avenida Washington Soares (sentido sul), 999, Edson Queiroz, Fortaleza, Ceará, Brasil","-3.7645871,-38.4811877",19,0,0,0,0,0,15,0,0
 "avenida senador carlos jereissati 3000, serrinha, fortaleza","Avenida Senador Carlos Jereissati, 3000, Serrinha, Fortaleza, Ceará, Brasil","-3.7787914,-38.540554",32,0,0,0,0,0,20,0,0
 "rua sao paulo 51, centro, fortaleza","Rua São Paulo, 51, Centro, Fortaleza, Ceará, Brasil","-3.7264702,-38.5266044",2,0,0,0,0,0,2,0,0
-"avenida presidente castelo branco 255, moura brasil, fortaleza","Avenida Presidente Castelo Branco, 255, Moura Brasil, Fortaleza, Ceará, Brasil","-3.7228459,-38.5206545",588,0,0,0,0,0,5,0,0
+"avenida presidente castelo branco 255, moura brasil, fortaleza","Avenida Presidente Castelo Branco (sentido oeste), 255, Moura Brasil, Fortaleza, Ceará, Brasil","-3.7228459,-38.5206545",588,0,0,0,0,0,5,0,0
 "avenida dom luis 500, aldeota, fortaleza","Avenida Dom Luís, 500, Aldeota, Fortaleza, Ceará, Brasil","-3.7336305,-38.4968134",3,0,0,0,0,0,2,0,0
-"rua desembargador floriano benevides magalhaes 220, edson queiroz, fortaleza","Rua Desembargador Floriano Benevides de Magalhães, 220, Edson Queiroz, Fortaleza, Ceará, Brasil, 60811-690","-3.7732781,-38.4799522",6,0,0,0,0,0,6,0,0
+"rua desembargador floriano benevides magalhaes 220, edson queiroz, fortaleza","Rua Desembargador Floriano Benevides de Magalhães (sentido leste), 220, Edson Queiroz, Fortaleza, Ceará, Brasil, 60811-690","-3.7732781,-38.4799522",6,0,0,0,0,0,6,0,0
 "avenida bezerra de menezes 2450, presidente kennedy, fortaleza","Avenida Bezerra de Menezes, 2450, Presidente Kennedy, Fortaleza, Ceará, Brasil, 60325-000","-3.7350579,-38.5660305",13,0,0,0,0,0,9,0,0
 "rua desembargador lauro nogueira 1500, papicu, fortaleza","Rua Desembargador Lauro Nogueira, 1500, Papicu, Fortaleza, Ceará, Brasil","-3.7418914,-38.470132",13,0,0,0,0,0,9,0,0
-"avenida godofredo maciel 2900, maraponga, fortaleza","Avenida Godofredo Maciel, 2900, Maraponga, Fortaleza, Ceará, Brasil","-3.8000938,-38.5732462",24,0,0,0,0,0,23,0,0
-"avenida presidente castelo branco 6417, barra do ceara, fortaleza","Avenida Presidente Castelo Branco, 6417, Barra do Ceará, Fortaleza, Ceará, Brasil","-3.7005764,-38.5869972",4,0,0,0,0,0,3,0,0
+"avenida godofredo maciel 2900, maraponga, fortaleza","Avenida Godofredo Maciel (sentido norte), 2900, Maraponga, Fortaleza, Ceará, Brasil","-3.8000938,-38.5732462",25,0,0,0,0,0,23,0,0
+"avenida presidente castelo branco 6417, barra do ceara, fortaleza","Avenida Presidente Castelo Branco (sentido leste), 6417, Barra do Ceará, Fortaleza, Ceará, Brasil","-3.7005764,-38.5869972",4,0,0,0,0,0,3,0,0
 "avenida da universidade 2853, benfica, fortaleza","Avenida da Universidade, 2853, Benfica, Fortaleza, Ceará, Brasil","-3.7418088,-38.5390327",9,0,0,0,0,0,8,0,0
 "avenida beira mar 3980, mucuripe, fortaleza","Avenida Beira Mar, 3980, Mucuripe, Fortaleza, Ceará, Brasil, 60165-121","-3.7233902,-38.4853796",47,0,0,0,0,0,2,0,0
-"avenida santos dumont 3131, aldeota, fortaleza","Avenida Santos Dumont, 3131, Aldeota, Fortaleza, Ceará, Brasil","-3.736223,-38.49676",7,0,0,0,0,0,6,0,0
+"avenida santos dumont 3131, aldeota, fortaleza","Avenida Santos Dumont (sentido leste), 3131, Aldeota, Fortaleza, Ceará, Brasil","-3.736223,-38.49676",7,0,0,0,0,0,6,0,0
 "avenida treze de maio 2081, benfica, fortaleza","Avenida 13 de Maio, 2081, Benfica, Fortaleza, Ceará, Brasil","-3.7443675,-38.5360525",7,0,0,0,0,0,7,0,0
 "avenida monsenhor tabosa 1381, meireles, fortaleza","Avenida Monsenhor Tabosa, 1381, Meireles, Fortaleza, Ceará, Brasil","-3.7242756,-38.5057948",12,0,0,0,0,0,2,0,0
-"avenida santos dumont 485, aldeota, fortaleza","Avenida Santos Dumont, 485, Aldeota, Fortaleza, Ceará, Brasil","-3.7294417,-38.5178641",6,0,0,0,0,0,6,0,0
-"avenida treze de maio 200, fatima, fortaleza","Avenida 13 de Maio, 200, Fátima, Fortaleza, Ceará, Brasil","-3.7523768,-38.5264899",45,0,0,0,0,0,5,0,0
+"avenida santos dumont 485, aldeota, fortaleza","Avenida Santos Dumont (sentido leste), 485, Aldeota, Fortaleza, Ceará, Brasil","-3.7294417,-38.5178641",6,0,0,0,0,0,6,0,0
+"avenida treze de maio 200, fatima, fortaleza","Avenida 13 de Maio (sentido leste), 200, Fátima, Fortaleza, Ceará, Brasil","-3.7523768,-38.5264899",46,0,0,0,0,0,5,0,0
 "rua sobral, centro, fortaleza","Rua Sobral, Centro, Fortaleza, Ceará, Brasil, 60030-030","-3.7248056,-38.5247589",7,0,0,0,0,0,4,0,0
-"ROD BR116 9690 FORTALEZA-CE","Rodovia Santos Dumont, 9690, Aerolândia, Fortaleza, Ceará, Brasil","-3.829944,-38.505202",10,0,0,0,0,0,2,0,0
+"ROD BR116 9690 FORTALEZA-CE","Rodovia Santos Dumont (sentido sul), 9690, Aerolândia, Fortaleza, Ceará, Brasil","-3.829944,-38.505202",10,0,0,0,0,0,2,0,0
 "Fortaleza-CE Rua Vinte e Cinco de Março 139","Rua 25 de Março, 139, Centro, Fortaleza, Ceará, Brasil, 60060-120","-3.7255054,-38.5211042",3,0,0,0,0,0,2,0,0
 "rua castro alves, embare, santos, sao paulo","Rua Castro Alves, Embaré, Santos, São Paulo, Brasil","-23.9696192,-46.3177494",4,0,0,0,0,0,1,0,0
 "rua castro alves embare santos","Rua Castro Alves, Embaré, Santos, São Paulo, Brasil","-23.9696192,-46.3177494",4,0,0,0,0,0,1,0,0
@@ -88,15 +88,15 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "largo marques de monte alegre 1, valongo, santos","Largo Marquês de Monte Alegre, 1, Valongo, Santos, São Paulo, Brasil","-23.9312259,-46.3330148",5,0,0,0,0,0,3,0,0
 "rua quinze de novembro 95, centro, santos","Rua Quinze de Novembro, 95, Centro, Santos, São Paulo, Brasil","-23.9325166,-46.3300954",2,0,0,0,0,0,2,0,0
 "rua princesa isabel 77, vila belmiro, santos","Rua Princesa Isabel, 77, Vila Belmiro, Santos, São Paulo, Brasil","-23.9510583,-46.3398119",36,0,0,0,0,0,1,0,0
-"avenida bartolomeu de gusmao 192, ponta da praia, santos","Avenida Bartholomeu de Gusmão, 192, Ponta da Praia, Santos, São Paulo, Brasil","-23.9905235,-46.3060722",84,0,0,0,1,1,26,0,0
-"avenida bartolomeu de gusmao 15, boqueirao, santos","Avenida Bartholomeu de Gusmão, 15, Boqueirão, Santos, São Paulo, Brasil","-23.9732609,-46.3222072",239851,0,1,1,0,1,3,0,0
+"avenida bartolomeu de gusmao 192, ponta da praia, santos","Avenida Bartholomeu de Gusmão (sentido oeste), 192, Ponta da Praia, Santos, São Paulo, Brasil","-23.9905235,-46.3060722",84,0,0,0,1,1,26,0,0
+"avenida bartolomeu de gusmao 15, boqueirao, santos","Avenida Bartholomeu de Gusmão (sentido oeste), 15, Boqueirão, Santos, São Paulo, Brasil","-23.9732609,-46.3222072",239851,0,1,1,0,1,3,0,0
 "rua amador bueno 237, centro, santos","Rua Amador Bueno, 237, Centro, Santos, São Paulo, Brasil","-23.936521,-46.3244832",35,0,0,0,0,0,1,0,0
 "avenida doutor claudio luis da costa 50, jabaquara, santos","Avenida Doutor Cláudio Luiz da Costa, 50, Jabaquara, Santos, São Paulo, Brasil","-23.944524,-46.336435",19,0,0,0,1,1,13,0,0
 "avenida senador pinheiro machado 48, vila mathias, santos","Avenida Senador Pinheiro Machado, 48, Vila Matias, Santos, São Paulo, Brasil","-23.9442396,-46.3326986",12,0,0,0,0,0,6,0,0
 "praca dos andradas 100, centro, santos","Praça dos Andradas, 100, Centro, Santos, São Paulo, Brasil","-23.9349843,-46.3318308",7,0,0,0,0,0,1,0,0
 "rua do comercio 96, valongo, santos","Rua do Comércio, 96, Valongo, Santos, São Paulo, Brasil","-23.9320115,-46.332233",14,0,0,0,0,0,3,0,0
 "rua alexandre martins 80, aparecida, santos","Rua Alexandre Martins, 80, Aparecida, Santos, São Paulo, Brasil","-23.9768023,-46.3106122",8,0,0,0,0,0,4,0,0
-"avenida ana costa 549, gonzaga, santos","Avenida Anna Costa, 549, Gonzaga, Santos, São Paulo, Brasil","-23.9689546,-46.3323939",288,0,1,0,1,1,6,0,0
+"avenida ana costa 549, gonzaga, santos","Avenida Anna Costa (sentido norte), 549, Gonzaga, Santos, São Paulo, Brasil","-23.9689546,-46.3323939",288,0,1,0,1,1,6,0,0
 "rua conselheiro ribas 136, aparecida, santos","Rua Conselheiro Ribas, 136, Aparecida, Santos, São Paulo, Brasil","-23.9757311,-46.3117249",11,0,0,0,0,0,9,0,0
 "avenida conselheiro nebias 300, vila mathias, santos","Avenida Conselheiro Nébias, 300, Vila Matias, Santos, São Paulo, Brasil","-23.946622,-46.3221712",5,0,0,0,0,0,4,0,0
 "rua silva jardim 136, vila mathias, santos","Rua Silva Jardim, 136, Vila Matias, Santos, São Paulo, Brasil","-23.947169,-46.3193528",41,0,0,0,0,0,3,0,0
@@ -108,12 +108,12 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "rua tiro onze 11, centro, santos","Rua Tiro 11, 11, Centro, Santos, São Paulo, Brasil","-23.9329266,-46.3231858",3,0,0,0,0,0,2,0,0
 "praca barao do rio branco, centro, santos","Praça Barão do Rio Branco, Centro, Santos, São Paulo, Brasil","-23.9330137,-46.3272522",6,0,0,0,0,0,4,0,0
 "r. mario ribeiro 240, guaruja","Rua Mário Ribeiro, 240, Guarujá, São Paulo, Brasil","-23.9948175,-46.2543479",3,0,0,0,0,0,3,0,0
-"av. leomil 645, guaruja","Avenida Leomil, 645, Guarujá, São Paulo, Brasil","-23.9961334,-46.2590496",2,0,0,0,0,0,2,0,0
+"av. leomil 645, guaruja","Avenida Leomil (sentido leste), 645, Guarujá, São Paulo, Brasil","-23.9961334,-46.2590496",2,0,0,0,0,0,2,0,0
 "pç. doutor bruno barbosa 150, castelo, santos","Praça Doutor Bruno Barbosa, 150, Castelo, Santos, São Paulo, Brasil","-23.9426834,-46.3783598",3,0,0,0,0,0,3,0,0
 "trav. daniel matos da silva 63, guaruja","Travessa Daniel Matos da Silva, 63, Guarujá, São Paulo, Brasil","-23.9658121,-46.2570546",1,0,0,0,0,0,1,0,0
 "estr. alexandre migues rodrigues 720, guaruja","Estrada Alexandre Migues Rodrigues, 720, Guarujá, São Paulo, Brasil","-24.0131275,-46.2740621",12,0,0,0,0,0,12,0,0
-"rod. conego domenico rangoni, guaruja","Rodovia Cônego Domênico Rangoni, Guarujá, São Paulo, Brasil","-23.9528927,-46.2762110",209,0,0,0,0,0,1,0,0
-"rod. conego domenico rangoni, santos","Rodovia Cônego Domênico Rangoni, Santos, São Paulo, Brasil","-23.8778105,-46.3222564",47,0,0,0,0,0,1,0,0
+"rod. conego domenico rangoni, guaruja","Rodovia Cônego Domênico Rangoni (sentido norte), Guarujá, São Paulo, Brasil","-23.9528927,-46.2762110",209,0,0,0,0,0,1,0,0
+"rod. conego domenico rangoni, santos","Rodovia Cônego Domênico Rangoni (sentido leste), Santos, São Paulo, Brasil","-23.8778105,-46.3222564",47,0,0,0,0,0,1,0,0
 "rod. conego domenico rangoni, cubatao","Rodovia Cônego Domênico Rangoni, Cubatão, São Paulo, Brasil","-23.8556102,-46.4091003",1909,0,0,1,0,0,1,0,0
 "al. armenio mendes 66, aparecida, santos","Alameda Armênio Mendes, 66, Aparecida, Santos, São Paulo, Brasil","-23.9785346,-46.3088147",1,0,0,0,0,0,1,0,0
 "10A RUA DR ARCENIO COSTA 42 s/n BARREIROS-PE","Rua doutor arsenio costa, 42, Barreiros, Pernambuco, Brasil","",0,0,0,0,0,0,0,0,1
@@ -130,9 +130,9 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "RUA MARIA QUINTELA 732, conj s/n FORTALEZA-CE","Rua Maria Quintela, 732, Bonsucesso, Fortaleza, Ceará, Brasil","-3.7754879,-38.5870394",18,0,0,0,0,0,1,0,0
 "RUA BARAO DE ARACATI 341 s/n FORTALEZA-CE","Rua Barão de Aracati, 341, Meireles, Fortaleza, Ceará, Brasil, 60115-080","-3.7244,-38.50905",134,0,1,0,0,0,2,0,0
 "RUA PEDRO BORGES 105 105 FORTALEZA-CE","Rua Pedro Borges, 105, Centro, Fortaleza, Ceará, Brasil","-3.72825,-38.52681",1,0,0,0,0,0,1,0,0
-"RUA CONEGO DE CASTRO 5548 5548 FORTALEZA-CE","Avenida Cônego de Castro, 5548, Canindezinho, Fortaleza, Ceará, Brasil","-3.8117467,-38.5976266",201,0,1,0,0,1,3,0,0
+"RUA CONEGO DE CASTRO 5548 5548 FORTALEZA-CE","Avenida Cônego de Castro, 5548, Canindezinho, Fortaleza, Ceará, Brasil","-3.8117467,-38.5976266",9,0,0,0,0,0,3,0,0
 "R FRANCISCA MARIA DA CNC 1545 360 FORTALEZA-CE","Avenida Francisca Maria Conceição, 1545, Planalto Ayrton Senna, Fortaleza, Ceará, Brasil","-3.8365125,-38.5731304",1421,0,1,0,1,1,2,0,0
-"AV PRESIDENTE COSTA E SILVA 3300 3300 FORTALEZA-CE","Avenida Presidente Costa e Silva, 3300, Barroso, Fortaleza, Ceará, Brasil","-3.8287588,-38.5246416",6,0,0,0,0,0,5,0,0
+"AV PRESIDENTE COSTA E SILVA 3300 3300 FORTALEZA-CE","Avenida Presidente Costa e Silva (sentido oeste), 3300, Barroso, Fortaleza, Ceará, Brasil","-3.8287588,-38.5246416",5,0,0,0,0,0,5,0,0
 "RUA SENADOR ALVARO ADOLFO 1789 s/n FORTALEZA-CE","Rua Senador Álvaro Adolfo, 1789, Padre Andrade, Fortaleza, Ceará, Brasil","-3.7340253,-38.583872",3,0,0,0,0,0,3,0,0
 "RUA ROBERT BRAQUEAIS 949 949 MARANGUAPE-CE","Rua Robert Braquehais, 949, Maranguape, Ceará, Brasil","",0,0,0,0,0,0,0,0,1
 "RUA DES LAURO NOGUEIRA 867 s/n FORTALEZA-CE","Rua Desembargador Lauro Nogueira, 867, Papicu, Fortaleza, Ceará, Brasil","-3.73993,-38.47839",23,0,0,0,0,0,2,0,0
@@ -142,9 +142,9 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "rua doutor thompson bulcao 830, fortaleza, brasil","Rua Doutor Thompson Bulcão, 830, Engenheiro Luciano Cavalcante, Fortaleza, Ceará, Brasil","-3.7679185,-38.4958989",14,0,1,0,0,0,4,0,0
 "rua barao de barcelos 88, sao joao da barra, brasil","Rua Barão de Barcelos, 88, Centro, São João da Barra, Rio de Janeiro, Brasil","-21.6336369,-41.048728",3,0,0,0,0,0,3,0,0
 "rua coronel alfredo born 202, sao lourenco do sul, brasil","Rua Coronel Alfredo Born, 202, São Lourenço do Sul, Rio Grande do Sul, Brasil","-31.3672938,-51.9796764",3,0,0,0,0,0,3,0,0
-"cais do apolo 925, recife, brasil","Avenida Cais do Apolo, 925, Bairro do Recife, Recife, Pernambuco, Brasil, 50030-230","-8.0540718,-34.872502",8,0,0,0,0,0,7,0,0
+"cais do apolo 925, recife, brasil","Avenida Cais do Apolo (sentido sul), 925, Bairro do Recife, Recife, Pernambuco, Brasil, 50030-230","-8.0540718,-34.872502",7,0,0,0,0,0,7,0,0
 "rua bias fortes 30, paulistas, brasil","Rua Bias Fortes, 30, Paulistas, Minas Gerais, Brasil, 39765-000","-18.4283994,-42.868838",1,0,0,0,0,0,1,0,0
-"avenida jose grillo 426, conceicao do castelo, brasil","Avenida José Grillo, 426, Conceição do Castelo, Espírito Santo, Brasil","-20.3575231,-41.2447447",1,0,0,0,0,0,1,0,0
+"avenida jose grillo 426, conceicao do castelo, brasil","Avenida José Grillo (sentido oeste), 426, Conceição do Castelo, Espírito Santo, Brasil","-20.3575231,-41.2447447",1,0,0,0,0,0,1,0,0
 "avenida afonso pena 3297, campo grande, brasil","Avenida Afonso Pena, 3297, Centro, Campo Grande, Mato Grosso do Sul, Brasil","-20.4614242,-54.6055176",13,0,0,0,0,0,7,0,0
 "rua sao paulo 51, fortaleza, brasil","Rua São Paulo, 51, Centro, Fortaleza, Ceará, Brasil","-3.7264365,-38.5265833",239892,0,1,1,0,1,1,0,0
 "largo general osorio 66, sao paulo, brasil","Largo General Osório, 66, São Paulo, São Paulo, Brasil, 01213-010","-23.5347933,-46.6391162",4,0,0,0,0,0,4,0,0

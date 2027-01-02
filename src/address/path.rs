@@ -2,7 +2,8 @@ use rusqlite::Connection;
 
 use super::entity::{leaf, match_sources, query_match};
 use super::house_number;
-use super::text::resting_point;
+use super::street::divided_streets;
+use super::text::resting_point_of;
 use crate::house_number::house_numbers;
 
 pub(super) fn run(
@@ -19,12 +20,11 @@ pub(super) fn run(
   sources.load_leaf_boxes(conn);
   let record =
     crate::admin_level::repository::load_full_by_ids(conn, sources.country, &[id]).pop()?;
-  let geometry = record.wkb.as_ref()?.geometry();
-  let resting = resting_point(&record, geometry, &sources, path)?;
+  let streets = divided_streets::of(conn, &[id]);
+  let (resting, _) = resting_point_of(&record, &sources, &streets, path)?;
   let placed = match number {
     Some((house_numbers, number)) => {
-      let policy = sources.house_number_policy();
-      Some(house_number::on_street(house_numbers, number, &record, &policy)?)
+      Some(house_number::on_street(house_numbers, number, &record, &streets, &sources)?)
     }
     None => None,
   };

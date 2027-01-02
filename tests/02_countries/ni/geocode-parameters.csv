@@ -1,9 +1,9 @@
 input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
-"paseo naciones unidas, managua","Paseo Naciones Unidas, Sector Plaza España, Managua, Nicaragua, 10000, 12084","12.13453,-86.281589",72,0,1,0,0,0,5,0,0
-"km 12 carretera a masaya, managua","Carretera Managua - Masaya, Managua, Nicaragua, 10000","12.072844,-86.21912",72,0,1,1,1,0,4,0,0
+"paseo naciones unidas, managua","Paseo Naciones Unidas (southbound), Sector Plaza España, Managua, Nicaragua, 10000, 12084","12.13453,-86.281589",72,0,1,0,0,0,5,0,0
+"km 12 carretera a masaya, managua","Carretera Managua - Masaya (southbound), Managua, Nicaragua, 10000","12.072844,-86.21912",72,0,1,1,1,0,4,0,0
 "paseo de la union europea, metrocentro, managua","Paseo de la Unión Europea, Lomas De Guadalupe, Managua, Nicaragua, 10000, 14101","12.126142,-86.265825",6,0,1,0,0,0,5,0,0
-"pista larreynaga, bello horizonte, managua","Pista Larreynaga, Bello Horizonte 1, Managua, Nicaragua, 10000, 11144","12.146225,-86.235004",11,0,0,0,0,0,2,0,0
-"km 7.5 carretera sur, managua","Carretera Panamericana Sur, Managua, Nicaragua, 10000","12.120281,-86.313784",15387,0,1,1,0,1,4,0,0
+"pista larreynaga, bello horizonte, managua","Pista Larreynaga (westbound), Bello Horizonte 1, Managua, Nicaragua, 10000, 11144","12.146225,-86.235004",11,0,0,0,0,0,2,0,0
+"km 7.5 carretera sur, managua","Carretera Panamericana Sur (northbound), Managua, Nicaragua, 10000","12.120281,-86.313784",15387,0,1,1,0,1,4,0,0
 "pista de la solidaridad, managua","Pista de la Solidaridad, Sector Hospital Manolo Morales, Managua, Nicaragua, 10000, 14024","12.12071,-86.246732",56,0,1,0,0,0,5,0,0
 "14 calle sureste, managua","14a Calle S.E., Largaespada, Managua, Nicaragua, 10000, 11117","12.140277,-86.266266",1924,0,1,1,1,1,1,0,0
 "14a avenida se, managua","14a Avenida S.E., Largaespada, Managua, Nicaragua, 10000, 11117","12.141736,-86.263167",94,0,1,0,0,0,2,0,0
@@ -21,7 +21,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "avenida modesto duarte, boaco","Avenida Modesto Duarte, Boaco, Nicaragua, 51000, 51000","12.474058,-85.659119",35,0,0,0,0,0,3,0,0
 "carretera al rama, juigalpa, chontales","Carretera al Rama, Juigalpa, Chontales, Nicaragua, 55000, 55000","12.097712,-85.364542",40,0,0,0,0,0,2,0,0
 "calle san miguel, masaya","Calle San Miguel, Masaya, Nicaragua, 41000","11.975579,-86.082254",32,0,0,0,0,0,2,0,0
-"calle real xalteva, granada","Calle Real Xalteva, Granada, Nicaragua, 43000","11.929378,-85.954033",50,0,0,0,0,0,1,0,0
+"calle real xalteva, granada","Calle Real Xalteva (eastbound), Granada, Nicaragua, 43000","11.929378,-85.954033",50,0,0,0,0,0,1,0,0
 "calle corral 212, granada","Calle Corral, 212, Granada, Nicaragua, 43000","11.932551,-85.952919",11,0,0,0,0,0,1,0,0
 "5ta. calle se, diriamba","5a Calle SE, Diriamba, Carazo, Nicaragua, 46300, 46300","11.855261,-86.236841",7,0,0,0,0,0,1,0,0
 "6ta avenida oeste, jinotepe, carazo","6a Avenida Oeste, Jinotepe, Carazo, Nicaragua, 45000, 41000","11.842612,-86.201639",6,0,0,0,0,0,4,0,0

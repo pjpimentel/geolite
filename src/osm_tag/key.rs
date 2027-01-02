@@ -7,6 +7,8 @@ pub enum osm_tag {
   postal_code,
   addr_postcode,
   road_ref,
+  oneway,
+  junction,
 }
 
 impl osm_tag {
@@ -19,6 +21,8 @@ impl osm_tag {
       osm_tag::postal_code => "postal_code",
       osm_tag::addr_postcode => "addr:postcode",
       osm_tag::road_ref => "ref",
+      osm_tag::oneway => "oneway",
+      osm_tag::junction => "junction",
     }
   }
 
@@ -29,6 +33,8 @@ impl osm_tag {
 
 pub const POST_CODE: &[osm_tag] = &[osm_tag::postal_code, osm_tag::addr_postcode];
 pub const ROAD_REF: &[osm_tag] = &[osm_tag::road_ref];
+pub const ONEWAY: &[osm_tag] = &[osm_tag::oneway];
+pub const JUNCTION: &[osm_tag] = &[osm_tag::junction];
 
 pub fn json_path_of(key: &str) -> String {
   format!("$.tags.\"{key}\"")

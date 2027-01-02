@@ -1,6 +1,6 @@
 use crate::br::base::world;
 use crate::br::house_number::{
-  FROM_OSM_DATA, MULTIPLE_REFERENCES, PLACEMENT_TOLERANCE_IN_METERS, assert_numbered,
+  FROM_OSM_DATA, MULTIPLE_REFERENCES, ONE_REFERENCE, PLACEMENT_TOLERANCE_IN_METERS, assert_numbered,
 };
 use crate::common::ask::ask;
 use crate::common::harness::{get, query_at, record_of};
@@ -40,6 +40,7 @@ const POST_CODED_NUMBERED_POINT: &str = "-23.99429,-46.41588";
 const POST_CODED_NUMBERED_STREET_END: (f64, f64) = (-23.99215, -46.41644);
 // avenida washington luiz carries 565; the far point is on the avenue, beyond 50 m of every number
 const NUMBERED_AVENUE_QUERY: &str = "avenida washington luiz 565, boqueirao";
+const NUMBERED_AVENUE_NAME: &str = "Avenida Washington Luiz (sentido norte)";
 const AVENUE_NUMBER_POINT: &str = "-23.96974,-46.32906";
 const AVENUE_FAR_POINT: &str = "-23.96805,-46.32883";
 // rua prefeito antenor bué lies inside conjunto habitacional jaú, inside aparecida, and carries 4
@@ -55,8 +56,8 @@ const TWO_AVENUES_POINT: &str = "-23.9574424,-46.327751";
 const CROSSING_STREET_WAY: u64 = 255_734_641;
 const CROSSING_STREET_IN_BOQUEIRAO: &str = "-23.966762,-46.322142";
 const CROSSING_STREET_IN_EMBARE: &str = "-23.966895,-46.319555";
-// rua castro alves carries 35 on the way that was folded into it
-const FOLDED_NUMBERED_QUERY: &str = "rua castro alves, 35, embare";
+// rua euclides da cunha is folded from five ways driven both ways, and one number of it is known
+const FOLDED_NUMBERED_QUERY: &str = "rua euclides da cunha 11, gonzaga, santos";
 const SUFFIXED_QUERY: &str = "rua inglaterra";
 // three streets are named rua santos; only the one of guarujá carries 87
 const NUMBERED_HOMONYM_QUERY: &str = "rua santos 87";
@@ -67,8 +68,8 @@ const TEMPTED_STREET_ANSWER: &str = "Rua Guarujá, 11, Saboó, Santos, São Paul
 fn post_coded_street_answer() -> Value {
   json!({
     "matches": [{
-      "id": "br.r59470.r298204.w48458023",
-      "friendly_name": "Avenida Monteiro Lobato, São Paulo, Brasil, 11380-500",
+      "id": "br.r59470.r298204.w360940239",
+      "friendly_name": "Avenida Monteiro Lobato (sentido sul), São Paulo, Brasil, 11380-500",
       "admin_levels": [
         { "level": 2, "post_code": null },
         { "level": 4, "post_code": null },
@@ -270,7 +271,7 @@ fn _00_07_the_house_number_alias_renders_on_the_coordinate_path() {
   let number = number_of(second).expect("every street a point answers carries a number");
   assert_eq!(
     second["friendly_name"],
-    format!("Avenida Bartholomeu de Gusmão {number}, Santos")
+    format!("Avenida Bartholomeu de Gusmão (sentido norte) {number}, Santos")
   );
   world().assert_cli(
     &ask("rua bolivar, boqueirao, santos").friendly_name_format(TEMPLATE),
@@ -367,22 +368,19 @@ fn _00_12_the_template_renders_the_house_number_without_the_post_code() {
 fn _00_13_a_point_beyond_fifty_metres_of_every_stored_number_answers_a_presumed_one() {
   let w = world();
   let near = first(&w.run(&[AVENUE_NUMBER_POINT])).clone();
-  assert_eq!(
-    name_at(&near, 12).as_deref(),
-    Some("Avenida Washington Luiz")
-  );
+  assert_eq!(name_at(&near, 12).as_deref(), Some(NUMBERED_AVENUE_NAME));
   assert_numbered(&near, "565", FROM_OSM_DATA, "the point beside 565");
 
   let at_far_point = w.run(&[AVENUE_FAR_POINT]);
   let far = matches(&at_far_point)
     .iter()
-    .find(|m| name_at(m, 12).as_deref() == Some("Avenida Washington Luiz"))
+    .find(|m| name_at(m, 12).as_deref() == Some(NUMBERED_AVENUE_NAME))
     .expect("the avenue is among the streets at the point");
   assert_eq!(
     far["coordinates_distance_in_meters"], 0,
     "the point is on the avenue"
   );
-  // the avenue carries 361 and 565 on two of its fourteen lines, none within 50 m of the point;
+  // the avenue carries 361 and 565 on two of its lines, none within 50 m of the point;
   // the axis joins the two lines through lines that touch end to end and keep their heading
   assert_eq!(kind_of(far), Some(MULTIPLE_REFERENCES));
   assert_eq!(levels_of(far), [2, 4, 8, 10, 12]);
@@ -397,7 +395,7 @@ fn _00_14_both_paths_read_the_same_stored_number() {
     &ask(NUMBERED_AVENUE_QUERY),
     &json!({
       "matches": [{
-        "friendly_name": "Avenida Washington Luiz, 565, Boqueirão, Santos, São Paulo, Brasil",
+        "friendly_name": "Avenida Washington Luiz (sentido norte), 565, Boqueirão, Santos, São Paulo, Brasil",
         "house_number": { "number": "565", "kind": FROM_OSM_DATA },
       }]
     }),
@@ -408,26 +406,26 @@ fn _00_14_both_paths_read_the_same_stored_number() {
   );
 }
 
-// 00.15. result quality: a number that sat on one way of a street resolves on the street its ways
-// were folded into, and the street answers once
+// 00.15. result quality: a number stored on one direction of a street is read as it is there, the
+// other direction answers it from the same number, and the one that holds it comes first
 #[test]
 #[ignore]
-fn _00_15_a_number_on_one_way_of_a_folded_street_resolves_from_osm_data_on_the_one_match() {
-  let w = world();
-  let result = w.assert_cli(
-    &ask("rua castro alves, 35, embare"),
+fn _00_15_a_number_on_one_direction_of_a_street_is_shared_with_the_other() {
+  world().assert_cli(
+    &ask(NUMBERED_AVENUE_QUERY),
     &json!({
-      "matches": [{
-        "friendly_name": "Rua Castro Alves, 35, Embaré, Santos, São Paulo, Brasil",
-        "house_number": { "number": "35", "kind": FROM_OSM_DATA },
-      }],
+      "matches": [
+        {
+          "friendly_name": "Avenida Washington Luiz (sentido norte), 565, Boqueirão, Santos, São Paulo, Brasil",
+          "house_number": { "number": "565", "kind": FROM_OSM_DATA },
+        },
+        {
+          "friendly_name": "Avenida Washington Luiz (sentido sul), 565, Boqueirão, Santos, São Paulo, Brasil",
+          "house_number": { "number": "565", "kind": MULTIPLE_REFERENCES },
+        },
+      ],
     }),
   );
-  let in_embare = matches(&result)
-    .iter()
-    .filter(|m| name_at(m, 10).as_deref() == Some("Embaré"))
-    .count();
-  assert_eq!(in_embare, 1, "the two ways of the street answer as one");
 }
 
 // 00.16. result quality: a street of several ways answers with a point on the street, not on the
@@ -899,7 +897,7 @@ fn _03_06_both_services_answer_the_street_post_code() {
   );
   assert_eq!(
     top["friendly_name"],
-    format!("Avenida Monteiro Lobato, {number}, São Paulo, Brasil, 11380-500")
+    format!("Avenida Monteiro Lobato (sentido sul), {number}, São Paulo, Brasil, 11380-500")
   );
 }
 
@@ -956,7 +954,7 @@ fn _03_08_the_http_api_answers_the_post_code_of_every_level() {
 fn _03_09_streets_at_the_same_distance_rank_by_id() {
   for (point, ways) in [
     (AVENUE_FAR_POINT, vec![32_338_918, 38_791_115]),
-    (TWO_AVENUES_POINT, vec![32_338_918, 38_794_373]),
+    (TWO_AVENUES_POINT, vec![38_794_373, 475_086_559]),
     (
       CROSSING_STREET_IN_BOQUEIRAO,
       vec![38_794_576, CROSSING_STREET_WAY, 502_795_198],
@@ -1001,12 +999,18 @@ fn _03_11_the_http_api_names_the_ways_of_a_folded_street_and_of_no_other_level()
   let result = w.assert_both(
     &s,
     &ask(FOLDED_NUMBERED_QUERY),
-    &json!({ "matches": [{ "house_number": { "number": "35", "kind": FROM_OSM_DATA } }] }),
+    &json!({ "matches": [{ "house_number": { "number": "11", "kind": ONE_REFERENCE } }] }),
   );
   let top = first(&result);
   assert_eq!(
     level_at(top, 12).map(|street| &street["osm_merged_way_ids"]),
-    Some(&json!([255_710_390_u64, 729_205_713_u64]))
+    Some(&json!([
+      38_791_238_u64,
+      483_127_426_u64,
+      483_127_429_u64,
+      858_402_097_u64,
+      858_402_098_u64
+    ]))
   );
   for level in levels_of(top).into_iter().filter(|level| *level != 12) {
     assert!(
@@ -1261,4 +1265,21 @@ fn _02_13_the_abbreviation_of_a_street_kind_answers_what_its_word_answers() {
     first(&spelled)["similarity"],
     "`r.` is covered by the `rua` of the name"
   );
+}
+
+// 00.21. result quality: a street mapped as `rua` in one stretch and `avenida` in the rest keeps each
+// number on the stretch it stands on, so a number between two others lands between them
+#[test]
+#[ignore]
+fn _00_21_a_street_of_two_kinds_answers_a_number_where_it_stands() {
+  const NUMBER_5548: (f64, f64) = (-3.8117467, -38.5976266);
+  const REACH_IN_METERS: f64 = 100.0;
+
+  let result = world().run(&["rua conego de castro 5548, fortaleza"]);
+  let (latitude, longitude) = point_of(first(&result));
+  let off = Haversine.distance(
+    Point::new(longitude, latitude),
+    Point::new(NUMBER_5548.1, NUMBER_5548.0),
+  );
+  assert!(off <= REACH_IN_METERS, "the number is {off:.0} m away");
 }

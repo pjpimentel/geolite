@@ -98,16 +98,17 @@ the scenario is what the origin answers when asked for its word.
 ## the street as one line — `axis`
 
 `street_axis` is the street straightened into one polyline, so that a number can be a distance
-along it and a distance can be a number. it grows from the longest line of the geometry, in the
-direction that line was drawn, through the lines that touch either end within 20 m
-(`JOIN_REACH_IN_METERS`) without turning back — a continuation may bend up to 90°
-(`MAX_TURN_IN_DEGREES`), read over the last and first 30 m of the two lines — the tightest turn
-first, then the smallest gap. a line the axis never reaches stays off it: a parallel carriageway
-meets the end through a u-turn, a branch leaves at a right angle, a loose piece is too far; a
-point on any of them reads at the nearest point of the axis. without the turn limit the two
-carriageways of an avenue close a loop and every distance along it doubles (measured: the error
-between two references goes from 28 m to 86 m at the third quartile). a gap the axis jumps
-becomes a segment of it, a bias of at most 20 m per join.
+along it and a distance can be a number. it is the longest stretch of the street: the two ends
+farthest apart, walking the lines that touch within 20 m (`JOIN_REACH_IN_METERS`), joined by the
+shortest way between them that never turns back — a continuation may bend up to 90°
+(`MAX_TURN_IN_DEGREES`), read over the last and first 30 m of the two lines. it runs in the
+direction the longest line of the geometry was drawn. a line outside that stretch stays off it: a
+branch, a parallel carriageway, a loose piece, and one side of a street that closes a ring; a
+point on any of them reads at the nearest point of the axis. the ends are the farthest apart and
+not the ends of the longest walk, which goes up one carriageway of an avenue and comes back by the
+other. hiding one stored number at a time on 582 streets where the rules disagree, the error at
+the 90th percentile is 119 m, against 166 m growing from the longest line by the tightest turn. a
+gap the axis jumps becomes a segment of it, a bias of at most 20 m per join.
 
 `chainage_of` is the distance along the axis to the point of it nearest to a point, with how far
 off the axis the point lies; `point_at` walks the distance back into a point, clamped to the
@@ -150,6 +151,11 @@ between the two references around it, beyond them from the nearest one in chaina
 metres from the start over the metres per number — rounded, never below one, and never in place of
 the street's own point: the coordinate path reads a number, it does not move a match.
 
+a street with a row per direction shares its known numbers. a number between two known ones of its
+own row is placed on the axis of that row; any other is placed on the axis of the whole street and
+taken to the nearest point of the row, and the number is read again there when that point is more
+than 100 m away.
+
 `numbering` is what the two paths share: the references of the street, the length of its axis and
 the metres per number of its country, read forward by `chainage_of` (a value into a chainage) and
 back by `value_at` (a chainage into a value), with `origin()` naming the data they read. the
@@ -172,8 +178,13 @@ ones `normalize` accepts, and groups them into tiles of 2°; for every tile it l
 and hands the
 tiles round-robin to as many threads as the machine has. `linker` is the work of one tile: an
 rtree over the streets' envelopes; for each candidate the street named by its `addr:street`, the
-nearest of them when several share the name, and otherwise the nearest street within 0.15°; the
-stored point is the candidate projected onto that street, and a street whose geometry is neither
+nearest of them when several share the name, and otherwise the nearest street within 0.15°. the word
+of the kind may be missing on one side, up to 0.005° (some 500 m) from the street: a number of
+`Cais do Apolo` is linked to `Avenida Cais do Apolo` when that is the nearer one. two different words
+are weighed: a number of `Rua X` goes to `Avenida X` only within those 0.005° and unless a `Rua X`
+is at most 0.001° (some 110 m) farther, because one street is often mapped as `Rua` in a stretch and
+`Avenida` in the rest. the choice has to be right here, before the street merge, because the point
+is written on the street chosen and the merge moves the number and not its point. the stored point is the candidate projected onto that street, and a street whose geometry is neither
 a line nor an area is skipped. the links land in records of up to
 8,192 numbers through `append_links`, with a `progress_report { total, processed }` after each —
 `total` counts candidates and `processed` the numbers written, and the count the cli prints is the

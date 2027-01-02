@@ -373,7 +373,12 @@ pub fn build(conn: &Connection, index_path: &Path) -> tantivy_index {
   // giving ["01310", "100"], while the digits-only form stays one token
   let mut names_map: HashMap<i64, String> = HashMap::new();
   let mut levels_map: HashMap<i64, u64> = HashMap::new();
+  let mut told_by_another_row: HashSet<i64> = HashSet::new();
   for row in crate::admin_level::repository::load_all_names(conn) {
+    if row.street_id.is_some_and(|street_id| street_id != row.id) {
+      told_by_another_row.insert(row.id);
+      continue;
+    }
     let name = with_road_ref(
       &with_level_alias(&row.name, row.admin_level, &preset),
       row.road_ref.as_deref(),
@@ -388,7 +393,8 @@ pub fn build(conn: &Connection, index_path: &Path) -> tantivy_index {
 
   // one document per path of every area the hierarchy knows, in id order
   let edges = repository::load_all_edges(conn);
-  let mut ids: Vec<i64> = edges.keys().copied().collect();
+  let mut ids: Vec<i64> =
+    edges.keys().copied().filter(|id| !told_by_another_row.contains(id)).collect();
   ids.sort_unstable();
   for id in ids {
     let own_name = names_map.get(&id).cloned().unwrap_or_default();

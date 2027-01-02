@@ -5,23 +5,23 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "8 Avenida de la Constitución, San Juan, PR 00901","Avenida de la Constitución, 8, Viejo San Juan, San Juan, Puerto Rico, United States","18.4633084,-66.0881752",228,0,0,0,0,0,11,0,0
 "10 Paseo Covadonga, San Juan, PR 00901","Paseo Covadonga, 10, Viejo San Juan, San Juan, Puerto Rico, United States","18.465119,-66.1095848",19,0,0,0,0,0,7,0,0
 "100 Calle del Cristo, San Juan, PR 00901","Calle del Cristo, 100, Viejo San Juan, San Juan, Puerto Rico, United States","18.4660531,-66.118534",5,0,0,0,0,0,4,0,0
-"150 Ave. Carlos Chardón, San Juan, PR 00918","Avenida Carlos E. Chardón, 150, Hato Rey Norte, San Juan, Puerto Rico, United States","18.4239387,-66.0648284",73,0,0,0,0,0,7,0,0
-"209 Ave. Luis Muñoz Rivera, Hato Rey, San Juan, PR 00918","Avenida Luis Muñoz Rivera, 209, Hato Rey Norte, San Juan, Puerto Rico, United States","18.4271119,-66.0585316",7,0,0,0,0,0,3,0,0
+"150 Ave. Carlos Chardón, San Juan, PR 00918","Avenida Carlos E. Chardón (eastbound), 150, Hato Rey Norte, San Juan, Puerto Rico, United States","18.4239387,-66.0648284",74,0,0,0,0,0,7,0,0
+"209 Ave. Luis Muñoz Rivera, Hato Rey, San Juan, PR 00918","Avenida Luis Muñoz Rivera, 209, Hato Rey Norte, San Juan, Puerto Rico, United States","18.4271119,-66.0585316",10274,0,1,1,1,1,0,1,0
 "1451 Ave. Ashford, San Juan, PR 00907","Avenida Dr. Ashford, 1451, Santurce, San Juan, Puerto Rico, United States","18.4559501,-66.0654175",14,0,1,0,0,0,13,0,0
 "1462 Calle Prof. Augusto Rodríguez, San Juan, PR 00910","Calle Profesor Augusto Rodríguez / Calle Asia, 1462, Santurce, San Juan, Puerto Rico, United States","18.4449339,-66.0696675",10,0,0,0,1,0,1,0,0
 "299 Ave. de Diego, Santurce, San Juan, PR 00909","Avenida José de Diego, 299, Santurce, San Juan, Puerto Rico, United States","18.448276,-66.066284",50,0,0,0,1,0,6,0,0
 "1220 Ave. Ponce de León, San Juan, PR 00907","Avenida Juan Ponce de León, 1220, Santurce, San Juan, Puerto Rico, United States","18.4499776,-66.0743549",247,0,1,0,0,0,7,0,0
 "Calle 5, Urb. Villa Nevárez, San Juan, PR 00927","Calle 5, Urbanización Villa Nevárez, El Cinco, San Juan, Puerto Rico, United States","18.3966735,-66.0696982",19,0,0,0,1,0,3,0,0
-"500 Calle Arterial B, San Juan, PR 00918","Avenida Mónica Puig Marchán / Avenida Arterial B, 500, Hato Rey Norte, San Juan, Puerto Rico, United States","18.427731,-66.0613868",36,0,0,0,0,0,16,0,0
-"Ave. F.D. Roosevelt, San Juan, PR 00920","Avenida Franklin Delano Roosevelt, Hato Rey Norte, San Juan, Puerto Rico, United States","18.4165506,-66.0726591",172,0,1,0,0,0,25,0,0
-"525 Ave. F.D. Roosevelt, San Juan, PR 00918","Avenida Franklin Delano Roosevelt, 525, Hato Rey Norte, San Juan, Puerto Rico, United States","18.4215922,-66.0750081",37,0,1,0,0,0,36,0,0
+"500 Calle Arterial B, San Juan, PR 00918","Avenida Mónica Puig Marchán / Avenida Arterial B (westbound), 500, Hato Rey Norte, San Juan, Puerto Rico, United States","18.427731,-66.0613868",37,0,0,0,0,0,16,0,0
+"Ave. F.D. Roosevelt, San Juan, PR 00920","Avenida Franklin Delano Roosevelt (eastbound), Hato Rey Norte, San Juan, Puerto Rico, United States","18.4165506,-66.0726591",172,0,1,0,0,0,25,0,0
+"525 Ave. F.D. Roosevelt, San Juan, PR 00918","Avenida Franklin Delano Roosevelt (westbound), 525, Hato Rey Norte, San Juan, Puerto Rico, United States","18.4215922,-66.0750081",37,0,1,0,0,0,36,0,0
 "2325 Ave. Las Américas, Ponce, PR 00717","Bulevar Luis A. Ferré / Avenida Las Américas, 2325, Canas Urbano, Ponce, Puerto Rico, United States","18.0042388,-66.6169262",28,0,0,0,0,0,7,0,0
 "Calle Mayor, Ponce, PR 00730","Calle Mayor Cantera, Tercero, Ponce, Puerto Rico, United States","18.0121238,-66.6117847",10,0,0,0,0,0,4,0,0
 "Calle Villa, Ponce, PR 00730","Calle Villa, Segundo, Ponce, Puerto Rico, United States","18.0108429,-66.6139494",44,0,0,0,0,0,5,0,0
 "2213 Ponce Bypass, Ponce, PR 00717","Ponce Bypass, 2213, Playa, Ponce, Puerto Rico, United States","17.9970214,-66.6180176",39,0,1,0,0,0,12,0,0
 "Ave. Juan B. Román, Ponce, PR 00730","Avenida Juan B. Román, Canas Urbano, Ponce, Puerto Rico, United States","18.0015599,-66.6318877",100,0,1,0,0,0,6,0,0
 "Calle 11 de Agosto, Mayagüez, PR 00680","Calle Ernesto Ramos Antonini / Calle 11 de Agosto, Barrio Pueblo, Mayagüez, Puerto Rico, United States","18.2011051,-67.139686",159,0,1,0,0,0,3,0,0
-"355 Ave. José González Clemente, Mayagüez, PR 00680","Avenida José González Clemente, 355, Barrio Pueblo, Mayagüez, Puerto Rico, United States","18.1925586,-67.1547404",51,0,0,0,0,0,19,0,0
+"355 Ave. José González Clemente, Mayagüez, PR 00680","Avenida José González Clemente (northbound), 355, Barrio Pueblo, Mayagüez, Puerto Rico, United States","18.1925586,-67.1547404",51,0,0,0,0,0,19,0,0
 "15 Calle Dr. Basora, Mayagüez, PR 00681","Calle Dr. Basora, 15, Barrio Pueblo, Mayagüez, Puerto Rico, United States","18.2026265,-67.1398604",4,0,0,0,0,0,4,0,0
 "975 Ave. Hostos, Mayagüez, PR 00680","Avenida Eugenio María de Hostos, 975, Guanajibo, Mayagüez, Puerto Rico, United States","18.1557231,-67.1417769",576,0,1,0,0,0,35,0,0
 "Calle Colón, Aguada, PR 00602","Calle Colón, Barrio Pueblo, Aguada, Puerto Rico, United States","18.3800789,-67.188614",5,0,0,0,0,0,2,0,0
@@ -30,7 +30,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "PR-625, Arecibo, PR 00612","Carretera al Observatorio de Arecibo, Esperanza, Arecibo, Puerto Rico, United States","18.3442658,-66.7525566",216,0,0,0,0,0,59,0,0
 "Calle Dr. Pedro Albizu Campos, Lares, PR 00669","Calle Dr. Pedro Albizu Campos, Barrio Pueblo, Lares, Puerto Rico, United States","18.2949277,-66.8780236",7,0,0,0,0,0,1,0,0
 "Calle Júpiter, Caguas, PR 00725","Calle Júpiter, Barrio Pueblo, Caguas, Puerto Rico, United States","18.225509,-66.03426",3,0,0,0,0,0,1,0,0
-"59 Ave. José Gautier Benítez, Caguas, PR 00725","Avenida José Gautier Benítez, 59, Barrio Pueblo, Caguas, Puerto Rico, United States","18.2290533,-66.035852",21,0,0,0,0,0,3,0,0
+"59 Ave. José Gautier Benítez, Caguas, PR 00725","Avenida José Gautier Benítez, 59, Barrio Pueblo, Caguas, Puerto Rico, United States","18.2290533,-66.035852",51,0,0,0,0,0,3,0,0
 "Calle Alejandro Tapia y Rivera, Caguas, PR 00725","Calle Alejandro Tapia y Rivera, Barrio Pueblo, Caguas, Puerto Rico, United States","18.237649,-66.036131",4,0,0,0,0,0,4,0,0
 "PR-3, Carolina, PR 00987","Avenida Regimiento 65 de Infantería, Trujillo Bajo, Carolina, Puerto Rico, United States","18.3767965,-65.9492177",49,0,0,0,0,0,15,0,0
 "Ave. Fernández Juncos, Carolina, PR 00985","Avenida Manuel Fernández Juncos, Barrio Pueblo, Carolina, Puerto Rico, United States","18.3813881,-65.9557135",4,0,0,0,0,0,4,0,0
@@ -45,13 +45,13 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Calle José de Diego, Guaynabo, PR 00969","Calle José de Diego, Barrio Pueblo, Guaynabo, Puerto Rico, United States","18.3585373,-66.1124966",14,0,1,0,0,0,3,0,0
 "449 Calle Carlos Lebrón, Vieques, PR 00765","Calle Carlos Le Brun, 449, Isabel II, Vieques, Puerto Rico, United States","18.1496678,-65.4415866",2,0,0,0,1,0,2,0,0
 "2006 Calle Loíza, San Juan, PR 00911","Calle Loíza, 2006, Santurce, San Juan, Puerto Rico, United States","18.4510052,-66.0544583",3,0,0,0,0,0,2,0,0
-"357 Ave. Ponce de León, Hato Rey, San Juan, PR 00918","Avenida Juan Ponce de León, 357, Hato Rey Central, San Juan, Puerto Rico, United States","18.4218162,-66.0571526",38,0,1,0,0,0,4,0,0
+"357 Ave. Ponce de León, Hato Rey, San Juan, PR 00918","Avenida Juan Ponce de León, 357, Hato Rey Central, San Juan, Puerto Rico, United States","18.4218162,-66.0571526",38,0,0,0,0,0,4,0,0
 "Ave. Fernández Juncos, San Juan, PR 00901","Avenida Manuel Fernández Juncos, Viejo San Juan, San Juan, Puerto Rico, United States","18.4628125,-66.0935625",459,0,1,0,0,1,2,0,0
 "Ave. San Patricio, San Juan, PR 00921","Avenida San Patricio, Puerto Nuevo, San Juan, Puerto Rico, United States","18.3933184,-66.0842952",77,0,1,0,0,0,3,0,0
-"Ave. Lomas Verdes, Bayamón, PR 00959","Avenida Lomas Verdes, Juan Sánchez, Bayamón, Puerto Rico, United States","18.3836108,-66.1407912",60,0,0,0,0,0,5,0,0
+"Ave. Lomas Verdes, Bayamón, PR 00959","Avenida Lomas Verdes (westbound), Juan Sánchez, Bayamón, Puerto Rico, United States","18.3836108,-66.1407912",60,0,0,0,0,0,5,0,0
 "Ave. Degetau, Caguas, PR 00725","Avenida Degetau, Barrio Pueblo, Caguas, Puerto Rico, United States","18.2225,-66.0402778",53,0,0,0,0,0,3,0,0
 "Ave. Los Veteranos, Guayama, PR 00784","Avenida Los Veteranos, Barrio Pueblo, Guayama, Puerto Rico, United States","17.9792677,-66.0988635",114,0,0,0,0,0,4,0,0
 "Ave. San José, Aibonito, PR 00705","Avenida San José, Barrio Pueblo, Aibonito, Puerto Rico, United States","18.1408125,-66.2608125",38,0,0,0,0,0,4,0,0
 "1307 Carr. 172, Cidra, PR 00739","Calle Antonio R. Barceló, 1307, Bayamón, Cidra, Puerto Rico, United States","18.1779928,-66.1557602",73,0,1,0,1,1,4,0,0
-"PR-116, Guánica, PR 00653","Carretera Manuel ""Pito"" Pagán Ramírez, Ciénagas, Guánica, Puerto Rico, United States","17.9774658,-66.9077193",83,0,1,0,0,0,3,0,0
+"PR-116, Guánica, PR 00653","Carretera Manuel ""Pito"" Pagán Ramírez (eastbound), Ciénagas, Guánica, Puerto Rico, United States","17.9774658,-66.9077193",83,0,1,0,0,0,3,0,0
 "PR-187, Loíza, PR 00772","Ruta de la Tradición Loiceña, Barrio Pueblo, Loíza, Puerto Rico, United States","18.4331393,-65.8763325",15,0,0,0,0,1,5,0,0

@@ -1067,8 +1067,9 @@ fn _01_30_query_countries_narrows_the_cli_to_the_bases_named() {
 #[test]
 #[ignore]
 fn _01_31_the_text_query_matches_are_exactly_these() {
-  // every match, whole and in order: the two ways of the street touch, so they answer as one
-  // street, and the id of a match is the path it took, root to leaf
+  // every match, whole and in order: the two ways of the street touch, one driven one way and the
+  // other both ways, so the street answers once for each, and the id of a match is the path it took,
+  // root to leaf
   let result = world().run(&[TEXT_QUERY]);
   world().assert_exact(
     &Value::Array(matches(&result).clone()),
@@ -1121,7 +1122,7 @@ fn _01_31_the_text_query_matches_are_exactly_these() {
         "id": "br.r59470.r298204.r298442.r4282882.w255710390",
         "latitude": -23.9694,
         "longitude": -46.3175,
-        "score": 89.87,
+        "score": 89.912,
         "similarity": 1.0,
       },
     ]),

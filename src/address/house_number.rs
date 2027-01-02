@@ -1,14 +1,17 @@
-use geo::Point;
+use geo::{Geometry, Point};
+use std::cmp::Ordering;
 use std::collections::HashMap;
 
-use super::entity::query_house_number;
+use super::entity::{match_sources, query_house_number};
+use super::street::divided_streets;
 use crate::admin_level::level;
 use crate::admin_level::repository::admin_area_row;
 use crate::admin_level::spatial_index::nearest_street;
 use crate::house_number::repository::stored_number;
+use crate::house_number::resolution::{divided_street, numbered_row};
 use crate::house_number::value::house_number;
 use crate::house_number::{
-  house_number_origin, house_number_policy, house_number_resolution, house_numbers, policy,
+  house_number_origin, house_number_resolution, house_numbers, policy,
   resolution, token,
 };
 
@@ -18,6 +21,73 @@ const REFERENCED_NUMBER_BONUS: f64 = 0.01;
 pub(super) struct placed_number {
   pub similarity_bonus: f64,
   pub resolution: house_number_resolution,
+  pub is_on_the_row: bool,
+  pub gap_to_the_nearest_known: u32,
+}
+
+impl placed_number {
+  pub(super) fn by_closeness(&self, other: &placed_number) -> Ordering {
+    (other.is_on_the_row.cmp(&self.is_on_the_row))
+      .then(self.gap_to_the_nearest_known.cmp(&other.gap_to_the_nearest_known))
+      .then(
+        (self.resolution.off_the_ruler_in_meters)
+          .total_cmp(&other.resolution.off_the_ruler_in_meters),
+      )
+  }
+}
+
+fn gap_to_the_nearest_known(wanted: &house_number, known: &[stored_number]) -> u32 {
+  let Some(wanted) = wanted.leading_value() else {
+    return u32::MAX;
+  };
+  known
+    .iter()
+    .filter_map(|stored| Some(stored.number.leading_value()?.abs_diff(wanted)))
+    .min()
+    .unwrap_or(u32::MAX)
+}
+
+struct street_numbers<'s> {
+  by_row: HashMap<i64, Vec<stored_number>>,
+  divided: HashMap<i64, divided_street<'s>>,
+}
+
+impl<'s> street_numbers<'s> {
+  fn load(house_numbers: &house_numbers, ids: &[i64], streets: &'s divided_streets) -> Self {
+    let mut wanted: Vec<i64> = ids.iter().copied().chain(streets.row_ids()).collect();
+    wanted.sort_unstable();
+    wanted.dedup();
+    let by_row = house_numbers.numbers_by_admin_level(&wanted);
+    let divided = streets
+      .geometries()
+      .map(|(street_id, geometry)| {
+        let known = streets.rows[&street_id]
+          .iter()
+          .filter_map(|row| by_row.get(&row.id))
+          .flatten()
+          .cloned()
+          .collect();
+        (street_id, divided_street::of(geometry, known))
+      })
+      .collect();
+    street_numbers {
+      by_row,
+      divided,
+    }
+  }
+
+  fn row<'a>(
+    &'a self,
+    id: i64,
+    sources: &match_sources,
+    geometry: &'a Geometry<f64>,
+  ) -> numbered_row<'a> {
+    numbered_row {
+      known: self.by_row.get(&id).map_or(&[], Vec::as_slice),
+      geometry,
+      street: sources.street_id_of(id).and_then(|street_id| self.divided.get(&street_id)),
+    }
+  }
 }
 
 fn similarity_bonus(wanted: &house_number, resolution: &house_number_resolution) -> f64 {
@@ -38,29 +108,29 @@ fn similarity_bonus(wanted: &house_number, resolution: &house_number_resolution)
 pub(super) fn from_query(
   house_numbers: &house_numbers,
   query: &str,
-  streets: &[&admin_area_row],
-  policy_of: impl Fn(i64) -> house_number_policy,
+  records: &[&admin_area_row],
+  streets: &divided_streets,
+  sources: &match_sources,
 ) -> HashMap<i64, placed_number> {
-  if streets.is_empty() || !token::has_house_number(query, &policy::EVERY_SHAPE) {
+  if records.is_empty() || !token::has_house_number(query, &policy::EVERY_SHAPE) {
     return HashMap::new();
   }
-  let street_ids: Vec<i64> = streets.iter().map(|street| street.id).collect();
-  let by_street = house_numbers.numbers_by_admin_level(&street_ids);
-  let no_numbers: Vec<stored_number> = Vec::new();
+  let ids: Vec<i64> = records.iter().map(|street| street.id).collect();
+  let numbers = street_numbers::load(house_numbers, &ids, streets);
+  let policy = sources.house_number_policy();
 
-  streets
+  records
     .iter()
     .filter_map(|street| {
-      let policy = policy_of(street.id);
       let wanted = token::first_house_number(query, &street.name, &policy)?;
-      let known = by_street.get(&street.id).unwrap_or(&no_numbers);
-      let geometry = street.wkb.as_ref()?.geometry();
-      let resolution = resolution::place(&wanted, known, geometry, &policy)?;
-      let similarity_bonus = similarity_bonus(&wanted, &resolution);
+      let row = numbers.row(street.id, sources, street.wkb.as_ref()?.geometry());
+      let resolution = resolution::place(&wanted, &row, &policy)?;
       Some((
         street.id,
         placed_number {
-          similarity_bonus,
+          is_on_the_row: resolution.number == wanted,
+          similarity_bonus: similarity_bonus(&wanted, &resolution),
+          gap_to_the_nearest_known: gap_to_the_nearest_known(&wanted, row.known),
           resolution,
         },
       ))
@@ -72,19 +142,18 @@ pub(super) fn at_point(
   house_numbers: &house_numbers,
   input_pt: Point<f64>,
   candidates: &[nearest_street],
-  policy_of: impl Fn(i64) -> house_number_policy,
+  streets: &divided_streets,
+  sources: &match_sources,
 ) -> HashMap<i64, house_number_resolution> {
-  let street_ids: Vec<i64> = candidates.iter().map(|c| c.id).collect();
-  let by_street = house_numbers.numbers_by_admin_level(&street_ids);
-  let no_numbers: Vec<stored_number> = Vec::new();
+  let ids: Vec<i64> = candidates.iter().map(|c| c.id).collect();
+  let numbers = street_numbers::load(house_numbers, &ids, streets);
+  let policy = sources.house_number_policy();
 
   candidates
     .iter()
     .filter_map(|c| {
-      let policy = policy_of(c.id);
-      let known = by_street.get(&c.id).unwrap_or(&no_numbers);
-      resolution::number_at(input_pt, c.closest_point, known, &c.geometry, &policy)
-        .map(|read| (c.id, read))
+      let row = numbers.row(c.id, sources, &c.geometry);
+      resolution::number_at(input_pt, c.closest_point, &row, &policy).map(|read| (c.id, read))
     })
     .collect()
 }
@@ -93,18 +162,17 @@ pub(super) fn on_street(
   house_numbers: &house_numbers,
   number: &str,
   street: &admin_area_row,
-  policy: &house_number_policy,
+  streets: &divided_streets,
+  sources: &match_sources,
 ) -> Option<house_number_resolution> {
   if street.admin_level != level::street {
     return None;
   }
-  let wanted = house_number::recognize(number, policy)?;
-  let known = house_numbers
-    .numbers_by_admin_level(&[street.id])
-    .remove(&street.id)
-    .unwrap_or_default();
-  let geometry = street.wkb.as_ref()?.geometry();
-  resolution::place(&wanted, &known, geometry, policy)
+  let policy = sources.house_number_policy();
+  let wanted = house_number::recognize(number, &policy)?;
+  let numbers = street_numbers::load(house_numbers, &[street.id], streets);
+  let row = numbers.row(street.id, sources, street.wkb.as_ref()?.geometry());
+  resolution::place(&wanted, &row, &policy)
 }
 
 pub(super) fn reported(resolution: &house_number_resolution) -> query_house_number {

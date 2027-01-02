@@ -4,14 +4,14 @@ use crate::common::leaf::{MAP_COLUMNS, MAP_ROWS, assert_the_map_fits, leaf, leaf
 use crate::common::query::{first, matches, name_at};
 use crate::extract::REGENERATE;
 use crate::general::world;
-use crate::street_merge::{TEXT_QUERY, way};
+use crate::street_merge::{EUCLIDES_GONZAGA_QUERY, way};
 
 const COUNTRY: u64 = 1;
 const CITY: u64 = 3;
 const NEIGHBORHOOD: u64 = 5;
 const STREET: u64 = 10;
 
-const CASTRO_ALVES_PATH: &str = "Brasil/São Paulo/Santos/Embaré/Rua Castro Alves";
+const EUCLIDES_PATH: &str = "Brasil/São Paulo/Santos/Gonzaga/Rua Euclides da Cunha";
 // the rua professor torres homem of embaré carries the post code 11025-020
 const POST_CODED_PATH: &str = "Brasil/São Paulo/Santos/Embaré/Rua Professor Torres Homem";
 const POST_CODED_QUERY: &str = "rua professor torres homem, embare, santos";
@@ -27,7 +27,7 @@ const NO_NEIGHBOURHOOD_PATH: &str =
 const NO_NEIGHBOURHOOD_QUERY: &str = "rua euclides de campos, santos";
 // avenida santos dumont, straight under guarujá, is folded from 86 ways, the most of the fixture
 const MANY_WAYS_PATH: &str = "Brasil/São Paulo/Guarujá/no neighborhood/Avenida Santos Dumont";
-const MANY_WAYS_STREET: u64 = 48_452_718;
+const MANY_WAYS_STREET: u64 = 48_452_901;
 
 fn row(level: &str, inside: &str, name: &str) -> (String, String, String) {
   (level.to_string(), inside.to_string(), name.to_string())
@@ -292,13 +292,13 @@ fn _00_05_the_tui_lists_the_roots_and_the_folders_of_a_path_when_stdout_is_not_a
   let rows = listed(&state.stdout);
   assert_eq!(
     rows.first(),
-    Some(&row("city", "2054", "no city")),
+    Some(&row("city", "2196", "no city")),
     "the places lacking a city come first, in a folder of their own; {REGENERATE}"
   );
   assert_eq!(rows.len() - 1, 12, "{REGENERATE}");
   assert!(rows[1..].iter().all(|(level, _, _)| level == "city"));
   assert!(
-    rows.contains(&row("city", "203", "Santos")),
+    rows.contains(&row("city", "208", "Santos")),
     "a city counts the places directly inside it; {REGENERATE}"
   );
 
@@ -307,7 +307,7 @@ fn _00_05_the_tui_lists_the_roots_and_the_folders_of_a_path_when_stdout_is_not_a
   let rows = listed(&santos.stdout);
   assert_eq!(
     rows.first(),
-    Some(&row("neighborhood", "170", "no neighborhood")),
+    Some(&row("neighborhood", "175", "no neighborhood")),
     "the streets lacking a neighbourhood come first, in a folder of their own; {REGENERATE}"
   );
   assert_eq!(rows.len() - 1, 33, "{REGENERATE}");
@@ -326,7 +326,7 @@ fn _00_05_the_tui_lists_the_roots_and_the_folders_of_a_path_when_stdout_is_not_a
   let outside = w.geolite(&["tui", "Brasil/São Paulo/Santos/no neighborhood"]);
   assert_eq!(outside.status, 0, "stderr: {}", outside.stderr);
   let rows = listed(&outside.stdout);
-  assert_eq!(rows.len(), 170, "{REGENERATE}");
+  assert_eq!(rows.len(), 175, "{REGENERATE}");
   assert!(
     rows
       .iter()
@@ -403,15 +403,15 @@ fn _01_00_the_tui_refuses_an_unknown_path() {
 #[ignore]
 fn _01_01_the_tui_prints_the_address_and_the_map_of_a_street_when_stdout_is_not_a_terminal() {
   let w = world();
-  let leaf = leaf_of(&w.geolite(&["tui", CASTRO_ALVES_PATH]));
-  let answered = first(&w.run(&[TEXT_QUERY])).clone();
+  let leaf = leaf_of(&w.geolite(&["tui", EUCLIDES_PATH]));
+  let answered = first(&w.run(&[EUCLIDES_GONZAGA_QUERY])).clone();
 
   assert_eq!(
     leaf.own_names(),
     ["name", "label", "country code", "point", "osm ways", "id"],
     "{REGENERATE}"
   );
-  assert_eq!(leaf.field("name"), Some("Rua Castro Alves"));
+  assert_eq!(leaf.field("name"), Some("Rua Euclides da Cunha"));
   assert_eq!(leaf.field("label"), answered["friendly_name"].as_str());
   assert_eq!(leaf.field("id"), answered["id"].as_str());
   assert_eq!(leaf.field("country code"), Some("BR"));
@@ -421,7 +421,7 @@ fn _01_01_the_tui_prints_the_address_and_the_map_of_a_street_when_stdout_is_not_
   );
   assert_eq!(
     leaf.field("osm ways"),
-    Some("255710390, 729205713"),
+    Some("38791238, 483127426, 483127429, 858402097, 858402098"),
     "{REGENERATE}"
   );
   assert_eq!(
@@ -430,10 +430,10 @@ fn _01_01_the_tui_prints_the_address_and_the_map_of_a_street_when_stdout_is_not_
       ("2 (country)", "Brasil (relation 59470)"),
       ("4 (state)", "São Paulo (relation 298204)"),
       ("8 (city)", "Santos (relation 298442)"),
-      ("10 (neighborhood)", "Embaré (relation 4282882)"),
+      ("10 (neighborhood)", "Gonzaga (relation 4282884)"),
       (
         "12 (street)",
-        "Rua Castro Alves (ways 255710390, 729205713)"
+        "Rua Euclides da Cunha (ways 38791238, 483127426, 483127429, 858402097, 858402098)"
       ),
     ],
     "{REGENERATE}"
@@ -452,13 +452,13 @@ fn _01_01_the_tui_prints_the_address_and_the_map_of_a_street_when_stdout_is_not_
 #[test]
 #[ignore]
 fn _01_02_the_tui_refuses_a_path_below_the_deepest_level() {
-  let below = format!("{CASTRO_ALVES_PATH}/Nowhere");
+  let below = format!("{EUCLIDES_PATH}/Nowhere");
   let out = world().geolite(&["tui", &below]);
   assert_eq!(out.status, 1, "stderr: {}", out.stderr);
   assert!(
-    out
-      .stderr
-      .contains("no 'Nowhere' under 'Brasil / São Paulo / Santos / Embaré / Rua Castro Alves'"),
+    out.stderr.contains(
+      "no 'Nowhere' under 'Brasil / São Paulo / Santos / Gonzaga / Rua Euclides da Cunha'"
+    ),
     "stderr: {}",
     out.stderr
   );

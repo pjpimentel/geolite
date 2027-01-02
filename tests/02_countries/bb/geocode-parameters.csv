@@ -20,7 +20,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "University Rd, Cave Hill, St. Michael","University Road, Saint Michael, Barbados","13.1356165,-59.6307766",45,0,0,0,0,0,8,0,0
 "Pavilion Rd, Bank Hall, St. Michael","Pavillion Road, Saint Michael, Barbados","13.1077949,-59.6106416",6,0,0,0,0,0,6,0,0
 "Bush Hill, Garrison, St. Michael BB11000","Bush Hill, Bridgetown, Saint Michael, Barbados","13.0829765,-59.6037913",40,0,0,0,0,0,0,1,0
-"Lower Broad Street, Bridgetown BB11009","Lower Broad Street, Bridgetown, Saint Michael, Barbados","13.098085,-59.616897",8,0,0,0,0,0,6,0,0
+"Lower Broad Street, Bridgetown BB11009","Lower Broad Street (eastbound), Bridgetown, Saint Michael, Barbados","13.098085,-59.616897",8,0,0,0,0,0,6,0,0
 "Black Rock Main Rd, St. Michael","Black Rock Road, Saint Michael, Barbados","13.1273036,-59.6281061",26,0,0,0,0,0,3,0,0
 "Upper Collymore Rock, St. Michael","Collymore Rock Road, Saint Michael, Barbados","13.0934231,-59.5923117",39,0,0,0,0,0,5,0,0
 "Highway 7, Hastings, Christ Church","Hastings Road, Christ Church, Barbados","13.0739225,-59.5938292",13,0,0,0,1,0,2,0,0

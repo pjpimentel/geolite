@@ -458,7 +458,7 @@ fn _01_01_a_street_keeps_the_post_code_of_its_way_and_its_label_ends_with_it() {
   assert_eq!(post_code.as_deref(), Some("11380-500"), "{REGENERATE}");
   assert_eq!(
     friendly_name("11380-500"),
-    "Avenida Monteiro Lobato, São Paulo, Brasil, 11380-500"
+    "Avenida Monteiro Lobato (sentido sul), São Paulo, Brasil, 11380-500"
   );
   let with_post_code = ids_where(
     &conn,
@@ -655,10 +655,10 @@ fn _03_01_a_post_code_finds_its_street_in_both_written_forms() {
     let top = first(&result);
     assert_eq!(
       name_at(top, 12).as_deref(),
-      Some("Avenida Monteiro Lobato"),
+      Some("Avenida Monteiro Lobato (sentido sul)"),
       "{query}: {top}"
     );
-    assert_eq!(street_way_of(top), 48_458_023, "{query}; {REGENERATE}");
+    assert_eq!(street_way_of(top), 360_940_239, "{query}; {REGENERATE}");
   }
 }
 

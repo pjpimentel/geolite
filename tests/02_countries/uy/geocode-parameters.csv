@@ -1,6 +1,6 @@
 input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
 "doctor javier barrios amorin 1488, montevideo, uruguay","Doctor Javier Barrios Amorín, 1488, Montevideo, Montevideo, Uruguay","-34.9028853,-56.1854687",2,0,0,0,0,0,2,0,0
-"general artigas 644, aigua, uruguay","General Artigas, 644, Aiguá, Maldonado, Uruguay, 20500","-34.2027263,-54.7678294",2,0,0,0,0,0,2,0,0
+"general artigas 644, aigua, uruguay","General Artigas (southbound), 644, Aiguá, Maldonado, Uruguay, 20500","-34.2027263,-54.7678294",2,0,0,0,0,0,2,0,0
 "rincon 1513, young, uruguay","Rincón, 1513, Young, Río Negro, Uruguay, 65100","-32.704628,-57.6361093",3,0,0,0,0,0,3,0,0
 "18 de julio 338, tacuarembo, uruguay","18 de Julio, 338, Tacuarembó, Tacuarembó, Uruguay, 45000","-31.7161841,-55.9833338",2,0,0,0,0,0,2,0,0
 "doctor pedro ferrer 1551, castillos, uruguay","Doctor Pedro Ferrer, 1551, Castillos, Rocha, Uruguay, 27200","-34.1982297,-53.8538693",2,0,0,0,0,0,2,0,0
@@ -14,7 +14,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "brasil 511, salto, uruguay","Brasil, 511, Salto, Salto, Uruguay, 50000","-31.3857947,-57.9690985",2,0,0,0,0,0,2,0,0
 "brigadier general manuel oribe 775, durazno, uruguay","Brigadier General Manuel Oribe, 775, Durazno, Durazno, Uruguay, 97000","-33.3802359,-56.5229959",2,0,0,0,0,0,2,0,0
 "del comercio 77, colonia del sacramento, uruguay","Del Comercio, 77, Colonia del Sacramento, Colonia, Uruguay, 70000","-34.4722801,-57.8524707",11,0,0,0,0,0,2,0,0
-"bulevar espana 2769, montevideo, uruguay","Bulevar España, 2769, Montevideo, Montevideo, Uruguay","-34.9139858,-56.1529557",2,0,0,0,0,0,2,0,0
+"bulevar espana 2769, montevideo, uruguay","Bulevar España (westbound), 2769, Montevideo, Montevideo, Uruguay","-34.9139858,-56.1529557",2,0,0,0,0,0,2,0,0
 "washington barbot 283, colonia del sacramento, uruguay","Washington Barbot, 283, Colonia del Sacramento, Colonia, Uruguay, 70000","-34.4691512,-57.8486165",2,0,0,0,0,0,2,0,0
 "roosevelt 639, minas, uruguay","Roosevelt, 639, Minas, Lavalleja, Uruguay, 30000","-34.3778383,-55.2389317",2,0,0,0,0,0,2,0,0
 "paraguay 3272, fray bentos, uruguay","Paraguay, 3272, Fray Bentos, Río Negro, Uruguay, 65000","-33.1137117,-58.3149473",2,0,0,0,0,0,2,0,0
