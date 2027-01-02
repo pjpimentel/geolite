@@ -177,6 +177,13 @@ pub(crate) fn served_bases(data_path: &str, single: Option<&base_files>) -> Vec<
   }
   for base in &bases {
     require_sqlite(&base.sqlite);
+    if !base.is_named_by_country() {
+      eprintln!(
+        "\x1b[1;31merror\x1b[0m: the name of {} says no country — a base is `<iso>.geolite` or `<iso>/data.sqlite3`, e.g. `br.geolite`",
+        base.sqlite
+      );
+      std::process::exit(1);
+    }
   }
   bases
 }

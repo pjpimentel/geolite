@@ -92,6 +92,7 @@ pub fn command_handler_build(
     None,
     false,
     None,
+    crate::presets::DEFAULT.geometry_precision,
   );
 
   println!();

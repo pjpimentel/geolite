@@ -15,7 +15,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "35 Cork St, Roseau, Dominica","Cork Street, 35, Roseau, Saint George Parish, Dominica","15.2991411,-61.3865572",2,0,0,0,0,0,1,0,0
 "68 Cork St, Roseau, Dominica","Cork Street, 68, Roseau, Saint George Parish, Dominica","15.300272,-61.385049",3,0,0,0,0,0,2,0,0
 "7 King George V St, Roseau, Dominica","King George V Street, 7, Roseau, Saint George Parish, Dominica","15.2971201,-61.3872946",2,0,0,0,0,0,1,0,0
-"41 King George V St, Roseau 00109-800, Dominica","King George V Street, 41, Roseau, Saint George Parish, Dominica","15.297673,-61.3867881",14,0,0,0,0,0,1,0,0
+"41 King George V St, Roseau 00109-800, Dominica","King George V Street, 41, Roseau, Saint George Parish, Dominica","15.297673,-61.3867881",13,0,0,0,0,0,1,0,0
 "65 King George V St, Roseau, Dominica","King George V Street, 65, Roseau, Saint George Parish, Dominica","15.2996191,-61.3850988",4,0,0,0,0,0,4,0,0
 "43 Kennedy Ave, Roseau, Dominica","Kennedy Avenue, 43, Roseau, Saint George Parish, Dominica","15.2997839,-61.3871475",2,0,0,0,0,0,1,0,0
 "44 River St, Roseau, Dominica","River Street, 44, Roseau, Saint George Parish, Dominica","15.3009879,-61.3876306",2,0,0,0,0,0,1,0,0

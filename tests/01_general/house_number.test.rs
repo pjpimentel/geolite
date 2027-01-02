@@ -2,11 +2,12 @@ use std::path::Path;
 
 use crate::admin_level::{admin_levels_at, index_at};
 use crate::common::harness::{decode_wkb, output, plain, query_at, relabel_country, world};
+use crate::common::house_numbers::{append, synthetic};
 use crate::common::query::{first, levels_of, matches, street_way};
 use crate::extract::{REGENERATE, count, extracted, scratch, stage};
 use crate::general::world;
 use crate::street_merge::{APART_WAYS, LOWER_WAY, indexed_and_merged, resolved, way};
-use geo::{Distance, Euclidean, Geometry};
+use geo::{Distance, Euclidean, Geometry, Point};
 use serde_json::{Value, json};
 
 pub(crate) const HOUSE_NUMBERS: i64 = 473;
@@ -18,10 +19,10 @@ const NUMBERED_STREET: &str = "rua januario dos santos, santos";
 const NUMBERED_STREET_ID: i64 = 256_305_358;
 const INJECTED_STREET: &str = "Rua Januário dos Santos";
 const INJECTED_POINT: (f64, f64) = (-23.98202, -46.31005);
-const FIRST_INJECTED_NODE: i64 = 9_000_000_001;
+pub(crate) const FIRST_INJECTED_NODE: i64 = 9_000_000_001;
 pub(crate) const NODE_OF_197: u64 = 2_061_634_141;
 
-fn house_numbers_at(w: &world, dir: &Path, extra: &[&str]) -> output {
+pub(crate) fn house_numbers_at(w: &world, dir: &Path, extra: &[&str]) -> output {
   let mut args = vec!["exec", "extract-osm-house-numbers"];
   args.extend_from_slice(extra);
   stage(w, dir, &args)
@@ -35,14 +36,14 @@ fn streets(w: &world, name: &str) -> scratch {
 }
 
 // the streets and the house numbers of the fixture
-fn linked(w: &world, name: &str) -> (scratch, output) {
+pub(crate) fn linked(w: &world, name: &str) -> (scratch, output) {
   let s = streets(w, name);
   let out = house_numbers_at(w, &s.dir, &[]);
   (s, out)
 }
 
 // the streets and the house numbers of a scratch, indexed so that the scratch can be queried
-fn indexed(w: &world, name: &str) -> scratch {
+pub(crate) fn indexed(w: &world, name: &str) -> scratch {
   let (s, _) = linked(w, name);
   for index in ["admin-levels-hierarchy", "addresses"] {
     index_at(w, &s.dir, index);
@@ -102,9 +103,8 @@ fn assert_full_table(s: &scratch) {
   );
 }
 
-// the streets of the fixture, then one node per number on the numbered street, then the house
-// numbers: the shapes the fixture never brings, through the real stage
-fn injected(w: &world, name: &str, numbers: &[&str]) -> (scratch, output) {
+// one node per number on the numbered street: the shapes the fixture never brings
+pub(crate) fn inject(s: &scratch, numbers: &[&str]) {
   const SQL_INSERT_NODE: &str = "
     INSERT INTO osm_nodes (
       id,
@@ -117,30 +117,34 @@ fn injected(w: &world, name: &str, numbers: &[&str]) -> (scratch, output) {
     )
   ";
 
-  let s = streets(w, name);
-  {
-    let conn = rusqlite::Connection::open(s.dir.join("osm_data.sqlite3"))
-      .expect("failed to open the scratch osm data for writing");
-    for (offset, number) in numbers.iter().enumerate() {
-      let payload = json!({
-        "lat": INJECTED_POINT.0,
-        "lon": INJECTED_POINT.1,
-        "tags": { "addr:housenumber": number, "addr:street": INJECTED_STREET }
-      })
-      .to_string();
-      conn
-        .execute(
-          SQL_INSERT_NODE,
-          rusqlite::params![FIRST_INJECTED_NODE + offset as i64, payload],
-        )
-        .expect("failed to insert the node");
-    }
+  let conn = rusqlite::Connection::open(s.dir.join("osm_data.sqlite3"))
+    .expect("failed to open the scratch osm data for writing");
+  for (offset, number) in numbers.iter().enumerate() {
+    let payload = json!({
+      "lat": INJECTED_POINT.0,
+      "lon": INJECTED_POINT.1,
+      "tags": { "addr:housenumber": number, "addr:street": INJECTED_STREET }
+    })
+    .to_string();
+    conn
+      .execute(
+        SQL_INSERT_NODE,
+        rusqlite::params![FIRST_INJECTED_NODE + offset as i64, payload],
+      )
+      .expect("failed to insert the node");
   }
+}
+
+// the streets of the fixture, then the numbers injected, then the house numbers through the real
+// stage
+pub(crate) fn injected(w: &world, name: &str, numbers: &[&str]) -> (scratch, output) {
+  let s = streets(w, name);
+  inject(&s, numbers);
   let out = house_numbers_at(w, &s.dir, &[]);
   (s, out)
 }
 
-fn injected_numbers(conn: &rusqlite::Connection, count: usize) -> Vec<(i64, String)> {
+pub(crate) fn injected_numbers(conn: &rusqlite::Connection, count: usize) -> Vec<(i64, String)> {
   const SQL_INJECTED_NUMBERS: &str = "
     SELECT node_id, number
     FROM house_numbers
@@ -295,8 +299,8 @@ fn _00_04_every_stored_point_lies_on_its_street() {
       panic!("a house number is a point and a street is a line");
     };
     assert!(
-      Euclidean.distance(&point, &street) < 1e-7,
-      "the stored point must lie on its street, within the 1e-7 degree grid it is stored on"
+      Euclidean.distance(&point, &street) < 1e-5,
+      "the stored point must lie on its street, within the 1e-5 degree grid it is stored on"
     );
   }
 }
@@ -393,6 +397,66 @@ fn _00_08_the_intermediary_data_cannot_be_deleted_before_the_house_numbers_are_l
   assert!(s.dir.join("osm_data.sqlite3").is_file());
 }
 
+// 00.09. of the streets of one kind and name, a number is linked to the nearest
+#[test]
+#[ignore]
+fn _00_09_a_number_is_linked_to_the_nearest_street_of_its_name() {
+  const SQL_LINKS: &str = "
+    SELECT
+      n.payload ->> 'lon',
+      n.payload ->> 'lat',
+      h.admin_level_id
+    FROM house_numbers h
+    JOIN osm_data.osm_nodes n ON n.id = h.node_id
+  ";
+  const SQL_NAMESAKES: &str = "
+    SELECT
+      namesake.id,
+      namesake.wkb
+    FROM admin_levels linked
+    JOIN admin_levels namesake
+      ON namesake.name = linked.name
+      AND namesake.street_kind IS linked.street_kind
+    WHERE linked.id = ?1
+  ";
+  const TIE_IN_DEGREES: f64 = 1e-9;
+
+  let w = world();
+  let (s, _) = linked(w, "house_number_nearest_namesake");
+  let conn = s.ledger();
+  let links: Vec<(Point, i64)> = conn
+    .prepare(SQL_LINKS)
+    .expect("failed to prepare the links")
+    .query_map([], |r| Ok((Point::new(r.get(0)?, r.get(1)?), r.get(2)?)))
+    .expect("failed to query the links")
+    .map(|r| r.expect("failed to read a link"))
+    .collect();
+  let mut namesakes = conn
+    .prepare(SQL_NAMESAKES)
+    .expect("failed to prepare the namesakes");
+  let mut chosen_among_several = 0;
+  for (point, street) in links {
+    let distances: Vec<(i64, f64)> = namesakes
+      .query_map([street], |r| Ok((r.get(0)?, r.get::<_, Vec<u8>>(1)?)))
+      .expect("failed to query the namesakes")
+      .map(|r| r.expect("failed to read a namesake"))
+      .map(|(id, wkb)| (id, Euclidean.distance(&point, &decode_wkb(&wkb))))
+      .collect();
+    let (_, own) = distances
+      .iter()
+      .find(|(id, _)| *id == street)
+      .expect("a street is its own namesake");
+    for (id, distance) in &distances {
+      assert!(
+        *own <= distance + TIE_IN_DEGREES,
+        "the number at {point:?} is on {street}, and {id} is nearer"
+      );
+    }
+    chosen_among_several += usize::from(distances.len() > 1);
+  }
+  assert!(chosen_among_several > 0, "{REGENERATE}");
+}
+
 // 01.00. the `#` prefix is a number only where the policy of the country allows it: the world
 // relabelled as colombia reads it, the world itself, brazilian, does not
 #[test]
@@ -428,24 +492,37 @@ fn _01_00_the_hash_prefix_is_a_number_only_under_the_colombia_policy() {
 fn _01_01_a_compound_number_is_read_only_where_the_policy_allows_it() {
   let w = world();
   let s = indexed(w, "house_number_compound");
-  {
-    let conn = rusqlite::Connection::open(s.dir.join("br/data.sqlite3"))
-      .expect("failed to open the scratch database for writing");
-    for (node_id, number, from) in [
-      (9_000_000_001i64, "82-52", "197"),
-      (9_000_000_002, "82-60", "232"),
-    ] {
-      let inserted = conn
-        .execute(
-          "INSERT INTO house_numbers (node_id, admin_level_id, number, wkb, strategy) \
-           SELECT ?1, admin_level_id, ?2, wkb, 0 FROM house_numbers \
-           WHERE admin_level_id = ?3 AND number = ?4",
-          rusqlite::params![node_id, number, NUMBERED_STREET_ID, from],
-        )
-        .expect("failed to insert the compound number");
-      assert_eq!(inserted, 1, "{REGENERATE}");
-    }
-  }
+  let point_of = |number: &str| {
+    let wkb: Vec<u8> = s
+      .ledger()
+      .query_row(
+        "SELECT wkb FROM house_numbers WHERE admin_level_id = ?1 AND number = ?2",
+        rusqlite::params![NUMBERED_STREET_ID, number],
+        |r| r.get(0),
+      )
+      .unwrap_or_else(|e| panic!("no {number} on the street: {e}; {REGENERATE}"));
+    let Geometry::Point(point) = decode_wkb(&wkb) else {
+      panic!("a house number is a point");
+    };
+    point
+  };
+  append(
+    &s.dir.join("br/data.sqlite3"),
+    &[
+      synthetic {
+        node_id: FIRST_INJECTED_NODE as u64,
+        admin_level_id: NUMBERED_STREET_ID,
+        number: "82-52",
+        point: point_of("197"),
+      },
+      synthetic {
+        node_id: FIRST_INJECTED_NODE as u64 + 1,
+        admin_level_id: NUMBERED_STREET_ID,
+        number: "82-60",
+        point: point_of("232"),
+      },
+    ],
+  );
 
   relabel_country(&s.dir, Some("CO"));
   let exact = asked(w, &s.dir, "82-52");
@@ -601,40 +678,20 @@ fn _01_03_a_compound_number_matches_across_its_letter_case_and_separator() {
 #[ignore]
 fn _01_04_the_street_that_knows_the_number_typed_answers_before_its_namesakes() {
   const NAMESAKES: &str = "rua castro alves";
-  const SQL_INSERT: &str = "
-    INSERT INTO house_numbers (
-      node_id,
-      admin_level_id,
-      number,
-      wkb,
-      strategy
-    )
-    SELECT
-      ?1,
-      ?2,
-      '10',
-      wkb,
-      0
-    FROM house_numbers
-    WHERE node_id = ?3
-  ";
-
   let [bare, stored] = APART_WAYS;
   let referenced = LOWER_WAY;
   let w = world();
   let s = resolved(w, "house_number_namesakes");
   indexed_and_merged(w, &s.dir);
-  {
-    let conn = rusqlite::Connection::open(s.dir.join("br/data.sqlite3"))
-      .expect("failed to open the scratch database for writing");
-    let inserted = conn
-      .execute(
-        SQL_INSERT,
-        rusqlite::params![FIRST_INJECTED_NODE, way(stored), NODE_OF_197 as i64],
-      )
-      .expect("failed to insert the number of the street");
-    assert_eq!(inserted, 1, "{REGENERATE}");
-  }
+  append(
+    &s.dir.join("br/data.sqlite3"),
+    &[synthetic {
+      node_id: FIRST_INJECTED_NODE as u64,
+      admin_level_id: way(stored),
+      number: "10",
+      point: Point::new(INJECTED_POINT.1, INJECTED_POINT.0),
+    }],
+  );
   let ranked = |text: &str| -> Vec<u64> {
     matches(&query_at(w, &s.dir, text))
       .iter()

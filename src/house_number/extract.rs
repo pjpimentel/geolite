@@ -50,10 +50,14 @@ impl house_number_link {
       let base = meta.base_of[&(link.street_id.raw() as i64)];
       by_base[base].push(link);
     }
+    let countries = countries_of(&meta.rows);
+    let precision_of = |link: &house_number_link| {
+      crate::presets::for_country(country_of(&countries, link)).geometry_precision
+    };
     let mut processed: u64 = 0;
     for (base, links) in bases.iter().zip(by_base) {
       for chunk in links.chunks(CHUNK_SIZE) {
-        processed += repository::batch_insert_links(base, chunk) as u64;
+        processed += repository::batch_insert_links(base, chunk, precision_of) as u64;
         on_progress(progress_report {
           total: Some(total),
           processed,
@@ -79,18 +83,28 @@ fn load_meta(bases: &[&Connection]) -> street_meta {
 // a value that means "no number" is the country's to name (`s/n` in portuguese and spanish), and
 // the country of a node is the one of the street it was linked to
 fn drop_non_values(links: &mut Vec<house_number_link>, meta: &[street_centre_row]) {
-  let country_of: HashMap<i64, Option<&str>> = meta
-    .iter()
-    .map(|m| (m.id, m.country_iso_code.as_deref()))
-    .collect();
+  let countries = countries_of(meta);
   links.retain(|link| {
-    let iso = country_of
-      .get(&(link.street_id.raw() as i64))
-      .copied()
-      .flatten();
-    let policy = crate::presets::for_country(iso).house_numbers;
+    let policy = crate::presets::for_country(country_of(&countries, link)).house_numbers;
     !link.number.is_dropped(policy.drop_values)
   });
+}
+
+fn countries_of(meta: &[street_centre_row]) -> HashMap<i64, Option<&str>> {
+  meta
+    .iter()
+    .map(|m| (m.id, m.country_iso_code))
+    .collect()
+}
+
+fn country_of<'a>(
+  countries: &HashMap<i64, Option<&'a str>>,
+  link: &house_number_link,
+) -> Option<&'a str> {
+  countries
+    .get(&(link.street_id.raw() as i64))
+    .copied()
+    .flatten()
 }
 
 fn tile_of(lon: f64, lat: f64) -> tile {

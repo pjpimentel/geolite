@@ -16,12 +16,13 @@ pub(super) fn run(
     return None;
   }
   sources.load_leaf_boxes(conn);
-  let record = crate::admin_level::repository::load_full_by_ids(conn, &[id]).pop()?;
+  let record =
+    crate::admin_level::repository::load_full_by_ids(conn, sources.country, &[id]).pop()?;
   let geometry = record.wkb.as_ref()?.geometry();
   let resting = resting_point(&record, geometry, &sources, path)?;
   let placed = match number {
     Some(number) => {
-      let policy = sources.house_number_policy_of(id);
+      let policy = sources.house_number_policy();
       Some(house_number::on_street(conn, number, &record, &policy)?)
     }
     None => None,

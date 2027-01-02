@@ -2,12 +2,25 @@ use std::path::PathBuf;
 
 use crate::admin_level::index_at;
 use crate::common::harness::{open_sqlite_at, world};
-use crate::extract::{copy_fixture, stage};
+use crate::common::query::{first, level_at, matches, name_at};
+use crate::extract::{REGENERATE, copy_fixture, stage};
 use crate::general::world;
-use crate::street_merge::{parents_of, way};
+use crate::street_merge::{EMBARE, GUARUJA, JOSE_MENINO, SAO_PAULO, geometry_of, parents_of, way};
 use geo::{Coord, Geometry, LineString, MultiPolygon, Polygon, coord};
+use rusqlite::Connection;
 
 const COUNTRY: u64 = 1;
+
+const BRASIL: i64 = 118_941;
+const SANTOS: i64 = 596_885;
+const CUBATAO: i64 = 596_875;
+const APARECIDA: i64 = 8_148_001;
+const BOQUEIRAO: i64 = 8_565_761;
+const MARAPE: i64 = 8_565_773;
+const MONTE_CABRAO: i64 = 2_446_148_556;
+const RANGONI_ROAD: i64 = 63_176_392;
+const STATES: usize = 27;
+const PLACE_WAYS: usize = 22;
 
 pub(crate) fn relation(osm_id: u64) -> i64 {
   ((osm_id << 1) | 1) as i64
@@ -15,8 +28,6 @@ pub(crate) fn relation(osm_id: u64) -> i64 {
 
 pub(crate) struct row {
   id: i64,
-  relation_id: Option<i64>,
-  way_id: Option<i64>,
   level: u8,
   name: &'static str,
   geometry: Geometry<f64>,
@@ -38,8 +49,6 @@ pub(crate) fn area(
   ]);
   row {
     id: relation(osm_id),
-    relation_id: Some(osm_id as i64),
-    way_id: None,
     level,
     name,
     geometry: Geometry::MultiPolygon(MultiPolygon(vec![Polygon::new(ring, vec![])])),
@@ -50,8 +59,6 @@ pub(crate) fn street(osm_id: u64, name: &'static str, points: &[[f64; 2]]) -> ro
   let line: Vec<Coord<f64>> = points.iter().map(|p| coord! { x: p[0], y: p[1] }).collect();
   row {
     id: way(osm_id),
-    relation_id: None,
-    way_id: Some(osm_id as i64),
     level: 12,
     name,
     geometry: Geometry::LineString(LineString(line)),
@@ -59,7 +66,7 @@ pub(crate) fn street(osm_id: u64, name: &'static str, points: &[[f64; 2]]) -> ro
 }
 
 fn wkb(geometry: &Geometry<f64>) -> Vec<u8> {
-  crate::common::twkb::encode(geometry)
+  crate::common::twkb::encode(geometry, crate::common::twkb::OSM_PRECISION)
 }
 
 // the chunk index is the cheapest stage that opens the database for writing, which is what creates
@@ -68,8 +75,6 @@ pub(crate) fn resolved_at(w: &world, name: &str, rows: &[row]) -> PathBuf {
   const SQL_INSERT: &str = "
     INSERT INTO admin_levels (
       id,
-      relation_id,
-      way_id,
       admin_level,
       wkb,
       name
@@ -77,9 +82,7 @@ pub(crate) fn resolved_at(w: &world, name: &str, rows: &[row]) -> PathBuf {
       ?1,
       ?2,
       ?3,
-      ?4,
-      ?5,
-      ?6
+      ?4
     )
   ";
 
@@ -108,14 +111,7 @@ pub(crate) fn resolved_at(w: &world, name: &str, rows: &[row]) -> PathBuf {
       conn
         .execute(
           SQL_INSERT,
-          rusqlite::params![
-            row.id,
-            row.relation_id,
-            row.way_id,
-            row.level,
-            wkb(&row.geometry),
-            row.name
-          ],
+          rusqlite::params![row.id, row.level, wkb(&row.geometry), row.name],
         )
         .expect("failed to insert a synthetic row");
     }
@@ -349,4 +345,425 @@ fn _00_06_a_street_on_the_border_of_two_parts_of_a_city_belongs_to_both() {
 
   assert_eq!(parents_of(&conn, way(10)), vec![relation(4), relation(5)]);
   assert_eq!(parents_of(&conn, way(11)), vec![relation(4)]);
+}
+
+// the paths the domain enumerates, climbed here from the edges: most specific first, one per
+// parent, and an empty path for a root
+fn paths_of(conn: &Connection, id: i64) -> Vec<Vec<i64>> {
+  let parents = parents_of(conn, id);
+  if parents.is_empty() {
+    assert!(
+      has_row(conn, id),
+      "no hierarchy row for {id}: a resolved area always has one"
+    );
+    return vec![vec![]];
+  }
+  let mut paths: Vec<Vec<i64>> = Vec::new();
+  for parent in parents {
+    for tail in paths_of(conn, parent) {
+      let mut path = vec![parent];
+      path.extend(tail);
+      paths.push(path);
+    }
+  }
+  paths
+}
+
+fn has_row(conn: &Connection, id: i64) -> bool {
+  conn
+    .query_row(
+      "SELECT COUNT(*) FROM admin_levels_edges WHERE admin_level_id = ?1",
+      [id],
+      |r| r.get::<_, i64>(0),
+    )
+    .expect("failed to count the rows of an area")
+    > 0
+}
+
+fn names_of(conn: &Connection, path: &[i64]) -> Vec<String> {
+  path
+    .iter()
+    .map(|id| {
+      conn
+        .query_row("SELECT name FROM admin_levels WHERE id = ?1", [id], |r| {
+          r.get(0)
+        })
+        .unwrap_or_else(|e| panic!("no admin_levels row {id}: {e}"))
+    })
+    .collect()
+}
+
+// the label is composed at query time now, so the query is where it is read
+fn friendly_name(query: &str) -> String {
+  first(&world().run(&[query]))["friendly_name"]
+    .as_str()
+    .expect("a match must carry a friendly name")
+    .to_string()
+}
+
+fn ids_where(conn: &Connection, sql: &str) -> Vec<i64> {
+  conn
+    .prepare(sql)
+    .expect("failed to prepare")
+    .query_map([], |r| r.get(0))
+    .expect("failed to query")
+    .map(|r| r.expect("failed to read an id"))
+    .collect()
+}
+
+fn street_way_of(m: &serde_json::Value) -> u64 {
+  level_at(m, 12)
+    .and_then(|a| a["osm_way_id"].as_u64())
+    .unwrap_or_else(|| panic!("the top match must be a street: {m}"))
+}
+
+// 01.00. a closed place way becomes a polygon, a clipped boundary stays lines
+#[test]
+#[ignore]
+fn _01_00_a_place_way_closes_into_a_polygon_and_a_clipped_boundary_stays_a_line() {
+  let conn = world().open_sqlite();
+  let place_ways = ids_where(
+    &conn,
+    "SELECT id FROM admin_levels WHERE admin_level = 10 AND id & 1 = 0",
+  );
+  assert_eq!(place_ways.len(), PLACE_WAYS, "{REGENERATE}");
+  assert!(
+    place_ways.contains(&way(1_223_042_714)),
+    "Alemoa is a place way"
+  );
+  for id in &place_ways {
+    assert!(
+      matches!(geometry_of(&conn, *id), Geometry::MultiPolygon(_)),
+      "place way {id} did not close into a polygon"
+    );
+  }
+  assert!(
+    matches!(geometry_of(&conn, CUBATAO), Geometry::MultiLineString(_)),
+    "Cubatão is clipped by the extract and never closes"
+  );
+}
+
+// 01.01. the post code of the way is kept, and the label ends with it
+#[test]
+#[ignore]
+fn _01_01_a_street_keeps_the_post_code_of_its_way_and_its_label_ends_with_it() {
+  let conn = world().open_sqlite();
+  let post_code: Option<String> = conn
+    .query_row(
+      "SELECT post_code FROM admin_levels WHERE id = ?1",
+      [way(48_458_023)],
+      |r| r.get(0),
+    )
+    .expect("the avenue must be extracted");
+  assert_eq!(post_code.as_deref(), Some("11380-500"), "{REGENERATE}");
+  assert_eq!(
+    friendly_name("11380-500"),
+    "Avenida Monteiro Lobato, São Paulo, Brasil, 11380-500"
+  );
+  let with_post_code = ids_where(
+    &conn,
+    "SELECT id FROM admin_levels WHERE admin_level = 12 AND post_code IS NOT NULL",
+  );
+  assert!(with_post_code.len() > 10, "{REGENERATE}");
+}
+
+// 01.02. the id of a row packs the osm element it comes from, a way for every street and
+// a relation for every area but the neighbourhoods, which come from both
+#[test]
+#[ignore]
+fn _01_02_every_row_carries_one_origin_packed_in_its_id() {
+  let conn = world().open_sqlite();
+  for (sql, broken) in [
+    (
+      "SELECT COUNT(*) FROM admin_levels WHERE admin_level = 12 AND (id & 1) = 1",
+      "streets that come from a relation",
+    ),
+    (
+      "SELECT COUNT(*) FROM admin_levels WHERE admin_level < 10 AND (id & 1) = 0",
+      "boundaries that come from a way",
+    ),
+  ] {
+    let count: i64 = conn
+      .query_row(sql, [], |r| r.get(0))
+      .expect("failed to count");
+    assert_eq!(count, 0, "{broken}");
+  }
+}
+
+// 01.03. a boundary whose ring closes is stored as an area, under its own level and name
+#[test]
+#[ignore]
+fn _01_03_a_boundary_that_closes_is_an_area_under_its_level_and_name() {
+  const SQL_SELECT_BOUNDARY: &str = "
+    SELECT
+      admin_level,
+      name
+    FROM admin_levels
+    WHERE id = ?1
+  ";
+
+  let conn = world().open_sqlite();
+  for (id, level, name) in [
+    (BRASIL, 2, "Brasil"),
+    (SAO_PAULO, 4, "São Paulo"),
+    (SANTOS, 8, "Santos"),
+  ] {
+    let stored: (u8, String) = conn
+      .query_row(SQL_SELECT_BOUNDARY, [id], |r| Ok((r.get(0)?, r.get(1)?)))
+      .unwrap_or_else(|e| panic!("{name} is missing from admin_levels: {e}"));
+    assert_eq!(stored, (level, name.to_string()));
+    assert!(
+      matches!(geometry_of(&conn, id), Geometry::MultiPolygon(_)),
+      "{name} is not polygonal: its ring did not close"
+    );
+  }
+}
+
+// 02.00. the country is the root, and every state hangs from it alone
+#[test]
+#[ignore]
+fn _02_00_the_country_is_the_root_and_every_state_hangs_from_it() {
+  let conn = world().open_sqlite();
+  assert_eq!(paths_of(&conn, BRASIL), vec![Vec::<i64>::new()]);
+
+  let states: Vec<i64> = ids_where(
+    &conn,
+    "SELECT id FROM admin_levels WHERE admin_level = 4 ORDER BY name",
+  );
+  assert_eq!(states.len(), STATES, "{REGENERATE}");
+  for id in states {
+    assert_eq!(paths_of(&conn, id), vec![vec![BRASIL]]);
+  }
+}
+
+// 02.01. a boundary that never closed cannot contain anything
+#[test]
+#[ignore]
+fn _02_01_a_clipped_city_never_becomes_an_ancestor() {
+  let conn = world().open_sqlite();
+  assert!(
+    matches!(geometry_of(&conn, CUBATAO), Geometry::MultiLineString(_)),
+    "Cubatão is clipped by the extract; {REGENERATE}"
+  );
+  assert_eq!(
+    paths_of(&conn, way(169_924_327)),
+    vec![vec![SAO_PAULO, BRASIL]],
+    "the street in Cubatão attaches to the state, skipping its city"
+  );
+}
+
+// 02.02. segments with one name under labels of their own
+#[test]
+#[ignore]
+fn _02_02_homonyms_get_ancestries_that_tell_them_apart() {
+  let conn = world().open_sqlite();
+  let segments = ids_where(
+    &conn,
+    "SELECT id FROM admin_levels WHERE name = 'Castro Alves' AND street_kind = 0 ORDER BY id",
+  );
+  let mut ancestries: Vec<String> = segments
+    .iter()
+    .flat_map(|&id| paths_of(&conn, id))
+    .map(|path| names_of(&conn, &path).join(", "))
+    .collect();
+  ancestries.sort_unstable();
+  ancestries.dedup();
+
+  assert_eq!(
+    ancestries,
+    vec![
+      "Embaré, Santos, São Paulo, Brasil",
+      "Guarujá, São Paulo, Brasil",
+      "São Paulo, Brasil",
+    ],
+    "{REGENERATE}"
+  );
+}
+
+// 02.03. an area inside an area of the same level chains through it
+#[test]
+#[ignore]
+fn _02_03_a_neighbourhood_inside_a_neighbourhood_chains_through_it() {
+  let conn = world().open_sqlite();
+  assert_eq!(
+    paths_of(&conn, way(196_616_079)),
+    vec![vec![APARECIDA, SANTOS, SAO_PAULO, BRASIL]],
+    "{REGENERATE}"
+  );
+  let paths = paths_of(&conn, way(185_852_085));
+  assert_eq!(paths.len(), 1);
+  assert_eq!(paths[0].len(), 5);
+  assert_eq!(
+    paths[0][0],
+    way(196_616_079),
+    "the innermost neighbourhood comes first"
+  );
+  assert_eq!(
+    friendly_name("rua aureliano coutinho conjunto habitacional jau"),
+    "Rua Aureliano Coutinho, Conjunto Habitacional Jaú, Aparecida, Santos, São Paulo, Brasil"
+  );
+}
+
+// 02.04. the chain is sparse — no neighbourhood around, straight to the city
+#[test]
+#[ignore]
+fn _02_04_a_street_outside_every_neighbourhood_attaches_to_its_city() {
+  let conn = world().open_sqlite();
+  assert_eq!(
+    paths_of(&conn, way(360_562_735)),
+    vec![vec![SANTOS, SAO_PAULO, BRASIL]],
+    "{REGENERATE}"
+  );
+}
+
+// 02.05. a neighbourhood from a relation and one from a place way resolve alike
+#[test]
+#[ignore]
+fn _02_05_neighbourhoods_from_relations_and_from_ways_resolve_alike() {
+  let conn = world().open_sqlite();
+  let under_santos = vec![vec![SANTOS, SAO_PAULO, BRASIL]];
+  assert_eq!(
+    paths_of(&conn, relation(4_074_000)),
+    under_santos,
+    "{REGENERATE}"
+  );
+  assert_eq!(paths_of(&conn, way(1_223_042_714)), under_santos);
+}
+
+// 03.00. the ancestry is indexed with the name, and tells homonym streets apart; a street
+// that crosses two neighbourhoods answers once under each of them
+#[test]
+#[ignore]
+fn _03_00_the_ancestry_tells_homonym_streets_apart() {
+  for (query, neighbourhood, way) in [
+    ("rua bento de abreu boqueirao", "Boqueirão", 255_734_641),
+    ("rua bento de abreu embare", "Embaré", 255_734_641),
+  ] {
+    let result = world().run(&[query]);
+    let top = first(&result);
+    assert_eq!(name_at(top, 10).as_deref(), Some(neighbourhood), "{query}");
+    assert_eq!(street_way_of(top), way, "{query}; {REGENERATE}");
+  }
+}
+
+// 03.01. the post code is indexed as written and digits-only
+#[test]
+#[ignore]
+fn _03_01_a_post_code_finds_its_street_in_both_written_forms() {
+  for query in ["11380-500", "11380500"] {
+    let result = world().run(&[query]);
+    let top = first(&result);
+    assert_eq!(
+      name_at(top, 12).as_deref(),
+      Some("Avenida Monteiro Lobato"),
+      "{query}: {top}"
+    );
+    assert_eq!(street_way_of(top), 48_458_023, "{query}; {REGENERATE}");
+  }
+}
+
+// 04.00. a street traced over the line two neighbourhoods share hangs from both
+#[test]
+#[ignore]
+fn _04_00_a_street_along_a_shared_boundary_hangs_from_both_neighbourhoods() {
+  let conn = world().open_sqlite();
+
+  assert_eq!(
+    paths_of(&conn, way(316_743_190)),
+    vec![
+      vec![JOSE_MENINO, SANTOS, SAO_PAULO, BRASIL],
+      vec![MARAPE, SANTOS, SAO_PAULO, BRASIL]
+    ],
+    "{REGENERATE}"
+  );
+}
+
+// 04.01. a street crossing two neighbourhoods answers once per path
+#[test]
+#[ignore]
+fn _04_01_a_street_crossing_two_neighbourhoods_answers_one_match_per_path() {
+  let conn = world().open_sqlite();
+  assert_eq!(
+    paths_of(&conn, way(255_734_641)),
+    vec![
+      vec![BOQUEIRAO, SANTOS, SAO_PAULO, BRASIL],
+      vec![EMBARE, SANTOS, SAO_PAULO, BRASIL]
+    ],
+    "{REGENERATE}"
+  );
+
+  let answers = world().run(&["rua bento de abreu"]);
+  let crossing: Vec<&serde_json::Value> = matches(&answers)
+    .iter()
+    .filter(|m| street_way_of(m) == 255_734_641)
+    .collect();
+  assert_eq!(crossing.len(), 2, "one match per path");
+  let neighbourhoods: Vec<Option<String>> = crossing.iter().map(|m| name_at(m, 10)).collect();
+  assert_eq!(
+    neighbourhoods,
+    vec![Some("Boqueirão".to_string()), Some("Embaré".to_string())]
+  );
+  assert_ne!(crossing[0]["id"], crossing[1]["id"], "one id per path");
+}
+
+// 04.02. the country is the root, and an area lists the areas directly inside it
+#[test]
+#[ignore]
+fn _04_02_the_country_is_the_root_and_an_area_lists_what_is_directly_inside_it() {
+  let conn = world().open_sqlite();
+  assert_eq!(
+    ids_where(
+      &conn,
+      "SELECT admin_level_id FROM admin_levels_edges WHERE parent_id = 0",
+    ),
+    vec![BRASIL]
+  );
+
+  let neighbourhoods_of_santos = ids_where(
+    &conn,
+    "SELECT al.id FROM admin_levels al \
+     WHERE al.admin_level = 10 \
+       AND al.id IN (SELECT admin_level_id FROM admin_levels_edges WHERE parent_id = 596885) \
+     ORDER BY al.id",
+  );
+  for id in [EMBARE, BOQUEIRAO, APARECIDA] {
+    assert!(
+      neighbourhoods_of_santos.contains(&id),
+      "{id} is in Santos; {REGENERATE}"
+    );
+  }
+  assert!(
+    !neighbourhoods_of_santos.contains(&way(196_616_079)),
+    "the neighbourhood inside Aparecida hangs from it, not from the city"
+  );
+  assert_eq!(
+    parents_of(&conn, way(196_616_079)),
+    vec![APARECIDA],
+    "one step down from Aparecida"
+  );
+}
+
+// 04.03. a road leaving its neighbourhood into the next city keeps both branches, the
+// neighbourhood and the city it runs into, never the city the neighbourhood is in
+#[test]
+#[ignore]
+fn _04_03_a_road_leaving_its_neighbourhood_into_the_next_city_keeps_both_branches() {
+  let conn = world().open_sqlite();
+  assert_eq!(
+    parents_of(&conn, RANGONI_ROAD),
+    vec![GUARUJA, MONTE_CABRAO],
+    "{REGENERATE}"
+  );
+  let paths: Vec<Vec<String>> = paths_of(&conn, RANGONI_ROAD)
+    .iter()
+    .map(|path| names_of(&conn, path))
+    .collect();
+  let expected: Vec<Vec<String>> = [
+    vec!["Guarujá", "São Paulo", "Brasil"],
+    vec!["Monte Cabrão", "Santos", "São Paulo", "Brasil"],
+  ]
+  .iter()
+  .map(|path| path.iter().map(|name| name.to_string()).collect())
+  .collect();
+  assert_eq!(paths, expected, "{REGENERATE}");
 }

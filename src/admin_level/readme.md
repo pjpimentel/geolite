@@ -47,24 +47,21 @@ an area's id is the osm id of the way or relation it came from, shifted left one
 low bit set for relations: a way and a relation that share an osm id stay distinct, the id is a
 pure function of the source and never an insert-order rowid, and `osm_id()` and `kind()` read it
 back. the row carries it from the stage that builds it (`from_way` or `from_relation`), so a row
-without an origin cannot be built; `batch_upsert` writes the `relation_id`/`way_id` columns back
-from `kind()` and `osm_id()`. a street folded from several ways (`optimize-merge-admin-levels`, in
-`admin_level_hierarchy`) keeps the id of the smallest of them and its `way_id`, and the rows of the
-others are gone.
+without an origin cannot be built, and `relation_id()` and `way_id()` read it from the id, so no
+column repeats it. a street folded from several ways (`optimize-merge-admin-levels`, in
+`admin_level_hierarchy`) keeps the id of the smallest of them, and the rows of the others are gone.
 
-the ways stay named in `merged_way_ids`, a jsonb array aligned by position with the lines of the
+the ways stay named in `merged_way_ids`, a list aligned by position with the lines of the
 geometry: element `i` is the osm way line `i` came from, the street's own way first. it is `NULL` on
 a row that was never folded, and there is no relation counterpart because only ways fold. it
 describes the `wkb`, so the two are written by the same statement: `batch_upsert` writes `NULL`
 beside the geometry and `batch_upsert_folded`, which only the street merge calls, writes the ways,
-and a row a stage writes again loses the fold and its trace together. `add_merged_way_ids` gives the
-column to a database built before it on the next writable open, and `merged_way_ids_by_ids` answers
-nothing over a read-only database that never got it, so a query keeps answering there.
+and a row a stage writes again loses the fold and its trace together.
 
 ## the kind of a street — `street_kind`
 
 a street is stored without the word of its kind: `Rua São José` is the name `São José` and the
-kind `0`, the position of `rua` in the `street_kinds` of the preset of its `country_iso_code`. the
+kind `0`, the position of `rua` in the `street_kinds` of the preset of the country of its base. the
 upsert splits it (`stored`): the first word, in any case, names a kind when it is the kind's word
 or one of its abbreviations and a name is left after it, so `R. São José` is stored the same way.
 every read of `admin_levels` puts the word back (`read`), always the full one with a capital, so
@@ -79,13 +76,15 @@ country reads its kinds from that country's list.
 
 ## the shape — `geometry`
 
-`admin_geometry` is the `wkb` column, written and read by `twkb`: the TWKB layout at precision 7,
-every coordinate a fixed-point integer of 1e-7 degree written as the zigzag varint of its delta to
-the previous one. 1e-7 is the grid of osm itself, so a coordinate of the source comes back as it
-went in, at about a quarter of the bytes of a blob of `f64` pairs; the blob carries no bounding
-box, and `envelope_of` takes it from the decoded geometry. `twkb` depends on `geo` alone, so the
-tests read the column with the same file. a blob that cannot be read degrades to an empty geometry
-with a warning instead of failing the query.
+`admin_geometry` is the `wkb` column, written and read by `twkb`: the TWKB layout, every coordinate
+a fixed-point integer written as the zigzag varint of its delta to the previous one. an area, a
+street and a house number are written at the `geometry_precision` of the preset of their country,
+5 unless the preset says otherwise, and the blob names its own precision. the coordinates were already rounded by
+`extract-osm-pbf-data --geometry-precision`, which runs before a country is known, so a preset
+above that precision has no detail left to keep. the blob carries no bounding box, and
+`envelope_of` takes it from the decoded geometry. `twkb` depends on `geo` alone, so the tests read
+the column with the same file. a blob that cannot be read degrades to an empty geometry with a
+warning instead of failing the query.
 `bounding_box` is the envelope the rtree indexes; it moved here from `query` because the
 persistence imported it, and a repository importing from the query layer is the wrong direction.
 `bounding_geometry` is the region of `--bounding-wkt` and of the http `bounding_wkt`: the polygon
@@ -97,8 +96,8 @@ within a reach of each other, and `fold_lines` puts the lines of the members of 
 multi-line — always a multi-line, each line as its way has it, never stitched and never dropped —
 and answers the way of each line beside it: the two pieces of the street merge. a way the geometry
 already holds is told by its id, not by its coordinates, and is not folded again. `merged_way_ids`
-is that answer and the type of the column: json text on the way in, under `JSONB(?n)`, and read back
-through `JSON(merged_way_ids)`.
+is that answer and the type of the column: the zigzag varint of the delta of each id to the previous
+one (`twkb::encode_ids`), zigzag because the ids follow the lines and not their own order.
 
 ## the rtree — `spatial_index`
 
@@ -142,9 +141,9 @@ the countries of the base.
 ## the country of a row — `country_index`
 
 every row is written under the preset of the country whose boundary holds it
-(`presets::for_country`), and carries that country in `country_iso_code`, so the index and the
-query read the preset back from the row, the default one for a country without a preset of its
-own. the boundary is the country's, compiled into the binary, one per country of the geofabrik
+(`presets::for_country`), into the base named after that country, so the index and the query read
+the preset back from the name of the base (`store::country_of_base`), the default one for a country
+without a preset of its own. the boundary is the country's, compiled into the binary, one per country of the geofabrik
 index ([`presets/boundaries`](../presets/readme.md)), never the level 2 relation of the extract:
 a sub-region extract carries no closed boundary of its country, and a clipped relation never closes
 into a polygon, so a base built from either would have gone under the default preset. `country_index`

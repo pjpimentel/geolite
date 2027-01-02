@@ -1,8 +1,11 @@
 use std::path::{Path, PathBuf};
 
+use geo::Point;
+
 use crate::admin_level::admin_levels_at;
 use crate::admin_level_hierarchy::{area, relation, resolved_at, street};
 use crate::common::harness::{assert_in_order, open_scratch, output, plain, query_at, world};
+use crate::common::house_numbers::{append, synthetic};
 use crate::common::query::matches;
 use crate::extract::{REGENERATE, count, extracted, scratch, stage};
 use crate::general::world;
@@ -66,32 +69,31 @@ pub(crate) fn with_isolated_areas(w: &world, name: &str) -> PathBuf {
   )
 }
 
-fn numbered(dir: &Path, node_id: i64, street_id: i64) {
-  const SQL_INSERT: &str = "
-    INSERT INTO house_numbers (
+fn numbered(dir: &Path, node_id: u64, street_id: i64) {
+  append(
+    &dir.join("br/data.sqlite3"),
+    &[synthetic {
       node_id,
-      admin_level_id,
-      number,
-      strategy
-    ) VALUES (
-      ?1,
-      ?2,
-      '10',
-      0
-    )
-  ";
-
-  writable(dir)
-    .execute(SQL_INSERT, rusqlite::params![node_id, street_id])
-    .expect("failed to insert a synthetic house number");
+      admin_level_id: street_id,
+      number: "10",
+      point: Point::new(0.0, 0.0),
+    }],
+  );
 }
 
 // a street of the fixture as the resolver leaves one that no area holds: a root
 fn parentless(w: &world, name: &str) -> scratch {
   let s = resolved(w, name);
-  let cut = writable(&s.dir)
+  let conn = writable(&s.dir);
+  conn
     .execute(
-      "UPDATE OR REPLACE admin_levels_hierarchy SET parent_id = 0 WHERE admin_level_id = ?1",
+      "DELETE FROM admin_levels_other_parents WHERE admin_level_id = ?1",
+      [way(UPPER_WAY)],
+    )
+    .expect("failed to delete the other parents of the street");
+  let cut = conn
+    .execute(
+      "UPDATE admin_levels SET parent_id = 0 WHERE id = ?1",
       [way(UPPER_WAY)],
     )
     .expect("failed to cut the street from its areas");

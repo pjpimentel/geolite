@@ -1,7 +1,4 @@
-use geo::{
-  BoundingRect, Closest, ClosestPoint, Distance, Euclidean, Geometry, LineString, MultiLineString,
-  Point,
-};
+use geo::{BoundingRect, Distance, Euclidean, Geometry, LineString, MultiLineString, Point};
 use rstar::{AABB, PointDistance, RTree, RTreeObject};
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -10,6 +7,7 @@ use super::entity::house_number_link;
 use super::repository::candidate_row;
 use super::strategy::link_strategy;
 use crate::admin_level::admin_level_id;
+use crate::admin_level::geometry::closest_on_line;
 
 // approximates the legacy 3x3 grid filter at 0.05° per cell: a candidate further than this from
 // the nearest street is skipped
@@ -92,10 +90,7 @@ fn geometry_to_multilinestring(geom: &Geometry<f64>) -> Option<MultiLineString<f
 fn closest_point_on_geometry(geom: &MultiLineString<f64>, p: &Point<f64>) -> Option<Point<f64>> {
   let mut best: Option<(Point<f64>, f64)> = None;
   for ls in &geom.0 {
-    if ls.0.is_empty() {
-      continue;
-    }
-    if let Closest::SinglePoint(cp) | Closest::Intersection(cp) = ls.closest_point(p) {
+    if let Some(cp) = closest_on_line(ls, p) {
       let d = Euclidean.distance(p, &cp);
       if best.is_none_or(|(_, bd)| d < bd) {
         best = Some((cp, d));

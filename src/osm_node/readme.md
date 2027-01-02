@@ -5,7 +5,7 @@ the storage row, the jsonb payload and the repository — ddl, index, bulk inser
 relations, the candidate queries the admin-level stages read.
 
 a decoder takes the wire form from `osm_pbf_file::message` — the block's string table and, for
-nodes, its `block_scale` (granularity and offsets) — and a `tag_policy`, and returns entities. the
+nodes, its `block_scale` (granularity, offsets and the decimal places kept) — and a `tag_policy`, and returns entities. the
 dependency runs one way: the file's `osm_data` pass calls the element decoders; no element folder
 knows the pass exists.
 

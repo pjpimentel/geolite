@@ -60,6 +60,7 @@ pub struct preset {
   pub street_kinds: &'static [(&'static str, &'static [&'static str])],
   pub index_addresses: index_addresses_preset,
   pub suppress_equal_admin_level_names: bool,
+  pub geometry_precision: u8,
 }
 
 #[derive(Clone, Copy)]
@@ -126,6 +127,15 @@ pub const COUNTRY_PRESETS: &[&preset] = &[
   &vc::PRESET,
   &ve::PRESET,
 ];
+
+const _: () = {
+  assert!(DEFAULT.geometry_precision <= crate::admin_level::twkb::OSM_PRECISION);
+  let mut at = 0;
+  while at < COUNTRY_PRESETS.len() {
+    assert!(COUNTRY_PRESETS[at].geometry_precision <= crate::admin_level::twkb::OSM_PRECISION);
+    at += 1;
+  }
+};
 
 pub fn for_country(iso: Option<&str>) -> preset {
   let Some(iso) = iso else {

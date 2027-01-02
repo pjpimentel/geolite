@@ -1,12 +1,18 @@
 # decisions
 
+## **2026-12-27**
+
+1. the coordinates of a base are kept at 5 decimals instead of 7, because the answers already round to five and the shapes are a large part of the disk.
+2. the data of a base moves gradually from sqlite to typed files of our own, protobuf in the spirit of `.osm.pbf` and uncompressed, each shaped for the one way it is read, because the tables and their indexes are most of the disk; the house numbers are the first.
+3. the country of a base is the name of its folder or file and is no longer stored in the rows, because each country already keeps its own base; renaming a base changes the preset it is read under.
+
 ## **2026-12-19**
 
 1. the quality tests are structured by country and by service (geocode today, places and autocomplete to come), each pair with its own parameters asked on the real map of the country, to guarantee the behavior of each service in each country across the versions.
 
 ## **2026-12-16**
 
-1. the geometries of a base are stored as twkb at precision 7 instead of the spatialite wkb layout of `f64` pairs, because the geometry was most of the disk: on the brazil base it held 667 of the 1,200 MB of sqlite pages, 16 bytes per coordinate for 37.7 million points, and twkb writes each coordinate as the varint of its delta to the previous one, which takes it to 164 MB and the base from 1,362 to about 685 MB. precision 7 is the grid osm itself stores, so no coordinate is lost, and reading fewer pages makes the queries no slower. compressing the old blobs was not enough (zlib took 667 MB only to 510 MB), and a storage format of our own, at about 400 MB, would cost the base its sqlite file and a second read path.
+1. the geometries of a base are stored as twkb at precision 7 instead of the spatialite wkb layout, because they were most of the disk and twkb takes about a quarter of it without losing a coordinate of osm.
 
 ## **2026-12-12**
 

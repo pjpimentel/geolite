@@ -14,7 +14,7 @@ pub fn command_handler_index_admin_levels_hierarchy(sqlite_path: &str) {
   });
   print!("\x1b[1;32mclearing\x1b[0m hierarchy...");
   let _ = std::io::stdout().flush();
-  crate::admin_level_hierarchy::repository::destroy(&conn);
+  crate::admin_level_hierarchy::repository::clear(&conn);
   println!(" done");
 
   let bar = progress::bar("indexing", "hierarchy");
