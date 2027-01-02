@@ -1,10 +1,10 @@
-use geo::{BoundingRect, Closest, ClosestPoint, Distance, Geometry, Haversine, LineString, Point};
+use geo::{BoundingRect, Distance, Geometry, Haversine, LineString, Point};
 use rusqlite::Connection;
 use std::num::NonZeroUsize;
 use std::sync::mpsc;
 use std::thread;
 
-use super::geometry::{admin_geometry, bounding_box};
+use super::geometry::{admin_geometry, bounding_box, closest_on_line};
 use super::repository;
 use super::scale::level;
 use crate::progress_report;
@@ -311,7 +311,7 @@ pub fn nearest(conn: &Connection, point: Point<f64>, envelope: bounding_box) -> 
         continue;
       }
       had_non_empty = true;
-      if let Closest::SinglePoint(p) | Closest::Intersection(p) = ls.closest_point(&point) {
+      if let Some(p) = closest_on_line(ls, &point) {
         let d = Haversine.distance(point, p);
         if best.is_none_or(|(_, bd)| d < bd) {
           best = Some((p, d));

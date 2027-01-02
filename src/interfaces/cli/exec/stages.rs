@@ -91,7 +91,7 @@ impl stage {
       stage::index_admin_levels_hierarchy => {
         !ctx.bases.is_empty()
           && ctx.bases.iter().all(|base| {
-            crate::admin_level_hierarchy::repository::count(base) > 0
+            crate::admin_level_hierarchy::repository::any(base)
               && crate::admin_level_hierarchy::repository::pending_total(base) == 0
           })
       }

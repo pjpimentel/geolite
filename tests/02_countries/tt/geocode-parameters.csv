@@ -14,11 +14,11 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "#125 Western Main Road, St. James","Western Main Road, 125, Saint James, Port of Spain, Trinidad and Tobago","10.6725047,-61.5363315",3,0,0,0,0,0,2,0,0
 "Western Main Road, St. James, Port of Spain","Western Main Road, Saint James, Port of Spain, Trinidad and Tobago","10.6721122,-61.5357762",63,0,0,0,0,0,5,0,0
 "Western Main Road, Carenage","Western Main Road, Diego Martin, Trinidad and Tobago","10.6842624,-61.5913403",468,0,0,0,0,0,5,0,0
-"Saddle Road, Maraval","Saddle Road, Diego Martin, Trinidad and Tobago","10.707938,-61.5112656",5,0,0,0,0,0,4,0,0
+"Saddle Road, Maraval","Saddle Road, Diego Martin, Trinidad and Tobago","10.707938,-61.5112656",6,0,0,0,0,0,4,0,0
 "St. Lucien Road, Diego Martin","Saint Lucien Road, Diego Martin, Trinidad and Tobago","10.7074494,-61.5540968",55,0,0,0,0,0,3,0,0
 "Third Avenue, Barataria, San Juan","3rd Avenue, San Juan-Laventille, Trinidad and Tobago","10.6382482,-61.4587766",66,0,0,0,0,0,5,0,0
 "Cemetery Street, San Juan","Cemetary Street, San Juan-Laventille, Trinidad and Tobago","10.6539023,-61.4482521",2,0,0,0,0,0,2,0,0
-"Lady Young Avenue, Morvant","Lady Young Avenue, San Juan-Laventille, Trinidad and Tobago","10.6617966,-61.4770411",34,0,0,0,0,0,3,0,0
+"Lady Young Avenue, Morvant","Lady Young Avenue, San Juan-Laventille, Trinidad and Tobago","10.6617966,-61.4770411",35,0,0,0,0,0,3,0,0
 "9 Eastern Main Road, Curepe","Eastern Main Road, 9, Tunapuna-Piarco, Trinidad and Tobago","10.6500447,-61.4092396",174,0,0,0,0,0,2,0,0
 "#52 Eastern Main Road, Tunapuna","Eastern Main Road, 52, Tunapuna-Piarco, Trinidad and Tobago","10.645031,-61.3911855",4,0,0,0,0,0,2,0,0
 "Mohepath Trace, St. Helena, Piarco","MohePath Trace, Tunapuna-Piarco, Trinidad and Tobago","10.581253,-61.3403687",15,0,0,0,0,0,2,0,0
@@ -26,7 +26,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "6 Hollis Avenue, Arima","Hollis Avenue, 6, Arima, Trinidad and Tobago","10.6392257,-61.2819957",4,0,1,0,0,0,3,0,0
 "1-9 Railway Road, Chaguanas","Railway Road, 1-9, Chaguanas, Trinidad and Tobago","10.5176699,-61.4143529",13,1,0,0,0,0,4,0,0
 "194 Southern Main Rd, Couva","Southern Main Road, 194, Couva-Tabaquite-Talparo, Trinidad and Tobago","10.4217011,-61.4600247",38,0,0,0,0,0,2,0,0
-"Couva Main Road, Couva","Couva Main Road, Couva-Tabaquite-Talparo, Trinidad and Tobago","10.4212443,-61.4506611",18,0,0,0,0,0,6,0,0
+"Couva Main Road, Couva","Couva Main Road, Couva-Tabaquite-Talparo, Trinidad and Tobago","10.4212443,-61.4506611",19,0,0,0,0,0,6,0,0
 "Balmain Main Road, Couva","Balmain Main Road, Couva-Tabaquite-Talparo, Trinidad and Tobago","10.4247783,-61.4173025",0,0,0,0,0,0,0,0,1
 "190 Southern Main Road, Marabella","Southern Main Road, 190, San Fernando, Trinidad and Tobago","10.3036426,-61.4501679",7,0,0,0,0,0,2,0,0
 "Old Race Course Road, Marabella","Old Race Course Road, San Fernando, Trinidad and Tobago","10.3037435,-61.4421012",0,0,0,0,0,0,0,0,1

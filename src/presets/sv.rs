@@ -171,4 +171,5 @@ pub const PRESET: preset = preset {
     ..DEFAULT.index_addresses
   },
   suppress_equal_admin_level_names: true,
+  ..DEFAULT
 };

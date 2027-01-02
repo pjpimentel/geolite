@@ -6,6 +6,7 @@ use super::entity::house_number_link;
 use super::policy;
 use super::value::house_number;
 use crate::admin_level::geometry::admin_geometry;
+use crate::admin_level::twkb;
 use crate::database::table;
 
 const SQL_CREATE: &str = "
@@ -148,7 +149,11 @@ pub fn numbers_by_street(
   by_street
 }
 
-pub fn batch_insert_links(conn: &Connection, links: &[house_number_link]) -> i64 {
+pub fn batch_insert_links(
+  conn: &Connection,
+  links: &[house_number_link],
+  precision_of: impl Fn(&house_number_link) -> u8,
+) -> i64 {
   const SQL_INSERT: &str = "
     INSERT OR IGNORE INTO house_numbers (
       node_id,
@@ -177,7 +182,7 @@ pub fn batch_insert_links(conn: &Connection, links: &[house_number_link]) -> i64
       .prepare(SQL_INSERT)
       .expect("failed to prepare house_numbers insert");
     for link in links {
-      let wkb: admin_geometry = Geometry::Point(link.point).into();
+      let wkb = twkb::encode(&Geometry::Point(link.point), precision_of(link));
       let changes = stmt
         .execute(rusqlite::params![
           link.node_id,

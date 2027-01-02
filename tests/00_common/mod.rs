@@ -19,3 +19,7 @@ pub mod leaf;
 #[path = "../../src/admin_level/twkb.rs"]
 #[allow(dead_code)]
 pub mod twkb;
+
+#[path = "house_numbers.test.rs"]
+#[allow(dead_code)]
+pub mod house_numbers;

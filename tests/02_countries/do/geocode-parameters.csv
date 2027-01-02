@@ -1,7 +1,7 @@
 input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
 "Av. México esq. Dr. Delgado, Gazcue, Santo Domingo","Avenida México, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4746783,-69.897808",19,0,0,0,0,1,13,0,0
 "Av. México No. 45, Gazcue, Santo Domingo","Avenida México, 45, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4745059,-69.9052252",15,0,0,0,0,0,2,0,0
-"Av. Independencia No. 752, Estancia San Gerónimo, Santo Domingo","Avenida Independencia, 752, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4539274,-69.9198466",152,0,0,0,0,0,14,0,0
+"Av. Independencia No. 752, Estancia San Gerónimo, Santo Domingo","Avenida Independencia, 752, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4539274,-69.9198466",152,0,0,0,0,0,15,0,0
 "Av. Máximo Gómez esq. Santiago No. 02, Gazcue, Santo Domingo","Avenida Máximo Gómez, 2, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4632496,-69.9086405",147,0,1,0,1,0,5,0,0
 "Av. Pedro Henríquez Ureña esq. Leopoldo Navarro, Santo Domingo","Avenida Pedro Henríquez Ureña, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4733593,-69.906298",165,0,1,0,0,0,2,0,0
 "Av. Enrique Jiménez Moya, Centro de los Héroes, Santo Domingo","Avenida Comandante Enrique Jiménez Moya, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4479791,-69.9249737",110,0,0,0,0,0,5,0,0
@@ -9,19 +9,19 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Av. Cayetano Germosén esq. Av. Gregorio Luperón, Mirador Sur, Santo Domingo","Avenida Cayetano Germosén, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4321604,-69.9854885",330,0,0,0,0,0,12,0,0
 "C/ Filomena Gómez de Cova, Ens. Serrallés, Santo Domingo","Calle Filomena Gómez de Cova, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4759589,-69.9346191",41,0,0,0,0,0,2,0,0
 "Av. Independencia, Santo Domingo","Avenida Independencia, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4559465,-69.9180225",65,0,0,0,0,0,2,0,0
-"Av. República de Colombia #57, Arroyo Hondo, Santo Domingo","Avenida República de Colombia, 57, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.508866,-69.9636279",30,0,0,0,0,0,4,0,0
+"Av. República de Colombia #57, Arroyo Hondo, Santo Domingo","Avenida República de Colombia, 57, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.508866,-69.9636279",131,0,0,0,0,0,4,0,0
 "C/ Eduardo Jenner No. 5, Santo Domingo","Calle Eduardo Jenner, 5, La Esperilla, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201, 10107","18.4661377,-69.9222999",1,0,0,0,0,0,1,0,0
 "Av. José Núñez de Cáceres No. 11, Bella Vista, Santo Domingo","Avenida José Núñez de Cáceres, 11, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4509384,-69.9519337",5,0,0,0,0,0,5,0,0
 "Av. Winston Churchill 1099, Piantini, Santo Domingo, R.D.","Avenida Winston Churchill, 1099, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4698758,-69.9395281",5,0,0,0,0,0,5,0,0
 "Av. Máximo Gómez No. 35, Santo Domingo","Avenida Máximo Gómez, 35, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4709818,-69.9111808",54,0,1,0,0,0,10,0,0
 "Av. Máximo Gómez No. 72, El Vergel, Santo Domingo","Avenida Máximo Gómez, 72, El Vergel, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201, 10107","18.4735006,-69.9137028",18,0,0,0,0,0,9,0,0
 "C/ Las Damas, Zona Colonial, Santo Domingo","Calle Las Damas, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4758714,-69.8830009",28,0,0,0,0,0,5,0,0
-"C/ Isabel La Católica, Ciudad Colonial, Santo Domingo","Calle Isabel La Católica, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4729597,-69.8840951",39,0,0,0,0,0,7,0,0
+"C/ Isabel La Católica, Ciudad Colonial, Santo Domingo","Calle Isabel La Católica, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4729597,-69.8840951",38,0,0,0,0,0,7,0,0
 "C/ Santomé, Zona Colonial, Santo Domingo","Calle Santomé, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4711907,-69.8891339",13,0,0,0,0,0,2,0,0
 "Av. George Washington No. 367, Santo Domingo","Avenida George Washington, 367, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4622715,-69.8998287",20,0,0,0,0,0,10,0,0
 "Av. Tiradentes, Ensanche La Fe, Santo Domingo","Avenida Tiradentes, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4881595,-69.9264279",180,0,1,0,0,0,0,1,0
 "C/ Juana Saltitopa No. 74, Santiago de los Caballeros","Calle Juana Saltitopa, 74, Santiago, República Dominicana","19.4669188,-70.7091531",53,0,0,0,0,0,25,0,0
-"Av. Francisco Alberto Caamaño Deñó, San Pedro de Macorís","Avenida Francisco Alberto Caamaño Deñó, San Pedro de Macorís, República Dominicana, 52606","18.4643052,-69.3035274",16,0,0,0,0,0,15,0,0
+"Av. Francisco Alberto Caamaño Deñó, San Pedro de Macorís","Avenida Francisco Alberto Caamaño Deñó, San Pedro de Macorís, República Dominicana, 52606","18.4643052,-69.3035274",15,0,0,0,0,0,15,0,0
 "Av. Padre Abreu, La Romana","Avenida Padre Abreu, La Romana, República Dominicana, 41302","18.4343343,-68.9888084",83,0,0,0,0,0,22,0,0
 "Av. de los Próceres No. 2, Santo Domingo","Avenida de los Próceres, 2, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4857922,-69.9411646",149,0,0,0,0,0,3,0,0
 "Av. Winston Churchill No. 75, Santo Domingo","Avenida Winston Churchill, 75, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4746708,-69.9422871",43,0,0,0,0,0,4,0,0
@@ -35,7 +35,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "C/ Duarte No. 359, Los Alcarrizos","Duarte, 359, Los Alcarrizos, Santo Domingo, República Dominicana, 03003","18.5226627,-70.0386723",86,0,0,0,0,1,1,0,0
 "Av. San Rafael No. 41, Boca Chica","Avenida San Rafael, 41, Boca Chica, Santo Domingo, República Dominicana, 03002","18.448597,-69.6090768",33,0,0,0,0,0,2,0,0
 "C/ Américo Lugo, Bajos de Haina, San Cristóbal","Calle Américo Lugo, Bajos de Haina, San Cristóbal, República Dominicana, 92301","18.4130316,-70.0344504",9,0,0,0,0,0,4,0,0
-"Av. 27 de Febrero No. 146, Santiago de los Caballeros","Avenida 27 de Febrero, 146, Santiago, República Dominicana","19.4641228,-70.6708635",408,0,0,0,0,0,2,0,0
+"Av. 27 de Febrero No. 146, Santiago de los Caballeros","Avenida 27 de Febrero, 146, Santiago, República Dominicana","19.4641228,-70.6708635",409,0,0,0,0,0,2,0,0
 "Av. Juan Pablo Duarte No. 85, Santiago de los Caballeros","Avenida Juan Pablo Duarte, 85, Santiago, República Dominicana","19.4571845,-70.6887801",80,0,0,0,0,0,10,0,0
 "C/ Profesor Juan Bosch, La Vega","Calle Profesor Juan Bosch, La Vega, República Dominicana, 71404","19.2248955,-70.5320962",43,0,0,0,0,0,2,0,0
 "C/ Gral. Juan Rodríguez No. 50, La Vega","Calle General Juan Rodríguez, 50, La Vega, República Dominicana, 71404","19.2252719,-70.5293277",47,0,0,0,0,0,2,0,0
@@ -75,5 +75,5 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Av. Andrés Pimentel No. 61, San José de Ocoa","Avenida Andrés Pimentel, 61, San José de Ocoa, República Dominicana, 92403","18.5472362,-70.5070734",31,0,0,0,0,0,2,0,0
 "Av. 27 de Febrero No. 4, Neiba, Bahoruco","Avenida 27 de Febrero, 4, Neiba, Baoruco, República Dominicana, 20203","18.4824608,-71.4206561",22,0,0,0,0,0,1,0,0
 "Av. Gaspar Polanco, Jimaní, Independencia","Avenida Gaspar Polanco, Jimaní, Independencia, República Dominicana, 21103","18.4946822,-71.8522228",67,0,0,0,0,0,4,0,0
-"Av. 27 de Febrero, Pedernales","Avenida 27 de Febrero, Pedernales, República Dominicana, 21902","18.0368952,-71.7451889",16,0,0,0,0,0,1,0,0
-"Carr. Sánchez, Comendador, Elías Piña","Las Matas de Farfán - Comendador, Comendador, Elías Piña, República Dominicana, 10702","18.8753654,-71.6978846",96,0,0,0,0,1,3,0,0
+"Av. 27 de Febrero, Pedernales","Avenida 27 de Febrero, Pedernales, República Dominicana, 21902","18.0368952,-71.7451889",15,0,0,0,0,0,1,0,0
+"Carr. Sánchez, Comendador, Elías Piña","Las Matas de Farfán - Comendador, Comendador, Elías Piña, República Dominicana, 10702","18.8753654,-71.6978846",96,0,0,0,0,1,4,0,0

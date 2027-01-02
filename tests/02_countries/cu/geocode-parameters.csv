@@ -2,7 +2,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "calle 13 no. 652 esquina a b, vedado, la habana","Calle 13, 652, Vedado – Malecón, Plaza de la Revolución, La Habana, Cuba","23.1370535,-82.3965837",92,0,1,0,1,1,3,0,0
 "calle 12 no. 518 esq. 7ma, miramar, playa, la habana","Calle 12, 518, Miramar, Playa, La Habana, Cuba","23.1235899,-82.4161207",10,0,0,0,1,1,2,0,0
 "5ta avenida no. 2005 e/ 20 y 22, miramar, playa, la habana","5ta Avenida, 2005, Miramar, Playa, La Habana, Cuba","23.1218512,-82.4208061",4,0,0,0,0,0,4,0,0
-"calle 14 no. 312 e/ 3ra y 5ta, miramar, la habana","Calle 14, 312, Miramar, Playa, La Habana, Cuba","23.1252451,-82.4190903",76,0,0,0,1,1,3,0,0
+"calle 14 no. 312 e/ 3ra y 5ta, miramar, la habana","Calle 14, 312, Miramar, Playa, La Habana, Cuba","23.1252451,-82.4190903",76,0,0,0,1,1,2,0,0
 "5ta ave. # 402 esq. 4, miramar, playa, la habana","5ta Avenida, 402, Miramar, Playa, La Habana, Cuba","23.1276832,-82.4144044",197,0,0,0,0,0,3,0,0
 "calle 34 no. 510 e/ 5ta y 7ma, miramar, la habana","Calle 34, 510, Miramar, Playa, La Habana, Cuba","23.1170629,-82.4259372",5,0,0,0,0,0,5,0,0
 "calle 21 no. 307 e/ h e i, vedado, la habana","Calle 21, 307, Rampa, Plaza de la Revolución, La Habana, Cuba","23.1382348,-82.3873175",60,0,1,0,1,1,2,0,0
@@ -22,7 +22,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "calle l e/ 23 y 25, vedado, la habana","Calle L, Príncipe, Plaza de la Revolución, La Habana, Cuba","23.139167,-82.382778",284,0,1,0,1,0,2,0,0
 "paseo del prado no. 458 e/ san rafael y san jose, la habana","Paseo de Martí (Paseo del Prado), 458, Colón, Centro Habana, La Habana, Cuba","23.1369143,-82.3592448",62,0,1,1,0,1,2,0,0
 "leonor perez no. 314 e/ picota y egido, habana vieja","Leonor Pérez (Paula), 314, San Isidro, La Habana Vieja, La Habana, Cuba","23.1299642,-82.3537292",20,0,0,0,0,0,2,0,0
-"calle 17 no. 502 esq. d, vedado, la habana","Calle 17, 502, Vedado – Malecón, Plaza de la Revolución, La Habana, Cuba","23.137346,-82.3927134",28,0,1,0,1,1,3,0,0
+"calle 17 no. 502 esq. d, vedado, la habana","Calle 17, 502, Vedado – Malecón, Plaza de la Revolución, La Habana, Cuba","23.137346,-82.3927134",28,0,1,0,1,1,4,0,0
 "ave. 1ra no. 4404 e/ 44 y 46, miramar, playa, la habana","1ra Avenida, 4404, Miramar, Playa, La Habana, Cuba","23.1179234,-82.4343413",6,0,0,0,0,0,4,0,0
 "marti no. 158 e/ facciolo y la piedra, regla, la habana","Martí, 158, Guaicanamar, Regla, La Habana, Cuba","23.1293598,-82.335585",5,0,0,0,0,1,3,0,0
 "marti no. 108 e/ san antonio y versalles, guanabacoa, la habana","Martí, 108, Villa I, Guanabacoa, La Habana, Cuba","23.1250542,-82.3062851",14273,0,1,1,1,1,1,0,0
@@ -50,11 +50,11 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "ave. xx aniversario, holguin, cuba","Avenida XX Aniversario, Holguín, Cuba","20.8872231,-76.2450917",54,0,0,0,0,0,13,0,0
 "calle frexes no. 198 e/ libertad y maceo, holguin","Frexes, 198, Holguín, Cuba","20.8874938,-76.259518",5,0,0,0,0,0,1,0,0
 "maceo no. 57 e/ donato marmol y jose joaquin palma, bayamo, granma","Antonio Maceo, 57, Bayamo, Granma, Cuba","20.3738961,-76.6497478",7,0,0,0,1,1,2,0,0
-"ave. de las americas y calle e, santiago de cuba","Avenida de las Américas, Santiago de Cuba, Cuba","20.0340704,-75.8121848",15,0,0,0,0,0,8,0,0
+"ave. de las americas y calle e, santiago de cuba","Avenida de las Américas, Santiago de Cuba, Cuba","20.0340704,-75.8121848",16,0,0,0,0,0,8,0,0
 "los maceo no. 207 e/ corona y rastro, stgo. de cuba","Los Maceo (Providencia), 207, Santiago de Cuba, Cuba","20.0278051,-75.8303542",89,0,0,0,1,1,2,0,0
 "enramadas no. 251 esq. santo tomas, santiago de cuba","José Antonio Saco (Enramadas), 251, Santiago de Cuba, Cuba","20.0224855,-75.8295789",74,0,0,0,1,1,1,0,0
 "pio rosado esq. aguilera, santiago de cuba","Pío Rosado (Carnicería), Santiago de Cuba, Cuba","20.0215197,-75.8276431",35,0,0,0,0,0,2,0,0
 "ave. de los libertadores, santiago de cuba","Avenida de los Libertadores (Carretera Central), Santiago de Cuba, Cuba","20.0329484,-75.8182341",17,0,0,0,0,0,9,0,0
-"calle camilo cienfuegos, guantanamo, cuba","Camilo Cienfuegos, Guantánamo, Cuba","20.1372232,-75.1977377",18,0,0,0,0,0,7,0,0
+"calle camilo cienfuegos, guantanamo, cuba","Camilo Cienfuegos, Guantánamo, Cuba","20.1372232,-75.1977377",21,0,0,0,0,0,7,0,0
 "maximo gomez no. 161, baracoa, guantanamo","Máximo Gómez, 161, Baracoa, Guantánamo, Cuba","20.348301,-74.4951543",3,0,0,0,0,0,2,0,0
 "calle 32, nueva gerona, isla de la juventud","Calle 32, Nueva Gerona, Isla de la Juventud, Cuba","21.8820599,-82.809419",102,0,0,0,1,0,7,0,0

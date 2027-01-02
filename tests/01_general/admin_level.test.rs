@@ -6,10 +6,9 @@ use crate::common::query::{first, levels_of, matches, name_at};
 use crate::extract::{REGENERATE, count, extracted, scratch, stage};
 use crate::general::world;
 
-const SANTOS_RELATION: u64 = 298_442;
 const SANTOS_ID: i64 = 596_885;
 const COUNTRY_STATE_CITY: i64 = 40;
-const EVERY_EDGE: i64 = 12_010;
+const EVERY_EDGE: i64 = 12_003;
 
 pub(crate) fn admin_levels_at(w: &world, dir: &Path, levels: &str, extra: &[&str]) -> output {
   let mut args = vec!["exec", "extract-osm-admin-levels", "--admin-level", levels];
@@ -68,7 +67,7 @@ fn hierarchy_rows(conn: &rusqlite::Connection) -> Vec<(i64, Option<i64>)> {
   conn
     .prepare(
       "SELECT admin_level_id, NULLIF(parent_id, 0) \
-       FROM admin_levels_hierarchy ORDER BY admin_level_id, parent_id",
+       FROM admin_levels_edges ORDER BY admin_level_id, parent_id",
     )
     .expect("failed to prepare")
     .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))
@@ -78,7 +77,7 @@ fn hierarchy_rows(conn: &rusqlite::Connection) -> Vec<(i64, Option<i64>)> {
 }
 
 fn hierarchy_count(s: &scratch) -> i64 {
-  count(&s.ledger(), "SELECT COUNT(*) FROM admin_levels_hierarchy")
+  count(&s.ledger(), "SELECT COUNT(*) FROM admin_levels_edges")
 }
 
 fn rtree_count(s: &scratch) -> i64 {
@@ -97,10 +96,10 @@ fn way_ids(conn: &rusqlite::Connection, sql: &str, params: impl rusqlite::Params
 
 fn ways_at_level(conn: &rusqlite::Connection, level: u8) -> BTreeSet<i64> {
   const SQL_WAYS_AT_LEVEL: &str = "
-    SELECT way_id
+    SELECT id >> 1
     FROM admin_levels
     WHERE admin_level = ?1
-      AND way_id IS NOT NULL
+      AND (id & 1) = 0
   ";
 
   way_ids(conn, SQL_WAYS_AT_LEVEL, [level])
@@ -272,8 +271,8 @@ fn _00_05_a_row_outside_the_scale_is_skipped_with_a_warning() {
       .expect("failed to open the scratch database for writing");
     let changed = conn
       .execute(
-        "UPDATE admin_levels SET admin_level = 11 WHERE relation_id = ?1",
-        [SANTOS_RELATION],
+        "UPDATE admin_levels SET admin_level = 11 WHERE id = ?1",
+        [SANTOS_ID],
       )
       .expect("failed to write the level outside the scale");
     assert_eq!(changed, 1, "{REGENERATE}");
@@ -396,28 +395,6 @@ fn _02_00_the_hierarchy_stage_is_deterministic() {
   );
 }
 
-// 02.02. each index stage names what it finished, in order
-#[test]
-#[ignore]
-fn _02_02_each_index_stage_names_what_it_finished() {
-  let w = world();
-  let s = extracted(w, "index_every_stage", "2", &[]);
-  admin_levels_at(w, &s.dir, "2,4,8", &[]);
-
-  let stdout = plain(&indexed(w, &s.dir));
-  assert_in_order(
-    &stdout,
-    &[
-      "clearing hierarchy",
-      "indexed hierarchy in",
-      "clearing addresses",
-      "indexed addresses in",
-      "clearing coordinates",
-      "indexed coordinates in",
-    ],
-  );
-}
-
 // 02.01. the hierarchy row, not the area, is the unit of search
 #[test]
 #[ignore]
@@ -442,6 +419,28 @@ fn _02_01_the_search_index_is_built_from_the_hierarchy_rows() {
   let top = first(&found);
   assert_eq!(levels_of(top).last(), Some(&8));
   assert_eq!(name_at(top, 8).as_deref(), Some("Santos"));
+}
+
+// 02.02. each index stage names what it finished, in order
+#[test]
+#[ignore]
+fn _02_02_each_index_stage_names_what_it_finished() {
+  let w = world();
+  let s = extracted(w, "index_every_stage", "2", &[]);
+  admin_levels_at(w, &s.dir, "2,4,8", &[]);
+
+  let stdout = plain(&indexed(w, &s.dir));
+  assert_in_order(
+    &stdout,
+    &[
+      "clearing hierarchy",
+      "indexed hierarchy in",
+      "clearing addresses",
+      "indexed addresses in",
+      "clearing coordinates",
+      "indexed coordinates in",
+    ],
+  );
 }
 
 // 03.00. a geometry the column cannot read warns and answers nothing, instead of taking the query

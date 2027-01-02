@@ -75,7 +75,7 @@ pub(super) fn run(
   let mut sources = match_sources::load(conn, iso, &candidate_ids);
   sources.load_leaf_boxes(conn);
   let numbers =
-    house_number::at_point(conn, input_pt, &candidates, |id| sources.house_number_policy_of(id));
+    house_number::at_point(conn, input_pt, &candidates, |_| sources.house_number_policy());
 
   let mut matches: Vec<query_match> = Vec::new();
   for c in &candidates {

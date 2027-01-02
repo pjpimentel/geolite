@@ -46,7 +46,7 @@ skips it, and the one base of the point for a coordinate, none when none holds i
 ## the two services — `text` and `coordinates`
 
 `base` holds the connection and the optional tantivy index; the house-number policy is the one
-of the country of each street, read from its row (`match_sources::house_number_policy_of`);
+of the country the base is named after (`match_sources::house_number_policy`);
 `query_opts` carries what the flags carry (`friendly_name_format`, `min_quality`, `bounding`,
 `last_admin_levels`).
 

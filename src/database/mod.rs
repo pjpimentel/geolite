@@ -5,7 +5,7 @@ use rusqlite::{Connection, OpenFlags};
 // bumped whenever the on-disk schema or the layout of the data path changes in a way that makes
 // builds incompatible; stamped into every writable file via PRAGMA user_version, and refused on
 // open when another version is found
-pub const SCHEMA_VERSION: u32 = 5;
+pub const SCHEMA_VERSION: u32 = 6;
 
 pub mod jsonb;
 pub mod pack;
@@ -14,7 +14,7 @@ pub mod store;
 
 pub(crate) trait table {
   const CREATE: &str;
-  const INDEXES: &str;
+  const INDEXES: &str = "";
 
   fn create_table(conn: &rusqlite::Connection) {
     conn
@@ -118,26 +118,9 @@ pub fn compact(conn: &Connection) -> (u64, u64) {
   (page_size * pages_before, page_size * pages_after)
 }
 
-pub(crate) fn has_column(conn: &Connection, schema: &str, table: &str, column: &str) -> bool {
-  const SQL_HAS_COLUMN: &str = "
-    SELECT COUNT(*)
-    FROM PRAGMA_TABLE_INFO(?1, ?2)
-    WHERE name = ?3
-  ";
-
-  conn
-    .query_row(
-      SQL_HAS_COLUMN,
-      rusqlite::params![table, schema, column],
-      |row| row.get::<_, i64>(0),
-    )
-    .expect("failed to read table info")
-    > 0
-}
-
 // a writable file of the data path, the osm_data or a base: created on first open, stamped with
 // the schema version and refused when stamped with another
-pub(crate) fn open_writable(path: &str) -> Connection {
+pub(crate) fn open_writable(path: &str, page_size: Option<u32>) -> Connection {
   // create_dir_all races between concurrent geolite processes sharing an ancestor directory:
   // std can return AlreadyExists spuriously, so a parent that already exists is success.
   if let Some(parent) = std::path::Path::new(path).parent()
@@ -152,6 +135,12 @@ pub(crate) fn open_writable(path: &str) -> Connection {
   }
   let conn = Connection::open(path).expect("failed to open sqlite");
   let stamped = require_schema_version(&conn, path);
+  // before the wal: sqlite ignores a new page size on a file already in wal mode, even on VACUUM
+  if let Some(page_size) = page_size {
+    conn
+      .pragma_update(None, "page_size", page_size)
+      .expect("failed to set page_size");
+  }
   conn
     .execute_batch(
       "PRAGMA journal_mode=WAL;

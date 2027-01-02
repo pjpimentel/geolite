@@ -7,7 +7,7 @@ use std::sync::mpsc;
 use std::thread;
 
 use super::entity::hierarchy_edges;
-use super::repository::{self, admin_levels_hierarchy};
+use super::repository;
 use crate::admin_level::geometry::admin_geometry;
 use crate::admin_level::level;
 use crate::admin_level::point_in_polygon::{
@@ -15,7 +15,6 @@ use crate::admin_level::point_in_polygon::{
 };
 use crate::admin_level::repository as admin_level_repository;
 use crate::admin_level::repository::admin_level_geom_row;
-use crate::database::table;
 use crate::progress_report;
 
 const BATCH_SIZE: usize = 10_000;
@@ -70,7 +69,7 @@ impl<F: Fn(progress_report)> sink<'_, F> {
     if self.batch.is_empty() {
       return;
     }
-    repository::batch_insert(self.conn, &self.batch);
+    repository::replace_parents(self.conn, &self.batch);
     self.batch.clear();
     (self.progress)(progress_report {
       total: Some(self.total),
@@ -87,7 +86,6 @@ pub fn run(conn: &Connection, progress: impl Fn(progress_report)) {
   });
 
   if total == 0 {
-    admin_levels_hierarchy::create_indexes(conn);
     return;
   }
 
@@ -144,7 +142,6 @@ pub fn run(conn: &Connection, progress: impl Fn(progress_report)) {
     None => run_streets_sequential(&tree, &entries, &street_ids, &mut sink),
   }
   sink.flush();
-  admin_levels_hierarchy::create_indexes(conn);
 }
 
 fn worker_count() -> usize {

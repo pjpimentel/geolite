@@ -914,7 +914,7 @@ dependencies = [
 
 [[package]]
 name = "geolite"
-version = "0.0.24"
+version = "0.0.25"
 dependencies = [
  "clap",
  "csv",

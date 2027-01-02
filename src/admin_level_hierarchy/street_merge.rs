@@ -18,7 +18,6 @@ const REACH_IN_METERS: f64 = 20.0;
 
 pub struct piece {
   name: String,
-  country_iso_code: Option<String>,
   post_code: Option<String>,
   road_ref: Option<String>,
   members: Vec<i64>,
@@ -257,10 +256,6 @@ pub fn find(conn: &Connection, progress: impl Fn(progress_report)) -> Vec<piece>
       {
         pieces.push(piece {
           name: group[0].name.clone(),
-          country_iso_code: grown
-            .members
-            .iter()
-            .find_map(|&member| group[member].country_iso_code.clone()),
           post_code: grown
             .members
             .iter()
@@ -291,6 +286,7 @@ pub fn fold(conn: &Connection, pieces: &[piece], progress: impl Fn(progress_repo
     total: Some(total),
     processed: 0,
   });
+  let country = crate::database::store::country_of_base(conn);
   let mut report = fold_report::default();
   let mut processed: u64 = 0;
   for range in batches(pieces, |piece| piece.members.len()) {
@@ -317,7 +313,7 @@ pub fn fold(conn: &Connection, pieces: &[piece], progress: impl Fn(progress_repo
           level: level::street,
           wkb: geometry.into(),
           name: piece.name.clone(),
-          country_iso_code: piece.country_iso_code.clone(),
+          country_iso_code: country.map(str::to_owned),
           post_code: piece.post_code.clone(),
           road_ref: piece.road_ref.clone(),
         },

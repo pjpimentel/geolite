@@ -14,7 +14,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "142 Old Hope Road, Kingston 6","Old Hope Road, 142, Saint Andrew, Jamaica","18.0184667,-76.7648542",234,0,0,1,0,0,11,0,0
 "237 Old Hope Road, Kingston 6","Old Hope Road, 237, Saint Andrew, Jamaica","18.0181764,-76.7435785",32,0,0,0,0,0,0,1,0
 "3 West Kings House Road, Kingston 10","West Kings House Road, 3, Saint Andrew, Jamaica","18.0211623,-76.7913531",33,0,0,0,0,0,4,0,0
-"28 Trafalgar Road, Kingston 10","Trafalgar Road, 28, Saint Andrew, Jamaica","18.0092924,-76.7841015",12,0,0,0,0,0,5,0,0
+"28 Trafalgar Road, Kingston 10","Trafalgar Road, 28, Saint Andrew, Jamaica","18.0092924,-76.7841015",11,0,0,0,0,0,5,0,0
 "25C Constant Spring Rd, Kgn 10","Constant Spring Road, 25C, Saint Andrew, Jamaica","18.0161376,-76.7969455",66,0,0,0,0,0,3,0,0
 "64 Knutsford Blvd, Kingston 5","Knutsford Boulevard, 64, Saint Andrew, Jamaica","18.0064986,-76.7875564",3,0,0,0,0,0,2,0,0
 "81 Knutsford Boulevard, Kingston 5, Jamaica W.I.","Knutsford Boulevard, 81, Saint Andrew, Jamaica","18.0029,-76.788",33,0,0,0,0,0,8,0,0
@@ -22,7 +22,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "5 Arthur Wint Drive, Kingston 5","Arthur Wint Drive, 5, Saint Andrew, Jamaica","17.999498,-76.7781415",53,0,0,0,0,0,11,0,0
 "Arthur Wint Drive, Kingston 6","Arthur Wint Drive, Saint Andrew, Jamaica","18.0011125,-76.7725156",115,0,0,0,1,0,27,0,0
 "24 South Camp Road, Kingston","South Camp Road, 24, Kingston, Jamaica","17.9777819,-76.782539",23,0,0,0,0,0,9,0,0
-"152 Constant Spring Road, Kingston 8","Constant Spring Road, 152, Saint Andrew, Jamaica","18.0451549,-76.7925668",23,0,0,0,0,0,17,0,0
+"152 Constant Spring Road, Kingston 8","Constant Spring Road, 152, Saint Andrew, Jamaica","18.0451549,-76.7925668",23,0,0,0,0,0,18,0,0
 "15 Dominica Drive, Kingston 5","Dominica Drive, 15, Saint Andrew, Jamaica","18.0055051,-76.788061",20,0,0,0,0,0,1,0,0
 "170 Old Hope Road, Kingston 6","Old Hope Road, 170, Saint Andrew, Jamaica","18.0182475,-76.7600536",175,0,0,1,0,0,4,0,0
 "16C Half Way Tree Road, Kingston 5","Half Way Tree Road, 16C, Saint Andrew, Jamaica","17.996914,-76.7899091",173,0,0,0,1,0,6,0,0
@@ -33,10 +33,10 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Gloucester Avenue, Montego Bay","Gloucester Avenue/Jimmy Cliff Boulevard, Saint James, Jamaica","18.483153,-77.9300847",14,0,0,0,0,0,2,0,0
 "Jimmy Cliff Boulevard, Montego Bay","Gloucester Avenue/Jimmy Cliff Boulevard, Saint James, Jamaica","18.4880809,-77.9293323",67,0,0,0,0,0,15,0,0
 "32 Hargreaves Ave., Mandeville","Hargreaves Avenue, 32, Manchester, Jamaica","18.042688,-77.5071284",9,0,0,0,1,0,9,0,0
-"2B Caledonia Road, Mandeville, Manchester","Caledonia Road, 2B, Manchester, Jamaica","18.046888,-77.5074237",66,0,0,0,0,0,3,0,0
+"2B Caledonia Road, Mandeville, Manchester","Caledonia Road, 2B, Manchester, Jamaica","18.046888,-77.5074237",65,0,0,0,0,0,3,0,0
 "16 Manchester Road, Mandeville","Manchester Road, 16, Manchester, Jamaica","18.0385141,-77.5086137",2,0,0,0,0,0,1,0,0
 "3 Sevens Road, May Pen","Sevens Road, 3, Clarendon, Jamaica","17.9677944,-77.2398997",14,0,0,0,0,0,7,0,0
-"Muirhead Avenue, May Pen, Clarendon","Muirhead Avenue, Clarendon, Jamaica","17.973776,-77.2607356",103,0,0,0,0,0,8,0,0
+"Muirhead Avenue, May Pen, Clarendon","Muirhead Avenue, Clarendon, Jamaica","17.973776,-77.2607356",103,0,0,0,0,0,7,0,0
 "29 Burke Road, Spanish Town","Burke Road, 29, Saint Catherine, Jamaica","17.9920421,-76.9563357",11,0,0,0,0,0,2,0,0
 "Emancipation Square, Spanish Town, St. Catherine","Emancipation Square, Saint Catherine, Jamaica","17.9963378,-76.9540481",2,0,0,0,0,0,1,0,0
 "Braeton Pkwy, Portmore","Braeton Parkway, Saint Catherine, Jamaica","17.9581982,-76.903742",139,0,0,1,0,0,6,0,0

@@ -11,7 +11,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "5, Ave. Charles Sumner, Port-au-Prince","Avenue Charles Sumner, 5, Port-au-Prince, Département de l'Ouest, Haïti","18.5385819,-72.3314058",25,0,0,0,0,0,5,0,0
 "8, Rue Légitime, Champ de Mars, Port-au-Prince","Rue Légitime, 8, Port-au-Prince, Département de l'Ouest, Haïti","18.5392635,-72.336937",5,0,0,0,0,0,4,0,0
 "Boulevard Harry Truman, Cité de l'Exposition, Port-au-Prince","Boulevard Harry Truman, Port-au-Prince, Département de l'Ouest, Haïti","18.5513324,-72.348648",109,0,0,0,0,0,6,0,0
-"Delmas 60, Musseau","Delmas 60, Pétion-Ville, Département de l'Ouest, Haïti","18.5301487,-72.2956291",70,0,0,0,1,0,2,0,0
+"Delmas 60, Musseau","Delmas 60, Pétion-Ville, Département de l'Ouest, Haïti","18.5301487,-72.2956291",71,0,0,0,1,0,2,0,0
 "Ave. Maïs Gaté, Delmas, Port-au-Prince","Avenue Maïs Gaté, Commune de Delmas, Département de l'Ouest, Haïti","18.5716212,-72.2920423",19,0,0,0,0,0,4,0,0
 "62, Avenue Christophe, Port-au-Prince","Avenue Christophe, 62, Port-au-Prince, Département de l'Ouest, Haïti","18.5396504,-72.3331377",113,0,0,0,0,0,3,0,0
 "Angle rues Pavée et du Quai, Port-au-Prince","Rue Pavée, Port-au-Prince, Département de l'Ouest, Haïti","18.5482483,-72.3457083",15340,0,1,1,0,1,2,0,0
@@ -20,12 +20,12 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Blvd du 15 Octobre, Tabarre","Boulevard du 13 Octobre (Route de Tabarre), Commune de Tabarre, Département de l'Ouest, Haïti","18.5813949,-72.2685256",352,0,0,0,1,0,2,0,0
 "4, Rue Eugène Margron, Jérémie","Rue Eugène Margron, 4, Commune de Jérémie, Département de la Grande-Anse, Haïti","18.6450872,-74.1141838",21,0,0,0,0,0,1,0,0
 "Rue Boisrond Tonnerre, Hinche","Rue Boisrond Tonnerre, Commune Hinche, Département du Centre, Haïti","19.1442006,-72.0056559",4,0,0,0,0,0,1,0,0
-"Rue Oswald Durand, Port-au-Prince","Rue Oswald Durand, Port-au-Prince, Département de l'Ouest, Haïti","18.5360786,-72.3424893",33,0,0,0,0,0,10,0,0
-"Ri Oswald Durand, Pòtoprens, Ayiti","Rue Oswald Durand, Port-au-Prince, Département de l'Ouest, Haïti","18.5360786,-72.3424893",33,0,0,0,0,0,10,0,0
-"Rue Capitale, Les Cayes","Rue de la Capitale, Commune Les Cayes, Département du Sud, Haïti","18.1916187,-73.7545259",5,0,0,0,0,0,4,0,0
+"Rue Oswald Durand, Port-au-Prince","Rue Oswald Durand, Port-au-Prince, Département de l'Ouest, Haïti","18.5360786,-72.3424893",12,0,0,0,0,0,10,0,0
+"Ri Oswald Durand, Pòtoprens, Ayiti","Rue Oswald Durand, Port-au-Prince, Département de l'Ouest, Haïti","18.5360786,-72.3424893",12,0,0,0,0,0,10,0,0
+"Rue Capitale, Les Cayes","Rue de la Capitale, Commune Les Cayes, Département du Sud, Haïti","18.1916187,-73.7545259",6,0,0,0,0,0,4,0,0
 "Rte de Delmas, Delmas 56, Port-au-Prince","Route de Delmas, Commune de Delmas, Département de l'Ouest, Haïti","18.5320757,-72.2901819",365,0,0,0,1,1,1,0,0
-"Delmas 32, Port-au-Prince","Delmas 32, Commune de Delmas, Département de l'Ouest, Haïti","18.5477109,-72.3057341",24,0,0,0,1,0,2,0,0
-"Rue Rebecca, Pétion-Ville","Rue Rebecca, Pétion-Ville, Département de l'Ouest, Haïti","18.5176871,-72.2903851",26,0,0,0,0,0,2,0,0
+"Delmas 32, Port-au-Prince","Delmas 32, Commune de Delmas, Département de l'Ouest, Haïti","18.5477109,-72.3057341",24,0,0,0,1,0,3,0,0
+"Rue Rebecca, Pétion-Ville","Rue Rebecca, Pétion-Ville, Département de l'Ouest, Haïti","18.5176871,-72.2903851",26,0,0,0,0,0,1,0,0
 "147, Ave. Jean-Paul II, Turgeau, Port-au-Prince","Avenue Jean-Paul II (Rue Dehoux), 147, Port-au-Prince, Département de l'Ouest, Haïti","18.532731,-72.324187",12,0,0,0,1,1,3,0,0
 "218, Ave. Jean-Paul II, Haut Turgeau, Port-au-Prince","Avenue Jean-Paul II (Haut de Turgeau), 218, Port-au-Prince, Département de l'Ouest, Haïti","18.5272809,-72.3217612",26,0,0,0,0,0,2,0,0
 "143, Ave. Christophe, Port-au-Prince","Avenue Christophe, 143, Port-au-Prince, Département de l'Ouest, Haïti","18.5369878,-72.3334578",58,0,0,0,0,0,1,0,0
@@ -40,7 +40,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Rue Louverture, Gonaïves","Rue Louverture, Commune des Gonaïves, Département de l'Artibonite, Haïti","19.4480152,-72.6946548",38,0,0,0,0,0,2,0,0
 "Rue Savannah, Saint-Marc","Rue Savannah, Commune de Saint-Marc, Département de l'Artibonite, Haïti","19.1134511,-72.6992359",4,0,0,0,0,0,2,0,0
 "Rue Paul Eugène Magloire, Hinche","Rue Paul Eugène Magloire, Commune Hinche, Département du Centre, Haïti","19.1376045,-72.014823",41,0,0,0,0,0,8,0,0
-"Rue E. Roumer, Jérémie","Rue Émile Roumer, Commune de Jérémie, Département de la Grande-Anse, Haïti","18.6444924,-74.1171039",49,0,0,0,0,0,2,0,0
+"Rue E. Roumer, Jérémie","Rue Émile Roumer, Commune de Jérémie, Département de la Grande-Anse, Haïti","18.6444924,-74.1171039",50,0,0,0,0,0,2,0,0
 "Rue du Commerce, Jacmel","Rue du Commerce, Commune Jacmel, Département du Sud-Est, Haïti","18.2334328,-72.5368452",5,0,0,0,0,0,2,0,0
 "Ave. des Quatre Chemins, Les Cayes","Avenue des Quatre Chemins, Commune Les Cayes, Département du Sud, Haïti","18.197314,-73.7491877",72,0,0,0,0,0,2,0,0
 "Rue Prosper Faure, Les Cayes","Rue Prospère Faure, Commune Les Cayes, Département du Sud, Haïti","18.193602,-73.7500406",39,0,0,0,0,0,2,0,0

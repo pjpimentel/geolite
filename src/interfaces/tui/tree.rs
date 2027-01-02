@@ -5,7 +5,7 @@ use super::leaf::leaf;
 use crate::admin_level::level;
 use crate::admin_level::repository::levels_present;
 use crate::admin_level_hierarchy::entity::node;
-use crate::admin_level_hierarchy::repository::{children_count_by_parent, children_of, roots};
+use crate::admin_level_hierarchy::repository::{ROOT_PARENT, load_children_by_parent, load_nodes};
 
 #[derive(Clone)]
 pub enum entry {
@@ -96,10 +96,20 @@ pub enum opened {
 struct opened_base {
   name: String,
   iso: String,
+  country: Option<&'static str>,
   conn: Connection,
   ladder: Vec<level>,
-  counts: HashMap<i64, usize>,
-  root_count: usize,
+  children: HashMap<i64, Vec<i64>>,
+}
+
+impl opened_base {
+  fn children_of(&self, id: i64) -> &[i64] {
+    self.children.get(&id).map(Vec::as_slice).unwrap_or_default()
+  }
+
+  fn nodes_under(&self, id: i64) -> Vec<node> {
+    load_nodes(&self.conn, self.country, self.children_of(id))
+  }
 }
 
 // the bases of the data path, each its own tree; one base is listed from its roots, several from
@@ -114,15 +124,15 @@ pub fn open(bases: Vec<(String, Connection)>) -> tree {
     .into_iter()
     .map(|(iso, conn)| opened_base {
       ladder: levels_present(&conn),
-      counts: children_count_by_parent(&conn),
-      root_count: roots(&conn).len(),
+      children: load_children_by_parent(&conn),
       name: iso.to_ascii_uppercase(),
+      country: crate::presets::iso_key(&iso),
       iso,
       conn,
     })
     .collect();
   let root_count = match bases.as_slice() {
-    [only] => only.root_count,
+    [only] => only.children_of(ROOT_PARENT).len(),
     many => many.len(),
   };
   tree { bases, root_count }
@@ -139,7 +149,7 @@ impl tree {
 
   pub fn roots(&self) -> folder {
     let items = match self.bases.as_slice() {
-      [only] => self.grouped(0, roots(&only.conn), None),
+      [only] => self.grouped(0, only.nodes_under(ROOT_PARENT), None),
       many => many
         .iter()
         .enumerate()
@@ -147,7 +157,7 @@ impl tree {
           entry: entry::base {
             name: opened.name.clone(),
           },
-          inside: opened.root_count,
+          inside: opened.children_of(ROOT_PARENT).len(),
           is_folder: true,
           base,
         })
@@ -215,11 +225,13 @@ impl tree {
   }
 
   fn listed(&self, item: &item) -> Vec<item> {
-    let conn = self.conn_of(item);
+    let opened = &self.bases[item.base];
     match &item.entry {
-      entry::place(node) => self.grouped(item.base, children_of(conn, node.id), Some(node.level)),
+      entry::place(node) => {
+        self.grouped(item.base, opened.nodes_under(node.id), Some(node.level))
+      }
       entry::missing { level, members } => self.grouped(item.base, members.clone(), Some(*level)),
-      entry::base { .. } => self.grouped(item.base, roots(conn), None),
+      entry::base { .. } => self.grouped(item.base, opened.nodes_under(ROOT_PARENT), None),
     }
   }
 
@@ -255,7 +267,7 @@ impl tree {
       let is_folder = Some(node.level) != deepest;
       item {
         inside: match is_folder {
-          true => opened.counts.get(&node.id).copied().unwrap_or(0),
+          true => opened.children_of(node.id).len(),
           false => 0,
         },
         is_folder,

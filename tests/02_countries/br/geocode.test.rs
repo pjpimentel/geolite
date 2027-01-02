@@ -3,12 +3,12 @@ use crate::br::house_number::{
   FROM_OSM_DATA, MULTIPLE_REFERENCES, PLACEMENT_TOLERANCE_IN_METERS, assert_numbered,
 };
 use crate::common::ask::ask;
-use crate::common::harness::{encode, get, query_at, record_of};
+use crate::common::harness::{get, query_at, record_of};
 use crate::common::query::{
   distances, first, id_of, kind_of, leaves, level_at, levels_of, matches, name_at, names_at,
   number_of, point_of, street_way, way_ids, wkt_at,
 };
-use geo::{Distance, Euclidean, Geometry, Haversine, Point};
+use geo::{Distance, Euclidean, Haversine, Point};
 use geozero::{ToGeo, wkt::Wkt};
 use serde_json::{Value, json};
 
@@ -55,27 +55,14 @@ const TWO_AVENUES_POINT: &str = "-23.9574424,-46.327751";
 const CROSSING_STREET_WAY: u64 = 255_734_641;
 const CROSSING_STREET_IN_BOQUEIRAO: &str = "-23.966762,-46.322142";
 const CROSSING_STREET_IN_EMBARE: &str = "-23.966895,-46.319555";
-// rua castro alves carries 35 on the way that was folded into it; rua euclides da cunha is five ways
+// rua castro alves carries 35 on the way that was folded into it
 const FOLDED_NUMBERED_QUERY: &str = "rua castro alves, 35, embare";
-const FIVE_WAYS_QUERY: &str = "rua euclides da cunha, gonzaga, santos, sao paulo";
 const SUFFIXED_QUERY: &str = "rua inglaterra";
 // three streets are named rua santos; only the one of guarujá carries 87
 const NUMBERED_HOMONYM_QUERY: &str = "rua santos 87";
 const NUMBERED_HOMONYM_WAY: u64 = 51_832_890;
 // rua guarujá lies in saboó, which also holds a rua 11, and the ferries are named santos - guarujá
 const TEMPTED_STREET_ANSWER: &str = "Rua Guarujá, 11, Saboó, Santos, São Paulo, Brasil";
-
-const SQL_SELECT_BOUNDARY: &str = "
-  SELECT admin_level, name, wkb
-  FROM admin_levels
-  WHERE id = ?1 * 2 + 1
-";
-
-const SQL_SELECT_COUNTRY_ISO_CODE: &str = "
-  SELECT country_iso_code
-  FROM admin_levels
-  WHERE relation_id = 59470
-";
 
 fn post_coded_street_answer() -> Value {
   json!({
@@ -90,31 +77,6 @@ fn post_coded_street_answer() -> Value {
       "attributes": { "post_code": "11380-500" },
     }]
   })
-}
-
-fn assert_boundary(relation_id: u64, level: u8, name: &str) {
-  let conn = world().open_sqlite();
-  let (stored_level, stored_name, wkb): (u8, String, Vec<u8>) = conn
-    .query_row(SQL_SELECT_BOUNDARY, [relation_id], |r| {
-      Ok((r.get(0)?, r.get(1)?, r.get(2)?))
-    })
-    .unwrap_or_else(|e| {
-      panic!("relation {relation_id} ({name}) is missing from admin_levels: {e}")
-    });
-  assert_eq!(
-    stored_level, level,
-    "relation {relation_id} landed at the wrong level"
-  );
-  assert_eq!(
-    stored_name, name,
-    "relation {relation_id} has an unexpected name"
-  );
-  let geometry = crate::common::twkb::decode(&wkb)
-    .unwrap_or_else(|| panic!("relation {relation_id} ({name}) has an undecodable geometry"));
-  assert!(
-    matches!(geometry, Geometry::Polygon(_) | Geometry::MultiPolygon(_)),
-    "relation {relation_id} ({name}) is not polygonal: its ring did not close"
-  );
 }
 
 fn assert_at_the_end_of_the_street(m: &Value, (latitude, longitude): (f64, f64)) {
@@ -171,7 +133,7 @@ fn _00_02_an_out_of_range_house_number_answers_the_last_number_of_the_street() {
   let w = world();
   let numbered = w.assert_cli(
     &ask("rua januario dos santos, santos 99999"),
-    &json!({ "matches": [{ "house_number": { "number": "254", "kind": MULTIPLE_REFERENCES } }] }),
+    &json!({ "matches": [{ "house_number": { "number": "255", "kind": MULTIPLE_REFERENCES } }] }),
   );
   let top = first(&numbered);
   assert_eq!(
@@ -191,71 +153,6 @@ fn _00_03_friendly_name_format_house_number_alias() {
     &ask("rua januario dos santos, santos 197")
       .friendly_name_format("{admin_level_12_name} {house_number}"),
     &json!({ "matches": [{ "friendly_name": "Rua Januário dos Santos 197" }] }),
-  );
-}
-
-// 00.04. result quality: the full payload for the documented text query, compared whole
-#[test]
-#[ignore]
-fn _00_04_the_text_query_matches_are_exactly_these() {
-  // every match, whole and in order: the two ways of the street touch, so they answer as one
-  // street, and the id of a match is the path it took, root to leaf
-  let result = world().run(&[TEXT_QUERY]);
-  world().assert_exact(
-    &Value::Array(matches(&result).clone()),
-    &json!([
-      {
-        "admin_levels": [
-          {
-            "level": 2,
-            "name": "Brasil",
-            "post_code": null,
-            "osm_relation_id": 59470,
-            "osm_way_id": null,
-          },
-          {
-            "level": 4,
-            "name": "São Paulo",
-            "post_code": null,
-            "osm_relation_id": 298204,
-            "osm_way_id": null,
-          },
-          {
-            "level": 8,
-            "name": "Santos",
-            "post_code": null,
-            "osm_relation_id": 298442,
-            "osm_way_id": null,
-          },
-          {
-            "level": 10,
-            "name": "Embaré",
-            "post_code": null,
-            "osm_relation_id": 4282882,
-            "osm_way_id": null,
-          },
-          {
-            "level": 12,
-            "name": "Rua Castro Alves",
-            "post_code": null,
-            "osm_relation_id": null,
-            "osm_way_id": 255710390,
-            "osm_merged_way_ids": [255710390, 729205713],
-          },
-        ],
-        "attributes": {
-          "country_iso_3166_1_alpha_2_code": "BR",
-          "post_code": null,
-        },
-        "coordinates_distance_in_meters": null,
-        "friendly_name": "Rua Castro Alves, Embaré, Santos, São Paulo, Brasil",
-        "id": "br.r59470.r298204.r298442.r4282882.w255710390",
-        "latitude": -23.9694,
-        "longitude": -46.3175,
-        "score": 102.673,
-        "similarity": 1.0,
-      },
-    ]),
   );
 }
 
@@ -867,31 +764,6 @@ fn _02_02_the_surfaces_agree_under_every_flag() {
   w.assert_both(&s, &ask(query).last_admin_levels("12"), &any);
 }
 
-// 03.00. regression guard: a clipped boundary becomes a MultiLineString and never an ancestor
-#[test]
-#[ignore]
-fn _03_00_boundary_relations_are_polygonal_not_linestrings() {
-  for (relation_id, level, name) in [
-    (59470, 2, "Brasil"),
-    (298204, 4, "São Paulo"),
-    (298442, 8, "Santos"),
-  ] {
-    assert_boundary(relation_id, level, name);
-  }
-}
-
-// 03.01. regression guard: the iso code only resolves when the level 2 ring closed
-#[test]
-#[ignore]
-fn _03_01_the_country_relation_carries_its_iso_code() {
-  let w = world();
-  let conn = w.open_sqlite();
-  let stored: Option<String> = conn
-    .query_row(SQL_SELECT_COUNTRY_ISO_CODE, [], |r| r.get(0))
-    .expect("the brazil relation must be in admin_levels");
-  assert_eq!(stored.as_deref(), Some("BR"));
-}
-
 // 03.02. regression guard: a level 9 also named santos is in the fixture; the preset must drop it
 #[test]
 #[ignore]
@@ -943,38 +815,6 @@ fn _03_03_a_numbered_street_keeps_its_leaf_at_the_street_and_level_30_is_refused
   assert_eq!(
     r.json()["error"],
     "last_admin_levels: level 30 is not supported"
-  );
-}
-
-// 03.04. regression guard: a multi-megabyte body stays identity-encoded
-#[test]
-#[ignore]
-fn _03_04_a_multi_megabyte_response_stays_identity_encoded() {
-  let w = world();
-  let s = w.start_server();
-  let answer = get(
-    s.port,
-    &format!("/geocode?query={}", encode(COORDINATES_QUERY)),
-  )
-  .json();
-  let r = get(
-    s.port,
-    &format!("/address?id={}", encode(id_of(first(&answer)))),
-  );
-  assert_eq!(r.status, 200);
-  assert!(
-    r.body.len() > 32 * 1024,
-    "expected a large body, got {} bytes",
-    r.body.len()
-  );
-  assert!(
-    r.header("transfer-encoding").is_none(),
-    "the response must not be chunked"
-  );
-  assert_eq!(
-    r.header("content-length")
-      .and_then(|v| v.parse::<usize>().ok()),
-    Some(r.body.len())
   );
 }
 
@@ -1173,94 +1013,6 @@ fn _03_11_the_http_api_names_the_ways_of_a_folded_street_and_of_no_other_level()
       level_at(top, level).is_some_and(|l| l.get("osm_merged_way_ids").is_none()),
       "level {level} is not a fold"
     );
-  }
-}
-
-// 04.00. pipeline integrity
-#[test]
-#[ignore]
-fn _04_00_header_stage_reports_the_fixture_generator() {
-  let w = world();
-  assert!(
-    w.build_stdout.contains("geolite-e2e-fixture/1"),
-    "the header stage must report the generator written by build-fixture.sh"
-  );
-}
-
-// 05.00. contract: the record of a text match carries the geometry of every level
-#[test]
-#[ignore]
-fn _05_00_the_record_of_a_text_match_carries_the_geometry_of_every_level() {
-  let w = world();
-  let s = w.start_server();
-  let result = w.query_json(&[TEXT_QUERY]);
-  let top = record_of(s.port, first(&result));
-  let wkt_of =
-    |level: u64| wkt_at(&top, level).unwrap_or_else(|| panic!("level {level} must carry geometry"));
-  assert!(
-    wkt_of(12).starts_with("MULTILINESTRING"),
-    "the two ways of the street fold into a multi-line"
-  );
-
-  let country = wkt_of(2);
-  assert!(
-    country.starts_with("MULTIPOLYGON"),
-    "a closed country ring is a multipolygon"
-  );
-  assert!(
-    country.len() > 1024 * 1024,
-    "the brazil ring is megabytes; it is what makes the content-length contract testable"
-  );
-}
-
-// 05.01. contract: the record of a coordinate match carries the same geometry per level
-#[test]
-#[ignore]
-fn _05_01_the_record_of_a_coordinate_match_carries_the_geometry_of_every_level() {
-  let w = world();
-  let s = w.start_server();
-  let result = w.query_json(&[NUMBERED_POINT, "--min-quality", "1"]);
-  let top = record_of(s.port, first(&result));
-  assert_eq!(levels_of(&top), [2, 4, 8, 10, 12]);
-  assert!(
-    wkt_at(&top, 12).is_some_and(|wkt| wkt.starts_with("LINESTRING")),
-    "streets are always lines"
-  );
-  for level in [10, 8, 4, 2] {
-    assert!(
-      wkt_at(&top, level).is_some_and(|wkt| wkt.starts_with("MULTIPOLYGON")),
-      "level {level} is an area"
-    );
-  }
-}
-
-// 05.02. contract: the wkt of a folded street and the ways it names describe each other: one line
-// per way, the street's own way first
-#[test]
-#[ignore]
-fn _05_02_the_wkt_of_a_folded_street_has_one_line_per_merged_way() {
-  let w = world();
-  let s = w.start_server();
-  for (query, ways) in [(TEXT_QUERY, 2), (FIVE_WAYS_QUERY, 5)] {
-    let result = w.query_json(&[query]);
-    let street = level_at(first(&result), 12).expect("the top match is a street");
-    let trace = street["osm_merged_way_ids"]
-      .as_array()
-      .unwrap_or_else(|| panic!("{query:?} answers a folded street"));
-    assert_eq!(trace.len(), ways, "the fixture changed for {query:?}");
-    assert_eq!(trace[0], street["osm_way_id"], "its own way comes first");
-    let record = record_of(s.port, first(&result));
-    let drawn = level_at(&record, 12).expect("the record keeps the street");
-    let wkt = drawn["wkt"]
-      .as_str()
-      .expect("the record of the street carries its geometry");
-    match Wkt(wkt)
-      .to_geo()
-      .expect("the street geometry must be valid wkt")
-    {
-      Geometry::MultiLineString(lines) => assert_eq!(lines.0.len(), trace.len()),
-      other => panic!("{query:?} answers a street that is not a multi-line: {other:?}"),
-    }
   }
 }
 

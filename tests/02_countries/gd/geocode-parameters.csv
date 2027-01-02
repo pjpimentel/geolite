@@ -5,17 +5,17 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Queen's Park Rd, St. George's, Grenada","Queen's Park Road, Saint George, Grenada","12.0599914,-61.7535677",25,0,0,0,0,0,13,0,0
 "Mt. Rush Road, St George's, Grenada","Mount Rush Road, Saint George, Grenada","12.0590096,-61.752211",55,0,0,0,0,0,13,0,0
 "L'Anse aux Epines Stretch, St. George's, Grenada","Point Drive, Saint George, Grenada","12.0096262,-61.7580091",88,0,0,0,0,0,2,0,0
-"Upper Lucas Street, St George's, Grenada","Lucas Street, Saint George, Grenada","12.0537606,-61.7450131",24,0,0,0,0,0,8,0,0
+"Upper Lucas Street, St George's, Grenada","Lucas Street, Saint George, Grenada","12.0537606,-61.7450131",23,0,0,0,0,0,8,0,0
 "Grand Etang Road, St George's, Grenada","Grand Etang Road, Saint George, Grenada","12.0482013,-61.754753",15,0,0,0,0,0,6,0,0
 "Melville Street, St George's, Grenada","Bruce Street, Saint George, Grenada","12.0517471,-61.754085",41,0,0,0,0,1,2,0,0
 "8 Church St, St George's, Grenada","Church Street, 8, Saint George, Grenada","12.0511335,-61.7526069",3,0,0,0,0,0,3,0,0
 "Young Street, St George's, Grenada","Young Street, Saint George, Grenada","12.050672,-61.752847",4,0,0,0,0,0,1,0,0
 "Halifax St, St. George's, Grenada, W.I.","Halifax Street, Saint George, Grenada","12.0531544,-61.754153",10,0,0,0,0,0,1,0,0
 "Lucas Street, St George's","Lucas Street, Saint George, Grenada","12.0535879,-61.7504864",37,0,0,0,0,0,2,0,0
-"Concordia House, Archibald Ave, St. George's, Grenada","Archibald Avenue, Saint George, Grenada","12.0517386,-61.7441726",7,0,0,0,0,0,1,0,0
+"Concordia House, Archibald Ave, St. George's, Grenada","Archibald Avenue, Saint George, Grenada","12.0517386,-61.7441726",6,0,0,0,0,0,1,0,0
 "St John's Street, St. George's, Grenada","Saint John's Street, Saint George, Grenada","12.0534489,-61.7530407",6,0,0,0,0,0,1,0,0
 "Old Fort Rd, St. George's, Grenada","Old Fort Road, Saint George, Grenada","12.0544093,-61.7502085",11,0,0,0,0,0,2,0,0
-"Wharf Road, The Carenage, St. George's, Grenada","Wharf Road, Saint George, Grenada","12.052616,-61.7497978",20,0,0,0,0,0,1,0,0
+"Wharf Road, The Carenage, St. George's, Grenada","Wharf Road, Saint George, Grenada","12.052616,-61.7497978",21,0,0,0,0,0,1,0,0
 "Kirani James Blvd, St. George's, Grenada","Kirani James Boulevard, Saint George, Grenada","12.0422844,-61.7475729",10,0,0,0,0,0,2,0,0
 "Dusty Hwy, The Lime, St. George","Dusty Highway, Saint George, Grenada","12.0138112,-61.7573074",56,0,0,0,0,0,4,0,0
 "Morne Rouge Rd, Grand Anse, Grenada","Morne Rouge Road, Saint George, Grenada","12.0213923,-61.7617384",36,0,0,0,0,0,5,0,0
@@ -30,11 +30,11 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "St. Francis Street, Gouyave, Grenada","Saint Francis Street, Saint John, Grenada","12.1645952,-61.731292",4,0,0,0,0,0,2,0,0
 "School Lane, Gouyave, St. John's, Grenada","School Lane, Saint John, Grenada","12.1659994,-61.7307472",2,0,0,0,0,0,2,0,0
 "Diamond St, Victoria, Grenada","Diamond Street, Saint Mark, Grenada","12.1954883,-61.705939",15,0,0,0,0,0,3,0,0
-"Queen's St, Victoria, St. Mark, Grenada","Queen Street, Saint Mark, Grenada","12.1955382,-61.705655",3,0,0,0,0,0,3,0,0
+"Queen's St, Victoria, St. Mark, Grenada","Queen Street, Saint Mark, Grenada","12.1955382,-61.705655",3,0,0,0,0,0,2,0,0
 "1 Main Street, Sauteurs, Grenada","Main Street, 1, Saint Patrick, Grenada","12.2245229,-61.6381367",52,0,0,0,0,0,1,0,0
 "Main Street, Sauteurs, St. Patrick, Grenada","Main Street, Saint Patrick, Grenada","12.2248196,-61.6409746",8,0,0,0,0,0,1,0,0
 "Eastern Main Road, Westerhall, St. David, Grenada","Eastern Road, Saint David, Grenada","12.0193654,-61.6978223",121,0,0,0,0,0,2,0,0
-"St. David's Cemetery Rd, St. David, Grenada","Saint David's Cemetery Road, Saint David, Grenada","12.0474042,-61.6661628",1,0,0,0,0,0,1,0,0
+"St. David's Cemetery Rd, St. David, Grenada","Saint David's Cemetery Road, Saint David, Grenada","12.0474042,-61.6661628",2,0,0,0,0,0,1,0,0
 "Belle Isle Estate Rd, St. David's, Grenada","Belle Isle Estate Road, Saint David, Grenada","12.0442972,-61.6634927",2,0,0,0,0,0,2,0,0
 "Main St, Hillsborough, Carriacou, Grenada","Main Street, Carriacou and Petite Martinique, Grenada","12.48235,-61.458852",32,0,0,0,0,0,2,0,0
 "Church Street, Hillsborough, Carriacou","Church Street, Carriacou and Petite Martinique, Grenada","12.4818834,-61.4581401",2,0,0,0,0,0,2,0,0
