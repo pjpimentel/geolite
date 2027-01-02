@@ -23,3 +23,19 @@ pub mod twkb;
 #[path = "house_numbers.test.rs"]
 #[allow(dead_code)]
 pub mod house_numbers;
+
+#[path = "admin_levels_by_location.test.rs"]
+#[allow(dead_code)]
+pub mod admin_levels_by_location;
+
+#[path = "../../src/admin_level/location_message.rs"]
+#[allow(dead_code)]
+pub mod location_message;
+
+#[path = "../../src/house_number/block.rs"]
+#[allow(dead_code)]
+pub mod block;
+
+#[path = "../../src/house_number/message.rs"]
+#[allow(dead_code)]
+pub mod message;

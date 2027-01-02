@@ -287,6 +287,7 @@ pub fn fold(conn: &Connection, pieces: &[piece], progress: impl Fn(progress_repo
     processed: 0,
   });
   let country = crate::database::store::country_of_base(conn);
+  let house_numbers = house_number_repository::count_of_base(conn);
   let mut report = fold_report::default();
   let mut processed: u64 = 0;
   for range in batches(pieces, |piece| piece.members.len()) {
@@ -330,8 +331,10 @@ pub fn fold(conn: &Connection, pieces: &[piece], progress: impl Fn(progress_repo
 
     admin_level_repository::batch_upsert_folded(conn, &survivors);
     repository::replace_parents(conn, &rewired);
-    report.numbers_moved += house_number_repository::repoint_streets(conn, &moves) as u64;
-    // the numbers move before the rows go: house_numbers.admin_level_id cascades on delete
+    // the numbers move before the rows go: a merge cut short between the two is one a second run
+    // completes
+    report.numbers_moved +=
+      house_number_repository::repoint_admin_levels(conn, &house_numbers, &moves);
     let absorbed: Vec<i64> = moves.iter().map(|&(id, _)| id).collect();
     report.absorbed += admin_level_repository::delete_by_ids(conn, &absorbed) as u64;
 

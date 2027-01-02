@@ -1,4 +1,4 @@
-use rusqlite::Connection;
+use rusqlite::{Connection, OptionalExtension};
 
 use super::entity::admin_level;
 use geozero::ToWkt;
@@ -285,6 +285,53 @@ pub fn merged_way_ids_by_ids(
   })
   .into_iter()
   .collect()
+}
+
+// one statement stepped per id: a window over a dense city asks for more ids than the variables
+// sqlite takes in one query
+fn each_geometry_of(
+  conn: &Connection,
+  sql: &str,
+  ids: &[i64],
+  mut visit: impl FnMut(i64, admin_geometry),
+) {
+  let mut stmt = conn
+    .prepare_cached(sql)
+    .expect("failed to prepare the geometry of an id");
+  for &id in ids {
+    let wkb = stmt
+      .query_row([id], |row| row.get(0))
+      .optional()
+      .expect("failed to read the geometry of an id");
+    if let Some(wkb) = wkb {
+      visit(id, wkb);
+    }
+  }
+}
+
+pub fn each_geometry(conn: &Connection, ids: &[i64], visit: impl FnMut(i64, admin_geometry)) {
+  const SQL_GEOMETRY_OF_ID: &str = "
+    SELECT wkb
+    FROM admin_levels
+    WHERE id = ?1
+  ";
+
+  each_geometry_of(conn, SQL_GEOMETRY_OF_ID, ids, visit);
+}
+
+pub fn each_street_geometry(
+  conn: &Connection,
+  ids: &[i64],
+  visit: impl FnMut(i64, admin_geometry),
+) {
+  const SQL_STREET_GEOMETRY_OF_ID: &str = "
+    SELECT wkb
+    FROM admin_levels
+    WHERE id = ?1
+      AND admin_level = 12
+  ";
+
+  each_geometry_of(conn, SQL_STREET_GEOMETRY_OF_ID, ids, visit);
 }
 
 pub fn boxes_by_ids(

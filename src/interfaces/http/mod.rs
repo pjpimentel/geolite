@@ -22,6 +22,8 @@ use tokio::sync::oneshot;
 use crate::admin_level::{level, level_error};
 use crate::admin_level_hierarchy::tantivy_index;
 use crate::database::store::base_files;
+use crate::admin_level::admin_levels_by_location;
+use crate::house_number::house_numbers;
 
 mod etag;
 mod listeners;
@@ -64,6 +66,8 @@ struct job {
 
 pub struct served_base {
   files: base_files,
+  house_numbers: house_numbers,
+  admin_levels_by_location: admin_levels_by_location,
   index: Option<Arc<tantivy_index>>,
 }
 
@@ -71,6 +75,8 @@ struct worker_base<'a> {
   files: &'a base_files,
   label: String,
   conn: rusqlite::Connection,
+  house_numbers: &'a house_numbers,
+  admin_levels_by_location: &'a admin_levels_by_location,
   index: Option<&'a tantivy_index>,
 }
 
@@ -95,7 +101,14 @@ pub fn serve(listeners: Vec<listener>, bases: Vec<base_files>, threads: u8) {
           files.iso
         );
       }
-      served_base { files, index }
+      let house_numbers = house_numbers::of_base(&files.sqlite);
+      let admin_levels_by_location = admin_levels_by_location::of_base(&files.sqlite);
+      served_base {
+        files,
+        house_numbers,
+        admin_levels_by_location,
+        index,
+      }
     })
     .collect();
   let served = Arc::new(served);
@@ -158,6 +171,8 @@ fn work(served: &[served_base], waiting: &Mutex<Receiver<job>>) {
       files: &base.files,
       label: base.files.label(),
       conn: crate::database::store::open_base_immutable(&base.files.sqlite),
+      house_numbers: &base.house_numbers,
+      admin_levels_by_location: &base.admin_levels_by_location,
       index: base.index.as_deref(),
     })
     .collect();
@@ -330,7 +345,7 @@ fn status(headers: &HeaderMap, bases: &[worker_base]) -> answer {
   let report = status::build(
     bases
       .iter()
-      .map(|base| (base.label.clone(), &base.conn, base.index)),
+      .map(|base| (base.label.clone(), base.admin_levels_by_location, base.index)),
   );
   match serde_json::to_string(&report) {
     Ok(body) if report.is_ok => respond_ok(headers, body),
@@ -355,7 +370,9 @@ fn address(headers: &HeaderMap, bases: &[worker_base], query_string: &str) -> an
   let located = bases
     .iter()
     .find(|base| base.files.iso.eq_ignore_ascii_case(&id.iso))
-    .and_then(|base| crate::address::record(&base.conn, &id).map(|found| (base, found)));
+    .and_then(|base| {
+      crate::address::record(&base.conn, base.house_numbers, &id).map(|found| (base, found))
+    });
   let Some((base, mut found)) = located else {
     return respond_json(
       StatusCode::NOT_FOUND,
@@ -438,6 +455,8 @@ fn geocode(headers: &HeaderMap, bases: &mut [worker_base], query_string: &str) -
       file: &base.label,
       iso: &base.files.iso,
       conn: &mut base.conn,
+      house_numbers: base.house_numbers,
+      admin_levels_by_location: base.admin_levels_by_location,
       index: base.index,
     })
     .collect();

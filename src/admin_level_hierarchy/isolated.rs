@@ -40,10 +40,11 @@ pub fn remove(conn: &Connection, found: &isolated_areas) -> removal_report {
   let tx = conn
     .unchecked_transaction()
     .expect("failed to begin transaction");
-  let numbers_before = house_number_repository::count(&tx);
+  // the numbers are out of the transaction: they leave first, so a removal cut short is one a
+  // second run completes
+  let house_numbers = house_number_repository::remove_admin_levels(&tx, &found.streets);
   let countries = delete(&tx, &found.countries);
   let streets = delete(&tx, &found.streets);
-  let house_numbers = (numbers_before - house_number_repository::count(&tx)) as u64;
   tx.commit().expect("failed to commit");
   removal_report {
     countries,

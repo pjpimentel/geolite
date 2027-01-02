@@ -61,7 +61,7 @@ pub fn decode_ids(blob: &[u8]) -> Option<Vec<u64>> {
   Some(ids)
 }
 
-fn scale_of(precision: u8) -> f64 {
+pub fn scale_of(precision: u8) -> f64 {
   10f64.powi(i32::from(precision))
 }
 

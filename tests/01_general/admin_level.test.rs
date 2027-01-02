@@ -1,6 +1,7 @@
 use std::collections::BTreeSet;
 use std::path::Path;
 
+use crate::common::admin_levels_by_location::located_count;
 use crate::common::harness::{assert_in_order, output, plain, query_at, world};
 use crate::common::query::{first, levels_of, matches, name_at};
 use crate::extract::{REGENERATE, count, extracted, scratch, stage};
@@ -80,8 +81,8 @@ fn hierarchy_count(s: &scratch) -> i64 {
   count(&s.ledger(), "SELECT COUNT(*) FROM admin_levels_edges")
 }
 
-fn rtree_count(s: &scratch) -> i64 {
-  count(&s.ledger(), "SELECT COUNT(*) FROM admin_levels_rtree")
+fn located(s: &scratch) -> i64 {
+  located_count(&s.dir.join("br/data.sqlite3"))
 }
 
 fn way_ids(conn: &rusqlite::Connection, sql: &str, params: impl rusqlite::Params) -> BTreeSet<i64> {
@@ -198,13 +199,13 @@ fn _00_02_recreate_keeps_only_the_levels_of_the_run() {
 // 00.03. --recreate takes the derived tables down with the areas
 #[test]
 #[ignore]
-fn _00_03_recreate_empties_the_hierarchy_and_the_rtree() {
+fn _00_03_recreate_empties_the_hierarchy_and_the_locations() {
   let w = world();
   let s = extracted(w, "admin_level_recreate_derived", "2", &[]);
   admin_levels_at(w, &s.dir, "2,4,8", &[]);
   indexed(w, &s.dir);
   assert_eq!(hierarchy_count(&s), COUNTRY_STATE_CITY, "{REGENERATE}");
-  assert_eq!(rtree_count(&s), COUNTRY_STATE_CITY);
+  assert_eq!(located(&s), COUNTRY_STATE_CITY);
   assert!(s.dir.join("br/index.tantivy").is_dir());
 
   admin_levels_at(w, &s.dir, "8", &["--recreate"]);
@@ -213,7 +214,7 @@ fn _00_03_recreate_empties_the_hierarchy_and_the_rtree() {
     0,
     "the hierarchy is derived from the areas"
   );
-  assert_eq!(rtree_count(&s), 0, "the rtree is derived from the areas");
+  assert_eq!(located(&s), 0, "the locations are derived from the areas");
   assert_eq!(count(&s.ledger(), "SELECT COUNT(*) FROM admin_levels"), 12);
 }
 
@@ -357,22 +358,22 @@ fn _00_07_level_12_takes_the_named_roads_and_squares_only() {
   }
 }
 
-// 01.00. the rtree is filled by its own stage, one box per row, and rebuilt from scratch each time
+// 01.00. the locations are written by their own stage, every row in them, and rebuilt from scratch each time
 #[test]
 #[ignore]
-fn _01_00_index_coordinates_boxes_every_row_and_is_idempotent() {
+fn _01_00_index_coordinates_locates_every_row_and_is_idempotent() {
   let w = world();
-  let s = extracted(w, "admin_level_rtree", "2", &[]);
+  let s = extracted(w, "admin_level_located", "2", &[]);
   admin_levels_at(w, &s.dir, "2,4,8", &[]);
-  assert_eq!(rtree_count(&s), 0, "extraction leaves the rtree empty");
+  assert_eq!(located(&s), 0, "extraction writes no location");
 
   index_at(w, &s.dir, "coordinates");
-  assert_eq!(rtree_count(&s), COUNTRY_STATE_CITY, "{REGENERATE}");
+  assert_eq!(located(&s), COUNTRY_STATE_CITY, "{REGENERATE}");
   index_at(w, &s.dir, "coordinates");
   assert_eq!(
-    rtree_count(&s),
+    located(&s),
     COUNTRY_STATE_CITY,
-    "a rerun rebuilds the same boxes"
+    "a rerun writes the same locations"
   );
 }
 

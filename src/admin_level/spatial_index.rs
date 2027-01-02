@@ -1,96 +1,28 @@
-use geo::{BoundingRect, Distance, Geometry, Haversine, LineString, Point};
+use geo::{Distance, Geometry, Haversine, LineString, Point};
 use rusqlite::Connection;
 use std::num::NonZeroUsize;
 use std::sync::mpsc;
 use std::thread;
 
-use super::geometry::{admin_geometry, bounding_box, closest_on_line};
+use super::geometry::{admin_geometry, bounding_box, closest_on_line, envelope_of};
+use super::location_file::{self, contents, large_admin_level, reader};
+use super::location_grid::{coverage, is_large, window};
 use super::repository;
 use super::scale::level;
+use crate::database::store;
 use crate::progress_report;
-
-const SQL_CREATE_RTREE: &str = "
-  CREATE VIRTUAL TABLE IF NOT EXISTS admin_levels_rtree
-  USING rtree(id, min_lon, max_lon, min_lat, max_lat);
-";
-
-const SQL_DROP_RTREE: &str = "DROP TABLE IF EXISTS admin_levels_rtree;";
-
-pub struct rtree_row {
-  pub id: i64,
-  pub min_lon: f64,
-  pub max_lon: f64,
-  pub min_lat: f64,
-  pub max_lat: f64,
-}
-
-pub(crate) fn create_table(conn: &Connection) {
-  conn
-    .execute_batch(SQL_CREATE_RTREE)
-    .expect("failed to create admin_levels_rtree");
-}
-
-pub(crate) fn drop_table(conn: &Connection) {
-  conn
-    .execute_batch(SQL_DROP_RTREE)
-    .expect("failed to drop admin_levels_rtree");
-}
-
-pub fn recreate(conn: &Connection) {
-  drop_table(conn);
-  create_table(conn);
-}
-
-pub fn batch_insert(conn: &Connection, rows: &[rtree_row]) {
-  const SQL_INSERT_RTREE: &str = "
-    INSERT INTO admin_levels_rtree (
-      id,
-      min_lon,
-      max_lon,
-      min_lat,
-      max_lat
-    ) VALUES (
-      ?1,
-      ?2,
-      ?3,
-      ?4,
-      ?5
-    );
-  ";
-
-  if rows.is_empty() {
-    return;
-  }
-  let tx = conn
-    .unchecked_transaction()
-    .expect("failed to begin transaction");
-  {
-    let mut stmt = tx
-      .prepare(SQL_INSERT_RTREE)
-      .expect("failed to prepare rtree insert");
-    rows
-      .iter()
-      .try_for_each(|row| {
-        stmt
-          .execute(rusqlite::params![
-            row.id,
-            row.min_lon,
-            row.max_lon,
-            row.min_lat,
-            row.max_lat
-          ])
-          .map(|_| ())
-      })
-      .expect("failed to insert rtree row");
-  }
-  tx.commit().expect("failed to commit rtree batch");
-}
 
 const BATCH_SIZE: usize = 50_000;
 const MAX_WORKERS: usize = 8;
 
+type boxes = Vec<(u64, bounding_box)>;
+
+pub fn clear(conn: &Connection) {
+  store::remove_admin_levels_by_location(sqlite_path_of(conn));
+}
+
 pub fn run(conn: &Connection, progress: impl Fn(progress_report)) {
-  recreate(conn);
+  clear(conn);
 
   let total = repository::count_with_geometry(conn) as u64;
   progress(progress_report {
@@ -102,39 +34,62 @@ pub fn run(conn: &Connection, progress: impl Fn(progress_report)) {
     return;
   }
 
+  let mut contents = contents::default();
+  let mut processed = 0u64;
+  scan(conn, |batch| {
+    processed += batch.len() as u64;
+    for (id, bbox) in batch {
+      if is_large(&bbox) {
+        contents.large.push(large_admin_level { id, bbox });
+      } else {
+        contents.located.extend(window::of(&bbox).cells().map(|cell| (cell, id)));
+      }
+    }
+    progress(progress_report {
+      total: Some(total),
+      processed,
+    });
+  });
+  location_file::write(
+    &store::admin_levels_by_location_path_of(sqlite_path_of(conn)),
+    contents,
+  );
+}
+
+fn sqlite_path_of(base: &Connection) -> &str {
+  base.path().expect("a base is a file")
+}
+
+fn scan(conn: &Connection, mut take: impl FnMut(boxes)) {
+  let path = sqlite_path_of(conn);
   let (min_id, max_id) = repository::id_range_with_geometry(conn);
+  let n_workers = thread::available_parallelism()
+    .map(NonZeroUsize::get)
+    .unwrap_or(4)
+    .min(MAX_WORKERS);
+  let range_size = (max_id - min_id) / n_workers as i64 + 1;
 
-  // conn.path() is Some("") for `:memory:`, and the workers would reopen that empty path, so an
-  // in-memory database is scanned on this thread
-  match conn.path().filter(|p| !p.is_empty()) {
-    Some(path) => run_parallel(conn, path.to_owned(), min_id, max_id, total, progress),
-    None => run_sequential(conn, min_id, max_id, total, progress),
-  }
+  let (tx, rx) = mpsc::channel::<boxes>();
+
+  thread::scope(|s| {
+    for i in 0..n_workers {
+      let tx = tx.clone();
+      let range_start = min_id + i as i64 * range_size;
+      let range_end = if i + 1 == n_workers {
+        max_id
+      } else {
+        range_start + range_size - 1
+      };
+      s.spawn(move || scan_range(path, range_start, range_end, &tx));
+    }
+
+    drop(tx);
+    rx.into_iter().for_each(&mut take);
+  });
 }
 
-fn make_batch(page: Vec<(i64, admin_geometry)>) -> Vec<rtree_row> {
-  page
-    .into_iter()
-    .filter_map(|(id, geom)| {
-      geom.geometry().bounding_rect().map(|bbox| rtree_row {
-        id,
-        min_lon: bbox.min().x,
-        max_lon: bbox.max().x,
-        min_lat: bbox.min().y,
-        max_lat: bbox.max().y,
-      })
-    })
-    .collect()
-}
-
-fn scan_range(path: &str, range_start: i64, range_end: i64, tx: &mpsc::Sender<Vec<rtree_row>>) {
-  let Ok(reader) = Connection::open_with_flags(
-    path,
-    rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY | rusqlite::OpenFlags::SQLITE_OPEN_NO_MUTEX,
-  ) else {
-    return;
-  };
-
+fn scan_range(path: &str, range_start: i64, range_end: i64, tx: &mpsc::Sender<boxes>) {
+  let reader = store::open_base_readonly(path);
   let mut last_id = range_start - 1;
   loop {
     let page = repository::load_wkb_page(&reader, last_id, range_end, BATCH_SIZE);
@@ -142,80 +97,15 @@ fn scan_range(path: &str, range_start: i64, range_end: i64, tx: &mpsc::Sender<Ve
       break;
     }
     last_id = page.last().unwrap().0;
-    tx.send(make_batch(page)).ok();
+    let batch = page
+      .iter()
+      .filter_map(|(id, wkb)| Some((*id as u64, envelope_of(wkb.geometry())?)))
+      .collect();
+    tx.send(batch).ok();
   }
 }
 
-fn run_parallel(
-  conn: &Connection,
-  path: String,
-  min_id: i64,
-  max_id: i64,
-  total: u64,
-  progress: impl Fn(progress_report),
-) {
-  let n_workers = thread::available_parallelism()
-    .map(NonZeroUsize::get)
-    .unwrap_or(4)
-    .min(MAX_WORKERS);
-  let range_size = (max_id - min_id) / n_workers as i64 + 1;
-
-  let (tx, rx) = mpsc::channel::<Vec<rtree_row>>();
-
-  thread::scope(|s| {
-    for i in 0..n_workers {
-      let tx = tx.clone();
-      let path = path.clone();
-      let range_start = min_id + i as i64 * range_size;
-      let range_end = if i + 1 == n_workers {
-        max_id
-      } else {
-        range_start + range_size - 1
-      };
-      s.spawn(move || scan_range(&path, range_start, range_end, &tx));
-    }
-
-    drop(tx);
-
-    let mut processed = 0u64;
-    for batch in rx {
-      processed += batch.len() as u64;
-      batch_insert(conn, &batch);
-      progress(progress_report {
-        total: Some(total),
-        processed,
-      });
-    }
-  });
-}
-
-fn run_sequential(
-  conn: &Connection,
-  min_id: i64,
-  max_id: i64,
-  total: u64,
-  progress: impl Fn(progress_report),
-) {
-  let mut last_id = min_id - 1;
-  let mut processed = 0u64;
-
-  loop {
-    let page = repository::load_wkb_page(conn, last_id, max_id, BATCH_SIZE);
-    if page.is_empty() {
-      break;
-    }
-    last_id = page.last().unwrap().0;
-    let batch = make_batch(page);
-    processed += batch.len() as u64;
-    batch_insert(conn, &batch);
-    progress(progress_report {
-      total: Some(total),
-      processed,
-    });
-  }
-}
-
-const RTREE_DELTA_DEG: f64 = 0.1;
+const NEAREST_DELTA_DEG: f64 = 0.1;
 
 pub struct nearest_street {
   pub id: i64,
@@ -225,77 +115,109 @@ pub struct nearest_street {
   pub geometry: Geometry<f64>,
 }
 
-struct street_query_row {
-  id: i64,
-  level: level,
-  wkb: Option<admin_geometry>,
-}
+pub struct admin_levels_by_location(Option<reader>);
 
-fn streets_around(conn: &Connection, point: Point<f64>, envelope: bounding_box) -> Vec<street_query_row> {
-  const SQL_STREETS_AROUND: &str = "
-    SELECT
-      al.id,
-      al.admin_level,
-      al.wkb
-    FROM admin_levels al
-    INNER JOIN admin_levels_rtree rt ON al.id = rt.id
-    WHERE rt.min_lon <= ?1 AND rt.max_lon >= ?2
-      AND rt.min_lat <= ?3 AND rt.max_lat >= ?4
-      AND rt.min_lon <= ?5 AND rt.max_lon >= ?6
-      AND rt.min_lat <= ?7 AND rt.max_lat >= ?8
-      AND al.admin_level = ?9
-  ";
-
-  let (lon, lat) = (point.x(), point.y());
-  let mut stmt = conn
-    .prepare(SQL_STREETS_AROUND)
-    .expect("failed to prepare streets around a point");
-  stmt
-    .query_map(
-      rusqlite::params![
-        lon + RTREE_DELTA_DEG,
-        lon - RTREE_DELTA_DEG,
-        lat + RTREE_DELTA_DEG,
-        lat - RTREE_DELTA_DEG,
-        envelope.max_lon,
-        envelope.min_lon,
-        envelope.max_lat,
-        envelope.min_lat,
-        level::street.value()
-      ],
-      |row| {
-        let id: i64 = row.get(0)?;
-        let wkb: Option<admin_geometry> = row.get(2).ok().flatten();
-        Ok(level::new(row.get(1)?).map(|level| street_query_row { id, level, wkb }))
-      },
+impl admin_levels_by_location {
+  pub fn of_base(sqlite_path: &str) -> Self {
+    admin_levels_by_location(
+      store::bytes_of(sqlite_path, store::ADMIN_LEVELS_BY_LOCATION_FILE).and_then(reader::over),
     )
-    .expect("failed to query streets around a point")
-    .filter_map(|r| r.expect("failed to read street row"))
-    .collect()
+  }
+
+  pub fn is_present(&self) -> bool {
+    self.0.is_some()
+  }
+
+  // the streets nearest to a point: the cells narrow them to a window of 0.1° around the point
+  // inside the envelope, each one's closest point is measured on the ground, and the answer comes
+  // most specific level first, closest first within a level
+  pub fn nearest(
+    &self,
+    conn: &Connection,
+    point: Point<f64>,
+    envelope: bounding_box,
+  ) -> Vec<nearest_street> {
+    let around = bounding_box {
+      min_lon: point.x() - NEAREST_DELTA_DEG,
+      max_lon: point.x() + NEAREST_DELTA_DEG,
+      min_lat: point.y() - NEAREST_DELTA_DEG,
+      max_lat: point.y() + NEAREST_DELTA_DEG,
+    };
+    let found = self.found_in(&around.intersection(&envelope).unwrap_or(around));
+    let mut ids = found.certain;
+    ids.extend(found.to_check);
+    ids.sort_unstable();
+    ids.dedup();
+    let mut streets: Vec<(i64, admin_geometry)> = Vec::new();
+    repository::each_street_geometry(conn, &ids, |id, wkb| {
+      let touches = |bbox: bounding_box| bbox.intersects(&around) && bbox.intersects(&envelope);
+      if envelope_of(wkb.geometry()).is_some_and(touches) {
+        streets.push((id, wkb));
+      }
+    });
+    measured(point, streets)
+  }
+
+  // ascending. an id in a cell that lies whole inside the box is in it for sure; one seen only in
+  // the cells of the edge has its own box checked
+  pub fn ids_in_bounding_box(&self, conn: &Connection, bbox: bounding_box) -> Vec<i64> {
+    let found = self.found_in(&bbox);
+    let mut ids = found.certain;
+    ids.sort_unstable();
+    ids.dedup();
+    let mut to_check = found.to_check;
+    to_check.sort_unstable();
+    to_check.dedup();
+    to_check.retain(|id| ids.binary_search(id).is_err());
+    repository::each_geometry(conn, &to_check, |id, wkb| {
+      if envelope_of(wkb.geometry()).is_some_and(|own| own.intersects(&bbox)) {
+        ids.push(id);
+      }
+    });
+    ids.sort_unstable();
+    ids
+  }
+
+  fn found_in(&self, bbox: &bounding_box) -> found {
+    let mut found = found::default();
+    let Some(reader) = &self.0 else {
+      return found;
+    };
+    found.certain.extend(
+      reader
+        .large()
+        .iter()
+        .filter(|large| large.bbox.intersects(bbox))
+        .map(|large| large.id as i64),
+    );
+    reader.each_cell(&window::of(bbox), |covered, ids| {
+      let kept = match covered {
+        coverage::inside => &mut found.certain,
+        _ => &mut found.to_check,
+      };
+      kept.extend(ids.iter().map(|&id| id as i64));
+    });
+    found
+  }
 }
 
-// the streets nearest to a point: the rtree narrows them to a window of 0.1° around the point
-// inside the envelope, each one's closest point is measured on the ground, and the answer comes
-// most specific level first, closest first within a level
-pub fn nearest(conn: &Connection, point: Point<f64>, envelope: bounding_box) -> Vec<nearest_street> {
-  let raw = streets_around(conn, point, envelope);
-  crate::debug!("debug: rtree raw={} for lon={} lat={}", raw.len(), point.x(), point.y());
+#[derive(Default)]
+struct found {
+  certain: Vec<i64>,
+  to_check: Vec<i64>,
+}
 
-  let mut rej_wkt_none = 0;
+fn measured(point: Point<f64>, streets: Vec<(i64, admin_geometry)>) -> Vec<nearest_street> {
+  crate::debug!("debug: streets={} for lon={} lat={}", streets.len(), point.x(), point.y());
+
   let mut rej_not_linestring = 0;
   let mut rej_empty = 0;
   let mut rej_indeterminate = 0;
   let mut min_dist = f64::MAX;
 
   let mut candidates: Vec<nearest_street> = Vec::new();
-  for s in raw {
-    let geom = match s.wkb {
-      Some(g) => g.into_geometry(),
-      None => {
-        rej_wkt_none += 1;
-        continue;
-      }
-    };
+  for (id, wkb) in streets {
+    let geom = wkb.into_geometry();
     let linestrings: Vec<&LineString<f64>> = match &geom {
       Geometry::LineString(ls) => vec![ls],
       Geometry::MultiLineString(mls) => mls.0.iter().collect(),
@@ -333,8 +255,8 @@ pub fn nearest(conn: &Connection, point: Point<f64>, envelope: bounding_box) -> 
       min_dist = dist;
     }
     candidates.push(nearest_street {
-      id: s.id,
-      level: s.level,
+      id,
+      level: level::street,
       closest_point,
       distance_in_meters: Some(dist.round().clamp(0.0, u32::MAX as f64) as u32),
       geometry: geom,
@@ -342,8 +264,7 @@ pub fn nearest(conn: &Connection, point: Point<f64>, envelope: bounding_box) -> 
   }
 
   crate::debug!(
-    "debug: rejections wkt_none={} not_linestring={} empty={} indeterminate={} min_dist_m={:.2}",
-    rej_wkt_none,
+    "debug: rejections not_linestring={} empty={} indeterminate={} min_dist_m={:.2}",
     rej_not_linestring,
     rej_empty,
     rej_indeterminate,
@@ -357,25 +278,4 @@ pub fn nearest(conn: &Connection, point: Point<f64>, envelope: bounding_box) -> 
       .then(a.id.cmp(&b.id))
   });
   candidates
-}
-
-pub fn ids_in_bounding_box(conn: &Connection, bbox: bounding_box) -> Vec<i64> {
-  const SQL_IDS_IN_BOUNDING_BOX: &str = "
-    SELECT id
-    FROM admin_levels_rtree
-    WHERE min_lon <= ?1 AND max_lon >= ?2
-      AND min_lat <= ?3 AND max_lat >= ?4
-  ";
-
-  let mut stmt = conn
-    .prepare(SQL_IDS_IN_BOUNDING_BOX)
-    .expect("failed to prepare ids_in_bounding_box");
-  stmt
-    .query_map(
-      rusqlite::params![bbox.max_lon, bbox.min_lon, bbox.max_lat, bbox.min_lat],
-      |row| row.get::<_, i64>(0),
-    )
-    .expect("failed to query ids_in_bounding_box")
-    .map(|r| r.expect("failed to read bounding box id"))
-    .collect()
 }

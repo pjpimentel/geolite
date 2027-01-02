@@ -21,7 +21,7 @@
 1. ADDED a stored id to every address of a base, so an address is named by one key and not by its path.
 1. ADDED intersections to the text search, the corner words of a country (`e/`, `entre`, `esq.`, `esquina` in cuba) read apart from the street asked, a corner of two streets answered at the point where they cross and a number between two corners checked against them, so `calle 23 esq. 12, vedado` is found as a place and `calle 14 no. 312 e/ 3ra y 5ta, miramar` finds calle 14 and not a street of its corners.
 
-## **planned** - 0.0.26
+## **2027-01-02** - 0.0.26
 
 1. MODIFIED the house numbers of a base from a table to a typed file of their own, `house_numbers.pbf`, with its layout in `house_numbers.proto` and an `optimize-house-numbers` stage (not backward compatible), so a base takes less disk.
 1. MODIFIED the spatial index of a base from an rtree to a grid in a typed file of its own, `admin_levels_by_location.pbf`, with its layout in `admin_levels_by_location.proto` (not backward compatible), so a base takes less disk.

@@ -1,0 +1,61 @@
+// the contract of `house_numbers.pbf`, read and written by `message.rs`
+//
+// under construction, append only:
+//   header, record, record, ...
+// optimized, one `numbers` record per 32 admin levels in the order of their ids:
+//   header, record, record, ..., index, footer
+//
+// every message is preceded by its length as a varint, but the footer: the offset of the length of
+// the index as 8 little-endian bytes, then the 8 bytes `GEOHNUM1`
+//
+// a column marked `delta` holds the first value and then the difference to the one before
+syntax = "proto3";
+
+message header {
+  uint32 version = 1;
+  // decimal places of `lon` and `lat`
+  uint32 coordinate_precision = 2;
+}
+
+// `moved` and `removed` are about the numbers of the records before them
+message record {
+  oneof kind {
+    numbers_block numbers = 1;
+    admin_levels_moved moved = 2;
+    admin_levels_removed removed = 3;
+  }
+}
+
+// ordered by admin level and, inside one, by node
+message numbers_block {
+  // delta; the id of the row of `admin_levels`
+  repeated uint64 admin_level_id = 1;
+  // how many of the numbers below belong to each admin level
+  repeated uint32 number_count = 2;
+  // delta
+  repeated sint64 node_id = 3;
+  // delta over the numbers that are only digits, 0 for the ones in `text`
+  repeated sint64 number = 4;
+  // delta; the positions of the numbers in `text`
+  repeated uint32 text_at = 5;
+  repeated string text = 6;
+  // delta, in units of the header's precision
+  repeated sint64 lon = 7;
+  repeated sint64 lat = 8;
+}
+
+message admin_levels_moved {
+  repeated uint64 from = 1;
+  repeated uint64 to = 2;
+}
+
+message admin_levels_removed {
+  repeated uint64 admin_level_id = 1;
+}
+
+message index {
+  // delta; the first admin level of each record
+  repeated uint64 first_admin_level_id = 1;
+  // the bytes of each record, its length included
+  repeated uint32 length = 2;
+}

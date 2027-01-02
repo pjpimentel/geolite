@@ -5,9 +5,20 @@ use rusqlite::Connection;
 use super::entity::{database_status, query_match, query_output, query_service};
 use super::filter::MAX_RESULTS;
 use super::{base, coordinates, query_opts, text};
+use crate::admin_level::admin_levels_by_location;
 use crate::admin_level::country_index::country_index;
 use crate::admin_level_hierarchy::search_index::{search_hit, search_tier};
 use crate::admin_level_hierarchy::tantivy_index;
+use crate::house_number::house_numbers;
+
+struct asked_base<'a> {
+  at: usize,
+  iso: &'a str,
+  conn: &'a mut Connection,
+  house_numbers: &'a house_numbers,
+  index: &'a tantivy_index,
+  hits: &'a [search_hit],
+}
 
 // the three queries of the index walk across the bases, every base asked at once and the next
 // query only when no base answered the one before: a street one base holds exactly costs the
@@ -19,9 +30,11 @@ pub(super) fn by_text(bases: &mut [base], text: &str, opts: &query_opts) -> quer
   let databases = databases_of(bases);
   let mut indexed: Vec<&mut base> = bases.iter_mut().filter(|b| b.index.is_some()).collect();
   let regions: Vec<Option<Vec<i64>>> = if opts.bounding.is_some() {
-    in_parallel(indexed.iter_mut().map(|b| &mut *b.conn).collect(), |conn| {
-      text::region_of(conn, opts)
-    })
+    let asked: Vec<(&mut Connection, &admin_levels_by_location)> = indexed
+      .iter_mut()
+      .map(|b| (&mut *b.conn, b.admin_levels_by_location))
+      .collect();
+    in_parallel(asked, |(conn, located)| text::region_of(conn, located, opts))
   } else {
     indexed.iter().map(|_| None).collect()
   };
@@ -37,19 +50,36 @@ pub(super) fn by_text(bases: &mut [base], text: &str, opts: &query_opts) -> quer
       break;
     }
   }
-  let answering: Vec<(usize, &str, &mut Connection, &tantivy_index, &[search_hit])> = indexed
+  let answering: Vec<asked_base> = indexed
     .iter_mut()
     .zip(&hits)
     .enumerate()
     .filter(|(_, (_, h))| !h.is_empty())
     .map(|(i, (b, h))| {
       let index = b.index.expect("the base was kept for its index");
-      (i, b.iso, &mut *b.conn, index, h.as_slice())
+      asked_base {
+        at: i,
+        iso: b.iso,
+        conn: &mut *b.conn,
+        house_numbers: b.house_numbers,
+        index,
+        hits: h.as_slice(),
+      }
     })
     .collect();
   let answered = answering.len();
-  let answers = in_parallel(answering, |(i, iso, conn, index, hits)| {
-    (i, text::matches_of(conn, iso, text, &index.coverage_tokens(text), hits, opts))
+  let answers = in_parallel(answering, |asked| {
+    let tokens = asked.index.coverage_tokens(text);
+    let matches = text::matches_of(
+      asked.conn,
+      asked.house_numbers,
+      asked.iso,
+      text,
+      &tokens,
+      asked.hits,
+      opts,
+    );
+    (asked.at, matches)
   });
   let mut tagged = tag_by_base(answers.into_iter());
   if answered > 1 {
@@ -84,8 +114,20 @@ pub(super) fn by_coordinates(
       matches: vec![],
     };
   };
-  let databases = vec![database_status::of(holder.file, holder.conn, holder.index)];
-  let matches = coordinates::run(holder.conn, holder.iso, latitude, longitude, opts);
+  let databases = vec![database_status::of(
+    holder.file,
+    holder.admin_levels_by_location,
+    holder.index,
+  )];
+  let matches = coordinates::run(
+    holder.conn,
+    holder.house_numbers,
+    holder.admin_levels_by_location,
+    holder.iso,
+    latitude,
+    longitude,
+    opts,
+  );
   query_output {
     service: query_service::coordinates_to_address,
     databases,
@@ -124,7 +166,7 @@ fn tag_by_base(
 fn databases_of(bases: &[base]) -> Vec<database_status> {
   bases
     .iter()
-    .map(|b| database_status::of(b.file, b.conn, b.index))
+    .map(|b| database_status::of(b.file, b.admin_levels_by_location, b.index))
     .collect()
 }
 

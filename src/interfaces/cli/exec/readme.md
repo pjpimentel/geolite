@@ -1,7 +1,7 @@
 # exec
 > `geolite exec <group>-<stage>`: one stage of the pipeline per call, refused before the stages it requires
 
-`stage` names the twelve stages, in the order `build` runs them. it is the value a handler asserts
+`stage` names the thirteen stages, in the order `build` runs them. it is the value a handler asserts
 with: `stage::x.require(&stage_context { osm_data, file, bases })` walks `x.requires()` and, for
 the first one that did not run, exits 1 with `x requires y — run \`geolite exec y\` first`. the
 context is what the stage works on: the shared osm_data with its ledger, the file when
@@ -25,16 +25,17 @@ needs a value without them.
 | `extract-osm-pbf-header` | blob-chunks of the file | — |
 | `extract-osm-pbf-data` | blob-chunks of the file | a ledger row carries `osm_data_extracted_at` and its chunks are in the osm_data |
 | `extract-osm-admin-levels` | osm-pbf-data | an `admin_levels` row with geometry exists |
-| `extract-osm-house-numbers` | osm-admin-levels | a `house_numbers` row exists, or a ledger row carries `house_numbers_count` |
+| `extract-osm-house-numbers` | osm-admin-levels | a base holds a house number, or a ledger row carries `house_numbers_count` |
 | `index-admin-levels-hierarchy` | osm-admin-levels | edges exist and no area is pending |
 | `optimize-delete-isolated-admin-levels` | admin-levels-hierarchy | — |
 | `optimize-merge-admin-levels` | admin-levels-hierarchy | — |
 | `index-addresses` | admin-levels-hierarchy | — |
 | `index-coordinates` | osm-admin-levels | — |
 | `optimize-delete-intermediary-data` | osm-house-numbers, admin-levels-hierarchy | — |
+| `optimize-house-numbers` | — | — |
 | `optimize-sqlite-file` | — | — |
 
-the evidence is read from the rows a stage leaves, never from a ledger of runs. the house numbers
-are the one stage whose legitimate outcome may be no row, so the ledger count stamped by the stage
+the evidence is read from what a stage leaves, never from a ledger of runs. the house numbers
+are the one stage whose legitimate outcome may be nothing, so the ledger count stamped by the stage
 is the fallback. the ledger counts what a source brought: the two extraction stages stamp it, and
 the stages that delete or fold afterwards leave it where it was.

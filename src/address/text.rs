@@ -6,21 +6,25 @@ use rusqlite::Connection;
 use super::entity::{leaf, match_sources, query_match, round5};
 use super::house_number::{self, placed_number};
 use super::{filter, query_opts};
-use crate::admin_level::level;
+use crate::admin_level::{admin_levels_by_location, level};
 use crate::admin_level::repository::admin_area_row;
 use crate::admin_level_hierarchy::search_index::{self, search_hit, search_tier, tantivy_index};
-use crate::house_number::{policy, token};
+use crate::house_number::{house_numbers, policy, token};
 
 const MAX_FTS_HITS: u8 = 50;
 
 // a region restricts the ranking inside tantivy rather than filtering after the fts cut, so a
 // match of the region ranked below the global cap is not lost; the exact containment of the
 // polygon runs in the filters
-pub(super) fn region_of(conn: &Connection, opts: &query_opts) -> Option<Vec<i64>> {
+pub(super) fn region_of(
+  conn: &Connection,
+  admin_levels_by_location: &admin_levels_by_location,
+  opts: &query_opts,
+) -> Option<Vec<i64>> {
   opts
     .bounding
     .as_ref()
-    .map(|b| crate::admin_level::spatial_index::ids_in_bounding_box(conn, b.envelope))
+    .map(|b| admin_levels_by_location.ids_in_bounding_box(conn, b.envelope))
 }
 
 // the fts runs on the full text: a number can be part of the street name ("25" in
@@ -49,6 +53,7 @@ pub(super) fn hits_at(
 
 pub(super) fn matches_of(
   conn: &Connection,
+  house_numbers: &house_numbers,
   iso: &str,
   text: &str,
   query_tokens: &[String],
@@ -67,7 +72,7 @@ pub(super) fn matches_of(
     .filter(|r| r.admin_level == level::street)
     .collect();
   let numbers =
-    house_number::from_query(conn, text, &streets, |_| sources.house_number_policy());
+    house_number::from_query(house_numbers, text, &streets, |_| sources.house_number_policy());
 
   // one match per hit: a hit is one path of an area, and its ordinal names the path
   let mut matches: Vec<query_match> = hits
