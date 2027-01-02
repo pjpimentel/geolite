@@ -11,7 +11,7 @@ pub(super) fn apply_filters_and_truncate(matches: &mut Vec<query_match>, opts: &
     matches.retain(|m| match_quality(m) >= threshold);
   }
   if let Some(b) = opts.bounding.as_ref() {
-    // the rtree only tested the envelope, which does not imply the match's final point is inside
+    // the search by location only tested the envelope, which does not imply the match's final point is inside
     // the geometry; this exact containment is the authoritative one
     matches.retain(|m| b.contains(m.latitude, m.longitude));
   }

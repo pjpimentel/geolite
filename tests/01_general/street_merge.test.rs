@@ -2,6 +2,7 @@ use std::collections::HashMap;
 use std::path::Path;
 
 use crate::admin_level::{admin_levels_at, index_at, indexed};
+use crate::common::admin_levels_by_location::located_count;
 use crate::common::harness::{decode_wkb, merged_way_ids_of, output, plain, query_at, world};
 use crate::common::query::{level_at, matches, name_at, point_of};
 use crate::extract::{REGENERATE, count, extracted, scratch, stage};
@@ -171,8 +172,8 @@ pub(crate) fn snapshot(conn: &rusqlite::Connection) -> (String, String, String) 
   )
 }
 
-fn rtree_rows(s: &scratch) -> i64 {
-  count(&s.ledger(), "SELECT COUNT(*) FROM admin_levels_rtree")
+fn located(s: &scratch) -> i64 {
+  located_count(&s.dir.join("br/data.sqlite3"))
 }
 
 fn indexed_after(w: &world, s: &scratch) {
@@ -215,7 +216,7 @@ pub(crate) fn assert_a_run_with_nothing_to_do_keeps_the_indexes(
   skipped: &str,
 ) {
   indexed_after(w, s);
-  let rtree = rtree_rows(s);
+  let before_the_run = located(s);
   let before = snapshot(&s.ledger());
 
   let again = plain(&run(w, &s.dir).stdout);
@@ -223,7 +224,7 @@ pub(crate) fn assert_a_run_with_nothing_to_do_keeps_the_indexes(
   assert!(again.contains(skipped), "{again}");
   assert_eq!(snapshot(&s.ledger()), before);
   assert!(s.dir.join("br/index.tantivy").is_dir());
-  assert_eq!(rtree_rows(s), rtree);
+  assert_eq!(located(s), before_the_run);
 }
 
 pub(crate) fn assert_the_indexes_are_cleared_and_recreated(
@@ -245,7 +246,7 @@ pub(crate) fn assert_the_indexes_are_cleared_and_recreated(
     out.stdout
   );
   assert!(!s.dir.join("br/index.tantivy").exists());
-  assert_eq!(rtree_rows(s), 0);
+  assert_eq!(located(s), 0);
   let asked = w.geolite_in(&s.dir, &["query", query]);
   assert_eq!(asked.status, 1);
   assert!(

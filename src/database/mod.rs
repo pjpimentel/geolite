@@ -5,8 +5,9 @@ use rusqlite::{Connection, OpenFlags};
 // bumped whenever the on-disk schema or the layout of the data path changes in a way that makes
 // builds incompatible; stamped into every writable file via PRAGMA user_version, and refused on
 // open when another version is found
-pub const SCHEMA_VERSION: u32 = 6;
+pub const SCHEMA_VERSION: u32 = 7;
 
+pub mod framed_file;
 pub mod jsonb;
 pub mod pack;
 pub mod packed_directory;

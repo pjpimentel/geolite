@@ -235,6 +235,22 @@ impl bounding_box {
       && (self.min_lat..=self.max_lat).contains(&point.y())
   }
 
+  pub fn intersects(&self, other: &bounding_box) -> bool {
+    self.min_lon <= other.max_lon
+      && self.max_lon >= other.min_lon
+      && self.min_lat <= other.max_lat
+      && self.max_lat >= other.min_lat
+  }
+
+  pub fn intersection(&self, other: &bounding_box) -> Option<bounding_box> {
+    self.intersects(other).then(|| bounding_box {
+      min_lat: self.min_lat.max(other.min_lat),
+      max_lat: self.max_lat.min(other.max_lat),
+      min_lon: self.min_lon.max(other.min_lon),
+      max_lon: self.max_lon.min(other.max_lon),
+    })
+  }
+
   pub fn center(&self) -> Point<f64> {
     Point::new(
       (self.min_lon + self.max_lon) / 2.0,
@@ -257,7 +273,7 @@ impl bounding_geometry {
 }
 
 // wkt orders "x y" = "lon lat". only an area (polygon/multipolygon) is accepted: the envelope only
-// feeds the rtree pre-filter, and `contains` is the exact test
+// feeds the pre-filter by location, and `contains` is the exact test
 pub fn parse_bounding_wkt(s: &str) -> Result<bounding_geometry, String> {
   let geometry = geozero::wkt::Wkt(s)
     .to_geo()

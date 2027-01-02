@@ -1,12 +1,14 @@
 mod axis;
+mod block;
 pub mod entity;
 pub mod extract;
+mod file;
 mod linker;
+mod message;
 pub mod policy;
 pub mod repository;
 pub mod resolution;
 pub mod scenario;
-pub mod strategy;
 pub mod token;
 pub mod value;
 

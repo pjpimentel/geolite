@@ -63,6 +63,7 @@ fn _00_01_build_prints_every_stage_banner_in_order() {
     "── index-addresses",
     "── index-coordinates",
     "── optimize-delete-intermediary-data",
+    "── optimize-house-numbers",
     "── optimize-sqlite-file",
   ];
   let mut previous = 0usize;
@@ -235,6 +236,8 @@ fn _00_10_the_build_reports_the_house_numbers_it_linked_and_the_optimize_steps()
     "── optimize-delete-intermediary-data",
     "deleted osm_data.sqlite3",
     "deleted 1 tables in",
+    "optimizing house numbers...",
+    "optimized house numbers in",
     "optimizing sqlite file...",
     "optimized sqlite in",
     "after   osm_data:",
@@ -890,6 +893,7 @@ fn _01_26_exec_help_lists_the_stages_in_pipeline_order() {
       "index-addresses",
       "index-coordinates",
       "optimize-delete-intermediary-data",
+      "optimize-house-numbers",
       "optimize-sqlite-file",
     ],
   );

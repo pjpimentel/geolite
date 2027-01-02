@@ -8,6 +8,9 @@ use std::sync::OnceLock;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::{Duration, Instant};
 
+use super::admin_levels_by_location;
+use super::house_numbers;
+
 pub const BIN: &str = env!("CARGO_BIN_EXE_geolite");
 
 pub struct scenario {
@@ -272,6 +275,7 @@ pub fn open_sqlite_at(path: &Path) -> rusqlite::Connection {
   )
   .unwrap_or_else(|e| panic!("failed to open {}: {e}", path.display()));
   view_edges(&conn);
+  house_numbers::load_into(&conn, path);
   conn
 }
 
@@ -786,6 +790,7 @@ pub fn open_scratch(dir: &Path) -> rusqlite::Connection {
       .expect("failed to view the ledger");
   }
   view_edges(&conn);
+  house_numbers::load_into(&conn, main);
   conn
 }
 
@@ -845,8 +850,22 @@ pub fn packed_entries(packed: &Path) -> Vec<String> {
     .collect()
 }
 
-// a packed base written back as the folder a build packs: the pages as `data.sqlite3`, every
-// file of the index under `index.tantivy`
+pub fn is_packed(base: &Path) -> bool {
+  base
+    .extension()
+    .is_some_and(|extension| extension == "geolite")
+}
+
+pub fn packed_entry(packed: &Path, name: &str) -> Option<Vec<u8>> {
+  let (bytes, entries) = packed_toc(packed);
+  entries
+    .into_iter()
+    .find(|(entry, _, _)| entry == name)
+    .map(|(_, offset, len)| bytes[offset..offset + len].to_vec())
+}
+
+// a packed base written back as the folder a build packs: the pages as `data.sqlite3`, the pbf
+// files beside them, every file of the index under `index.tantivy`
 pub fn unpack_base(packed: &Path, folder: &Path) {
   let (bytes, entries) = packed_toc(packed);
   let index = folder.join("index.tantivy");
@@ -860,7 +879,12 @@ pub fn unpack_base(packed: &Path, folder: &Path) {
   std::fs::write(folder.join("data.sqlite3"), &bytes[..pages])
     .expect("failed to write the pages of the base");
   for (name, offset, len) in entries {
-    std::fs::write(index.join(&name), &bytes[offset..offset + len])
+    let to = if [house_numbers::FILE, admin_levels_by_location::FILE].contains(&name.as_str()) {
+      folder
+    } else {
+      &index
+    };
+    std::fs::write(to.join(&name), &bytes[offset..offset + len])
       .unwrap_or_else(|e| panic!("failed to write {name}: {e}"));
   }
 }

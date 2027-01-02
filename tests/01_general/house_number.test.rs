@@ -11,8 +11,7 @@ use geo::{Distance, Euclidean, Geometry, Point};
 use serde_json::{Value, json};
 
 pub(crate) const HOUSE_NUMBERS: i64 = 473;
-const BY_PROXIMITY: i64 = 33;
-const BY_NAME: i64 = 440;
+const NAMED_BY_THE_NODE: i64 = 444;
 const SUFFIXED: &str = "40A";
 const BRAZIL_DROPS: &str = "'s/n', 'sn', 's/nº', 's/no', 's/n.', 's n'";
 const NUMBERED_STREET: &str = "rua januario dos santos, santos";
@@ -71,14 +70,18 @@ fn node_ids(conn: &rusqlite::Connection) -> String {
     .expect("failed to list the node ids")
 }
 
-fn strategy_counts(conn: &rusqlite::Connection) -> Vec<(u8, i64)> {
-  conn
-    .prepare("SELECT strategy, COUNT(*) FROM house_numbers GROUP BY strategy ORDER BY strategy")
-    .expect("failed to prepare")
-    .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))
-    .expect("failed to query")
-    .map(|r| r.expect("failed to read a strategy count"))
-    .collect()
+// the numbers linked to the street their node names
+fn linked_to_the_street_named(conn: &rusqlite::Connection) -> i64 {
+  count(
+    conn,
+    "SELECT COUNT(*) FROM house_numbers h \
+     JOIN admin_levels a ON a.id = h.admin_level_id \
+     JOIN osm_data.osm_nodes n ON n.id = h.node_id \
+     WHERE CASE \
+       WHEN a.street_kind IS NULL THEN LOWER(n.payload->>'tags'->>'addr:street') \
+       ELSE SUBSTR(LOWER(n.payload->>'tags'->>'addr:street'), -LENGTH(a.name) - 1) \
+     END = CASE WHEN a.street_kind IS NULL THEN '' ELSE ' ' END || LOWER(a.name)",
+  )
 }
 
 fn ledger_count(conn: &rusqlite::Connection) -> Option<i64> {
@@ -178,11 +181,6 @@ fn _00_00_the_stage_links_every_candidate_it_can_and_names_the_count() {
   );
   assert_full_table(&s);
   let conn = s.ledger();
-  assert_eq!(
-    strategy_counts(&conn),
-    vec![(0, BY_PROXIMITY), (1, BY_NAME)],
-    "{REGENERATE}"
-  );
   assert_eq!(
     count(
       &conn,
@@ -313,46 +311,28 @@ fn _00_05_a_link_by_name_names_the_street_the_node_names() {
   let (s, _) = linked(w, "house_number_by_name");
   let conn = s.ledger();
   assert_eq!(
-    count(
-      &conn,
-      "SELECT COUNT(*) FROM house_numbers WHERE strategy = 1"
-    ),
-    BY_NAME,
+    linked_to_the_street_named(&conn),
+    NAMED_BY_THE_NODE,
     "{REGENERATE}"
-  );
-  assert_eq!(
-    count(
-      &conn,
-      "SELECT COUNT(*) FROM house_numbers h \
-       JOIN admin_levels a ON a.id = h.admin_level_id \
-       JOIN osm_data.osm_nodes n ON n.id = h.node_id \
-       WHERE h.strategy = 1 \
-         AND CASE \
-           WHEN a.street_kind IS NULL THEN LOWER(n.payload->>'tags'->>'addr:street') \
-           ELSE SUBSTR(LOWER(n.payload->>'tags'->>'addr:street'), -LENGTH(a.name) - 1) \
-         END <> CASE WHEN a.street_kind IS NULL THEN '' ELSE ' ' END || LOWER(a.name)"
-    ),
-    0,
-    "a link by name must name the street the node names"
   );
 }
 
-// 00.06. the rows land in node id order, whatever the machine's thread count
+// 00.06. the numbers are stored street by street, and those of a street in node id order
 #[test]
 #[ignore]
-fn _00_06_the_rows_are_inserted_in_node_id_order() {
+fn _00_06_the_numbers_of_a_street_are_written_in_node_id_order() {
   let w = world();
   let (s, _) = linked(w, "house_number_order");
-  let conn = s.ledger();
-  let by_rowid: String = conn
-    .query_row(
-      "SELECT COALESCE(GROUP_CONCAT(node_id, ','), '') \
-       FROM (SELECT node_id FROM house_numbers ORDER BY id)",
-      [],
-      |r| r.get(0),
-    )
-    .expect("failed to list the node ids by rowid");
-  assert_eq!(by_rowid, node_ids(&conn), "{REGENERATE}");
+  assert_eq!(
+    count(
+      &s.ledger(),
+      "SELECT COUNT(*) FROM house_numbers a \
+       JOIN house_numbers b ON b.id = a.id + 1 \
+       WHERE (b.admin_level_id, b.node_id) <= (a.admin_level_id, a.node_id)"
+    ),
+    0,
+    "{REGENERATE}"
+  );
 }
 
 // 00.07. a stage with no candidate at all reports zero and writes nothing

@@ -136,6 +136,7 @@ $ geolite exec index-coordinates
 $ geolite exec optimize-delete-isolated-admin-levels
 $ geolite exec optimize-merge-admin-levels
 $ geolite exec optimize-delete-intermediary-data
+$ geolite exec optimize-house-numbers
 $ geolite exec optimize-sqlite-file
 ```
 
