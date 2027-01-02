@@ -47,7 +47,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "maceo no. 64 e/ ignacio agramonte y general gomez, camaguey","Maceo, 64, Camagüey, Cuba","21.3818358,-77.9172936",83,0,0,0,1,1,2,0,0
 "calle 1ro de enero, las tunas, cuba","Primero de Enero, Las Tunas, Cuba","20.9637068,-76.9446812",36,0,0,0,0,0,13,0,0
 "francisco varona esq. lucas ortiz, las tunas, cuba","Francisco Varona, Las Tunas, Cuba","20.9572963,-76.953345",18,0,0,0,0,1,2,0,0
-"ave. xx aniversario, holguin, cuba","Avenida XX Aniversario (southbound, part 2), Holguín, Cuba","20.8872231,-76.2450917",54,0,0,0,0,0,13,0,0
+"ave. xx aniversario, holguin, cuba","Avenida XX Aniversario (southbound), Holguín, Cuba","20.8872231,-76.2450917",54,0,0,0,0,0,13,0,0
 "calle frexes no. 198 e/ libertad y maceo, holguin","Frexes, 198, Holguín, Cuba","20.8874938,-76.259518",5,0,0,0,0,0,1,0,0
 "maceo no. 57 e/ donato marmol y jose joaquin palma, bayamo, granma","Antonio Maceo, 57, Bayamo, Granma, Cuba","20.3738961,-76.6497478",7,0,0,0,1,1,2,0,0
 "ave. de las americas y calle e, santiago de cuba","Avenida de las Américas, Santiago de Cuba, Cuba","20.0340704,-75.8121848",16,0,0,0,0,0,8,0,0

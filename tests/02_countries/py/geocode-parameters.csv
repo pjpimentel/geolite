@@ -3,7 +3,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "14 de mayo 123, santa rosa de lima, paraguay","14 de Mayo, 123, Santa Rosa de Lima, Misiones, Paraguay","-26.8885725,-56.8478757",15,0,1,0,0,0,5,0,0
 "avenida aviadores del chaco 3100, asuncion, paraguay","Avenida Aviadores del Chaco, 3100, Asunción, Distrito Capital, Paraguay","-25.2789398,-57.555805",4,0,0,0,0,0,4,0,0
 "ciudad del vaticano 350, asuncion, paraguay","Ciudad del Vaticano, 350, Asunción, Distrito Capital, Paraguay","-25.2957699,-57.6057674",2,0,0,0,0,0,2,0,0
-"avenida doctor eusebio ayala 454, asuncion, paraguay","Avenida Doctor Eusebio Ayala (part 3), 454, Asunción, Distrito Capital, Paraguay","-25.3031312,-57.6140165",2,0,0,0,0,0,2,0,0
+"avenida doctor eusebio ayala 454, asuncion, paraguay","Avenida Doctor Eusebio Ayala, 454, Asunción, Distrito Capital, Paraguay","-25.3031312,-57.6140165",2,0,0,0,0,0,2,0,0
 "avenida del pueblo 917, lambare, paraguay","Avenida del Pueblo, 917, Lambaré, Departamento de Central, Paraguay","-25.346208,-57.5948284",10,0,0,0,0,0,10,0,0
 "vienna 1031, asuncion, paraguay","Vienna, 1031, Asunción, Distrito Capital, Paraguay","-25.287769,-57.5710576",15,0,0,0,1,0,3,0,0
 "elisa alicia linch 577, pedro juan caballero, paraguay","Elisa Alicia Linch, 577, Pedro Juan Caballero, Amambay, Paraguay","-22.5570335,-55.7280454",23,0,0,0,0,0,3,0,0

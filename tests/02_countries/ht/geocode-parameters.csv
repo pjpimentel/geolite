@@ -1,7 +1,7 @@
 input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
 "51, Rue Capois, Port-au-Prince","Rue Capois, 51, Port-au-Prince, Département de l'Ouest, Haïti","18.5358744,-72.3365555",31,0,0,0,0,0,1,0,0
 "Route de Delmas, entre Delmas 71 et 75, Port-au-Prince","Route de Delmas (northbound), Commune de Delmas, Département de l'Ouest, Haïti","18.5355131,-72.2924462",318,0,0,0,1,1,5,0,0
-"Boulevard du 15 Octobre, Tabarre 41, Tabarre","Boulevard du 13 Octobre (Route de Tabarre) (part 2), Commune de Tabarre, Département de l'Ouest, Haïti","18.5640958,-72.2493328",77,0,0,0,1,0,9,0,0
+"Boulevard du 15 Octobre, Tabarre 41, Tabarre","Boulevard du 13 Octobre (Route de Tabarre), Commune de Tabarre, Département de l'Ouest, Haïti","18.5640958,-72.2493328",77,0,0,0,1,0,9,0,0
 "36, Rue Clerveaux, Pétion-Ville","Rue Clerveaux, 36, Pétion-Ville, Département de l'Ouest, Haïti","18.5123796,-72.2896523",2,0,0,0,0,0,2,0,0
 "48, Rue Métellus, Pétion-Ville","Rue Metellus, 48, Pétion-Ville, Département de l'Ouest, Haïti","18.5074876,-72.2834954",12,0,0,0,0,0,2,0,0
 "Rue Ogé, Pétion-Ville","Rue Ogé, Pétion-Ville, Département de l'Ouest, Haïti","18.5111019,-72.2865955",7,0,0,0,0,0,2,0,0
@@ -17,7 +17,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Angle rues Pavée et du Quai, Port-au-Prince","Rue Pavée, Port-au-Prince, Département de l'Ouest, Haïti","18.5482483,-72.3457083",15340,0,1,1,0,1,2,0,0
 "Delmas 33, Delmas, Haïti","Delmas 33, Commune de Delmas, Département de l'Ouest, Haïti","18.5611735,-72.2926496",166,0,0,0,1,0,5,0,0
 "21, Rue Rivière, Port-au-Prince","Rue Rivière, 21, Port-au-Prince, Département de l'Ouest, Haïti","18.5374009,-72.3204462",5,0,0,0,0,0,2,0,0
-"Blvd du 15 Octobre, Tabarre","Boulevard du 13 Octobre (Route de Tabarre) (part 2), Commune de Tabarre, Département de l'Ouest, Haïti","18.5813949,-72.2685256",352,0,0,0,1,0,2,0,0
+"Blvd du 15 Octobre, Tabarre","Boulevard du 13 Octobre (Route de Tabarre), Commune de Tabarre, Département de l'Ouest, Haïti","18.5813949,-72.2685256",352,0,0,0,1,0,2,0,0
 "4, Rue Eugène Margron, Jérémie","Rue Eugène Margron, 4, Commune de Jérémie, Département de la Grande-Anse, Haïti","18.6450872,-74.1141838",21,0,0,0,0,0,1,0,0
 "Rue Boisrond Tonnerre, Hinche","Rue Boisrond Tonnerre, Commune Hinche, Département du Centre, Haïti","19.1442006,-72.0056559",4,0,0,0,0,0,1,0,0
 "Rue Oswald Durand, Port-au-Prince","Rue Oswald Durand, Port-au-Prince, Département de l'Ouest, Haïti","18.5360786,-72.3424893",12,0,0,0,0,0,10,0,0

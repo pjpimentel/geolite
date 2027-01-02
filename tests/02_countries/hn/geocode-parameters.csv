@@ -18,7 +18,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "carretera internacional ca13, barrio venecia, tela, atlantida","Carretera El Progreso - Tela, Tela, Atlántida, Honduras","15.761979,-87.481308",85,0,0,0,0,0,4,0,0
 "carretera ca13 salida a tela, el progreso, yoro","Carretera El Progreso - Tela, El Progreso, Yoro, Honduras","15.414219,-87.8031",5,0,0,0,0,0,4,0,0
 "4ta calle norte, 10 avenida este, barrio montevideo, el progreso, yoro","4a Calle NE, El Progreso, Yoro, Honduras","15.404497,-87.803888",149,0,0,0,0,1,8,0,0
-"avenida san isidro, la ceiba","Avenida San Isidro (part 1), La Ceiba, Atlántida, Honduras","15.7736,-86.78498",21,0,0,0,0,0,4,0,0
+"avenida san isidro, la ceiba","Avenida San Isidro, La Ceiba, Atlántida, Honduras","15.7736,-86.78498",21,0,0,0,0,0,4,0,0
 "avenida morazan, 14-15 calle, la ceiba, atlantida","Avenida Morazán Sur, La Ceiba, Atlántida, Honduras","15.77444,-86.78953",1175,0,0,0,0,1,7,0,0
 "1ra calle, barrio el centro, tocoa, colon","1a Calle NE, Tocoa, Colón, Honduras","15.65569,-86.001548",130,0,0,0,0,1,1,0,0
 "blvd. roberto romero larios, comayagua","Boulevard Roberto Romero Larios, Comayagua, Comayagua, Honduras","14.444911,-87.637142",62,0,0,0,0,0,3,0,0

@@ -13,7 +13,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "avenida washington soares 999, edson queiroz, fortaleza","Avenida Washington Soares, 999, Edson Queiroz, Fortaleza, Ceará, Brasil","-3.7645871,-38.4811877",17,0,0,0,0,0,15,0,0
 "avenida senador carlos jereissati 3000, serrinha, fortaleza","Avenida Senador Carlos Jereissati, 3000, Serrinha, Fortaleza, Ceará, Brasil","-3.7787914,-38.540554",32,0,0,0,0,0,20,0,0
 "rua sao paulo 51, centro, fortaleza","Rua São Paulo, 51, Centro, Fortaleza, Ceará, Brasil","-3.7264702,-38.5266044",2,0,0,0,0,0,2,0,0
-"avenida presidente castelo branco 255, moura brasil, fortaleza","Avenida Presidente Castelo Branco (sentido oeste, parte 1), 255, Moura Brasil, Fortaleza, Ceará, Brasil","-3.7228459,-38.5206545",588,0,0,0,0,0,5,0,0
+"avenida presidente castelo branco 255, moura brasil, fortaleza","Avenida Presidente Castelo Branco (sentido oeste), 255, Moura Brasil, Fortaleza, Ceará, Brasil","-3.7228459,-38.5206545",588,0,0,0,0,0,5,0,0
 "avenida dom luis 500, aldeota, fortaleza","Avenida Dom Luís, 500, Aldeota, Fortaleza, Ceará, Brasil","-3.7336305,-38.4968134",3,0,0,0,0,0,2,0,0
 "rua desembargador floriano benevides magalhaes 220, edson queiroz, fortaleza","Rua Desembargador Floriano Benevides de Magalhães (sentido leste), 220, Edson Queiroz, Fortaleza, Ceará, Brasil, 60811-690","-3.7732781,-38.4799522",6,0,0,0,0,0,6,0,0
 "avenida bezerra de menezes 2450, presidente kennedy, fortaleza","Avenida Bezerra de Menezes, 2450, Presidente Kennedy, Fortaleza, Ceará, Brasil, 60325-000","-3.7350579,-38.5660305",13,0,0,0,0,0,9,0,0
@@ -22,13 +22,13 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "avenida presidente castelo branco 6417, barra do ceara, fortaleza","Avenida Presidente Castelo Branco, 6417, Barra do Ceará, Fortaleza, Ceará, Brasil","-3.7005764,-38.5869972",4,0,0,0,0,0,3,0,0
 "avenida da universidade 2853, benfica, fortaleza","Avenida da Universidade, 2853, Benfica, Fortaleza, Ceará, Brasil","-3.7418088,-38.5390327",9,0,0,0,0,0,8,0,0
 "avenida beira mar 3980, mucuripe, fortaleza","Avenida Beira Mar, 3980, Mucuripe, Fortaleza, Ceará, Brasil, 60165-121","-3.7233902,-38.4853796",47,0,0,0,0,0,2,0,0
-"avenida santos dumont 3131, aldeota, fortaleza","Avenida Santos Dumont (sentido leste, parte 2), 3131, Aldeota, Fortaleza, Ceará, Brasil","-3.736223,-38.49676",7,0,0,0,0,0,6,0,0
+"avenida santos dumont 3131, aldeota, fortaleza","Avenida Santos Dumont (sentido leste), 3131, Aldeota, Fortaleza, Ceará, Brasil","-3.736223,-38.49676",7,0,0,0,0,0,6,0,0
 "avenida treze de maio 2081, benfica, fortaleza","Avenida 13 de Maio, 2081, Benfica, Fortaleza, Ceará, Brasil","-3.7443675,-38.5360525",7,0,0,0,0,0,7,0,0
 "avenida monsenhor tabosa 1381, meireles, fortaleza","Avenida Monsenhor Tabosa, 1381, Meireles, Fortaleza, Ceará, Brasil","-3.7242756,-38.5057948",12,0,0,0,0,0,2,0,0
-"avenida santos dumont 485, aldeota, fortaleza","Avenida Santos Dumont (sentido leste, parte 2), 485, Aldeota, Fortaleza, Ceará, Brasil","-3.7294417,-38.5178641",6,0,0,0,0,0,6,0,0
+"avenida santos dumont 485, aldeota, fortaleza","Avenida Santos Dumont (sentido leste), 485, Aldeota, Fortaleza, Ceará, Brasil","-3.7294417,-38.5178641",6,0,0,0,0,0,6,0,0
 "avenida treze de maio 200, fatima, fortaleza","Avenida 13 de Maio, 200, Fátima, Fortaleza, Ceará, Brasil","-3.7523768,-38.5264899",45,0,0,0,0,0,5,0,0
 "rua sobral, centro, fortaleza","Rua Sobral, Centro, Fortaleza, Ceará, Brasil, 60030-030","-3.7248056,-38.5247589",7,0,0,0,0,0,4,0,0
-"ROD BR116 9690 FORTALEZA-CE","Rodovia Santos Dumont (sentido sul, parte 3), 9690, Aerolândia, Fortaleza, Ceará, Brasil","-3.829944,-38.505202",10,0,0,0,0,0,2,0,0
+"ROD BR116 9690 FORTALEZA-CE","Rodovia Santos Dumont (sentido sul), 9690, Aerolândia, Fortaleza, Ceará, Brasil","-3.829944,-38.505202",10,0,0,0,0,0,2,0,0
 "Fortaleza-CE Rua Vinte e Cinco de Março 139","Rua 25 de Março, 139, Centro, Fortaleza, Ceará, Brasil, 60060-120","-3.7255054,-38.5211042",3,0,0,0,0,0,2,0,0
 "rua castro alves, embare, santos, sao paulo","Rua Castro Alves, Embaré, Santos, São Paulo, Brasil","-23.9696192,-46.3177494",4,0,0,0,0,0,1,0,0
 "rua castro alves embare santos","Rua Castro Alves, Embaré, Santos, São Paulo, Brasil","-23.9696192,-46.3177494",4,0,0,0,0,0,1,0,0
@@ -130,7 +130,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "RUA MARIA QUINTELA 732, conj s/n FORTALEZA-CE","Rua Maria Quintela, 732, Bonsucesso, Fortaleza, Ceará, Brasil","-3.7754879,-38.5870394",18,0,0,0,0,0,1,0,0
 "RUA BARAO DE ARACATI 341 s/n FORTALEZA-CE","Rua Barão de Aracati, 341, Meireles, Fortaleza, Ceará, Brasil, 60115-080","-3.7244,-38.50905",134,0,1,0,0,0,2,0,0
 "RUA PEDRO BORGES 105 105 FORTALEZA-CE","Rua Pedro Borges, 105, Centro, Fortaleza, Ceará, Brasil","-3.72825,-38.52681",1,0,0,0,0,0,1,0,0
-"RUA CONEGO DE CASTRO 5548 5548 FORTALEZA-CE","Avenida Cônego de Castro (parte 1), 5548, Canindezinho, Fortaleza, Ceará, Brasil","-3.8117467,-38.5976266",201,0,1,0,0,1,3,0,0
+"RUA CONEGO DE CASTRO 5548 5548 FORTALEZA-CE","Avenida Cônego de Castro, 5548, Canindezinho, Fortaleza, Ceará, Brasil","-3.8117467,-38.5976266",201,0,1,0,0,1,3,0,0
 "R FRANCISCA MARIA DA CNC 1545 360 FORTALEZA-CE","Avenida Francisca Maria Conceição, 1545, Planalto Ayrton Senna, Fortaleza, Ceará, Brasil","-3.8365125,-38.5731304",1421,0,1,0,1,1,2,0,0
 "AV PRESIDENTE COSTA E SILVA 3300 3300 FORTALEZA-CE","Avenida Presidente Costa e Silva (sentido oeste), 3300, Barroso, Fortaleza, Ceará, Brasil","-3.8287588,-38.5246416",6,0,0,0,0,0,5,0,0
 "RUA SENADOR ALVARO ADOLFO 1789 s/n FORTALEZA-CE","Rua Senador Álvaro Adolfo, 1789, Padre Andrade, Fortaleza, Ceará, Brasil","-3.7340253,-38.583872",3,0,0,0,0,0,3,0,0

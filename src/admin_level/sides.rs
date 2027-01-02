@@ -9,16 +9,16 @@ pub struct street_side {
 }
 
 impl street_side {
-  pub fn suffix(&self, words: &street_suffixes_preset) -> Option<String> {
-    let way = self.heading.map(|heading| match heading {
-      heading::north => words.northbound.to_string(),
-      heading::east => words.eastbound.to_string(),
-      heading::south => words.southbound.to_string(),
-      heading::west => words.westbound.to_string(),
-    });
-    let part = self.part.map(|part| format!("{} {part}", words.part));
-    let told: Vec<String> = way.into_iter().chain(part).collect();
-    (!told.is_empty()).then(|| format!("({})", told.join(", ")))
+  fn suffix(&self, words: &street_suffixes_preset) -> Option<String> {
+    self.heading.map(|heading| {
+      let way = match heading {
+        heading::north => words.northbound,
+        heading::east => words.eastbound,
+        heading::south => words.southbound,
+        heading::west => words.westbound,
+      };
+      format!("({way})")
+    })
   }
 
   pub fn named(&self, name: &str, words: &street_suffixes_preset) -> String {

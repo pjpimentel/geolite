@@ -33,7 +33,7 @@ pub(crate) const JOSE_MENINO: i64 = 8_565_771;
 pub(crate) const STREETS: i64 = 11_463;
 const STREETS_AFTER: i64 = 6_740;
 const PIECES: i64 = 2_038;
-pub(crate) const NUMBERS_MOVED: usize = 244;
+pub(crate) const NUMBERS_MOVED: usize = 245;
 pub(crate) const TEXT_QUERY: &str = "rua castro alves, embare, santos, sao paulo";
 pub(crate) const EUCLIDES_GONZAGA_QUERY: &str = "rua euclides da cunha, gonzaga, santos, sao paulo";
 const EUCLIDES_JOSE_MENINO_QUERY: &str = "rua euclides da cunha, jose menino, santos, sao paulo";
@@ -287,7 +287,7 @@ pub(crate) fn assert_the_ledger_counts_the_extraction(conn: &rusqlite::Connectio
   assert_eq!(houses, count(conn, "SELECT COUNT(*) FROM house_numbers"));
 }
 
-fn set_column(dir: &Path, osm_id: u64, column: &str, value: impl rusqlite::ToSql) {
+pub(crate) fn set_column(dir: &Path, osm_id: u64, column: &str, value: impl rusqlite::ToSql) {
   let changed = writable(dir)
     .execute(
       &format!("UPDATE admin_levels SET {column} = ?2 WHERE id = ?1"),

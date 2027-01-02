@@ -16,7 +16,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "710 King St W, Toronto, ON M5V 2Y6","King Street West, 710, West Queen West, Spadina—Fort York, Toronto, Ontario, Canada","43.6439647,-79.4031316",2,0,0,0,0,0,2,0,0
 "1194 Kingsway, Sudbury, ON P3B 2E8","Kingsway, 1194, Sudbury, Greater Sudbury, Sudbury District, Ontario, Canada","46.5023467,-80.957654",618,0,0,0,1,1,5,0,0
 "1045 rue des Parlementaires, Québec, QC G1A 1A3","Rue des Parlementaires, 1045, Vieux-Québec–Cap-Blanc–Colline-Parlementaire, La Cité-Limoilou, Québec, Agglomération de Québec, Québec, Canada","46.808706,-71.2141788",9,0,0,0,0,0,9,0,0
-"4545 avenue Pierre-De Coubertin, Montréal, QC H1V 0B2","Avenue Pierre-De Coubertin (part 2), 4545, Mercier–Hochelaga-Maisonneuve, Montréal, Agglomération de Montréal, Québec, Canada","45.5577438,-73.5515478",25,0,0,0,0,0,17,0,0
+"4545 avenue Pierre-De Coubertin, Montréal, QC H1V 0B2","Avenue Pierre-De Coubertin, 4545, Mercier–Hochelaga-Maisonneuve, Montréal, Agglomération de Montréal, Québec, Canada","45.5577438,-73.5515478",25,0,0,0,0,0,17,0,0
 "5252 ch. de la Côte-des-Neiges, Montréal, QC H3T 1X8","Chemin de la Côte-des-Neiges, 5252, Côte-des-Neiges–Notre-Dame-de-Grâce, Montréal, Agglomération de Montréal, Québec, Canada","45.4958624,-73.6216535",2,0,0,0,0,0,1,0,0
 "275 rue Notre-Dame Est, Montréal, QC H2Y 1C6","Rue Notre-Dame Est, 275, Ville-Marie, Montréal, Agglomération de Montréal, Québec, Canada","45.5089192,-73.5543325",6,0,0,0,0,0,7,0,0
 "1909 av. des Canadiens-de-Montréal, Montréal, QC H3B 5E8","Avenue des Canadiens-de-Montréal, 1909, Ville-Marie, Montréal, Agglomération de Montréal, Québec, Canada","45.4960667,-73.5693153",8,0,0,0,0,0,8,0,0

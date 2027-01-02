@@ -134,7 +134,8 @@ when they are near; two one-way ways only when one goes on from the other, the e
 20 m of the start of the next and turning 90° at most, so the two carriageways of an avenue stay two
 rows. a row shorter than 50 m is a piece of a crossing and goes to the nearest row. the rows of a
 street carry the same `street_id`, the smallest id among them, and the same kind, name, post code,
-road number and areas; each one keeps its `heading` and, when two go the same way, its `part`.
+road number and areas; each one keeps its `heading` and, when two go the same way, its `part`,
+which the name does not show: the answer names the direction only.
 resolving the hierarchy again gives the areas of the street back to all its rows.
 
 the preset of the country says how much of the name has to be the same

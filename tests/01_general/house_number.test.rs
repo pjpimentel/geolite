@@ -7,7 +7,7 @@ use crate::common::query::{first, levels_of, matches, street_way};
 use crate::extract::{REGENERATE, count, extracted, scratch, stage};
 use crate::general::world;
 use crate::street_merge::{
-  APART_WAYS, LOWER_WAY, indexed_and_merged, resolved, set_street_kind, way,
+  APART_WAYS, LOWER_WAY, indexed_and_merged, resolved, set_column, set_street_kind, way,
 };
 use geo::{Distance, Euclidean, Geometry, Point};
 use serde_json::{Value, json};
@@ -482,6 +482,23 @@ fn _00_11_a_number_is_linked_to_the_nearest_street_of_its_name() {
     chosen_among_several += usize::from(distances.len() > 1);
   }
   assert!(chosen_among_several > 0, "{REGENERATE}");
+}
+
+// 00.12. a street mapped as `avenida` keeps the number whose node says `rua`, even with a `rua` of that
+// name far away
+#[test]
+#[ignore]
+fn _00_12_a_far_street_of_the_same_kind_does_not_take_a_number_from_the_near_one() {
+  const AVENIDA: u8 = 1;
+  const FAR_RUA: u64 = 128_152_679;
+
+  let w = world();
+  let s = streets(w, "house_number_far_street_of_the_kind");
+  set_street_kind(&s.dir, WILLIAN_SPEERS, Some(AVENIDA));
+  set_column(&s.dir, FAR_RUA, "name", "Willian Speers");
+  house_numbers_at(w, &s.dir, &[]);
+
+  assert_eq!(street_of(&s, NODE_OF_WILLIAN_SPEERS), way(WILLIAN_SPEERS));
 }
 
 // 01.00. the `#` prefix is a number only where the policy of the country allows it: the world

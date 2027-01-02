@@ -33,9 +33,9 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "59 Ave. José Gautier Benítez, Caguas, PR 00725","Avenida José Gautier Benítez, 59, Barrio Pueblo, Caguas, Puerto Rico, United States","18.2290533,-66.035852",21,0,0,0,0,0,3,0,0
 "Calle Alejandro Tapia y Rivera, Caguas, PR 00725","Calle Alejandro Tapia y Rivera, Barrio Pueblo, Caguas, Puerto Rico, United States","18.237649,-66.036131",4,0,0,0,0,0,4,0,0
 "PR-3, Carolina, PR 00987","Avenida Regimiento 65 de Infantería, Trujillo Bajo, Carolina, Puerto Rico, United States","18.3767965,-65.9492177",49,0,0,0,0,0,15,0,0
-"Ave. Fernández Juncos, Carolina, PR 00985","Avenida Manuel Fernández Juncos (part 3), Barrio Pueblo, Carolina, Puerto Rico, United States","18.3813881,-65.9557135",4,0,0,0,0,0,4,0,0
+"Ave. Fernández Juncos, Carolina, PR 00985","Avenida Manuel Fernández Juncos, Barrio Pueblo, Carolina, Puerto Rico, United States","18.3813881,-65.9557135",4,0,0,0,0,0,4,0,0
 "66 Calle Antonio López, Humacao, PR 00791","Calle Antonio López, 66, Barrio Pueblo, Humacao, Puerto Rico, United States","18.148039,-65.824946",30,0,0,0,0,0,4,0,0
-"Carr. 908 Km 1.2, Humacao, PR 00791","Avenida José E. Aguiar Aramburu (part 1), Tejas, Humacao, Puerto Rico, United States","18.146987,-65.837608",154,0,1,0,1,1,19,0,0
+"Carr. 908 Km 1.2, Humacao, PR 00791","Avenida José E. Aguiar Aramburu, Tejas, Humacao, Puerto Rico, United States","18.146987,-65.837608",154,0,1,0,1,1,19,0,0
 "404 Ave. General Valero, Fajardo, PR 00738","Avenida General Antonio Valero de Bernabé, 404, Barrio Pueblo, Fajardo, Puerto Rico, United States","18.3370388,-65.6553537",77,0,1,0,0,0,8,0,0
 "100 Calle Muñoz Rivera, Fajardo, PR 00738","Calle Luis Muñoz Rivera, 100, Barrio Pueblo, Fajardo, Puerto Rico, United States","18.3238785,-65.652594",57,0,0,0,0,0,2,0,0
 "17 Calle Muñoz Rivera, Patillas, PR 00723","Calle Luis Muñoz Rivera, 17, Barrio Pueblo, Patillas, Puerto Rico, United States","18.0053051,-66.0154556",21,0,0,0,0,0,1,0,0

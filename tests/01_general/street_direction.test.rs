@@ -258,3 +258,29 @@ fn _01_05_the_direction_that_holds_the_number_answers_first() {
     Some("Avenida Washington Luiz (sentido sul)")
   );
 }
+
+// 01.06. contract: a direction kept in more than one row is named by the direction alone
+#[test]
+#[ignore]
+fn _01_06_the_name_of_a_direction_does_not_number_its_rows() {
+  const SQL_ROWS_OF_ONE_DIRECTION: &str = "
+    SELECT COUNT(*)
+    FROM admin_levels
+    WHERE name = 'da Constituição'
+      AND part IS NOT NULL
+  ";
+
+  let w = world();
+  assert!(
+    count(&w.open_sqlite(), SQL_ROWS_OF_ONE_DIRECTION) > 1,
+    "{REGENERATE}"
+  );
+  assert_eq!(
+    streets_answered(w, "rua da constituicao, vila nova, santos"),
+    [
+      "Rua da Constituição (sentido sul)",
+      "Rua da Constituição (sentido norte)"
+    ],
+    "{REGENERATE}"
+  );
+}

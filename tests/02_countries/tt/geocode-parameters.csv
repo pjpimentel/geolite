@@ -5,7 +5,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "94 Tragarete Rd, Port of Spain","Tragarete Road, 94, Port of Spain, Trinidad and Tobago","10.667367,-61.523711",15,0,0,0,0,0,13,0,0
 "Wrightson Extension Road, Port of Spain","Wrightson Road Extension, Port of Spain, Trinidad and Tobago","10.6614597,-61.5330448",32,0,0,0,0,0,21,0,0
 "19 St. Clair Avenue, Port of Spain","Saint Clair Avenue, 19, Port of Spain, Trinidad and Tobago","10.667819,-61.5223999",4,0,0,0,0,0,4,0,0
-"15 Queen's Park West, Port of Spain","Queen's Park West (westbound, part 1), 15, Port of Spain, Trinidad and Tobago","10.6660985,-61.5164769",3,0,0,0,0,0,1,0,0
+"15 Queen's Park West, Port of Spain","Queen's Park West (westbound), 15, Port of Spain, Trinidad and Tobago","10.6660985,-61.5164769",3,0,0,0,0,0,1,0,0
 "4-6 Queen's Park East, Port of Spain","Queen's Park East, 4-6, Port of Spain, Trinidad and Tobago","10.6649578,-61.5088017",36,1,0,0,0,0,5,0,0
 "3-3A Sweet Briar Road, Port of Spain","Sweet Briar Road, 3-3A, Port of Spain, Trinidad and Tobago","10.6667881,-61.519844",13,1,0,0,0,0,3,0,0
 "Frederick Street, Port of Spain","Frederick Street, Port of Spain, Trinidad and Tobago","10.662862,-61.5100828",74,0,0,0,0,0,1,0,0
@@ -19,8 +19,8 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Third Avenue, Barataria, San Juan","3rd Avenue, San Juan-Laventille, Trinidad and Tobago","10.6382482,-61.4587766",66,0,0,0,0,0,5,0,0
 "Cemetery Street, San Juan","Cemetary Street, San Juan-Laventille, Trinidad and Tobago","10.6539023,-61.4482521",2,0,0,0,0,0,2,0,0
 "Lady Young Avenue, Morvant","Lady Young Avenue, San Juan-Laventille, Trinidad and Tobago","10.6617966,-61.4770411",35,0,0,0,0,0,3,0,0
-"9 Eastern Main Road, Curepe","Eastern Main Road (part 2), 9, Tunapuna-Piarco, Trinidad and Tobago","10.6500447,-61.4092396",174,0,0,0,0,0,2,0,0
-"#52 Eastern Main Road, Tunapuna","Eastern Main Road (part 2), 52, Tunapuna-Piarco, Trinidad and Tobago","10.645031,-61.3911855",4,0,0,0,0,0,2,0,0
+"9 Eastern Main Road, Curepe","Eastern Main Road, 9, Tunapuna-Piarco, Trinidad and Tobago","10.6500447,-61.4092396",174,0,0,0,0,0,2,0,0
+"#52 Eastern Main Road, Tunapuna","Eastern Main Road, 52, Tunapuna-Piarco, Trinidad and Tobago","10.645031,-61.3911855",4,0,0,0,0,0,2,0,0
 "Mohepath Trace, St. Helena, Piarco","MohePath Trace, Tunapuna-Piarco, Trinidad and Tobago","10.581253,-61.3403687",15,0,0,0,0,0,2,0,0
 "Broadway, Arima","Broadway, Arima, Trinidad and Tobago","10.6414212,-61.2821892",8,0,1,0,0,0,2,0,0
 "6 Hollis Avenue, Arima","Hollis Avenue, 6, Arima, Trinidad and Tobago","10.6392257,-61.2819957",4,0,1,0,0,0,3,0,0

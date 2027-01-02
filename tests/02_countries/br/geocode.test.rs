@@ -1266,3 +1266,20 @@ fn _02_13_the_abbreviation_of_a_street_kind_answers_what_its_word_answers() {
     "`r.` is covered by the `rua` of the name"
   );
 }
+
+// 00.21. result quality: a street mapped as `rua` in one stretch and `avenida` in the rest keeps each
+// number on the stretch it stands on, so a number between two others lands between them
+#[test]
+#[ignore]
+fn _00_21_a_street_of_two_kinds_answers_a_number_where_it_stands() {
+  const NUMBER_5548: (f64, f64) = (-3.8117467, -38.5976266);
+  const REACH_IN_METERS: f64 = 100.0;
+
+  let result = world().run(&["rua conego de castro 5548, fortaleza"]);
+  let (latitude, longitude) = point_of(first(&result));
+  let off = Haversine.distance(
+    Point::new(longitude, latitude),
+    Point::new(NUMBER_5548.1, NUMBER_5548.0),
+  );
+  assert!(off <= REACH_IN_METERS, "the number is {off:.0} m away");
+}

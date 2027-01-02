@@ -49,7 +49,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Av. Laureano Canto No. 5, San Pedro de Macorís","Avenida Laureano Canto, 5, San Pedro de Macorís, República Dominicana, 52606","18.4692139,-69.3077969",104,0,0,0,0,0,18,0,0
 "C/ Ntra. Sra. del Rosario No. 36, Barahona","Calle Nuestra Señora del Rosario, 36, Barahona, República Dominicana, 20301","18.205052,-71.0941586",29,0,0,0,0,0,3,0,0
 "C/ Jaime Mota, Barahona","Calle Doctor Jaime Mota, Barahona, República Dominicana, 20301","18.2054271,-71.094898",15,0,0,0,0,0,1,0,0
-"C/ Duarte No. 31, Azua","Avenida Juan Pablo Duarte (eastbound, part 1), 31, Azua de Compostela, Azua, República Dominicana, 90101","18.4536301,-70.7339087",57,0,0,0,0,0,2,0,0
+"C/ Duarte No. 31, Azua","Avenida Juan Pablo Duarte (eastbound), 31, Azua de Compostela, Azua, República Dominicana, 90101","18.4536301,-70.7339087",57,0,0,0,0,0,2,0,0
 "C/ Emilio Prud'Homme No. 87, Azua","Calle Emilio Prud'Homme, 87, Azua de Compostela, Azua, República Dominicana, 90101","18.4537327,-70.7378946",13,0,0,0,0,0,2,0,0
 "C/ Sánchez No. 32, Baní, Peravia","Calle Francisco del Rosario Sánchez, 32, Baní, Peravia, República Dominicana, 92001","18.2798215,-70.3307677",67,0,0,0,0,0,1,0,0
 "Av. Constitución, San Cristóbal","Avenida Constitución, San Cristóbal, República Dominicana, 92305","18.4169234,-70.1114121",19,0,0,0,0,0,2,0,0

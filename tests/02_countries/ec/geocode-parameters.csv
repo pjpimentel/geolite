@@ -1,6 +1,6 @@
 input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
 "carlos rigoberto vintimilla 1-126, cuenca, ecuador","Carlos Rigoberto Vintimilla, 1-126, Cuenca, Azuay, Ecuador","-2.9096649,-79.0000769",3,0,0,0,0,0,3,0,0
-"avenida atahualpa 349, quito, ecuador","Avenida Atahualpa (eastbound, part 2), 349, Distrito Metropolitano de Quito, Pichincha, Ecuador","-0.1821086,-78.487167",3,0,0,0,0,0,3,0,0
+"avenida atahualpa 349, quito, ecuador","Avenida Atahualpa (eastbound), 349, Distrito Metropolitano de Quito, Pichincha, Ecuador","-0.1821086,-78.487167",3,0,0,0,0,0,3,0,0
 "avenida jose peralta 908, la troncal, ecuador","Avenida José Peralta, 908, La Troncal, Cañar, Ecuador","-2.4217553,-79.343755",1,0,0,0,0,0,1,0,0
 "avenida zoilo rodriguez 03-05, loja, ecuador","Avenida Zoilo Rodriguez, 03-05, Loja, Loja, Ecuador","-3.9923381,-79.1989002",19,1,0,0,0,0,2,0,0
 "carchi 1, nueva loja, ecuador","Carchi, 1, Lago Agrio, Sucumbíos, Ecuador","0.0940205,-76.890809",98,0,0,0,0,0,4,0,0

@@ -180,8 +180,10 @@ tiles round-robin to as many threads as the machine has. `linker` is the work of
 rtree over the streets' envelopes; for each candidate the street named by its `addr:street`, the
 nearest of them when several share the name, and otherwise the nearest street within 0.15°. the word
 of the kind may be missing on one side, up to 0.005° (some 500 m) from the street: a number of
-`Cais do Apolo` is linked to `Avenida Cais do Apolo` when that is the nearer one, and never one of
-`Rua X` to `Avenida X`. the choice has to be right here, before the street merge, because the point
+`Cais do Apolo` is linked to `Avenida Cais do Apolo` when that is the nearer one. two different words
+are weighed: a number of `Rua X` goes to `Avenida X` only within those 0.005° and unless a `Rua X`
+is at most 0.001° (some 110 m) farther, because one street is often mapped as `Rua` in a stretch and
+`Avenida` in the rest. the choice has to be right here, before the street merge, because the point
 is written on the street chosen and the merge moves the number and not its point. the stored point is the candidate projected onto that street, and a street whose geometry is neither
 a line nor an area is skipped. the links land in records of up to
 8,192 numbers through `append_links`, with a `progress_report { total, processed }` after each —

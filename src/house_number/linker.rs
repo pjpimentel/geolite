@@ -14,6 +14,7 @@ use crate::admin_level::street_kind;
 // the nearest street is skipped
 const MAX_MATCH_DEG: f64 = 0.15;
 const MAX_MATCH_WITHOUT_KIND_DEG: f64 = 0.005;
+const OTHER_KIND_HANDICAP_DEG: f64 = 0.001;
 
 pub(super) struct street {
   id: i64,
@@ -119,10 +120,14 @@ fn nearest_named(by_name: &streets_by_name, named: &str, pt: &Point<f64>) -> Opt
         .flatten()
         .filter_map(move |&s| {
           let distance = Euclidean.distance(pt, &s.geometry);
-          let kind_missing = s.kind != kind;
-          let is_the_street = !kind_missing
-            || ((s.kind.is_none() || kind.is_none()) && distance <= MAX_MATCH_WITHOUT_KIND_DEG);
-          is_the_street.then_some((distance, kind_missing, s))
+          let same_kind = s.kind == kind;
+          let is_the_street = same_kind || distance <= MAX_MATCH_WITHOUT_KIND_DEG;
+          let handicap = if same_kind || s.kind.is_none() || kind.is_none() {
+            0.0
+          } else {
+            OTHER_KIND_HANDICAP_DEG
+          };
+          is_the_street.then_some((distance + handicap, !same_kind, s))
         })
     })
     .min_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)))

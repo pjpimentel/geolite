@@ -30,7 +30,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Av. Francisco I. Madero Pte. 63, Centro, 58000 Morelia, Mich.","Avenida Francisco I Madero Poniente, 63, Centro Histórico, Morelia, Michoacán, México","19.7029951,-101.1920332",12,0,0,0,0,0,7,0,0
 "Av. Morelos Sur 14, Chipitlán, 62070 Cuernavaca, Mor.","Avenida Morelos Sur, 14, Cuernavaca, Morelos, México","18.8903359,-99.2273576",37,0,0,0,0,0,0,1,0
 "Av. México Nte. 38, Centro, 63000 Tepic, Nay.","Avenida México Norte, 38, Tepic, Nayarit, México","21.5089762,-104.8925538",9,0,0,0,0,0,2,0,0
-"Paseo de los Cocoteros 85, 63731 Nuevo Nayarit, Nayarit","Avenida Paseo de los Cocoteros (northbound, part 1), 85, Bahía de Banderas, Nayarit, México","20.6944434,-105.2942907",5,0,0,0,0,0,5,0,0
+"Paseo de los Cocoteros 85, 63731 Nuevo Nayarit, Nayarit","Avenida Paseo de los Cocoteros (northbound), 85, Bahía de Banderas, Nayarit, México","20.6944434,-105.2942907",5,0,0,0,0,0,5,0,0
 "5 de Mayo s/n, Centro, 64000 Monterrey, N.L.","Calle 5 de Mayo, Monterrey, Nuevo León, México","25.6724092,-100.3093727",39,0,0,0,0,1,8,0,0
 "Av. Pablo Livas 2011, La Pastora, 67140 Guadalupe, N.L.","Avenida Pablo Livas, 2011, Guadalupe, Nuevo León, México","25.6691508,-100.2444429",53,0,0,0,1,0,25,0,0
 "Miguel Hidalgo y Costilla 333, Centro, Monterrey, Nuevo León","Calle Miguel Hidalgo y Costilla, 333, Monterrey, Nuevo León, México","25.6684494,-100.3199234",35,0,0,0,0,0,3,0,0
@@ -41,7 +41,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Av. 5 de Febrero 9200, Jurica, 76127 Querétaro, Qro.","Avenida 5 de Febrero, 9200, Delegación Félix Osores, Santiago de Querétaro, Municipio de Querétaro, Querétaro, México","20.6483606,-100.4321643",11,0,0,0,0,0,6,0,0
 "Av. Tulum 5, 77500 Cancún, Q. Roo","Avenida Tulum, 5, Supermanzana 5, Cancún, Benito Juárez, Quintana Roo, México","21.1614556,-86.8247638",7,0,0,0,0,1,9,0,0
 "Calle 22 de Enero 1, Centro, 77000 Chetumal, Quintana Roo","Calzada 22 de Enero, 1, Othón P. Blanco, Quintana Roo, México","18.4937799,-88.2978718",66,0,0,0,0,0,1,0,0
-"Av. Salvador Nava Martínez 3145, 78294 San Luis Potosí, S.L.P.","Avenida Doctor Salvador Nava Martínez (eastbound, part 1), 3145, Fraccionamiento Rinconada del Parque, Municipio de San Luis Potosí, San Luis Potosí, México, 78294","22.1396294,-101.0042437",17,0,1,0,0,0,1,0,0
+"Av. Salvador Nava Martínez 3145, 78294 San Luis Potosí, S.L.P.","Avenida Doctor Salvador Nava Martínez (eastbound), 3145, Fraccionamiento Rinconada del Parque, Municipio de San Luis Potosí, San Luis Potosí, México, 78294","22.1396294,-101.0042437",17,0,1,0,0,0,1,0,0
 "Blvd. Rotarismo, Desarrollo Urbano Tres Ríos, Culiacán, Sin.","Boulevard Rotarismo, Culiacán Rosales, Culiacán, Sinaloa, México","24.8301849,-107.4043198",75,0,0,0,0,0,10,0,0
 "Comonfort s/n, El Centenario, 83260 Hermosillo, Son.","Calle Ignacio Comonfort, Hermosillo, Sonora, México","29.0748225,-110.9583953",69,0,0,0,0,1,2,0,0
 "Blvd. El Greco 45, 84066 Heroica Nogales, Son.","Boulevard El Greco (eastbound), 45, Nogales, Sonora, México","31.2900877,-110.9392853",19,0,0,0,0,0,20,0,0
