@@ -18,7 +18,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "rua desembargador floriano benevides magalhaes 220, edson queiroz, fortaleza","Rua Desembargador Floriano Benevides de Magalhães (sentido leste), 220, Edson Queiroz, Fortaleza, Ceará, Brasil, 60811-690","-3.7732781,-38.4799522",6,0,0,0,0,0,6,0,0
 "avenida bezerra de menezes 2450, presidente kennedy, fortaleza","Avenida Bezerra de Menezes, 2450, Presidente Kennedy, Fortaleza, Ceará, Brasil, 60325-000","-3.7350579,-38.5660305",13,0,0,0,0,0,9,0,0
 "rua desembargador lauro nogueira 1500, papicu, fortaleza","Rua Desembargador Lauro Nogueira, 1500, Papicu, Fortaleza, Ceará, Brasil","-3.7418914,-38.470132",13,0,0,0,0,0,9,0,0
-"avenida godofredo maciel 2900, maraponga, fortaleza","Avenida Godofredo Maciel, 2900, Maraponga, Fortaleza, Ceará, Brasil","-3.8000938,-38.5732462",24,0,0,0,0,0,23,0,0
+"avenida godofredo maciel 2900, maraponga, fortaleza","Avenida Godofredo Maciel (sentido norte), 2900, Maraponga, Fortaleza, Ceará, Brasil","-3.8000938,-38.5732462",25,0,0,0,0,0,23,0,0
 "avenida presidente castelo branco 6417, barra do ceara, fortaleza","Avenida Presidente Castelo Branco, 6417, Barra do Ceará, Fortaleza, Ceará, Brasil","-3.7005764,-38.5869972",4,0,0,0,0,0,3,0,0
 "avenida da universidade 2853, benfica, fortaleza","Avenida da Universidade, 2853, Benfica, Fortaleza, Ceará, Brasil","-3.7418088,-38.5390327",9,0,0,0,0,0,8,0,0
 "avenida beira mar 3980, mucuripe, fortaleza","Avenida Beira Mar, 3980, Mucuripe, Fortaleza, Ceará, Brasil, 60165-121","-3.7233902,-38.4853796",47,0,0,0,0,0,2,0,0
@@ -26,7 +26,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "avenida treze de maio 2081, benfica, fortaleza","Avenida 13 de Maio, 2081, Benfica, Fortaleza, Ceará, Brasil","-3.7443675,-38.5360525",7,0,0,0,0,0,7,0,0
 "avenida monsenhor tabosa 1381, meireles, fortaleza","Avenida Monsenhor Tabosa, 1381, Meireles, Fortaleza, Ceará, Brasil","-3.7242756,-38.5057948",12,0,0,0,0,0,2,0,0
 "avenida santos dumont 485, aldeota, fortaleza","Avenida Santos Dumont (sentido leste), 485, Aldeota, Fortaleza, Ceará, Brasil","-3.7294417,-38.5178641",6,0,0,0,0,0,6,0,0
-"avenida treze de maio 200, fatima, fortaleza","Avenida 13 de Maio, 200, Fátima, Fortaleza, Ceará, Brasil","-3.7523768,-38.5264899",45,0,0,0,0,0,5,0,0
+"avenida treze de maio 200, fatima, fortaleza","Avenida 13 de Maio (sentido leste), 200, Fátima, Fortaleza, Ceará, Brasil","-3.7523768,-38.5264899",46,0,0,0,0,0,5,0,0
 "rua sobral, centro, fortaleza","Rua Sobral, Centro, Fortaleza, Ceará, Brasil, 60030-030","-3.7248056,-38.5247589",7,0,0,0,0,0,4,0,0
 "ROD BR116 9690 FORTALEZA-CE","Rodovia Santos Dumont (sentido sul), 9690, Aerolândia, Fortaleza, Ceará, Brasil","-3.829944,-38.505202",10,0,0,0,0,0,2,0,0
 "Fortaleza-CE Rua Vinte e Cinco de Março 139","Rua 25 de Março, 139, Centro, Fortaleza, Ceará, Brasil, 60060-120","-3.7255054,-38.5211042",3,0,0,0,0,0,2,0,0

@@ -9,7 +9,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "elisa alicia linch 577, pedro juan caballero, paraguay","Elisa Alicia Linch, 577, Pedro Juan Caballero, Amambay, Paraguay","-22.5570335,-55.7280454",23,0,0,0,0,0,3,0,0
 "tuyuti, coronel oviedo, paraguay","Tuyutí, Caaguazú, Paraguay","-25.4455839,-56.4394447",66,0,0,0,0,0,4,0,0
 "ruta caraguatay - mbocayaty del yhaguy, caraguatay, paraguay","Ruta Caraguatay - Mbocayaty del Yhaguy, Departamento de Cordillera, Paraguay","-25.2388572,-56.8241761",124,0,0,0,0,0,2,0,0
-"general ramon gomez de castro 307, asuncion, paraguay","General Ramón Gómez de Castro, 307, Asunción, Distrito Capital, Paraguay","-25.2891904,-57.5861929",9,0,0,0,0,0,2,0,0
+"general ramon gomez de castro 307, asuncion, paraguay","General Ramón Gómez de Castro, 307, Asunción, Distrito Capital, Paraguay","-25.2891904,-57.5861929",10,0,0,0,0,0,2,0,0
 "ruta nacional general aquino, katuete, paraguay","Ruta Nacional General Aquino, Katueté, Canindeyú, Paraguay","-24.2538512,-54.7701022",211,0,0,0,0,0,5,0,0
 "avenida central, lolita, paraguay","Avenida Central, Teniente 1° Manuel Irala Fernández, Presidente Hayes, Paraguay","-23.0267131,-59.6636195",6,0,0,0,0,0,3,0,0
 "capitan pedro juan caballero, inmaculada concepcion, paraguay","Capitan Pedro Juan Caballero, Departamento de Cordillera, Paraguay","-25.2607956,-57.0820505",24944,0,1,1,0,1,11,0,0

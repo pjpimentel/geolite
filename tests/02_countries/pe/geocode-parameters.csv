@@ -10,7 +10,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "el sardinero 100, santa maria del mar, peru","Calle El Sardinero, 100, Santa María del Mar, Lima, Perú","-12.4016275,-76.7734648",2,0,0,0,0,0,2,0,0
 "leon velarde 230, puerto maldonado, peru","Avenida León Velarde (southbound), 230, Tambopata, Madre de Dios, Perú","-12.5936528,-69.1768664",5,0,0,0,0,1,2,0,0
 "avenida nicolas de pierola 1222, lima, peru","Avenida Nicolás de Piérola, 1222, Lima, Lima, Perú","-12.054372,-77.0320582",111,0,0,0,0,1,4,0,0
-"avenida alfonso ugarte 650, lima, peru","Avenida Alfonso Ugarte, 650, Lima, Lima, Perú","-12.0479085,-77.0431177",6,0,0,0,0,0,4,0,0
+"avenida alfonso ugarte 650, lima, peru","Avenida Alfonso Ugarte (northbound), 650, Lima, Lima, Perú","-12.0479085,-77.0431177",7,0,0,0,0,0,4,0,0
 "avenida simon bolivar 1515, pueblo libre, peru","Avenida Simón Bolivar (eastbound), 1515, Pueblo Libre, Lima, Perú","-12.0727825,-77.070908",9,0,0,0,0,0,9,0,0
 "ancash 1271, lima, peru","Jirón Áncash (eastbound), 1271, Lima, Lima, Perú","-12.0461117,-77.0159134",5,0,0,0,0,0,3,0,0
 "retiro 160, miraflores, peru","Calle Retiro, 160, Miraflores, Lima, Perú","-12.1140615,-77.0407663",3,0,0,0,0,0,3,0,0

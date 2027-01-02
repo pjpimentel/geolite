@@ -23,7 +23,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "411 Legislative Avenue, Dover, DE 19901","Legislative Avenue, 411, Dover, Kent County, Delaware, United States","39.157332,-75.5196563",30,0,0,0,0,0,8,0,0
 "801 Shipyard Drive, Wilmington, DE 19801","Shipyard Drive, 801, Wilmington, New Castle County, Delaware, United States","39.7318091,-75.5641738",8,0,0,0,0,0,5,0,0
 "374 E Main St, Newark, DE 19711","East Main Street, 374, Newark, New Castle County, Delaware, United States","39.6855735,-75.7374597",13,0,0,0,0,0,13,0,0
-"400 S Monroe Street, Tallahassee, FL 32399","South Monroe Street, 400, Tallahassee, Leon County, Florida, United States","30.4381328,-84.2825836",19,0,0,0,0,0,19,0,0
+"400 S Monroe Street, Tallahassee, FL 32399","South Monroe Street, 400, Tallahassee, Leon County, Florida, United States","30.4381328,-84.2825836",20,0,0,0,0,0,19,0,0
 "347 Don Shula Drive, Miami Gardens, FL 33056","Don Shula Drive, 347, Miami Gardens, Miami-Dade County, Florida, United States","25.957863,-80.2389542",24,0,0,0,0,0,23,0,0
 "5401 Altamira Dr, Orlando, FL 32819","Altamira Drive, 5401, Orlando, Orange County, Florida, United States","28.4693503,-81.4510515",11,0,0,0,1,0,6,0,0
 "206 Washington Street SW, Atlanta, GA 30334","Washington Street Southwest, 206, Atlanta, Fulton County, Georgia, United States","33.7490822,-84.3880433",9,0,0,0,0,1,10,0,0
@@ -43,14 +43,14 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "2317 N Cicero Ave, Chicago, IL 60639","North Cicero Avenue, 2317, Belmont Cragin, Jefferson Township, Chicago, Cook County, Illinois, United States","41.9228189,-87.7459145",5,0,0,0,0,0,3,0,0
 "200 W Washington Street, Indianapolis, IN 46204","West Washington Street, 200, Center Township, Indianapolis, Marion County, Indiana, United States","39.7687106,-86.1628562",21,0,0,0,0,0,18,0,0
 "500 S Capitol Avenue, Indianapolis, IN 46225","South Capitol Avenue, 500, Center Township, Indianapolis, Marion County, Indiana, United States","39.7601007,-86.1638877",17,0,0,0,0,0,17,0,0
-"1210 E Dupont Rd, Fort Wayne, IN 46825","Dupont Road, 1210, Fort Wayne, Allen County, Indiana, United States","41.177913,-85.1258112",6,0,0,0,0,0,6,0,0
+"1210 E Dupont Rd, Fort Wayne, IN 46825","Dupont Road (westbound), 1210, Fort Wayne, Allen County, Indiana, United States","41.177913,-85.1258112",7,0,0,0,0,0,6,0,0
 "300 SW 10th Avenue, Topeka, KS 66612","Southwest 10th Avenue, 300, Topeka, Shawnee County, Kansas, United States, 66606","39.0478713,-95.678091",27,0,0,0,0,0,15,0,0
 "1 Sporting Way, Kansas City, KS 66111","Sporting Way (northbound), 1, Kansas City, Wyandotte County, Kansas, United States","39.1215929,-94.8231767",23,0,0,0,0,0,20,0,0
 "3527 N Rock Rd, Wichita, KS 67226","North Rock Road, 3527, Wichita, Sedgwick County, Kansas, United States","37.7474991,-97.2452527",13,0,0,0,0,0,6,0,0
 "700 Capital Avenue, Frankfort, KY 40601","Capital Avenue, 700, Frankfort, Franklin County, Kentucky, United States","38.1867065,-84.8753823",57,0,0,0,0,0,17,0,0
 "700 Central Avenue, Louisville, KY 40208","Central Avenue (eastbound), 700, Louisville, Jefferson County, Kentucky, United States","38.2037252,-85.7723988",24,0,0,0,0,0,23,0,0
 "2483 Nicholasville Rd, Lexington, KY 40503","Nicholasville Road, 2483, Deerfield, Lexington, Fayette County, Kentucky, United States","38.0011551,-84.5207405",6,0,1,0,0,0,5,0,0
-"900 N 3rd Street, Baton Rouge, LA 70802","North 3rd Street, 900, Capitol Park Complex, Downtown Development District, Baton Rouge, East Baton Rouge Parish, Louisiana, United States","30.4571189,-91.1874321",102,0,1,0,0,0,12,0,0
+"900 N 3rd Street, Baton Rouge, LA 70802","North 3rd Street, 900, Capitol Park Complex, Downtown Development District, Baton Rouge, East Baton Rouge Parish, Louisiana, United States","30.4571189,-91.1874321",103,0,1,0,0,0,12,0,0
 "1500 Sugar Bowl Drive, New Orleans, LA 70112","Sugar Bowl Drive, 1500, New Orleans, Orleans Parish, Louisiana, United States","29.9511442,-90.0810909",21,0,0,0,0,0,14,0,0
 "1100 Kings Hwy, Shreveport, LA 71104","Kings Highway, 1100, Shreveport, Caddo Parish, Louisiana, United States","32.4822719,-93.7525927",49,0,0,0,0,0,5,0,0
 "24 Beacon Street, Boston, MA 02133","Beacon Street, 24, Boston, Suffolk County, Massachusetts, United States","42.3587772,-71.0638101",229,0,0,0,1,0,0,1,0
@@ -127,7 +127,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "5260 Millertown Pike, Knoxville, TN 37918","Millertown Pike, 5260, Knoxville, Knox County, Tennessee, United States","36.031373,-83.870111",94,0,0,0,0,0,4,0,0
 "1100 Congress Avenue, Austin, TX 78701","Congress Avenue, 1100, Austin, Travis County, Texas, United States","30.2746652,-97.7403505",27,0,0,0,0,0,0,1,0
 "1 AT&T Way, Arlington, TX 76011","AT&T Way (southbound), 1, Arlington, Tarrant County, Texas, United States","32.7480281,-97.0928124",142,0,0,0,0,0,31,0,0
-"3025 Ella Blvd, Houston, TX 77018","Ella Boulevard, 3025, Houston, Harris County, Texas, United States","29.8145507,-95.4299534",17,0,1,0,1,0,5,0,0
+"3025 Ella Blvd, Houston, TX 77018","Ella Boulevard (northbound), 3025, Houston, Harris County, Texas, United States","29.8145507,-95.4299534",18,0,1,0,1,0,5,0,0
 "350 N State Street, Salt Lake City, UT 84103","State Street, 350, Capitol Hill, Salt Lake City, Salt Lake County, Utah, United States","40.7778658,-111.8880558",361,0,1,0,1,1,0,1,0
 "9256 S State Street, Sandy, UT 84070","State Street (westbound), 9256, Sandy, Salt Lake County, Utah, United States","40.5827983,-111.8934058",188639,0,1,1,1,1,21,0,0
 "1225 S University Ave, Provo, UT 84601","University Avenue, 1225, East Bay, Provo, Utah County, Utah, United States","40.2173166,-111.6584026",335,0,1,0,1,1,5,0,0
