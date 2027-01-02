@@ -1,5 +1,5 @@
 input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
-"avenida san antonio 1599, san antonio, paraguay","Avenida San Antonio, 1599, San Antonio, Departamento de Central, Paraguay","-25.4125917,-57.5740053",65,0,0,0,0,0,2,0,0
+"avenida san antonio 1599, san antonio, paraguay","Avenida San Antonio (northbound), 1599, San Antonio, Departamento de Central, Paraguay","-25.4125917,-57.5740053",70,0,0,0,0,0,2,0,0
 "14 de mayo 123, santa rosa de lima, paraguay","14 de Mayo, 123, Santa Rosa de Lima, Misiones, Paraguay","-26.8885725,-56.8478757",15,0,1,0,0,0,5,0,0
 "avenida aviadores del chaco 3100, asuncion, paraguay","Avenida Aviadores del Chaco, 3100, Asunción, Distrito Capital, Paraguay","-25.2789398,-57.555805",4,0,0,0,0,0,4,0,0
 "ciudad del vaticano 350, asuncion, paraguay","Ciudad del Vaticano, 350, Asunción, Distrito Capital, Paraguay","-25.2957699,-57.6057674",2,0,0,0,0,0,2,0,0

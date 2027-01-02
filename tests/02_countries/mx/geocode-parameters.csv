@@ -1,5 +1,5 @@
 input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
-"Av. José María Chávez 104, Zona Centro, Aguascalientes, Ags.","Boulevard José María Chávez, 104, Municipio de Aguascalientes, Aguascalientes, México","21.8797893,-102.2960281",6,0,0,0,1,1,3,0,0
+"Av. José María Chávez 104, Zona Centro, Aguascalientes, Ags.","Calle José María Chávez (northbound), 104, Municipio de Aguascalientes, Aguascalientes, México","21.8797893,-102.2960281",11,0,0,0,0,0,3,0,0
 "Manuel Zavala Madrigal 101, Héroes, 20190 Aguascalientes, Ags.","Calle Manuel Madrigal, 101, Municipio de Aguascalientes, Aguascalientes, México","21.8809109,-102.2757317",1655,0,0,1,1,1,12,0,0
 "Blvd. Agua Caliente 12027, Hipódromo, 22020 Tijuana, B.C.","Boulevard Agua Caliente (eastbound), 12027, Municipio de Tijuana, Baja California, México","32.5059817,-116.9930726",66,0,0,0,1,0,0,1,0
 "Blvd. Agua Caliente 11999, Tijuana, Baja California","Boulevard Agua Caliente (eastbound), 11999, Municipio de Tijuana, Baja California, México","32.508495,-116.992052",54,0,0,0,1,0,7,0,0

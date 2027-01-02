@@ -30,7 +30,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "PR-625, Arecibo, PR 00612","Carretera al Observatorio de Arecibo, Esperanza, Arecibo, Puerto Rico, United States","18.3442658,-66.7525566",216,0,0,0,0,0,59,0,0
 "Calle Dr. Pedro Albizu Campos, Lares, PR 00669","Calle Dr. Pedro Albizu Campos, Barrio Pueblo, Lares, Puerto Rico, United States","18.2949277,-66.8780236",7,0,0,0,0,0,1,0,0
 "Calle Júpiter, Caguas, PR 00725","Calle Júpiter, Barrio Pueblo, Caguas, Puerto Rico, United States","18.225509,-66.03426",3,0,0,0,0,0,1,0,0
-"59 Ave. José Gautier Benítez, Caguas, PR 00725","Avenida José Gautier Benítez, 59, Barrio Pueblo, Caguas, Puerto Rico, United States","18.2290533,-66.035852",21,0,0,0,0,0,3,0,0
+"59 Ave. José Gautier Benítez, Caguas, PR 00725","Avenida José Gautier Benítez, 59, Barrio Pueblo, Caguas, Puerto Rico, United States","18.2290533,-66.035852",51,0,0,0,0,0,3,0,0
 "Calle Alejandro Tapia y Rivera, Caguas, PR 00725","Calle Alejandro Tapia y Rivera, Barrio Pueblo, Caguas, Puerto Rico, United States","18.237649,-66.036131",4,0,0,0,0,0,4,0,0
 "PR-3, Carolina, PR 00987","Avenida Regimiento 65 de Infantería, Trujillo Bajo, Carolina, Puerto Rico, United States","18.3767965,-65.9492177",49,0,0,0,0,0,15,0,0
 "Ave. Fernández Juncos, Carolina, PR 00985","Avenida Manuel Fernández Juncos, Barrio Pueblo, Carolina, Puerto Rico, United States","18.3813881,-65.9557135",4,0,0,0,0,0,4,0,0

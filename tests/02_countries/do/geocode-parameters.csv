@@ -32,7 +32,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Av. Juan Pablo Duarte, Santiago","Avenida Juan Pablo Duarte, Santiago, República Dominicana","19.4584256,-70.6695257",226,0,0,0,0,0,3,0,0
 "Ave. Francisco Alberto Caamaño Deñó, San Pedro de Macorís, República Dominicana","Avenida Francisco Alberto Caamaño Deñó, San Pedro de Macorís, República Dominicana, 52606","18.4645424,-69.2959642",81,0,0,0,0,0,3,0,0
 "Carr. Mella, Santo Domingo Este","Carretera Ramón Matías Mella (westbound), Santo Domingo Este, Santo Domingo, República Dominicana, 03006","18.5047821,-69.8587009",21,0,0,0,0,1,6,0,0
-"C/ Duarte No. 359, Los Alcarrizos","Duarte, 359, Los Alcarrizos, Santo Domingo, República Dominicana, 03003","18.5226627,-70.0386723",86,0,0,0,0,1,1,0,0
+"C/ Duarte No. 359, Los Alcarrizos","Duarte, 359, Los Alcarrizos, Santo Domingo, República Dominicana, 03003","18.5226627,-70.0386723",104,0,0,0,1,1,1,0,0
 "Av. San Rafael No. 41, Boca Chica","Avenida San Rafael, 41, Boca Chica, Santo Domingo, República Dominicana, 03002","18.448597,-69.6090768",33,0,0,0,0,0,2,0,0
 "C/ Américo Lugo, Bajos de Haina, San Cristóbal","Calle Américo Lugo, Bajos de Haina, San Cristóbal, República Dominicana, 92301","18.4130316,-70.0344504",9,0,0,0,0,0,4,0,0
 "Av. 27 de Febrero No. 146, Santiago de los Caballeros","Avenida 27 de Febrero, 146, Santiago, República Dominicana","19.4641228,-70.6708635",409,0,0,0,0,0,2,0,0
@@ -59,7 +59,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "C/ Nuestra Señora del Rosario No. 80, Moca, Espaillat","Calle Nuestra Señora del Rosario, 80, Moca, Espaillat, República Dominicana, 30804","19.3959932,-70.5258214",51,0,0,0,0,0,1,0,0
 "C/ El Carmen No. 71 esq. Av. Castillo, San Francisco de Macorís","Calle El Carmen, 71, San Francisco de Macorís, Duarte, República Dominicana, 80506","19.2973719,-70.2559382",13,0,0,0,0,0,3,0,0
 "Av. Dr. Pedro A. Columna, Bonao","Avenida Dr. Pedro A. Columna, Bonao, Monseñor Nouel, República Dominicana, 71601","18.9378273,-70.4129523",8,0,0,0,0,0,3,0,0
-"C/ Mella, Cotuí, Sánchez Ramírez","Avenida Mella, Cotuí, Sánchez Ramírez, República Dominicana, 72702","19.0579418,-70.153674",20,0,0,0,0,1,2,0,0
+"C/ Mella, Cotuí, Sánchez Ramírez","Avenida Mella, Cotuí, Sánchez Ramírez, República Dominicana, 72702","19.0579418,-70.153674",78,0,0,0,0,0,2,0,0
 "C/ Francisco Yapor No. 15, Nagua","Calle Francisco Yapor, 15, Nagua, María Trinidad Sánchez, República Dominicana, 81503","19.3767025,-69.8495105",16,0,0,0,0,0,2,0,0
 "C/ Rosa Duarte, Samaná","Calle Rosa Duarte, Samaná, República Dominicana, 82202","19.2046068,-69.3321874",4,0,0,0,0,0,3,0,0
 "C/ Duarte No. 254, Las Terrenas, Samaná","Avenida Juan Pablo Duarte, 254, Las Terrenas, Samaná, República Dominicana, 82201","19.319687,-69.5389206",3,0,0,0,0,0,1,0,0

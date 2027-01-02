@@ -18,4 +18,4 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "gran colombia 11-78, cuenca, ecuador","Gran Colombia, 11-78, Cuenca, Azuay, Ecuador","-2.8950587,-79.0072523",2,0,0,0,0,0,2,0,0
 "chile 214, guayaquil, ecuador","Chile, 214, Guayaquil, Guayas, Ecuador","-2.1925367,-79.8824661",11,0,0,0,0,0,2,0,0
 "jose maria pena 341-61, loja, ecuador","José María Peña, 341-61, Loja, Loja, Ecuador","-3.9992593,-79.2070748",1,0,0,0,0,0,1,0,0
-"oriente 470, banos de agua santa, ecuador","Oriente, 470, Baños, Tungurahua, Ecuador","-1.3937602,-78.4189771",11,0,0,0,0,0,11,0,0
+"oriente 470, banos de agua santa, ecuador","Avenida Oriente (eastbound), 470, Baños, Tungurahua, Ecuador","-1.3937602,-78.4189771",2,0,0,0,0,0,2,0,0

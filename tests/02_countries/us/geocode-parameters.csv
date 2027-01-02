@@ -120,11 +120,11 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "945 S Main Street, Greenville, SC 29601","South Main Street, 945, Greenville, Greenville County, South Carolina, United States","34.8421855,-82.4081831",14,0,0,0,0,0,13,0,0
 "333 Folly Rd, Charleston, SC 29412","Folly Road, 333, Charleston, Charleston County, South Carolina, United States","32.7593476,-79.9746434",5,0,0,0,0,0,5,0,0
 "500 E Capitol Avenue, Pierre, SD 57501","East Capitol Avenue, 500, Pierre, Buckeye Township, Hughes County, South Dakota, United States","44.3671406,-100.3463686",223,0,0,0,0,0,11,0,0
-"1201 N West Avenue, Sioux Falls, SD 57104","North West Avenue, 1201, Sioux Falls Township, Sioux Falls, Minnehaha County, South Dakota, United States","43.5607516,-96.7515739",53,0,0,0,0,0,36,0,0
+"1201 N West Avenue, Sioux Falls, SD 57104","North West Avenue, 1201, Sioux Falls Township, Sioux Falls, Minnehaha County, South Dakota, United States","43.5607516,-96.7515739",76,0,0,0,0,0,36,0,0
 "720 Cleveland St, Rapid City, SD 57701","Cleveland Street, 720, Rapid City, Pennington County, South Dakota, United States","44.0616532,-103.2313542",7,0,0,0,0,0,3,0,0
 "600 Dr Martin Luther King Jr Boulevard, Nashville, TN 37243","Dr. Martin L. King, Jr. Boulevard, 600, Downtown Nashville, Nashville, Davidson County, Tennessee, United States","36.1657985,-86.7842275",34,0,0,0,0,0,10,0,0
 "200 Union Avenue, Memphis, TN 38103","Union Avenue, 200, Memphis, Shelby County, Tennessee, United States","35.1426784,-90.0499984",48,0,0,0,0,0,5,0,0
-"5260 Millertown Pike, Knoxville, TN 37918","Millertown Pike, 5260, Knoxville, Knox County, Tennessee, United States","36.031373,-83.870111",94,0,0,0,0,0,4,0,0
+"5260 Millertown Pike, Knoxville, TN 37918","Millertown Pike, 5260, Knoxville, Knox County, Tennessee, United States","36.031373,-83.870111",98,0,0,0,0,0,4,0,0
 "1100 Congress Avenue, Austin, TX 78701","Congress Avenue, 1100, Austin, Travis County, Texas, United States","30.2746652,-97.7403505",27,0,0,0,0,0,0,1,0
 "1 AT&T Way, Arlington, TX 76011","AT&T Way (southbound), 1, Arlington, Tarrant County, Texas, United States","32.7480281,-97.0928124",142,0,0,0,0,0,31,0,0
 "3025 Ella Blvd, Houston, TX 77018","Ella Boulevard (northbound), 3025, Houston, Harris County, Texas, United States","29.8145507,-95.4299534",18,0,1,0,1,0,5,0,0

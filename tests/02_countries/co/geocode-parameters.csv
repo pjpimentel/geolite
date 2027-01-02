@@ -9,7 +9,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "avenida 30 31-09, la pintada, colombia","Avenida 30, 31-09, La Pintada, Antioquia, Colombia","5.7409454,-75.6069965",4,0,0,0,0,0,4,0,0
 "calle 49 49a-39, andes, colombia","Calle 49, 49a-39, Andes, Antioquia, Colombia","5.6544913,-75.8770252",1,0,0,0,0,0,1,0,0
 "carrera 6 6-58, sonson, colombia","Carrera 6, 6-58, Sonsón, Antioquia, Colombia","5.7092919,-75.310419",2,0,0,0,0,0,2,0,0
-"carrera 2 oeste 14, cali, colombia","Carrera 2 Oeste, 14, Comuna 19, Cali, Valle del Cauca, Colombia","3.4484182,-76.5584903",34,0,1,0,1,0,14,0,0
+"carrera 2 oeste 14, cali, colombia","Carrera 2 Oeste, 14, Comuna 19, Cali, Valle del Cauca, Colombia","3.4484182,-76.5584903",34,0,1,0,1,0,33,0,0
 "calle 51 36-66, medellin, colombia","Calle 51, 36-66, Comuna 10 - La Candelaria, Medellín, Antioquia, Colombia, 0500","6.2458984,-75.5565007",70,1,1,0,0,0,4,0,0
 "calle 5 5-75, pamplona, colombia","Calle 5, 5-75, Pamplona, Norte de Santander, Colombia","7.3768979,-72.647653",5,1,0,0,0,0,3,0,0
 "calle 42 15-52, bogota, colombia","Calle 42, 15-52, Localidad Teusaquillo, Bogotá Distrito Capital - Municipio, Bogotá, Distrito Capital, Colombia, 11001","4.6308151,-74.069536",70,1,1,0,0,0,5,0,0
