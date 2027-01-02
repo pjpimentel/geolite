@@ -6,20 +6,20 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Mt. Rush Road, St George's, Grenada","Mount Rush Road, Saint George, Grenada","12.0590096,-61.752211",55,0,0,0,0,0,13,0,0
 "L'Anse aux Epines Stretch, St. George's, Grenada","Point Drive, Saint George, Grenada","12.0096262,-61.7580091",88,0,0,0,0,0,2,0,0
 "Upper Lucas Street, St George's, Grenada","Lucas Street, Saint George, Grenada","12.0537606,-61.7450131",23,0,0,0,0,0,8,0,0
-"Grand Etang Road, St George's, Grenada","Grand Etang Road, Saint George, Grenada","12.0482013,-61.754753",15,0,0,0,0,0,6,0,0
+"Grand Etang Road, St George's, Grenada","Grand Etang Road (southbound), Saint George, Grenada","12.0482013,-61.754753",15,0,0,0,0,0,6,0,0
 "Melville Street, St George's, Grenada","Bruce Street, Saint George, Grenada","12.0517471,-61.754085",41,0,0,0,0,1,2,0,0
-"8 Church St, St George's, Grenada","Church Street, 8, Saint George, Grenada","12.0511335,-61.7526069",3,0,0,0,0,0,3,0,0
+"8 Church St, St George's, Grenada","Church Street (southbound), 8, Saint George, Grenada","12.0511335,-61.7526069",3,0,0,0,0,0,3,0,0
 "Young Street, St George's, Grenada","Young Street, Saint George, Grenada","12.050672,-61.752847",4,0,0,0,0,0,1,0,0
 "Halifax St, St. George's, Grenada, W.I.","Halifax Street, Saint George, Grenada","12.0531544,-61.754153",10,0,0,0,0,0,1,0,0
 "Lucas Street, St George's","Lucas Street, Saint George, Grenada","12.0535879,-61.7504864",37,0,0,0,0,0,2,0,0
 "Concordia House, Archibald Ave, St. George's, Grenada","Archibald Avenue, Saint George, Grenada","12.0517386,-61.7441726",6,0,0,0,0,0,1,0,0
 "St John's Street, St. George's, Grenada","Saint John's Street, Saint George, Grenada","12.0534489,-61.7530407",6,0,0,0,0,0,1,0,0
 "Old Fort Rd, St. George's, Grenada","Old Fort Road, Saint George, Grenada","12.0544093,-61.7502085",11,0,0,0,0,0,2,0,0
-"Wharf Road, The Carenage, St. George's, Grenada","Wharf Road, Saint George, Grenada","12.052616,-61.7497978",21,0,0,0,0,0,1,0,0
+"Wharf Road, The Carenage, St. George's, Grenada","Wharf Road (westbound), Saint George, Grenada","12.052616,-61.7497978",21,0,0,0,0,0,1,0,0
 "Kirani James Blvd, St. George's, Grenada","Kirani James Boulevard, Saint George, Grenada","12.0422844,-61.7475729",10,0,0,0,0,0,2,0,0
 "Dusty Hwy, The Lime, St. George","Dusty Highway, Saint George, Grenada","12.0138112,-61.7573074",56,0,0,0,0,0,4,0,0
 "Morne Rouge Rd, Grand Anse, Grenada","Morne Rouge Road, Saint George, Grenada","12.0213923,-61.7617384",36,0,0,0,0,0,5,0,0
-"1 True Blue Road, True Blue, Grenada","True Blue Drive, 1, Saint George, Grenada","12.002485,-61.770897",6,0,0,0,0,0,6,0,0
+"1 True Blue Road, True Blue, Grenada","True Blue Drive (part 2), 1, Saint George, Grenada","12.002485,-61.770897",6,0,0,0,0,0,6,0,0
 "True Blue Rd, True Blue, St. George's, Grenada","True Blue Drive, Saint George, Grenada","12.0019836,-61.7714349",53,0,0,0,0,0,2,0,0
 "Maurice Bishop Memorial Hwy, St George's, Grenada","Maurice Bishop Memorial Highway, Saint George, Grenada","12.0088996,-61.7686033",12,0,0,0,0,0,2,0,0
 "Lance aux Epines Main Road, Lance aux Epines, Grenada","Point Drive, Saint George, Grenada","12.0020116,-61.7589016",11,0,0,0,0,0,10,0,0

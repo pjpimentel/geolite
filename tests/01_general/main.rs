@@ -36,6 +36,9 @@ mod build;
 #[path = "street_merge.test.rs"]
 mod street_merge;
 
+#[path = "street_direction.test.rs"]
+mod street_direction;
+
 #[path = "geometry_precision.test.rs"]
 mod geometry_precision;
 

@@ -111,7 +111,8 @@ merge clears them; a run that finds nothing isolated touches neither.
 ## the street merge — `street_merge`
 
 a street mapped in several ways answers several times under one label, and its numbers sit on
-whichever way they were linked to. `street_merge` folds the ways of one street into one row after
+whichever way they were linked to. `street_merge` folds the ways of one street into one row per
+direction of traffic after
 the resolver has said which areas each way is in and before the search index is built, because the
 rule needs the areas and the index needs the rows: it is `geolite exec optimize-merge-admin-levels`,
 which `build` runs between `optimize-delete-isolated-admin-levels` and
@@ -125,18 +126,34 @@ the pieces as they grow, so two pieces that share an area only through what each
 absorbed still join, which is what a second run would find: a second run finds nothing. a street
 with no area never folds, since nothing says it is one street.
 
-the row that survives is the one with the smallest id of the piece, and it keeps that way. its
+inside a street, `street_rows` says which ways are one row. two ways driven both ways are one row
+when they are near; two one-way ways only when one goes on from the other, the end of one within
+20 m of the start of the next and turning 90° at most, so the two carriageways of an avenue stay two
+rows. a row shorter than 50 m is a piece of a crossing and goes to the nearest row. the rows of a
+street carry the same `street_id`, the smallest id among them, and the same kind, name, post code,
+road number and areas; each one keeps its `heading` and, when two go the same way, its `part`.
+resolving the hierarchy again gives the areas of the street back to all its rows.
+
+the preset of the country says how much of the name has to be the same
+(`merge_admin_levels_segments`): the kind and the name under `kind_and_name`, the name alone under
+`name_only`, the default, and under `no_merge` nothing folds. under `name_only` the kind does not
+count, missing or different: under the same three conditions `Cais do Apolo` folds into `Avenida
+Cais do Apolo`, and `Travessa Tiradentes` into `Rua Tiradentes`. the street takes the kind of its
+smallest id that has one.
+
+the row that survives is the one with the smallest id of its direction, and it keeps that way. its
 geometry is always a multi-line holding the line of every way as the way has it, its own first and
 the others in id order, and `merged_way_ids` names the way of each line by position, so the ways
 whose rows are gone can still be told. a way the street already holds is told by its id, not by its
 coordinates, and is not folded again: two ways drawn over the same points both stay, and folding
 again what was folded changes nothing. its areas are the reduced union of the areas of its ways, which is what the
-resolver answers on the folded geometry. a street across two neighbourhoods is one row with two
-parents and answers once under each. the numbers of a way move to the survivor before its row goes,
+resolver answers on the folded geometry, taken over every row of the street. a street across two
+neighbourhoods has two parents and answers once under each. the numbers of a way move to the survivor before its row goes,
 so a merge cut short leaves no number on a street that is gone, and the edges of the ways that go
 leave with them.
 
-the search index and the areas by location hold every row, so the command clears both before its first
+the areas by location hold every row and the search index each street once, under its `street_id`, so
+a street of many rows does not weigh more than another. the command clears both before its first
 write and says so; a run that finds nothing to fold touches neither. it needs the hierarchy to be
 complete, and it refuses otherwise.
 

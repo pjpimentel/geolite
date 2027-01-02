@@ -1,11 +1,12 @@
 use crate::common::harness::{encode, get, get_with, record_of};
 use crate::common::query::{first, id_of, level_at, levels_of, matches, name_at, wkt_at};
 use crate::general::world;
-use crate::street_merge::{EUCLIDES_GONZAGA_QUERY, TEXT_QUERY};
+use crate::street_merge::EUCLIDES_GONZAGA_QUERY;
 use geo::Geometry;
 use geozero::{ToGeo, wkt::Wkt};
 use serde_json::{Value, json};
 
+const AVENUE_QUERY: &str = "avenida monteiro lobato, sao paulo 11380-500";
 const ANY_TEXT: &str = "rua castro alves";
 const NUMBERED_TEXT: &str = "rua castro alves 35";
 const ANY_POINT: &str = "-23.970949,-46.318730";
@@ -270,13 +271,13 @@ fn _00_07_a_record_asked_under_a_number_the_street_is_too_short_for_answers_the_
 fn _00_08_the_record_of_a_text_match_carries_the_geometry_of_every_level() {
   let w = world();
   let s = w.start_server();
-  let result = w.query_json(&[TEXT_QUERY]);
+  let result = w.query_json(&[EUCLIDES_GONZAGA_QUERY]);
   let top = record_of(s.port, first(&result));
   let wkt_of =
     |level: u64| wkt_at(&top, level).unwrap_or_else(|| panic!("level {level} must carry geometry"));
   assert!(
     wkt_of(12).starts_with("MULTILINESTRING"),
-    "the two ways of the street fold into a multi-line"
+    "the ways of the street fold into a multi-line"
   );
 
   let country = wkt_of(2);
@@ -318,7 +319,7 @@ fn _00_09_the_record_of_a_coordinate_match_carries_the_geometry_of_every_level()
 fn _00_10_the_wkt_of_a_folded_street_has_one_line_per_merged_way() {
   let w = world();
   let s = w.start_server();
-  for (query, ways) in [(TEXT_QUERY, 2), (EUCLIDES_GONZAGA_QUERY, 5)] {
+  for (query, ways) in [(AVENUE_QUERY, 5), (EUCLIDES_GONZAGA_QUERY, 5)] {
     let result = w.query_json(&[query]);
     let street = level_at(first(&result), 12).expect("the top match is a street");
     let trace = street["osm_merged_way_ids"]

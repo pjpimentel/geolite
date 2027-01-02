@@ -149,6 +149,16 @@ fn reference_nodes_of(id: i64) -> Vec<u64> {
   references.into_iter().map(|(node, _, _)| node).collect()
 }
 
+fn street_id_of(conn: &rusqlite::Connection, id: i64) -> i64 {
+  conn
+    .query_row(
+      "SELECT COALESCE(street_id, id) FROM admin_levels WHERE id = ?1",
+      [id],
+      |row| row.get(0),
+    )
+    .unwrap_or_else(|e| panic!("row {id} is not a street: {e}"))
+}
+
 pub(crate) fn stored_number(conn: &rusqlite::Connection, node_id: u64) -> (i64, String) {
   const SQL_SELECT_STORED_NUMBER: &str = "
     SELECT admin_level_id, number
@@ -330,7 +340,7 @@ pub(crate) fn assert_numbered(m: &Value, number: &str, kind: &str, context: &str
   );
 }
 
-// the nodes a match names are rows of its own street, and each kind answers the keys its
+// the nodes a match names are rows of its own street, in whichever direction they stand, and each kind answers the keys its
 // arithmetic used: the stored node alone, every reference, the one reference and the metres, or
 // the metres alone
 fn assert_origin(m: &Value, kind: &str, context: &str) {
@@ -342,7 +352,9 @@ fn assert_origin(m: &Value, kind: &str, context: &str) {
     .map(|&node| stored_number(&conn, node))
     .collect();
   assert!(
-    stored.iter().all(|(id, _)| *id == street),
+    stored
+      .iter()
+      .all(|(id, _)| street_id_of(&conn, *id) == street_id_of(&conn, street)),
     "{context}: a node off the street in {nodes:?}"
   );
   let metres = meters_per_number(m);

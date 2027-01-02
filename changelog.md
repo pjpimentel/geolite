@@ -21,6 +21,13 @@
 1. ADDED a stored id to every address of a base, so an address is named by one key and not by its path.
 1. ADDED intersections to the text search, the corner words of a country (`e/`, `entre`, `esq.`, `esquina` in cuba) read apart from the street asked, a corner of two streets answered at the point where they cross and a number between two corners checked against them, so `calle 23 esq. 12, vedado` is found as a place and `calle 14 no. 312 e/ 3ra y 5ta, miramar` finds calle 14 and not a street of its corners.
 
+## **2027-01-02** - 0.0.27
+
+1. MODIFIED a street to one row and one answer per direction of traffic, as `(sentido leste)` (not backward compatible), so the two carriageways of an avenue are told apart.
+1. MODIFIED the numbering of a street to run between its two farthest ends, so a fork does not move its numbers.
+1. MODIFIED the link of a house number to accept a street without the word of its kind, so a number of `Cais do Apolo` is found on `Avenida Cais do Apolo`.
+1. ADDED `merge_admin_levels_segments` and `street_suffixes` to the presets (not backward compatible), so each country says which ways are one street and names its directions.
+
 ## **2027-01-02** - 0.0.26
 
 1. MODIFIED the house numbers of a base from a table to a typed file of their own, `house_numbers.pbf`, with its layout in `house_numbers.proto` and an `optimize-house-numbers` stage (not backward compatible), so a base takes less disk.

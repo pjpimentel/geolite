@@ -1,11 +1,11 @@
 input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
-"2-4 Knox Street, Port of Spain","Knox Street, 2-4, Port of Spain, Trinidad and Tobago","10.6541101,-61.5099699",11,1,0,0,0,0,2,0,0
-"Knox Street, Port of Spain","Knox Street, Port of Spain, Trinidad and Tobago","10.654057,-61.5109619",2,0,0,0,0,0,2,0,0
-"Abercromby Street, Port of Spain","Abercromby Street, Port of Spain, Trinidad and Tobago","10.6531514,-61.5116572",25,0,0,0,0,0,4,0,0
+"2-4 Knox Street, Port of Spain","Knox Street (eastbound), 2-4, Port of Spain, Trinidad and Tobago","10.6541101,-61.5099699",11,1,0,0,0,0,2,0,0
+"Knox Street, Port of Spain","Knox Street (eastbound), Port of Spain, Trinidad and Tobago","10.654057,-61.5109619",2,0,0,0,0,0,2,0,0
+"Abercromby Street, Port of Spain","Abercromby Street (northbound), Port of Spain, Trinidad and Tobago","10.6531514,-61.5116572",25,0,0,0,0,0,4,0,0
 "94 Tragarete Rd, Port of Spain","Tragarete Road, 94, Port of Spain, Trinidad and Tobago","10.667367,-61.523711",15,0,0,0,0,0,13,0,0
 "Wrightson Extension Road, Port of Spain","Wrightson Road Extension, Port of Spain, Trinidad and Tobago","10.6614597,-61.5330448",32,0,0,0,0,0,21,0,0
 "19 St. Clair Avenue, Port of Spain","Saint Clair Avenue, 19, Port of Spain, Trinidad and Tobago","10.667819,-61.5223999",4,0,0,0,0,0,4,0,0
-"15 Queen's Park West, Port of Spain","Queen's Park West, 15, Port of Spain, Trinidad and Tobago","10.6660985,-61.5164769",3,0,0,0,0,0,1,0,0
+"15 Queen's Park West, Port of Spain","Queen's Park West (westbound, part 1), 15, Port of Spain, Trinidad and Tobago","10.6660985,-61.5164769",3,0,0,0,0,0,1,0,0
 "4-6 Queen's Park East, Port of Spain","Queen's Park East, 4-6, Port of Spain, Trinidad and Tobago","10.6649578,-61.5088017",36,1,0,0,0,0,5,0,0
 "3-3A Sweet Briar Road, Port of Spain","Sweet Briar Road, 3-3A, Port of Spain, Trinidad and Tobago","10.6667881,-61.519844",13,1,0,0,0,0,3,0,0
 "Frederick Street, Port of Spain","Frederick Street, Port of Spain, Trinidad and Tobago","10.662862,-61.5100828",74,0,0,0,0,0,1,0,0
@@ -19,10 +19,10 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Third Avenue, Barataria, San Juan","3rd Avenue, San Juan-Laventille, Trinidad and Tobago","10.6382482,-61.4587766",66,0,0,0,0,0,5,0,0
 "Cemetery Street, San Juan","Cemetary Street, San Juan-Laventille, Trinidad and Tobago","10.6539023,-61.4482521",2,0,0,0,0,0,2,0,0
 "Lady Young Avenue, Morvant","Lady Young Avenue, San Juan-Laventille, Trinidad and Tobago","10.6617966,-61.4770411",35,0,0,0,0,0,3,0,0
-"9 Eastern Main Road, Curepe","Eastern Main Road, 9, Tunapuna-Piarco, Trinidad and Tobago","10.6500447,-61.4092396",174,0,0,0,0,0,2,0,0
-"#52 Eastern Main Road, Tunapuna","Eastern Main Road, 52, Tunapuna-Piarco, Trinidad and Tobago","10.645031,-61.3911855",4,0,0,0,0,0,2,0,0
+"9 Eastern Main Road, Curepe","Eastern Main Road (part 2), 9, Tunapuna-Piarco, Trinidad and Tobago","10.6500447,-61.4092396",174,0,0,0,0,0,2,0,0
+"#52 Eastern Main Road, Tunapuna","Eastern Main Road (part 2), 52, Tunapuna-Piarco, Trinidad and Tobago","10.645031,-61.3911855",4,0,0,0,0,0,2,0,0
 "Mohepath Trace, St. Helena, Piarco","MohePath Trace, Tunapuna-Piarco, Trinidad and Tobago","10.581253,-61.3403687",15,0,0,0,0,0,2,0,0
-"Broadway, Arima","Broadway, Arima, Trinidad and Tobago","10.6414212,-61.2821892",8,0,1,0,0,0,2,0,0
+"Broadway, Arima","Broadway (westbound), Arima, Trinidad and Tobago","10.6414212,-61.2821892",8,0,1,0,0,0,2,0,0
 "6 Hollis Avenue, Arima","Hollis Avenue, 6, Arima, Trinidad and Tobago","10.6392257,-61.2819957",4,0,1,0,0,0,3,0,0
 "1-9 Railway Road, Chaguanas","Railway Road, 1-9, Chaguanas, Trinidad and Tobago","10.5176699,-61.4143529",13,1,0,0,0,0,4,0,0
 "194 Southern Main Rd, Couva","Southern Main Road, 194, Couva-Tabaquite-Talparo, Trinidad and Tobago","10.4217011,-61.4600247",38,0,0,0,0,0,2,0,0
@@ -33,15 +33,15 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Brian Lara Boulevard, Tarouba, San Fernando","Brian Lara Boulevard, Princes Town, Trinidad and Tobago","10.2961316,-61.431168",0,0,0,0,0,0,0,0,1
 "Todd Street, San Fernando","Todd Street, San Fernando, Trinidad and Tobago","10.2668888,-61.4621532",30,0,0,0,0,0,19,0,0
 "Harris Promenade, San Fernando","Harris Promenade, San Fernando, Trinidad and Tobago","10.2804557,-61.4656664",12,0,0,0,0,0,3,0,0
-"Independence Avenue, San Fernando","Independence Avenue, San Fernando, Trinidad and Tobago","10.2789165,-61.4689376",31,0,0,0,0,0,20,0,0
-"High Street, San Fernando","High Street, San Fernando, Trinidad and Tobago","10.2821443,-61.4666558",17,0,0,0,0,0,2,0,0
+"Independence Avenue, San Fernando","Independence Avenue (northbound), San Fernando, Trinidad and Tobago","10.2789165,-61.4689376",31,0,0,0,0,0,20,0,0
+"High Street, San Fernando","High Street (eastbound), San Fernando, Trinidad and Tobago","10.2821443,-61.4666558",17,0,0,0,0,0,2,0,0
 "Coffee St, San Fernando","Coffee Street, San Fernando, Trinidad and Tobago","10.2777387,-61.4556689",42,0,0,0,0,0,2,0,0
 "32 S.S. Erin Rd, Penal","San Fernando Siparia Erin Road, 32, Penal-Debe, Trinidad and Tobago","10.1680663,-61.4582347",523,0,0,0,0,0,1,0,0
 "Naparima Mayaro Road, Princes Town","High Street: Naparima Mayaro Road, Princes Town, Trinidad and Tobago","10.272,-61.3758456",279,0,0,0,0,1,2,0,0
 "Guapo Main Road, Fyzabad","Guapo Road, Siparia, Trinidad and Tobago","10.1763727,-61.5466354",77,0,0,0,0,0,4,0,0
 "Guayaguayare Road, Rio Claro","Rio Claro Guayaguayare Road, Mayaro-Rio Claro, Trinidad and Tobago","10.3054614,-61.1749944",14,0,0,0,0,0,13,0,0
 "Naparima Mayaro Rd, Mayaro","Naparima Mayaro Road, Mayaro-Rio Claro, Trinidad and Tobago","10.2952367,-61.005577",1124,0,0,0,0,0,4,0,0
-"#208 Eastern Main Rd, Sangre Grande","Eastern Main Road, 208, Sangre Grande, Trinidad and Tobago","10.58598,-61.1296037",4,0,0,0,0,0,2,0,0
+"#208 Eastern Main Rd, Sangre Grande","Eastern Main Road (westbound), 208, Sangre Grande, Trinidad and Tobago","10.58598,-61.1296037",4,0,0,0,0,0,2,0,0
 "Ojoe Road, Sangre Grande","Ojoe Road, Sangre Grande, Trinidad and Tobago","10.5964477,-61.1328493",14,0,0,0,0,0,14,0,0
 "Young Street, Scarborough","Young Street, Tobago, Trinidad and Tobago","11.1796848,-60.733522",17,0,0,0,0,0,1,0,0
 "Carrington Street, Scarborough, Tobago","Carrington Street, Tobago, Trinidad and Tobago","11.1828597,-60.7369522",28,0,0,0,0,0,3,0,0
@@ -55,7 +55,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "LP#57 Gurahoo Trace, Chase Village","Gurahoo Trace, 57, Couva-Tabaquite-Talparo, Trinidad and Tobago","10.4759134,-61.4082648",11,0,0,0,1,0,2,0,0
 "# 22 Ramjohn Trace, Penal","Ramjohn Trace, 22, Penal-Debe, Trinidad and Tobago","10.1705309,-61.4584036",28,0,0,0,0,0,1,0,0
 "#13 High Street, Siparia","San Fernando Siparia Erin Road, 13, Siparia, Trinidad and Tobago","10.1436627,-61.5092874",10,0,0,0,0,0,2,0,0
-"53 Point Fortin Main Rd, Point Fortin","Point Fortin Main Road, 53, Point Fortin, Trinidad and Tobago","10.1749476,-61.6834664",3,0,0,0,0,0,2,0,0
+"53 Point Fortin Main Rd, Point Fortin","Point Fortin Main Road (westbound), 53, Point Fortin, Trinidad and Tobago","10.1749476,-61.6834664",3,0,0,0,0,0,2,0,0
 "27 Fifth Street, Barataria","5th Street, 27, San Juan-Laventille, Trinidad and Tobago","10.649202,-61.458051",23,0,0,0,0,0,2,0,0
-"72 Seventh Street, Barataria","7th Street, 72, San Juan-Laventille, Trinidad and Tobago","10.6475948,-61.4626167",4,0,0,0,0,0,2,0,0
+"72 Seventh Street, Barataria","7th Street (westbound), 72, San Juan-Laventille, Trinidad and Tobago","10.6475948,-61.4626167",4,0,0,0,0,0,2,0,0
 "57 Twelfth Street, Barataria","12th Street, 57, San Juan-Laventille, Trinidad and Tobago","10.6439477,-61.4626814",3,0,0,0,0,0,1,0,0

@@ -1,6 +1,6 @@
 input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
 "Church Street, Basseterre, St. Kitts","Church Street, Saint George Basseterre, Saint Kitts, Saint Kitts and Nevis","17.2963725,-62.7248616",5,0,0,0,0,0,1,0,0
-"Cayon St, Basseterre, St. Kitts & Nevis","Cayon Street, Saint George Basseterre, Saint Kitts, Saint Kitts and Nevis","17.2971152,-62.7225449",13,0,0,0,0,0,2,0,0
+"Cayon St, Basseterre, St. Kitts & Nevis","Cayon Street (part 1), Saint George Basseterre, Saint Kitts, Saint Kitts and Nevis","17.2971152,-62.7225449",13,0,0,0,0,0,2,0,0
 "East Independence Square Street, Basseterre, St Kitts","East Independence Square Street, Saint George Basseterre, Saint Kitts, Saint Kitts and Nevis","17.2958512,-62.721504",4,0,0,0,0,0,3,0,0
 "Bay Road, Basseterre, St. Kitts, West Indies","Bay Road, Saint George Basseterre, Saint Kitts, Saint Kitts and Nevis","17.2946684,-62.7230461",8,0,0,0,0,0,2,0,0
 "Treasury Building, Bay Rd, Basseterre, Saint Kitts and Nevis","Bay Road, Saint George Basseterre, Saint Kitts, Saint Kitts and Nevis","17.2945712,-62.7237301",16,0,0,0,0,0,2,0,0

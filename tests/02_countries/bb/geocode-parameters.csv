@@ -1,5 +1,5 @@
 input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
-"Bay Street, Bridgetown, St. Michael","Bay Street, Bridgetown, Saint Michael, Barbados","13.0831725,-59.6084455",58,0,0,0,0,0,7,0,0
+"Bay Street, Bridgetown, St. Michael","Bay Street (part 2), Bridgetown, Saint Michael, Barbados","13.0831725,-59.6084455",58,0,0,0,0,0,7,0,0
 "Spry St, Bridgetown, St. Michael","Spry Street, Bridgetown, Saint Michael, Barbados","13.0983169,-59.6128397",5,0,0,0,0,0,5,0,0
 "Whitepark Rd, Bridgetown, St. Michael","Whitepark Road, Whitepark, Bridgetown, Saint Michael, Barbados","13.1020928,-59.613822",16,0,0,0,0,0,7,0,0
 "Two Mile Hill, St. Michael","Two Mile Hill, Two Mile Hill, Saint Michael, Barbados","13.1037129,-59.5858506",9,0,0,0,0,0,6,0,0
@@ -17,10 +17,10 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Marine Gardens, Hastings, Christ Church","Marine Gardens, Marine Gardens, Christ Church, Barbados","13.0771743,-59.5972145",17,0,0,0,0,0,15,0,0
 "Henry Dunant Rd, Warrens, St. Michael","Henry Dunant Road, Saint Michael, Barbados","13.1411142,-59.6046843",5,0,0,0,0,0,3,0,0
 "President Kennedy Dr, Bridgetown, St. Michael","President Kennedy Drive, Bridgetown, Saint Michael, Barbados","13.1049948,-59.6225241",18,0,0,0,0,0,18,0,0
-"University Rd, Cave Hill, St. Michael","University Road, Saint Michael, Barbados","13.1356165,-59.6307766",45,0,0,0,0,0,8,0,0
+"University Rd, Cave Hill, St. Michael","University Road (part 1), Saint Michael, Barbados","13.1356165,-59.6307766",45,0,0,0,0,0,8,0,0
 "Pavilion Rd, Bank Hall, St. Michael","Pavillion Road, Saint Michael, Barbados","13.1077949,-59.6106416",6,0,0,0,0,0,6,0,0
 "Bush Hill, Garrison, St. Michael BB11000","Bush Hill, Bridgetown, Saint Michael, Barbados","13.0829765,-59.6037913",40,0,0,0,0,0,0,1,0
-"Lower Broad Street, Bridgetown BB11009","Lower Broad Street, Bridgetown, Saint Michael, Barbados","13.098085,-59.616897",8,0,0,0,0,0,6,0,0
+"Lower Broad Street, Bridgetown BB11009","Lower Broad Street (eastbound), Bridgetown, Saint Michael, Barbados","13.098085,-59.616897",8,0,0,0,0,0,6,0,0
 "Black Rock Main Rd, St. Michael","Black Rock Road, Saint Michael, Barbados","13.1273036,-59.6281061",26,0,0,0,0,0,3,0,0
 "Upper Collymore Rock, St. Michael","Collymore Rock Road, Saint Michael, Barbados","13.0934231,-59.5923117",39,0,0,0,0,0,5,0,0
 "Highway 7, Hastings, Christ Church","Hastings Road, Christ Church, Barbados","13.0739225,-59.5938292",13,0,0,0,1,0,2,0,0
@@ -48,6 +48,6 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Hwy 3A, Coffee Gully, St. Joseph","Highway 3A, Saint Joseph, Barbados","13.193479,-59.551095",414,0,0,1,1,0,5,0,0
 "Richmond Rd, Melvin Hill, St. Joseph","Richmond Hill, Saint Joseph, Barbados","13.2033733,-59.5668901",38,0,0,0,0,0,1,0,0
 "Highway 2, St. Thomas","Highway 2, Saint Thomas, Barbados","13.1817255,-59.5811073",85,0,0,0,1,0,2,0,0
-"Fusilier Rd, Gun Hill, St. George","Fusiller Road, Saint George, Barbados","13.1432024,-59.557389",27,0,0,0,0,1,5,0,0
+"Fusilier Rd, Gun Hill, St. George","Fusiller Road (southbound), Saint George, Barbados","13.1432024,-59.557389",27,0,0,0,0,1,5,0,0
 "Coach Hill, St. John","Coach Hill, Coach Hill, Saint John, Barbados","13.1795884,-59.4828854",17,0,0,0,0,0,2,0,0
 "Foursquare Road, Four Roads, St. Philip","Foursquare Factory Road, Foursquare, Saint Philip, Barbados","13.1061361,-59.4822721",30,0,0,0,0,0,4,0,0

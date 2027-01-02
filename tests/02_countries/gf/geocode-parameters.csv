@@ -8,7 +8,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "rue georges gueril 25, saint-laurent-du-maroni, guyane","Rue Georges Guéril, 25, Saint-Laurent-du-Maroni, Guyane, France, 97320","5.5061537,-54.0253292",4,0,0,0,0,0,4,0,0
 "rue raymond cresson 1, kourou, guyane","Rue Raymond Cresson, 1, Kourou, Guyane, France, 97310","5.1527838,-52.6463011",2,0,0,0,0,0,2,0,0
 "rue paul-emile bienvenu 20, matoury, guyane","Rue Paul-Émile Bienvenu, 20, Matoury, Guyane, France, 97351","4.8496017,-52.330868",5,0,0,0,0,0,4,0,0
-"rue des freres farlot 5, remire-montjoly, guyane","Rue des Frères Farlot, 5, Remire-Montjoly, Guyane, France, 97354","4.8881379,-52.2780589",4,0,0,0,0,0,4,0,0
+"rue des freres farlot 5, remire-montjoly, guyane","Rue des Frères Farlot (northbound), 5, Remire-Montjoly, Guyane, France, 97354","4.8881379,-52.2780589",4,0,0,0,0,0,4,0,0
 "rue madame paye 78, cayenne, guyane","Rue Madame Payé, 78, Cayenne, Guyane, France, 97300","4.9414509,-52.3283632",3,0,0,0,0,0,3,0,0
 "rue simon 1, saint-laurent-du-maroni, guyane","Rue Simon, 1, Saint-Laurent-du-Maroni, Guyane, France, 97320","5.5007174,-54.0331694",1,0,0,0,0,0,1,0,0
 "avenue du general de gaulle 1, cayenne, guyane","Avenue du Général de Gaulle, 1, Cayenne, Guyane, France, 97300","4.9382912,-52.3344262",2,0,0,0,0,0,2,0,0

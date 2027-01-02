@@ -12,12 +12,12 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Queen Elizabeth Hwy, St John's, Antigua","Queen Elizabeth Highway, Saint John, Antigua and Barbuda","17.1174957,-61.8337262",15,0,1,0,0,0,5,0,0
 "Michael's Mount, St John's, Antigua & Barbuda","Michael’s Mount, Saint John, Antigua and Barbuda","17.1170763,-61.8389376",13,0,1,0,0,0,12,0,0
 "McKinnons Way, St. John's, Antigua","McKinnons Way, Saint John, Antigua and Barbuda","17.1477127,-61.8385429",43,0,1,0,0,0,6,0,0
-"Old Parham Rd, St. John's, Antigua","Old Parham Road, Saint John, Antigua and Barbuda","17.1251396,-61.8198625",46,0,1,0,0,0,4,0,0
+"Old Parham Rd, St. John's, Antigua","Old Parham Road (part 2), Saint John, Antigua and Barbuda","17.1251396,-61.8198625",46,0,1,0,0,0,4,0,0
 "Fort Rd, St John's, Antigua","Fort Road, Saint John, Antigua and Barbuda","17.1321467,-61.8441207",35,0,1,0,0,0,3,0,0
 "Buckley Line, St. John's, Antigua","Buckleys Road, Saint John, Antigua and Barbuda","17.0908611,-61.817356",12,0,1,0,0,0,4,0,0
 "156 Redcliffe St, St John's, Antigua & Barbuda","Redcliffe Street, 156, Saint John, Antigua and Barbuda","17.120348,-61.842708",18,0,1,0,0,0,1,0,0
 "Friars Hill Road, St. John's, Antigua","Friars Hill Road, Saint John, Antigua and Barbuda","17.1351195,-61.835137",33,0,1,0,0,0,12,0,0
-"Old Parham Road, Skerritts Pasture, Antigua","Old Parham Road, Saint John, Antigua and Barbuda","17.1248698,-61.8233316",9,0,1,0,0,0,3,0,0
+"Old Parham Road, Skerritts Pasture, Antigua","Old Parham Road (part 2), Saint John, Antigua and Barbuda","17.1248698,-61.8233316",9,0,1,0,0,0,3,0,0
 "55 Independence Avenue, St. John's, Antigua","Independence Avenue, 55, Saint John, Antigua and Barbuda","17.1160159,-61.8398291",61,0,1,0,0,0,0,1,0
 "Jabberwock Rd, Osbourn, Antigua & Barbuda","Jabberwock Road, Saint George, Antigua and Barbuda","17.1561272,-61.7975807",23,0,1,0,0,0,9,0,0
 "Sir George Walter Highway, Coolidge, Antigua","Sir George Walter Highway, Saint George, Antigua and Barbuda","17.1510519,-61.794543",167,0,1,0,0,0,2,0,0

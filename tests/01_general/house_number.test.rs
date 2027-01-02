@@ -6,7 +6,9 @@ use crate::common::house_numbers::{append, synthetic};
 use crate::common::query::{first, levels_of, matches, street_way};
 use crate::extract::{REGENERATE, count, extracted, scratch, stage};
 use crate::general::world;
-use crate::street_merge::{APART_WAYS, LOWER_WAY, indexed_and_merged, resolved, way};
+use crate::street_merge::{
+  APART_WAYS, LOWER_WAY, indexed_and_merged, resolved, set_street_kind, way,
+};
 use geo::{Distance, Euclidean, Geometry, Point};
 use serde_json::{Value, json};
 
@@ -20,6 +22,8 @@ const INJECTED_STREET: &str = "Rua Januário dos Santos";
 const INJECTED_POINT: (f64, f64) = (-23.98202, -46.31005);
 pub(crate) const FIRST_INJECTED_NODE: i64 = 9_000_000_001;
 pub(crate) const NODE_OF_197: u64 = 2_061_634_141;
+const WILLIAN_SPEERS: u64 = 186_405_691;
+const NODE_OF_WILLIAN_SPEERS: u64 = 10_536_279_893;
 
 pub(crate) fn house_numbers_at(w: &world, dir: &Path, extra: &[&str]) -> output {
   let mut args = vec!["exec", "extract-osm-house-numbers"];
@@ -104,6 +108,13 @@ fn assert_full_table(s: &scratch) {
     Some(HOUSE_NUMBERS),
     "the ledger must follow the table"
   );
+}
+
+fn street_of(s: &scratch, node: u64) -> i64 {
+  count(
+    &s.ledger(),
+    &format!("SELECT admin_level_id FROM house_numbers WHERE node_id = {node}"),
+  )
 }
 
 // one node per number on the numbered street: the shapes the fixture never brings
@@ -377,10 +388,46 @@ fn _00_08_the_intermediary_data_cannot_be_deleted_before_the_house_numbers_are_l
   assert!(s.dir.join("osm_data.sqlite3").is_file());
 }
 
-// 00.09. of the streets of one kind and name, a number is linked to the nearest
+// 00.09. a street mapped without the word of its kind keeps the number that names it in full, even
+// with another street nearer
 #[test]
 #[ignore]
-fn _00_09_a_number_is_linked_to_the_nearest_street_of_its_name() {
+fn _00_09_a_missing_street_kind_does_not_move_a_number_to_another_street() {
+  let w = world();
+  let s = streets(w, "house_number_street_without_kind");
+  set_street_kind(&s.dir, WILLIAN_SPEERS, None);
+  house_numbers_at(w, &s.dir, &[]);
+
+  assert_eq!(street_of(&s, NODE_OF_WILLIAN_SPEERS), way(WILLIAN_SPEERS));
+}
+
+// 00.10. a number whose node names the street without the word of its kind is linked to that street,
+// even with another street nearer
+#[test]
+#[ignore]
+fn _00_10_a_number_that_names_no_street_kind_is_linked_to_the_street_of_that_name() {
+  const SQL_NAME_WITHOUT_KIND: &str = "
+    UPDATE osm_nodes
+    SET payload = JSONB_SET(payload, '$.tags.\"addr:street\"', 'Willian Speers')
+    WHERE id = ?1
+  ";
+
+  let w = world();
+  let s = streets(w, "house_number_node_without_kind");
+  let renamed = rusqlite::Connection::open(s.dir.join("osm_data.sqlite3"))
+    .expect("failed to open the scratch osm data for writing")
+    .execute(SQL_NAME_WITHOUT_KIND, [NODE_OF_WILLIAN_SPEERS])
+    .expect("failed to rename the street of the node");
+  assert_eq!(renamed, 1, "{REGENERATE}");
+  house_numbers_at(w, &s.dir, &[]);
+
+  assert_eq!(street_of(&s, NODE_OF_WILLIAN_SPEERS), way(WILLIAN_SPEERS));
+}
+
+// 00.11. of the streets of one kind and name, a number is linked to the nearest
+#[test]
+#[ignore]
+fn _00_11_a_number_is_linked_to_the_nearest_street_of_its_name() {
   const SQL_LINKS: &str = "
     SELECT
       n.payload ->> 'lon',
@@ -652,11 +699,11 @@ fn _01_03_a_compound_number_matches_across_its_letter_case_and_separator() {
   );
 }
 
-// 01.04. of the streets of one text, the one that stores the number typed answers first, then the
+// 01.05. of the streets of one text, the one that stores the number typed answers first, then the
 // one whose numbers place it, then the ones that only count metres
 #[test]
 #[ignore]
-fn _01_04_the_street_that_knows_the_number_typed_answers_before_its_namesakes() {
+fn _01_05_the_street_that_knows_the_number_typed_answers_before_its_namesakes() {
   const NAMESAKES: &str = "rua castro alves";
   let [bare, stored] = APART_WAYS;
   let referenced = LOWER_WAY;
@@ -691,11 +738,11 @@ fn _01_04_the_street_that_knows_the_number_typed_answers_before_its_namesakes() 
   );
 }
 
-// 01.05. a number also outweighs a slightly better text: without one the streets of the state come
+// 01.06. a number also outweighs a slightly better text: without one the streets of the state come
 // before the one of santos, and with one the only street whose numbers place it comes first
 #[test]
 #[ignore]
-fn _01_05_the_street_that_places_the_number_answers_before_a_slightly_better_text() {
+fn _01_06_the_street_that_places_the_number_answers_before_a_slightly_better_text() {
   const NAMESAKES: &str = "rua castro alves";
   const STATE: &str = "são paulo";
 

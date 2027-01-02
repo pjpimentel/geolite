@@ -257,8 +257,27 @@ fn has_a_digit(part: &str) -> bool {
   part.contains(|c: char| c.is_ascii_digit())
 }
 
+// the suffix of a street that answers once per direction has a comma of its own: `(eastbound, part 2)`
+fn split_outside_parentheses(text: &str) -> Vec<&str> {
+  let mut parts: Vec<&str> = Vec::new();
+  let mut start = 0;
+  for (at, separator) in text.match_indices(", ") {
+    let part = &text[start..at];
+    if part.matches('(').count() <= part.matches(')').count() {
+      parts.push(part);
+      start = at + separator.len();
+    }
+  }
+  parts.push(&text[start..]);
+  parts
+}
+
 fn parts_of(friendly_name: &str) -> Vec<&str> {
-  let parts = |text| str::split(text, ", ").filter(|part| !part.is_empty());
+  let parts = |text| {
+    split_outside_parentheses(text)
+      .into_iter()
+      .filter(|part| !part.is_empty())
+  };
   NAMES_WITH_A_COMMA
     .iter()
     .find_map(|name| {
@@ -406,7 +425,7 @@ fn friendly_name_of(m: &Value) -> &str {
 }
 
 fn street_of(friendly_name: &str) -> &str {
-  friendly_name.split(',').next().unwrap_or_default()
+  parts_of(friendly_name).first().copied().unwrap_or_default()
 }
 
 fn observed_by_the_address(country: &country, expected: &parameter, answer: &Value) -> Vec<column> {

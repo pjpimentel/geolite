@@ -1,4 +1,5 @@
 pub mod country_index;
+pub mod course;
 pub mod entity;
 pub mod extract;
 pub mod geometry;
@@ -12,14 +13,17 @@ mod relations;
 pub mod repository;
 pub mod rules;
 pub mod scale;
+pub mod sides;
 pub mod spatial_index;
 mod streets;
 pub mod street_kind;
 pub mod twkb;
 
+pub use course::heading;
 pub use entity::admin_level;
 pub use extract::{extract_event, extract_opts, extract_step};
 pub use id::admin_level_id;
 pub use repository::admin_levels;
 pub use scale::{level, level_error};
+pub use sides::street_side;
 pub use spatial_index::admin_levels_by_location;

@@ -50,6 +50,7 @@ back. the row carries it from the stage that builds it (`from_way` or `from_rela
 without an origin cannot be built, and `relation_id()` and `way_id()` read it from the id, so no
 column repeats it. a street folded from several ways (`optimize-merge-admin-levels`, in
 `admin_level_hierarchy`) keeps the id of the smallest of them, and the rows of the others are gone.
+a street with more than one direction of traffic has one row for each, tied by `street_id`.
 
 the ways stay named in `merged_way_ids`, a list aligned by position with the lines of the
 geometry: element `i` is the osm way line `i` came from, the street's own way first. it is `NULL` on
@@ -64,10 +65,10 @@ a street is stored without the word of its kind: `Rua São José` is the name `S
 kind `0`, the position of `rua` in the `street_kinds` of the preset of the country of its base. the
 upsert splits it (`stored`): the first word, in any case, names a kind when it is the kind's word
 or one of its abbreviations and a name is left after it, so `R. São José` is stored the same way.
-every read of `admin_levels` puts the word back (`read`), always the full one with a capital, so
-what a reader gets is `Rua São José` whatever was written, and nothing downstream (the street merge,
-the house-number linker, the search index, the answers) sees the split. a kind is found only at
-level 12, and only under a preset that lists kinds; the column is `NULL` everywhere else.
+the street merge and the house-number linker compare the two columns as they are stored
+(`load_street_names`, `streets_with_centroid`). every other read puts the word back (`read`), always
+the full one with a capital, so what the search index and the answers get is `Rua São José` whatever
+was written. a kind is found only at level 12, and only under a preset that lists kinds; the column is `NULL` everywhere else.
 
 the preset is the only place the kinds are named: a base holds the position and no table of the
 words, so the position is part of the format. a kind is only ever appended to the list; a reorder
@@ -185,7 +186,9 @@ the member ways of each relation into rings (`geometry::assemble_rings`), closes
 comes back to its start into a polygon wound clockwise, the way spatialite's `st_buildarea` does,
 and falls back to a multi-line when nothing closes; a place way closes into one polygon by the same
 rule; a street is a line, even when the way is a ring, and always a multi-line, one line per way,
-once its ways are folded.
+once its ways are folded. the points of a street run the way the traffic goes: a way tagged
+`oneway=-1` is stored reversed, and `two_way` is true where the traffic goes both ways, and there the
+order of the points says nothing.
 
 ## the rules — `rules`
 

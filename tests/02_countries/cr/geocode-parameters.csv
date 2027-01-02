@@ -2,7 +2,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "paseo colon, san jose, costa rica","Paseo Colón, Hospital, San José, Costa Rica, 10103","9.9352501,-84.0939134",61,0,0,0,0,0,3,0,0
 "avenida 2, san jose, costa rica","Avenida 2 Libertador Juan Rafael Mora Porras, Hospital, San José, Costa Rica, 10103","9.9334236,-84.0828093",313,0,1,0,1,1,3,0,0
 "avenida 12 0019, san jose, costa rica","Avenida 12 de los Médicos, 0019, Hospital, San José, Costa Rica, 10103","9.9320091,-84.0980824",317,0,1,0,0,1,3,0,0
-"avenida central 0045, san jose, costa rica","Avenida Central Rogelio Fernández Güell, 0045, Carmen, San José, Costa Rica, 10101","9.9340842,-84.0768758",7519,0,1,1,0,1,3,0,0
+"avenida central 0045, san jose, costa rica","Avenida Central Rogelio Fernández Güell (part 1), 0045, Carmen, San José, Costa Rica, 10101","9.9340842,-84.0768758",7519,0,1,1,0,1,3,0,0
 "avenida 4 0061, san jose, costa rica","Avenida 4 Mons. Castro Jiménez, 0061, Catedral, San José, Costa Rica, 10104","9.9322119,-84.0768843",422,0,1,0,0,1,2,0,0
 "boulevard ernesto rohrmoser 0003, san jose, costa rica","Boulevard Ernesto Rohrmoser, 0003, Mata Redonda, San José, Costa Rica, 10108","9.9384821,-84.1093302",5,0,1,0,0,0,2,0,0
 "avenida 22a 0004, san jose, costa rica","Avenida 22A, 0004, Catedral, San José, Costa Rica, 10104","9.9225312,-84.0772693",12,0,0,0,0,0,7,0,0
@@ -18,5 +18,5 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "avenida 25 de julio, liberia, costa rica","Avenida 25 de Julio, Liberia, Guanacaste, Costa Rica, 50101","10.6272712,-85.4434635",46,0,0,0,0,0,5,0,0
 "corredor chorotega, nicoya, costa rica","Corredor Chorotega, Nicoya, Guanacaste, Costa Rica, 50201","10.1589917,-85.4479526",165,0,0,0,0,0,4,0,0
 "avenida pastor diaz, jaco, costa rica","Avenida Pastor Díaz, Jacó, Garabito, Puntarenas, Costa Rica, 61101","9.6089909,-84.6232921",17,0,0,0,0,0,11,0,0
-"avenida 1, limon, costa rica","Avenida 1 Federico Fernández Oreamuno, Limón, Costa Rica, 70101","9.9899865,-83.0331423",4,0,0,0,1,0,3,0,0
+"avenida 1, limon, costa rica","Avenida 1 Federico Fernández Oreamuno (westbound), Limón, Costa Rica, 70101","9.9899865,-83.0331423",4,0,0,0,1,0,3,0,0
 "calle emilia, guapiles, costa rica","Calle Emilia, Guápiles, Pococí, Limón, Costa Rica, 70201","10.2034619,-83.7814812",46,0,0,0,0,0,3,0,0

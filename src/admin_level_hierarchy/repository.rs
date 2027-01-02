@@ -3,6 +3,7 @@ use std::collections::{HashMap, HashSet};
 
 use super::entity::{hierarchy_edges, node};
 use super::street_merge::IDS_PER_READ;
+use crate::admin_level::repository::street_side_at;
 use crate::admin_level::{level, street_kind};
 use crate::database::table;
 
@@ -166,11 +167,19 @@ pub fn load_children_by_parent(conn: &Connection) -> HashMap<i64, Vec<i64>> {
 
 pub fn load_nodes(conn: &Connection, country: Option<&str>, ids: &[i64]) -> Vec<node> {
   const SQL_LOAD_NODES: &str = "
-    SELECT id, admin_level, name, street_kind
+    SELECT
+      id,
+      admin_level,
+      name,
+      street_kind,
+      street_id,
+      heading,
+      part
     FROM admin_levels
     WHERE id IN
   ";
 
+  let suffixes = crate::presets::for_country(country).street_suffixes;
   let mut nodes: Vec<node> = ids
     .chunks(IDS_PER_READ)
     .flat_map(|chunk| {
@@ -183,6 +192,10 @@ pub fn load_nodes(conn: &Connection, country: Option<&str>, ids: &[i64]) -> Vec<
         let id: i64 = row.get(0)?;
         let raw: u8 = row.get(1)?;
         let name = street_kind::read(row.get(2)?, row.get(3)?, country);
+        let name = match street_side_at(row, 4)? {
+          Some(side) => side.named(&name, &suffixes),
+          None => name,
+        };
         Ok(level::new(raw).map(|level| node { id, level, name }))
       })
     })
