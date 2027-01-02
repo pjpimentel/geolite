@@ -2,7 +2,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "rua sao jose 1, centro, fortaleza","Rua São José, 1, Centro, Fortaleza, Ceará, Brasil","-3.7252515,-38.5236484",2,0,0,0,0,0,1,0,0
 "rua doutor thompson bulcao 830, engenheiro luciano cavalcante, fortaleza","Rua Doutor Thompson Bulcão, 830, Engenheiro Luciano Cavalcante, Fortaleza, Ceará, Brasil","-3.7681126,-38.4961203",15,0,0,0,0,0,1,0,0
 "rua liberato barroso 525, centro, fortaleza","Rua Liberato Barroso, 525, Centro, Fortaleza, Ceará, Brasil, 60030-160","-3.7277159,-38.5316706",15,0,0,0,0,0,6,0,0
-"avenida alberto nepomuceno 199, centro, fortaleza","Avenida Alberto Nepomuceno, 199, Centro, Fortaleza, Ceará, Brasil","-3.7234137,-38.5241365",3,0,0,0,0,0,2,0,0
+"avenida alberto nepomuceno 199, centro, fortaleza","Avenida Alberto Nepomuceno (sentido sul), 199, Centro, Fortaleza, Ceará, Brasil","-3.7234137,-38.5241365",5,0,0,0,0,0,2,0,0
 "rua dragao do mar 81, praia de iracema, fortaleza","Rua Dragão do Mar, 81, Praia de Iracema, Fortaleza, Ceará, Brasil, 60060-390","-3.7211225,-38.5200885",12,0,0,0,0,0,12,0,0
 "rua senador pompeu 350, centro, fortaleza","Rua Senador Pompeu, 350, Centro, Fortaleza, Ceará, Brasil","-3.7218928,-38.528635",6,0,0,0,0,0,6,0,0
 "avenida barao de studart 505, meireles, fortaleza","Avenida Barão de Studart (sentido norte), 505, Meireles, Fortaleza, Ceará, Brasil, 60120-013","-3.72836,-38.5044512",2,0,0,0,0,0,1,0,0
@@ -10,7 +10,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "avenida alberto craveiro 2901, castelao, fortaleza","Avenida Alberto Craveiro (sentido norte), 2901, Boa Vista/Castelão, Fortaleza, Ceará, Brasil","-3.8072834,-38.5224331",24,0,0,0,0,0,20,0,0
 "avenida washington soares 85, edson queiroz, fortaleza","Avenida Washington Soares (sentido norte), 85, Edson Queiroz, Fortaleza, Ceará, Brasil","-3.7552905,-38.4886231",34,0,0,0,0,0,26,0,0
 "avenida washington soares 1321, edson queiroz, fortaleza","Avenida Washington Soares (sentido sul), 1321, Edson Queiroz, Fortaleza, Ceará, Brasil","-3.7687753,-38.478061",561,0,0,0,0,0,0,1,0
-"avenida washington soares 999, edson queiroz, fortaleza","Avenida Washington Soares, 999, Edson Queiroz, Fortaleza, Ceará, Brasil","-3.7645871,-38.4811877",17,0,0,0,0,0,15,0,0
+"avenida washington soares 999, edson queiroz, fortaleza","Avenida Washington Soares (sentido sul), 999, Edson Queiroz, Fortaleza, Ceará, Brasil","-3.7645871,-38.4811877",19,0,0,0,0,0,15,0,0
 "avenida senador carlos jereissati 3000, serrinha, fortaleza","Avenida Senador Carlos Jereissati, 3000, Serrinha, Fortaleza, Ceará, Brasil","-3.7787914,-38.540554",32,0,0,0,0,0,20,0,0
 "rua sao paulo 51, centro, fortaleza","Rua São Paulo, 51, Centro, Fortaleza, Ceará, Brasil","-3.7264702,-38.5266044",2,0,0,0,0,0,2,0,0
 "avenida presidente castelo branco 255, moura brasil, fortaleza","Avenida Presidente Castelo Branco (sentido oeste), 255, Moura Brasil, Fortaleza, Ceará, Brasil","-3.7228459,-38.5206545",588,0,0,0,0,0,5,0,0

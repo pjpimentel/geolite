@@ -13,7 +13,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "huerfanos 2919, santiago, chile","Huérfanos, 2919, Santiago, Región Metropolitana de Santiago, Chile","-33.4421898,-70.6758062",11,0,0,0,1,1,2,0,0
 "ricardo de ferrari 488, valparaiso, chile","Ricardo de Ferrari, 488, Valparaíso, Región de Valparaíso, Chile","-33.051876,-71.6220641",1,0,0,1,0,0,1,0,0
 "san jose 1053, independencia, chile","San José, 1053, Independencia, Región Metropolitana de Santiago, Chile","-33.4143977,-70.6534896",8,0,0,0,0,0,8,0,0
-"avenida juan mackenna 555, osorno, chile","Avenida Juan Mackenna, 555, Osorno, Región de Los Lagos, Chile","-40.5747636,-73.1409949",5,0,0,0,0,0,5,0,0
+"avenida juan mackenna 555, osorno, chile","Avenida Juan Mackenna (westbound), 555, Osorno, Región de Los Lagos, Chile","-40.5747636,-73.1409949",7,0,0,0,0,0,5,0,0
 "avenida presidente kennedy 4601, las condes, chile","Avenida Presidente Kennedy (eastbound), 4601, Las Condes, Región Metropolitana de Santiago, Chile","-33.4038931,-70.5828709",13,0,0,0,0,0,12,0,0
 "ejercito 395, osorno, chile","Ejército, 395, Osorno, Región de Los Lagos, Chile","-40.5755615,-73.145248",17,0,0,0,0,0,15,0,0
 "avenida libertador bernardo o'higgins 632, santiago, chile","Avenida Libertador Bernardo O'Higgins (eastbound), 632, Santiago, Región Metropolitana de Santiago, Chile","-33.4429414,-70.645226",3,0,0,0,0,0,3,0,0

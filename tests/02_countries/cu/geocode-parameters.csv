@@ -1,7 +1,7 @@
 input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
 "calle 13 no. 652 esquina a b, vedado, la habana","Calle 13, 652, Vedado – Malecón, Plaza de la Revolución, La Habana, Cuba","23.1370535,-82.3965837",92,0,1,0,1,1,3,0,0
 "calle 12 no. 518 esq. 7ma, miramar, playa, la habana","Calle 12, 518, Miramar, Playa, La Habana, Cuba","23.1235899,-82.4161207",6,0,0,0,1,1,2,0,0
-"5ta avenida no. 2005 e/ 20 y 22, miramar, playa, la habana","5ta Avenida, 2005, Miramar, Playa, La Habana, Cuba","23.1218512,-82.4208061",4,0,0,0,0,0,4,0,0
+"5ta avenida no. 2005 e/ 20 y 22, miramar, playa, la habana","5ta Avenida (westbound), 2005, Miramar, Playa, La Habana, Cuba","23.1218512,-82.4208061",6,0,0,0,0,0,4,0,0
 "calle 14 no. 312 e/ 3ra y 5ta, miramar, la habana","Calle 14, 312, Miramar, Playa, La Habana, Cuba","23.1252451,-82.4190903",76,0,0,0,1,1,2,0,0
 "5ta ave. # 402 esq. 4, miramar, playa, la habana","5ta Avenida (westbound), 402, Miramar, Playa, La Habana, Cuba","23.1276832,-82.4144044",198,0,0,0,0,0,3,0,0
 "calle 34 no. 510 e/ 5ta y 7ma, miramar, la habana","Calle 34, 510, Miramar, Playa, La Habana, Cuba","23.1170629,-82.4259372",5,0,0,0,0,0,5,0,0

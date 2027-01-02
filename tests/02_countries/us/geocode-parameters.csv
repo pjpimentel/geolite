@@ -88,7 +88,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "2700 S 48th St, Lincoln, NE 68506","South 48th Street, 2700, South 48th, Lincoln, Lancaster County, Nebraska, United States","40.7851667,-96.6530079",8,0,0,0,0,0,7,0,0
 "107 N Main Street, Concord, NH 03301","North Main Street, 107, Concord, Merrimack County, New Hampshire, United States","43.2069126,-71.5380717",13,0,0,0,0,0,13,0,0
 "1 Line Drive, Manchester, NH 03101","Line Drive, 1, Manchester, Hillsborough County, New Hampshire, United States","42.982343,-71.4665784",5,0,0,0,0,0,2,0,0
-"255 Daniel Webster Hwy, Nashua, NH 03060","Daniel Webster Highway, 255, Nashua, Hillsborough County, New Hampshire, United States","42.7083427,-71.4419085",3,0,0,0,0,0,3,0,0
+"255 Daniel Webster Hwy, Nashua, NH 03060","Daniel Webster Highway (northbound), 255, Nashua, Hillsborough County, New Hampshire, United States","42.7083427,-71.4419085",5,0,0,0,0,0,3,0,0
 "125 W State Street, Trenton, NJ 08608","West State Street, 125, Trenton, Mercer County, New Jersey, United States","40.220548,-74.7699865",7,0,0,0,0,0,6,0,0
 "25 Lafayette Street, Newark, NJ 07102","Lafayette Street, 25, Newark, Essex County, New Jersey, United States","40.733537,-74.1710659",42,0,0,0,0,0,12,0,0
 "260 Central Ave, Jersey City, NJ 07307","Central Avenue, 260, Jersey City, Hudson County, New Jersey, United States","40.743788,-74.0507184",3,0,0,0,0,0,2,0,0
@@ -99,7 +99,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "3333 Al Davis Way, Las Vegas, NV 89118","Al Davis Way, 3333, Clark County, Nevada, United States","36.0908665,-115.1833222",26,0,0,0,1,0,21,0,0
 "1810 Silverada Blvd, Reno, NV 89512","Silverada Boulevard, 1810, Reno, Washoe County, Nevada, United States","39.5457533,-119.7811112",17,0,0,0,0,0,14,0,0
 "24 Eagle Street, Albany, NY 12207","Eagle Street, 24, City of Albany, Albany County, New York, United States","42.6518086,-73.7544688",4,0,0,0,0,0,4,0,0
-"1 E 161st Street, Bronx, NY 10451","East 161st Street, 1, The Bronx, Bronx County, New York, United States","40.8296426,-73.9261745",18,0,0,0,0,0,16,0,0
+"1 E 161st Street, Bronx, NY 10451","East 161st Street (eastbound), 1, The Bronx, Bronx County, New York, United States","40.8296426,-73.9261745",20,0,0,0,0,0,16,0,0
 "2156 Niagara St, Buffalo, NY 14207","Niagara Street, 2156, Buffalo, Erie County, New York, United States","42.9431148,-78.9070226",6,0,0,0,0,0,2,0,0
 "200 W Nationwide Boulevard, Columbus, OH 43215","West Nationwide Boulevard, 200, Columbus, Franklin County, Ohio, United States","39.9692072,-83.0060483",14,0,0,0,0,0,8,0,0
 "100 Joe Nuxhall Way, Cincinnati, OH 45202","Joe Nuxhall Way, 100, Central Business District, Cincinnati, Hamilton County, Ohio, United States","39.0973808,-84.5070671",20,0,0,0,1,0,14,0,0
