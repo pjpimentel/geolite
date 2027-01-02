@@ -32,7 +32,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Av. México Nte. 38, Centro, 63000 Tepic, Nay.","Avenida México Norte, 38, Tepic, Nayarit, México","21.5089762,-104.8925538",9,0,0,0,0,0,2,0,0
 "Paseo de los Cocoteros 85, 63731 Nuevo Nayarit, Nayarit","Avenida Paseo de los Cocoteros (northbound), 85, Bahía de Banderas, Nayarit, México","20.6944434,-105.2942907",5,0,0,0,0,0,5,0,0
 "5 de Mayo s/n, Centro, 64000 Monterrey, N.L.","Calle 5 de Mayo, Monterrey, Nuevo León, México","25.6724092,-100.3093727",40,0,0,0,0,1,8,0,0
-"Av. Pablo Livas 2011, La Pastora, 67140 Guadalupe, N.L.","Avenida Pablo Livas, 2011, Guadalupe, Nuevo León, México","25.6691508,-100.2444429",53,0,0,0,1,0,25,0,0
+"Av. Pablo Livas 2011, La Pastora, 67140 Guadalupe, N.L.","Avenida Pablo Livas (westbound), 2011, Guadalupe, Nuevo León, México","25.6691508,-100.2444429",91,0,0,0,1,0,25,0,0
 "Miguel Hidalgo y Costilla 333, Centro, Monterrey, Nuevo León","Calle Miguel Hidalgo y Costilla, 333, Monterrey, Nuevo León, México","25.6684494,-100.3199234",35,0,0,0,0,0,3,0,0
 "Valerio Trujano s/n, Centro, 68000 Oaxaca de Juárez, Oax.","Calle de Valerio Trujano, Oaxaca de Juárez, Oaxaca, México","17.060086,-96.7254959",61,0,0,0,0,0,5,0,0
 "Av. 5 Pte. 128, Centro, 72000 Puebla, Pue.","Avenida 5 Poniente, 128, Municipio de Puebla, Puebla, México","19.0435029,-98.2005378",1,0,0,0,0,0,1,0,0

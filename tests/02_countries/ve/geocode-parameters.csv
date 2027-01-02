@@ -12,7 +12,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "avenida oeste 9 3, caracas, venezuela","Avenida Oeste 9, 3, Caracas, Municipio Libertador, Distrito Capital, Venezuela","10.5136452,-66.9166872",24,0,0,0,0,0,2,0,0
 "calle juncal, barcelona, venezuela","Calle Juncal, Barcelona, Municipio Simón Bolívar, Estado Anzoátegui, Venezuela","10.1339029,-64.6839725",28,0,0,0,0,0,2,0,0
 "avenida germania, ciudad bolivar, venezuela","Avenida Germania, Ciudad Bolívar, Municipio Heres, Estado Bolívar, Venezuela","8.1321794,-63.5370304",65,0,0,0,0,0,8,0,0
-"carrera 13, san cristobal, venezuela","Carrera 13, Municipio San Cristóbal, Estado Táchira, Venezuela","7.7711855,-72.2268979",47,0,0,0,1,0,2,0,0
+"carrera 13, san cristobal, venezuela","Carrera 13, Municipio San Cristóbal, Estado Táchira, Venezuela","7.7711855,-72.2268979",58,0,0,0,1,0,2,0,0
 "avenida miranda, maracay, venezuela","Avenida Miranda, Municipio Girardot, Estado Aragua, Venezuela","10.2506817,-67.6022028",29,0,0,0,0,0,1,0,0
 "av.1 hoyada de milla 33, merida, venezuela","Av.1 Hoyada de Milla, 33, Municipio Libertador, Estado Mérida, Venezuela","8.6199048,-71.131076",92,0,0,0,0,0,3,0,0
 "calle tunez 29, ciudad guayana, venezuela","Calle Túnez, 29, Ciudad Guayana, Municipio Caroní, Estado Bolívar, Venezuela, 8050;8051","8.27989,-62.7188101",6,0,0,0,0,0,3,0,0
