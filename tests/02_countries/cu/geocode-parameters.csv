@@ -1,6 +1,6 @@
 input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
 "calle 13 no. 652 esquina a b, vedado, la habana","Calle 13, 652, Vedado – Malecón, Plaza de la Revolución, La Habana, Cuba","23.1370535,-82.3965837",92,0,1,0,1,1,3,0,0
-"calle 12 no. 518 esq. 7ma, miramar, playa, la habana","Calle 12, 518, Miramar, Playa, La Habana, Cuba","23.1235899,-82.4161207",10,0,0,0,1,1,2,0,0
+"calle 12 no. 518 esq. 7ma, miramar, playa, la habana","Calle 12, 518, Miramar, Playa, La Habana, Cuba","23.1235899,-82.4161207",6,0,0,0,1,1,2,0,0
 "5ta avenida no. 2005 e/ 20 y 22, miramar, playa, la habana","5ta Avenida, 2005, Miramar, Playa, La Habana, Cuba","23.1218512,-82.4208061",4,0,0,0,0,0,4,0,0
 "calle 14 no. 312 e/ 3ra y 5ta, miramar, la habana","Calle 14, 312, Miramar, Playa, La Habana, Cuba","23.1252451,-82.4190903",76,0,0,0,1,1,2,0,0
 "5ta ave. # 402 esq. 4, miramar, playa, la habana","5ta Avenida, 402, Miramar, Playa, La Habana, Cuba","23.1276832,-82.4144044",197,0,0,0,0,0,3,0,0
@@ -35,7 +35,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "ave. 4ta no. 560 e/ 12 y 13, cardenas, matanzas","4ta Avenida (Jénez), 560, Cárdenas, Matanzas, Cuba","23.0373816,-81.2029476",1361,0,1,0,1,1,1,0,0
 "avenida primera e/ 60 y 62, varadero, matanzas","1ra Avenida, Varadero, Cárdenas, Matanzas, Cuba","23.1550174,-81.2493019",403,0,0,0,1,0,7,0,0
 "ave. 9 de abril, santa clara, villa clara","Avenida 9 de Abril, Santa Clara, Villa Clara, Cuba","22.4039896,-79.9549314",20,0,0,0,0,0,6,0,0
-"parque vidal no. 6, santa clara, villa clara","Parque Vidal, 6, Santa Clara, Villa Clara, Cuba","22.4062102,-79.9655917",15,0,0,0,0,0,3,0,0
+"parque vidal no. 6, santa clara, villa clara","Parque Vidal, 6, Santa Clara, Villa Clara, Cuba","22.4062102,-79.9655917",11,0,0,0,0,0,3,0,0
 "avenida 20, cienfuegos, cuba","Avenida 20 (Bonneval), Cienfuegos, Cuba","22.1308578,-80.4441258",41,0,0,0,1,1,13,0,0
 "avenida 52 no. 2706, cienfuegos, cuba","Avenida 52 (Argüelles), 2706, Cienfuegos, Cuba","22.1444835,-80.4526608",3,0,0,0,0,0,2,0,0
 "calle jose antonio huelga, sancti spiritus, cuba","José Antonio Huelga, Sancti Spíritus, Cuba","21.9354992,-79.4278397",6,0,0,0,0,0,1,0,0

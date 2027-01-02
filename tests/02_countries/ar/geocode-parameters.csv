@@ -7,7 +7,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "hipolito yrigoyen 379, cipolletti, argentina","Hipólito Yrigoyen, 379, Cipolletti, Departamento General Roca, Río Negro, Argentina, R8324","-38.9380938,-67.9965786",2,0,0,0,0,0,2,0,0
 "avenida doctor luis federico leloir 370, neuquen, argentina","Avenida Doctor Luis Federico Leloir, 370, Neuquén, Departamento Confluencia, Neuquén, Argentina","-38.9417523,-68.0539029",4,0,0,0,0,0,3,0,0
 "lavalle 363, san antonio de areco, argentina","Lavalle, 363, San Antonio de Areco, Partido de San Antonio de Areco, Buenos Aires, Argentina","-34.2428911,-59.4740129",18,0,0,0,0,0,3,0,0
-"aaron castellanos 1543, esperanza, argentina","Aarón Castellanos (eastbound), 1543, Esperanza, Departamento Las Colonias, Santa Fe, Argentina","-31.4498689,-60.9312009",4,0,0,0,0,0,3,0,0
+"aaron castellanos 1543, esperanza, argentina","Aarón Castellanos (eastbound), 1543, Esperanza, Departamento Las Colonias, Santa Fe, Argentina","-31.4498689,-60.9312009",3,0,0,0,0,0,3,0,0
 "25 de mayo 518, paso de la patria, argentina","25 de Mayo, 518, Barrio Centro, Municipio de Paso de la Patria, Departamento San Cosme, Corrientes, Argentina","-27.317126,-58.5783953",52445,0,1,1,0,0,1,0,0
 "25 de mayo 1470, santa fe, argentina","25 de Mayo, 1470, Santa Fe, Departamento La Capital, Santa Fe, Argentina, S3000","-31.6586069,-60.708689",5,0,0,0,0,0,5,0,0
 "miguel lillo 251, san miguel de tucuman, argentina","Miguel Lillo, 251, San Miguel de Tucumán, Departamento Capital, Tucumán, Argentina, T4000","-26.8315818,-65.2220697",10,0,0,1,0,0,10,0,0

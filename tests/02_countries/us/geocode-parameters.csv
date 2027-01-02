@@ -45,18 +45,18 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "500 S Capitol Avenue, Indianapolis, IN 46225","South Capitol Avenue, 500, Center Township, Indianapolis, Marion County, Indiana, United States","39.7601007,-86.1638877",17,0,0,0,0,0,17,0,0
 "1210 E Dupont Rd, Fort Wayne, IN 46825","Dupont Road, 1210, Fort Wayne, Allen County, Indiana, United States","41.177913,-85.1258112",6,0,0,0,0,0,6,0,0
 "300 SW 10th Avenue, Topeka, KS 66612","Southwest 10th Avenue, 300, Topeka, Shawnee County, Kansas, United States, 66606","39.0478713,-95.678091",27,0,0,0,0,0,15,0,0
-"1 Sporting Way, Kansas City, KS 66111","Sporting Way (northbound), 1, Kansas City, Wyandotte County, Kansas, United States","39.1215929,-94.8231767",24,0,0,0,0,0,20,0,0
+"1 Sporting Way, Kansas City, KS 66111","Sporting Way (northbound), 1, Kansas City, Wyandotte County, Kansas, United States","39.1215929,-94.8231767",23,0,0,0,0,0,20,0,0
 "3527 N Rock Rd, Wichita, KS 67226","North Rock Road, 3527, Wichita, Sedgwick County, Kansas, United States","37.7474991,-97.2452527",13,0,0,0,0,0,6,0,0
-"700 Capital Avenue, Frankfort, KY 40601","Capital Avenue, 700, Frankfort, Franklin County, Kentucky, United States","38.1867065,-84.8753823",58,0,0,0,0,0,17,0,0
+"700 Capital Avenue, Frankfort, KY 40601","Capital Avenue, 700, Frankfort, Franklin County, Kentucky, United States","38.1867065,-84.8753823",57,0,0,0,0,0,17,0,0
 "700 Central Avenue, Louisville, KY 40208","Central Avenue (eastbound), 700, Louisville, Jefferson County, Kentucky, United States","38.2037252,-85.7723988",24,0,0,0,0,0,23,0,0
 "2483 Nicholasville Rd, Lexington, KY 40503","Nicholasville Road, 2483, Deerfield, Lexington, Fayette County, Kentucky, United States","38.0011551,-84.5207405",6,0,1,0,0,0,5,0,0
 "900 N 3rd Street, Baton Rouge, LA 70802","North 3rd Street, 900, Capitol Park Complex, Downtown Development District, Baton Rouge, East Baton Rouge Parish, Louisiana, United States","30.4571189,-91.1874321",102,0,1,0,0,0,12,0,0
 "1500 Sugar Bowl Drive, New Orleans, LA 70112","Sugar Bowl Drive, 1500, New Orleans, Orleans Parish, Louisiana, United States","29.9511442,-90.0810909",21,0,0,0,0,0,14,0,0
 "1100 Kings Hwy, Shreveport, LA 71104","Kings Highway, 1100, Shreveport, Caddo Parish, Louisiana, United States","32.4822719,-93.7525927",49,0,0,0,0,0,5,0,0
-"24 Beacon Street, Boston, MA 02133","Beacon Street, 24, Boston, Suffolk County, Massachusetts, United States","42.3587772,-71.0638101",299,0,0,0,1,0,0,1,0
+"24 Beacon Street, Boston, MA 02133","Beacon Street, 24, Boston, Suffolk County, Massachusetts, United States","42.3587772,-71.0638101",229,0,0,0,1,0,0,1,0
 "4 Jersey Street, Boston, MA 02215","Jersey Street, 4, Boston, Suffolk County, Massachusetts, United States","42.3466764,-71.0972178",14,0,0,0,0,0,14,0,0
 "995 Main St, Worcester, MA 01603","Main Street, 995, Main South, Worcester, Worcester County, Massachusetts, United States","42.2477159,-71.8261214",4,0,0,0,0,0,4,0,0
-"100 State Circle, Annapolis, MD 21401","State Circle, 100, Annapolis, Anne Arundel County, Maryland, United States","38.9787739,-76.4908889",9,0,0,0,1,0,5,0,0
+"100 State Circle, Annapolis, MD 21401","State Circle, 100, Annapolis, Anne Arundel County, Maryland, United States","38.9787739,-76.4908889",9,0,0,0,0,0,5,0,0
 "333 W Camden Street, Baltimore, MD 21201","West Camden Street, 333, Baltimore, Maryland, United States, 21230","39.2835126,-76.6219079",27,0,1,0,0,0,0,1,0
 "1399 W 7th St, Frederick, MD 21702","West 7th Street, 1399, Frederick, Frederick County, Maryland, United States","39.4310201,-77.4209869",8,0,0,0,0,0,6,0,0
 "210 State Street, Augusta, ME 04330","State Street, 210, Augusta, Kennebec County, Maine, United States","44.3071738,-69.7818272",44,0,0,0,1,0,10,0,0
@@ -76,9 +76,9 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "9240 County Farm Rd, Gulfport, MS 39503","County Farm Road, 9240, Harrison County, Mississippi, United States, 39503","30.4192358,-89.1901195",14,0,0,0,0,0,14,0,0
 "1301 E 6th Avenue, Helena, MT 59601","East 6th Avenue, 1301, Helena, Lewis and Clark County, Montana, United States","46.5861281,-112.0183919",26,0,0,0,0,0,8,0,0
 "2611 9th Avenue N, Billings, MT 59101","9th Avenue North, 2611, Billings, Yellowstone County, Montana, United States","45.7909304,-108.5110779",13,0,0,0,0,0,13,0,0
-"3310 Brooks St, Missoula, MT 59801","Brooks Street, 3310, Missoula, Missoula County, Montana, United States","46.8400605,-114.0296397",9,0,0,0,0,0,6,0,0
+"3310 Brooks St, Missoula, MT 59801","Brooks Street, 3310, Missoula, Missoula County, Montana, United States","46.8400605,-114.0296397",8,0,0,0,0,0,6,0,0
 "1 E Edenton Street, Raleigh, NC 27601","East Edenton Street, 1, Raleigh, Wake County, North Carolina, United States","35.7803584,-78.6391291",40,0,0,0,0,0,0,1,0
-"800 S Mint Street, Charlotte, NC 28202","South Mint Street, 800, Charlotte, Mecklenburg County, North Carolina, United States","35.2258289,-80.8528415",19,0,0,0,0,0,18,0,0
+"800 S Mint Street, Charlotte, NC 28202","South Mint Street, 800, Charlotte, Mecklenburg County, North Carolina, United States","35.2258289,-80.8528415",18,0,0,0,0,0,18,0,0
 "706 College Rd, Greensboro, NC 27410","College Road, 706, Greensboro, Guilford County, North Carolina, United States","36.0886627,-79.8879272",6,0,0,0,0,0,5,0,0
 "600 E Boulevard Avenue, Bismarck, ND 58505","East Boulevard Avenue (westbound), 600, Bismarck, Burleigh County, North Dakota, United States","46.8207466,-100.7825571",48,0,0,0,0,0,0,1,0
 "1800 N University Drive, Fargo, ND 58102","North University Drive, 1800, Fargo, Cass County, North Dakota, United States","46.9029588,-96.8015719",40,0,1,0,0,0,28,0,0
@@ -87,7 +87,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "1200 Mike Fahey Street, Omaha, NE 68102","Mike Fahey Street, 1200, Omaha, Douglas County, Nebraska, United States","41.2672006,-95.9320217",17,0,0,0,0,0,16,0,0
 "2700 S 48th St, Lincoln, NE 68506","South 48th Street, 2700, South 48th, Lincoln, Lancaster County, Nebraska, United States","40.7851667,-96.6530079",8,0,0,0,0,0,7,0,0
 "107 N Main Street, Concord, NH 03301","North Main Street, 107, Concord, Merrimack County, New Hampshire, United States","43.2069126,-71.5380717",13,0,0,0,0,0,13,0,0
-"1 Line Drive, Manchester, NH 03101","Line Drive, 1, Manchester, Hillsborough County, New Hampshire, United States","42.982343,-71.4665784",6,0,0,0,0,0,2,0,0
+"1 Line Drive, Manchester, NH 03101","Line Drive, 1, Manchester, Hillsborough County, New Hampshire, United States","42.982343,-71.4665784",5,0,0,0,0,0,2,0,0
 "255 Daniel Webster Hwy, Nashua, NH 03060","Daniel Webster Highway, 255, Nashua, Hillsborough County, New Hampshire, United States","42.7083427,-71.4419085",3,0,0,0,0,0,3,0,0
 "125 W State Street, Trenton, NJ 08608","West State Street, 125, Trenton, Mercer County, New Jersey, United States","40.220548,-74.7699865",7,0,0,0,0,0,6,0,0
 "25 Lafayette Street, Newark, NJ 07102","Lafayette Street, 25, Newark, Essex County, New Jersey, United States","40.733537,-74.1710659",42,0,0,0,0,0,12,0,0
@@ -100,13 +100,13 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "1810 Silverada Blvd, Reno, NV 89512","Silverada Boulevard, 1810, Reno, Washoe County, Nevada, United States","39.5457533,-119.7811112",17,0,0,0,0,0,14,0,0
 "24 Eagle Street, Albany, NY 12207","Eagle Street, 24, City of Albany, Albany County, New York, United States","42.6518086,-73.7544688",4,0,0,0,0,0,4,0,0
 "1 E 161st Street, Bronx, NY 10451","East 161st Street, 1, The Bronx, Bronx County, New York, United States","40.8296426,-73.9261745",18,0,0,0,0,0,16,0,0
-"2156 Niagara St, Buffalo, NY 14207","Niagara Street, 2156, Buffalo, Erie County, New York, United States","42.9431148,-78.9070226",7,0,0,0,0,0,2,0,0
+"2156 Niagara St, Buffalo, NY 14207","Niagara Street, 2156, Buffalo, Erie County, New York, United States","42.9431148,-78.9070226",6,0,0,0,0,0,2,0,0
 "200 W Nationwide Boulevard, Columbus, OH 43215","West Nationwide Boulevard, 200, Columbus, Franklin County, Ohio, United States","39.9692072,-83.0060483",14,0,0,0,0,0,8,0,0
 "100 Joe Nuxhall Way, Cincinnati, OH 45202","Joe Nuxhall Way, 100, Central Business District, Cincinnati, Hamilton County, Ohio, United States","39.0973808,-84.5070671",20,0,0,0,1,0,14,0,0
 "7015 Detroit Ave, Cleveland, OH 44102","Detroit Avenue, 7015, Detroit - Shoreway, Cleveland, Cuyahoga County, Ohio, United States","41.4827839,-81.7337202",4,0,0,0,0,0,4,0,0
-"2300 N Lincoln Boulevard, Oklahoma City, OK 73105","North Lincoln Boulevard, 2300, Oklahoma City, Oklahoma County, Oklahoma, United States","35.492221,-97.5032462",246,0,1,0,1,0,13,0,0
+"2300 N Lincoln Boulevard, Oklahoma City, OK 73105","North Lincoln Boulevard, 2300, Oklahoma City, Oklahoma County, Oklahoma, United States","35.492221,-97.5032462",245,0,1,0,1,0,13,0,0
 "2 S Mickey Mantle Drive, Oklahoma City, OK 73104","South Mickey Mantle Drive, 2, Bricktown, Oklahoma City, Oklahoma County, Oklahoma, United States","35.4649344,-97.5087429",4,0,0,0,0,0,3,0,0
-"1406 E 71st St, Tulsa, OK 74136","East 71st Street South, 1406, Tulsa, Oklahoma, United States","36.060222,-95.9731423",8,0,0,0,0,0,4,0,0
+"1406 E 71st St, Tulsa, OK 74136","East 71st Street South, 1406, Tulsa, Oklahoma, United States","36.060222,-95.9731423",5,0,0,0,0,0,4,0,0
 "900 Court Street NE, Salem, OR 97301","Court Street Northeast, 900, Salem, Marion County, Oregon, United States","44.9384539,-123.0303428",8,0,0,0,0,0,7,0,0
 "1844 SW Morrison Street, Portland, OR 97205","Southwest Morrison Street, 1844, Goose Hollow, Portland, Multnomah County, Oregon, United States","45.521532,-122.6917971",14,0,1,0,0,0,11,0,0
 "2855 Willamette St, Eugene, OR 97405","Willamette Street, 2855, Eugene, Lane County, Oregon, United States","44.0268186,-123.0903233",10,0,0,0,0,0,4,0,0

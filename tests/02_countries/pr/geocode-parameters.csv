@@ -45,7 +45,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Calle José de Diego, Guaynabo, PR 00969","Calle José de Diego, Barrio Pueblo, Guaynabo, Puerto Rico, United States","18.3585373,-66.1124966",14,0,1,0,0,0,3,0,0
 "449 Calle Carlos Lebrón, Vieques, PR 00765","Calle Carlos Le Brun, 449, Isabel II, Vieques, Puerto Rico, United States","18.1496678,-65.4415866",2,0,0,0,1,0,2,0,0
 "2006 Calle Loíza, San Juan, PR 00911","Calle Loíza, 2006, Santurce, San Juan, Puerto Rico, United States","18.4510052,-66.0544583",3,0,0,0,0,0,2,0,0
-"357 Ave. Ponce de León, Hato Rey, San Juan, PR 00918","Avenida Juan Ponce de León, 357, Hato Rey Central, San Juan, Puerto Rico, United States","18.4218162,-66.0571526",38,0,1,0,0,0,4,0,0
+"357 Ave. Ponce de León, Hato Rey, San Juan, PR 00918","Avenida Juan Ponce de León, 357, Hato Rey Central, San Juan, Puerto Rico, United States","18.4218162,-66.0571526",38,0,0,0,0,0,4,0,0
 "Ave. Fernández Juncos, San Juan, PR 00901","Avenida Manuel Fernández Juncos, Viejo San Juan, San Juan, Puerto Rico, United States","18.4628125,-66.0935625",459,0,1,0,0,1,2,0,0
 "Ave. San Patricio, San Juan, PR 00921","Avenida San Patricio, Puerto Nuevo, San Juan, Puerto Rico, United States","18.3933184,-66.0842952",77,0,1,0,0,0,3,0,0
 "Ave. Lomas Verdes, Bayamón, PR 00959","Avenida Lomas Verdes (westbound), Juan Sánchez, Bayamón, Puerto Rico, United States","18.3836108,-66.1407912",60,0,0,0,0,0,5,0,0

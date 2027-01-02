@@ -9,7 +9,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Av. Cayetano Germosén esq. Av. Gregorio Luperón, Mirador Sur, Santo Domingo","Avenida Cayetano Germosén, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4321604,-69.9854885",330,0,0,0,0,0,12,0,0
 "C/ Filomena Gómez de Cova, Ens. Serrallés, Santo Domingo","Calle Filomena Gómez de Cova, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4759589,-69.9346191",41,0,0,0,0,0,2,0,0
 "Av. Independencia, Santo Domingo","Avenida Independencia, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4559465,-69.9180225",65,0,0,0,0,0,2,0,0
-"Av. República de Colombia #57, Arroyo Hondo, Santo Domingo","Avenida República de Colombia, 57, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.508866,-69.9636279",131,0,0,0,0,0,4,0,0
+"Av. República de Colombia #57, Arroyo Hondo, Santo Domingo","Avenida República de Colombia, 57, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.508866,-69.9636279",126,0,0,0,0,0,4,0,0
 "C/ Eduardo Jenner No. 5, Santo Domingo","Calle Eduardo Jenner, 5, La Esperilla, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201, 10107","18.4661377,-69.9222999",1,0,0,0,0,0,1,0,0
 "Av. José Núñez de Cáceres No. 11, Bella Vista, Santo Domingo","Avenida José Núñez de Cáceres (northbound), 11, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4509384,-69.9519337",5,0,0,0,0,0,5,0,0
 "Av. Winston Churchill 1099, Piantini, Santo Domingo, R.D.","Avenida Winston Churchill (northbound), 1099, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4698758,-69.9395281",5,0,0,0,0,0,5,0,0
@@ -64,7 +64,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "C/ Rosa Duarte, Samaná","Calle Rosa Duarte, Samaná, República Dominicana, 82202","19.2046068,-69.3321874",4,0,0,0,0,0,3,0,0
 "C/ Duarte No. 254, Las Terrenas, Samaná","Avenida Juan Pablo Duarte, 254, Las Terrenas, Samaná, República Dominicana, 82201","19.319687,-69.5389206",3,0,0,0,0,0,1,0,0
 "C/ Francisca R. Mollins No. 37, Salcedo","Calle Francisca R. Mollins, 37, Salcedo, Hermanas Mirabal, República Dominicana, 81001","19.379178,-70.4171375",26,0,0,0,0,0,1,0,0
-"Av. 27 de Febrero, Santa Cruz de Mao, Valverde","Avenida 27 de Febrero, Mao, Valverde, República Dominicana, 63103","19.5574826,-71.0715599",50,0,0,0,0,0,3,0,0
+"Av. 27 de Febrero, Santa Cruz de Mao, Valverde","Avenida 27 de Febrero, Mao, Valverde, República Dominicana, 63103","19.5574826,-71.0715599",40,0,0,0,0,0,3,0,0
 "C/ Juan Pablo Duarte No. 64, Mao","Calle Juan Pablo Duarte, 64, Mao, Valverde, República Dominicana, 63103","19.5555652,-71.073384",34,0,0,0,0,0,1,0,0
 "C/ Duarte, Montecristi","Calle Juan Pablo Duarte, Monte Cristi, República Dominicana, 61704","19.8483425,-71.6483665",18,0,0,0,0,0,2,0,0
 "C/ Beller, Dajabón","Calle Beller, Dajabón, República Dominicana, 60401","19.5496317,-71.7064299",10,0,0,0,0,0,2,0,0
@@ -75,5 +75,5 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Av. Andrés Pimentel No. 61, San José de Ocoa","Avenida Andrés Pimentel, 61, San José de Ocoa, República Dominicana, 92403","18.5472362,-70.5070734",31,0,0,0,0,0,2,0,0
 "Av. 27 de Febrero No. 4, Neiba, Bahoruco","Avenida 27 de Febrero, 4, Neiba, Baoruco, República Dominicana, 20203","18.4824608,-71.4206561",22,0,0,0,0,0,1,0,0
 "Av. Gaspar Polanco, Jimaní, Independencia","Avenida Gaspar Polanco, Jimaní, Independencia, República Dominicana, 21103","18.4946822,-71.8522228",67,0,0,0,0,0,4,0,0
-"Av. 27 de Febrero, Pedernales","Avenida 27 de Febrero, Pedernales, República Dominicana, 21902","18.0368952,-71.7451889",15,0,0,0,0,0,1,0,0
+"Av. 27 de Febrero, Pedernales","Avenida 27 de Febrero, Pedernales, República Dominicana, 21902","18.0368952,-71.7451889",4,0,0,0,0,0,1,0,0
 "Carr. Sánchez, Comendador, Elías Piña","Las Matas de Farfán - Comendador, Comendador, Elías Piña, República Dominicana, 10702","18.8753654,-71.6978846",96,0,0,0,0,1,4,0,0

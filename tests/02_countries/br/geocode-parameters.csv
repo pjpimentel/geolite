@@ -130,9 +130,9 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "RUA MARIA QUINTELA 732, conj s/n FORTALEZA-CE","Rua Maria Quintela, 732, Bonsucesso, Fortaleza, Ceará, Brasil","-3.7754879,-38.5870394",18,0,0,0,0,0,1,0,0
 "RUA BARAO DE ARACATI 341 s/n FORTALEZA-CE","Rua Barão de Aracati, 341, Meireles, Fortaleza, Ceará, Brasil, 60115-080","-3.7244,-38.50905",134,0,1,0,0,0,2,0,0
 "RUA PEDRO BORGES 105 105 FORTALEZA-CE","Rua Pedro Borges, 105, Centro, Fortaleza, Ceará, Brasil","-3.72825,-38.52681",1,0,0,0,0,0,1,0,0
-"RUA CONEGO DE CASTRO 5548 5548 FORTALEZA-CE","Avenida Cônego de Castro, 5548, Canindezinho, Fortaleza, Ceará, Brasil","-3.8117467,-38.5976266",201,0,1,0,0,1,3,0,0
+"RUA CONEGO DE CASTRO 5548 5548 FORTALEZA-CE","Avenida Cônego de Castro, 5548, Canindezinho, Fortaleza, Ceará, Brasil","-3.8117467,-38.5976266",9,0,0,0,0,0,3,0,0
 "R FRANCISCA MARIA DA CNC 1545 360 FORTALEZA-CE","Avenida Francisca Maria Conceição, 1545, Planalto Ayrton Senna, Fortaleza, Ceará, Brasil","-3.8365125,-38.5731304",1421,0,1,0,1,1,2,0,0
-"AV PRESIDENTE COSTA E SILVA 3300 3300 FORTALEZA-CE","Avenida Presidente Costa e Silva (sentido oeste), 3300, Barroso, Fortaleza, Ceará, Brasil","-3.8287588,-38.5246416",6,0,0,0,0,0,5,0,0
+"AV PRESIDENTE COSTA E SILVA 3300 3300 FORTALEZA-CE","Avenida Presidente Costa e Silva (sentido oeste), 3300, Barroso, Fortaleza, Ceará, Brasil","-3.8287588,-38.5246416",5,0,0,0,0,0,5,0,0
 "RUA SENADOR ALVARO ADOLFO 1789 s/n FORTALEZA-CE","Rua Senador Álvaro Adolfo, 1789, Padre Andrade, Fortaleza, Ceará, Brasil","-3.7340253,-38.583872",3,0,0,0,0,0,3,0,0
 "RUA ROBERT BRAQUEAIS 949 949 MARANGUAPE-CE","Rua Robert Braquehais, 949, Maranguape, Ceará, Brasil","",0,0,0,0,0,0,0,0,1
 "RUA DES LAURO NOGUEIRA 867 s/n FORTALEZA-CE","Rua Desembargador Lauro Nogueira, 867, Papicu, Fortaleza, Ceará, Brasil","-3.73993,-38.47839",23,0,0,0,0,0,2,0,0
@@ -142,7 +142,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "rua doutor thompson bulcao 830, fortaleza, brasil","Rua Doutor Thompson Bulcão, 830, Engenheiro Luciano Cavalcante, Fortaleza, Ceará, Brasil","-3.7679185,-38.4958989",14,0,1,0,0,0,4,0,0
 "rua barao de barcelos 88, sao joao da barra, brasil","Rua Barão de Barcelos, 88, Centro, São João da Barra, Rio de Janeiro, Brasil","-21.6336369,-41.048728",3,0,0,0,0,0,3,0,0
 "rua coronel alfredo born 202, sao lourenco do sul, brasil","Rua Coronel Alfredo Born, 202, São Lourenço do Sul, Rio Grande do Sul, Brasil","-31.3672938,-51.9796764",3,0,0,0,0,0,3,0,0
-"cais do apolo 925, recife, brasil","Avenida Cais do Apolo (sentido sul), 925, Bairro do Recife, Recife, Pernambuco, Brasil, 50030-230","-8.0540718,-34.872502",8,0,0,0,0,0,7,0,0
+"cais do apolo 925, recife, brasil","Avenida Cais do Apolo (sentido sul), 925, Bairro do Recife, Recife, Pernambuco, Brasil, 50030-230","-8.0540718,-34.872502",7,0,0,0,0,0,7,0,0
 "rua bias fortes 30, paulistas, brasil","Rua Bias Fortes, 30, Paulistas, Minas Gerais, Brasil, 39765-000","-18.4283994,-42.868838",1,0,0,0,0,0,1,0,0
 "avenida jose grillo 426, conceicao do castelo, brasil","Avenida José Grillo (sentido oeste), 426, Conceição do Castelo, Espírito Santo, Brasil","-20.3575231,-41.2447447",1,0,0,0,0,0,1,0,0
 "avenida afonso pena 3297, campo grande, brasil","Avenida Afonso Pena, 3297, Centro, Campo Grande, Mato Grosso do Sul, Brasil","-20.4614242,-54.6055176",13,0,0,0,0,0,7,0,0

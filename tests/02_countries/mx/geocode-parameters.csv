@@ -8,7 +8,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Blvd. Belisario Domínguez 1646, 29030 Tuxtla Gutiérrez, Chis.","Boulevard Doctor Belisario Domínguez, 1646, Tuxtla Gutiérrez, Chiapas, México","16.755497,-93.1470108",110,0,0,0,0,0,2,0,0
 "Aldama 901, Centro, 31000 Chihuahua, Chih.","Calle Ignacio Aldama, 901, Municipio de Chihuahua, Chihuahua, México","28.6389836,-106.0733421",6754,0,0,1,1,1,4,0,0
 "Plaza de la Constitución 2, Centro, 06000 Ciudad de México","Plaza de la Constitución, 2, Centro, Cuauhtémoc, Ciudad de México, México","19.4317873,-99.1339286",4,0,0,0,0,0,4,0,0
-"Av. Francisco I. Madero 39, Centro, Cuauhtémoc, 06000 CDMX","Calle Francisco I. Madero, 39, Centro, Cuauhtémoc, Ciudad de México, México","19.4334862,-99.1371488",6,0,0,0,0,0,2,0,0
+"Av. Francisco I. Madero 39, Centro, Cuauhtémoc, 06000 CDMX","Calle Francisco I. Madero, 39, Centro, Cuauhtémoc, Ciudad de México, México","19.4334862,-99.1371488",2,0,0,0,0,0,2,0,0
 "Calle Roma 48, Juárez, 06600 Ciudad de México","Calle Roma, 48, Juárez, Cuauhtémoc, Ciudad de México, México","19.42975,-99.15941",3,0,0,0,0,0,2,0,0
 "Av. Insurgentes Nte. 131, Guerrero, 06300 Ciudad de México","Avenida Insurgentes Norte (northbound), 131, Buenavista, Cuauhtémoc, Ciudad de México, México","19.4442141,-99.153788",64033,0,1,1,0,1,2,0,0
 "Calz. de Tlalpan 3465, Sta. Úrsula Coapa, Coyoacán, CDMX","Calzada de Tlalpan, 3465, Ex-ejido de Santa Úrsula Coapa, Coyoacán, Ciudad de México, México","19.3028607,-99.1505277",43,0,0,0,0,0,0,1,0
@@ -47,7 +47,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Blvd. El Greco 45, 84066 Heroica Nogales, Son.","Boulevard El Greco (eastbound), 45, Nogales, Sonora, México","31.2900877,-110.9392853",19,0,0,0,0,0,20,0,0
 "Independencia No. 2, Centro, 86000 Villahermosa, Tab.","Calle Independencia, 2, Centro, Tabasco, México","17.9878643,-92.919504",8,0,0,0,0,0,3,0,0
 "Alberto Carrera Torres 104, Ciudad Victoria, Tamps.","Calle General Alberto Carrera Torres, 104, Victoria, Tamaulipas, México","23.7393713,-99.1524886",92,0,0,0,0,0,11,0,0
-"Plaza de la Constitución 3, Centro, 90000 Tlaxcala, Tlax.","Plaza de la Constitución, 3, Tlaxcala de Xicohténcatl, Municipio de Tlaxcala, Tlaxcala, México","19.3173471,-98.2375437",12,0,0,0,0,0,1,0,0
+"Plaza de la Constitución 3, Centro, 90000 Tlaxcala, Tlax.","Plaza de la Constitución, 3, Tlaxcala de Xicohténcatl, Municipio de Tlaxcala, Tlaxcala, México","19.3173471,-98.2375437",4,0,0,0,0,0,1,0,0
 "Juan de la Luz Enríquez s/n, Centro, 91000 Xalapa, Ver.","Calle Juan de la Luz Enríquez, Xalapa, Veracruz, México","19.5270311,-96.9226581",4,0,0,0,0,0,4,0,0
 "Calle España 327, Virginia, 94294 Boca del Río, Ver.","Calle España, 327, Boca del Río, Veracruz, México","19.1642987,-96.1250821",524,0,0,0,1,1,15,0,0
 "C. 60 s/n x 61, Centro, 97000 Mérida, Yuc.","Calle 60, Centro, Mérida, Yucatán, México","20.9676,-89.6232694",81,0,0,0,1,1,3,0,0
