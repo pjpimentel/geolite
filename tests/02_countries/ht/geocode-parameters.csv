@@ -14,7 +14,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Delmas 60, Musseau","Delmas 60, Pétion-Ville, Département de l'Ouest, Haïti","18.5301487,-72.2956291",71,0,0,0,1,0,2,0,0
 "Ave. Maïs Gaté, Delmas, Port-au-Prince","Avenue Maïs Gaté (eastbound), Commune de Delmas, Département de l'Ouest, Haïti","18.5716212,-72.2920423",19,0,0,0,0,0,4,0,0
 "62, Avenue Christophe, Port-au-Prince","Avenue Christophe, 62, Port-au-Prince, Département de l'Ouest, Haïti","18.5396504,-72.3331377",113,0,0,0,0,0,3,0,0
-"Angle rues Pavée et du Quai, Port-au-Prince","Rue Pavée (westbound), Port-au-Prince, Département de l'Ouest, Haïti","18.5482483,-72.3457083",15340,0,1,1,0,1,2,0,0
+"Angle rues Pavée et du Quai, Port-au-Prince","Rue Pavée, Port-au-Prince, Département de l'Ouest, Haïti","18.5482483,-72.3457083",15340,0,1,1,0,1,2,0,0
 "Delmas 33, Delmas, Haïti","Delmas 33, Commune de Delmas, Département de l'Ouest, Haïti","18.5611735,-72.2926496",166,0,0,0,1,0,5,0,0
 "21, Rue Rivière, Port-au-Prince","Rue Rivière, 21, Port-au-Prince, Département de l'Ouest, Haïti","18.5374009,-72.3204462",5,0,0,0,0,0,2,0,0
 "Blvd du 15 Octobre, Tabarre","Boulevard du 13 Octobre (Route de Tabarre) (part 2), Commune de Tabarre, Département de l'Ouest, Haïti","18.5813949,-72.2685256",352,0,0,0,1,0,2,0,0
@@ -29,8 +29,8 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "147, Ave. Jean-Paul II, Turgeau, Port-au-Prince","Avenue Jean-Paul II (Rue Dehoux), 147, Port-au-Prince, Département de l'Ouest, Haïti","18.532731,-72.324187",12,0,0,0,1,1,3,0,0
 "218, Ave. Jean-Paul II, Haut Turgeau, Port-au-Prince","Avenue Jean-Paul II (Haut de Turgeau), 218, Port-au-Prince, Département de l'Ouest, Haïti","18.5272809,-72.3217612",26,0,0,0,0,0,2,0,0
 "143, Ave. Christophe, Port-au-Prince","Avenue Christophe, 143, Port-au-Prince, Département de l'Ouest, Haïti","18.5369878,-72.3334578",58,0,0,0,0,0,1,0,0
-"60, Avenue Christophe, Port-au-Prince","Avenue Christophe (part 2), 60, Port-au-Prince, Département de l'Ouest, Haïti","18.5296565,-72.3377489",7,0,0,0,0,0,7,0,0
-"50, Angle Rues Louverture et Geffrard, Pétion-Ville, HT 6140","Rue Louverture (westbound), 50, Pétion-Ville, Département de l'Ouest, Haïti","18.5127117,-72.2849741",45,0,0,0,0,1,2,0,0
+"60, Avenue Christophe, Port-au-Prince","Avenue Christophe, 60, Port-au-Prince, Département de l'Ouest, Haïti","18.5296565,-72.3377489",7,0,0,0,0,0,7,0,0
+"50, Angle Rues Louverture et Geffrard, Pétion-Ville, HT 6140","Rue Louverture, 50, Pétion-Ville, Département de l'Ouest, Haïti","18.5127117,-72.2849741",45,0,0,0,0,1,2,0,0
 "Juvénat 7, Pétion-Ville","Juvenat 7, Pétion-Ville, Département de l'Ouest, Haïti","18.5208335,-72.3007523",32,0,0,0,1,0,3,0,0
 "Avenue de la République, Champ de Mars, Port-au-Prince","Avenue de la République, Port-au-Prince, Département de l'Ouest, Haïti","18.5427528,-72.3370194",14,0,0,0,0,0,9,0,0
 "Rue 17 Q, Cap-Haïtien","Rue 17, Commune Cap-Haïtien, Département du Nord, Haïti","19.7622761,-72.2056876",67,0,0,0,0,0,2,0,0

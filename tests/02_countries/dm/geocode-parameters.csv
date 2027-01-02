@@ -1,5 +1,5 @@
 input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
-"131 Bath Rd, Roseau, Dominica","Bath Road (northbound), 131, Roseau, Saint George Parish, Dominica","15.3017906,-61.3844928",16,0,0,0,0,0,13,0,0
+"131 Bath Rd, Roseau, Dominica","Bath Road, 131, Roseau, Saint George Parish, Dominica","15.3017906,-61.3844928",16,0,0,0,0,0,13,0,0
 "Dame Mary Eugenia Charles Blvd, Roseau, Dominica","Dame Mary Eugenia Charles Boulevard, Roseau, Saint George Parish, Dominica","15.2980844,-61.3892469",14,0,0,0,0,0,2,0,0
 "King George V St, Roseau, Dominica","King George V Street, Roseau, Saint George Parish, Dominica","15.2998743,-61.3845518",25,0,0,0,0,0,2,0,0
 "Kennedy Ave, Roseau, Dominica","Kennedy Avenue, Roseau, Saint George Parish, Dominica","15.3015543,-61.3860266",27,0,0,0,0,0,6,0,0
@@ -7,8 +7,8 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "High St, Roseau, Dominica","High Street, Roseau, Saint George Parish, Dominica","15.2952393,-61.3845518",5,0,0,0,0,0,2,0,0
 "High St, Roseau, St. George","High Street, Roseau, Saint George Parish, Dominica","15.2953844,-61.3842555",3,0,0,0,0,0,2,0,0
 "8 Fort Lane, Roseau, Dominica","Fort Lane, 8, Roseau, Saint George Parish, Dominica","15.2963685,-61.3867384",3,0,0,0,0,0,3,0,0
-"5 Great Marlborough Street, Roseau, Dominica","Great Malborough Street (westbound), 5, Roseau, Saint George Parish, Dominica","15.2985754,-61.3877222",2,0,0,0,0,0,2,0,0
-"Hanover St, Roseau, Dominica","Hanover Street (northbound), Roseau, Saint George Parish, Dominica","15.299249,-61.389664",17,0,0,0,0,0,1,0,0
+"5 Great Marlborough Street, Roseau, Dominica","Great Malborough Street, 5, Roseau, Saint George Parish, Dominica","15.2985754,-61.3877222",2,0,0,0,0,0,2,0,0
+"Hanover St, Roseau, Dominica","Hanover Street, Roseau, Saint George Parish, Dominica","15.299249,-61.389664",17,0,0,0,0,0,1,0,0
 "28 Hillsborough St, Roseau, Dominica","Hillsborough Street, 28, Roseau, Saint George Parish, Dominica","15.2998949,-61.3876265",13,0,0,0,0,0,2,0,0
 "64 Hillsborough St, Roseau, Dominica","Hillsborough Street, 64, Roseau, Saint George Parish, Dominica","15.3009591,-61.3866351",25,0,0,0,0,0,1,0,0
 "31 Independence St, Roseau, Dominica","Independence Street, 31, Roseau, Saint George Parish, Dominica","15.2993892,-61.3863809",8,0,0,0,0,0,2,0,0
@@ -17,12 +17,12 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "7 King George V St, Roseau, Dominica","King George V Street, 7, Roseau, Saint George Parish, Dominica","15.2971201,-61.3872946",2,0,0,0,0,0,1,0,0
 "41 King George V St, Roseau 00109-800, Dominica","King George V Street, 41, Roseau, Saint George Parish, Dominica","15.297673,-61.3867881",13,0,0,0,0,0,1,0,0
 "65 King George V St, Roseau, Dominica","King George V Street, 65, Roseau, Saint George Parish, Dominica","15.2996191,-61.3850988",4,0,0,0,0,0,4,0,0
-"43 Kennedy Ave, Roseau, Dominica","Kennedy Avenue (eastbound), 43, Roseau, Saint George Parish, Dominica","15.2997839,-61.3871475",2,0,0,0,0,0,1,0,0
-"44 River St, Roseau, Dominica","River Street (westbound), 44, Roseau, Saint George Parish, Dominica","15.3009879,-61.3876306",2,0,0,0,0,0,1,0,0
+"43 Kennedy Ave, Roseau, Dominica","Kennedy Avenue, 43, Roseau, Saint George Parish, Dominica","15.2997839,-61.3871475",2,0,0,0,0,0,1,0,0
+"44 River St, Roseau, Dominica","River Street, 44, Roseau, Saint George Parish, Dominica","15.3009879,-61.3876306",2,0,0,0,0,0,1,0,0
 "7 Great George St, Roseau, Dominica","Great George Street, 7, Roseau, Saint George Parish, Dominica","15.2983556,-61.386795",3,0,0,0,0,0,1,0,0
-"4 Castle St, Roseau, Dominica","Castle Street (southbound), 4, Roseau, Saint George Parish, Dominica","15.2971694,-61.386549",3,0,0,0,0,0,2,0,0
-"20 Virgin Ln, Roseau, Dominica","Virgin Lane (eastbound), 20, Roseau, Saint George Parish, Dominica","15.2975771,-61.3856142",7,0,0,0,0,0,4,0,0
-"Old St, Roseau, Dominica","Old Street (southbound), Roseau, Saint George Parish, Dominica","15.2986246,-61.3884661",11,0,0,0,0,0,1,0,0
+"4 Castle St, Roseau, Dominica","Castle Street, 4, Roseau, Saint George Parish, Dominica","15.2971694,-61.386549",3,0,0,0,0,0,2,0,0
+"20 Virgin Ln, Roseau, Dominica","Virgin Lane, 20, Roseau, Saint George Parish, Dominica","15.2975771,-61.3856142",7,0,0,0,0,0,4,0,0
+"Old St, Roseau, Dominica","Old Street, Roseau, Saint George Parish, Dominica","15.2986246,-61.3884661",11,0,0,0,0,0,1,0,0
 "Turkey Ln, Roseau, Dominica","Turkey Lane, Roseau, Saint George Parish, Dominica","15.2971601,-61.3851199",5,0,0,0,0,0,2,0,0
 "3 Victoria St, Roseau, Dominica","Victoria Street, 3, Roseau, Saint George Parish, Dominica","15.2937031,-61.3830747",43,0,0,0,0,0,1,0,0
 "19 Elliot Ave, Pottersville, Roseau","Elliot Avenue, 19, Roseau, Saint George Parish, Dominica","15.3014181,-61.3904549",6,0,0,0,0,0,3,0,0

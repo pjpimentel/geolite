@@ -31,9 +31,9 @@ pub(crate) const EMBARE: i64 = 8_565_765;
 const GONZAGA: i64 = 8_565_769;
 pub(crate) const JOSE_MENINO: i64 = 8_565_771;
 pub(crate) const STREETS: i64 = 11_463;
-const STREETS_AFTER: i64 = 7_254;
-const PIECES: i64 = 1_898;
-pub(crate) const NUMBERS_MOVED: usize = 212;
+const STREETS_AFTER: i64 = 6_740;
+const PIECES: i64 = 2_038;
+pub(crate) const NUMBERS_MOVED: usize = 244;
 pub(crate) const TEXT_QUERY: &str = "rua castro alves, embare, santos, sao paulo";
 pub(crate) const EUCLIDES_GONZAGA_QUERY: &str = "rua euclides da cunha, gonzaga, santos, sao paulo";
 const EUCLIDES_JOSE_MENINO_QUERY: &str = "rua euclides da cunha, jose menino, santos, sao paulo";
@@ -339,7 +339,6 @@ fn street_kind_of(conn: &rusqlite::Connection, osm_id: u64) -> Option<u8> {
 fn _00_00_ways_that_touch_fold_into_the_smallest_id() {
   let w = world();
   let s = resolved(w, "street_merge_fold");
-  drive_both_ways(&s.dir, [LOWER_WAY, UPPER_WAY]);
   let (lower, upper) = {
     let conn = s.ledger();
     (
@@ -350,7 +349,7 @@ fn _00_00_ways_that_touch_fold_into_the_smallest_id() {
 
   let stdout = plain(&merged_at(w, &s.dir).stdout);
   assert!(
-    stdout.contains(&summary_of(STREETS_AFTER - 1, PIECES + 1)),
+    stdout.contains(&summary_of(STREETS_AFTER, PIECES)),
     "{REGENERATE}:\n{stdout}"
   );
 
@@ -381,7 +380,7 @@ fn _00_00_ways_that_touch_fold_into_the_smallest_id() {
       &conn,
       "SELECT COUNT(*) FROM admin_levels WHERE admin_level = 12"
     ),
-    STREETS_AFTER - 1,
+    STREETS_AFTER,
     "{REGENERATE}"
   );
   assert_eq!(
@@ -389,7 +388,7 @@ fn _00_00_ways_that_touch_fold_into_the_smallest_id() {
       &conn,
       "SELECT COUNT(*) FROM admin_levels WHERE merged_way_ids IS NOT NULL"
     ),
-    PIECES + 1,
+    PIECES,
     "every folded street is traced, and nothing else is"
   );
   let traced: Vec<i64> = conn
@@ -457,7 +456,7 @@ fn _00_02_the_same_name_under_another_chain_stays_apart() {
     .collect();
   assert_eq!(
     per_parent,
-    vec![(SAO_PAULO, 2), (GUARUJA, 1), (EMBARE, 2)],
+    vec![(SAO_PAULO, 2), (GUARUJA, 1), (EMBARE, 1)],
     "{REGENERATE}"
   );
 }
@@ -525,11 +524,11 @@ fn _00_04_house_numbers_follow_the_street_they_were_folded_into() {
       &conn,
       &format!(
         "SELECT COUNT(*) FROM house_numbers WHERE number = '35' AND admin_level_id = {}",
-        way(UPPER_WAY)
+        way(LOWER_WAY)
       )
     ),
     1,
-    "number 35 stays on the row of its own way"
+    "number 35 moves to the street its way was folded into"
   );
 }
 
@@ -1037,7 +1036,7 @@ fn _02_03_a_way_with_an_unreadable_geometry_is_left_alone_and_the_rest_fold() {
     1,
     "the way that cannot be read keeps its row"
   );
-  assert_eq!(traced_rows(&conn), PIECES, "{REGENERATE}");
+  assert_eq!(traced_rows(&conn), PIECES - 1, "{REGENERATE}");
 }
 
 // 03.00. the answer names the ways of a folded street and of nothing else

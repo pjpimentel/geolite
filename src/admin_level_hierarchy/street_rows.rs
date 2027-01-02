@@ -1,4 +1,4 @@
-use geo::{Distance, Euclidean, Haversine, Length, Line, LineString, Point};
+use geo::{Coord, Distance, Euclidean, Haversine, Length, Line, LineString, Point};
 use std::collections::BTreeMap;
 
 use crate::admin_level::course::{MAX_TURN_IN_DEGREES, heading_in, heading_out, turn_between};
@@ -6,6 +6,8 @@ use crate::admin_level::geometry::projected;
 use crate::admin_level::{heading, street_side};
 
 const SHORTEST_ROW_IN_METERS: f64 = 50.0;
+const OPPOSITE_TURN_IN_DEGREES: f64 = 135.0;
+const SHARED_STRETCH_OF_CARRIAGEWAYS: f64 = 0.5;
 
 pub(super) struct way<'a> {
   pub id: i64,
@@ -114,7 +116,54 @@ pub(super) fn rows_of(
       members,
     })
     .collect();
-  without_scraps(ways, rows)
+  let rows = without_scraps(ways, rows);
+  if has_two_carriageways(ways, &rows) {
+    return rows;
+  }
+  let every_way: Vec<usize> = (0..ways.len()).collect();
+  vec![row {
+    two_way: ways[longest_of(ways, &every_way)].two_way,
+    members: every_way,
+  }]
+}
+
+fn has_two_carriageways(ways: &[way], rows: &[row]) -> bool {
+  let one_way: Vec<&row> = rows.iter().filter(|row| !row.two_way).collect();
+  one_way.iter().enumerate().any(|(at, a)| {
+    one_way[at + 1..].iter().any(|b| are_opposite_carriageways(ways, a, b))
+  })
+}
+
+fn are_opposite_carriageways(ways: &[way], a: &row, b: &row) -> bool {
+  let (towards_a, towards_b) = (travelled_by(ways, a).x_y(), travelled_by(ways, b).x_y());
+  if turn_between(towards_a, towards_b) < OPPOSITE_TURN_IN_DEGREES {
+    return false;
+  }
+  let Some(origin) = ways[a.members[0]].lines.first().and_then(|line| line.0.first()) else {
+    return false;
+  };
+  let (start_a, end_a) = stretch_along(ways, a, origin, towards_a);
+  let (start_b, end_b) = stretch_along(ways, b, origin, towards_a);
+  let shared = end_a.min(end_b) - start_a.max(start_b);
+  shared >= SHARED_STRETCH_OF_CARRIAGEWAYS * (end_a - start_a).min(end_b - start_b)
+}
+
+fn stretch_along(
+  ways: &[way],
+  row: &row,
+  origin: &Coord<f64>,
+  towards: (f64, f64),
+) -> (f64, f64) {
+  row
+    .members
+    .iter()
+    .flat_map(|&member| ways[member].lines)
+    .flat_map(|line| &line.0)
+    .map(|at| {
+      let at = from_origin(origin, at);
+      at.x() * towards.0 + at.y() * towards.1
+    })
+    .fold((f64::INFINITY, f64::NEG_INFINITY), |(start, end), at| (start.min(at), end.max(at)))
 }
 
 fn join(row_of_way: &mut [usize], a: usize, b: usize) {
@@ -219,13 +268,22 @@ fn heading_of(ways: &[way], row: &row) -> Option<heading> {
   if row.two_way {
     return None;
   }
-  let travelled = row
+  heading::of(travelled_by(ways, row))
+}
+
+// `projected` counts x from the greenwich meridian, which bends a direction by almost 60 degrees in
+// the americas: a direction is read from a point of the street itself
+fn from_origin(origin: &Coord<f64>, at: &Coord<f64>) -> Point<f64> {
+  Point::new((at.x - origin.x) * origin.y.to_radians().cos(), at.y - origin.y)
+}
+
+fn travelled_by(ways: &[way], row: &row) -> Point<f64> {
+  row
     .members
     .iter()
     .flat_map(|&member| ways[member].lines)
-    .filter_map(|line| Some(projected(line.0.last()?) - projected(line.0.first()?)))
-    .fold(Point::new(0.0, 0.0), |sum, step| sum + step);
-  heading::of(travelled)
+    .filter_map(|line| Some(from_origin(line.0.first()?, line.0.last()?)))
+    .fold(Point::new(0.0, 0.0), |sum, step| sum + step)
 }
 
 fn centre_of(ways: &[way], row: &row) -> Point<f64> {

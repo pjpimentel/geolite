@@ -1,6 +1,6 @@
 input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
 "brummel place 66, georgetown, guyana","Brummel Place, 66, City of Georgetown, Demerara-Mahaica, Guyana","6.806065,-58.1574843",9,0,0,0,0,0,3,0,0
-"sendall place 11, city of georgetown, guyana","Sendall Place (southbound), 11, City of Georgetown, Demerara-Mahaica, Guyana","6.8088078,-58.1635047",2,0,0,0,0,0,2,0,0
+"sendall place 11, city of georgetown, guyana","Sendall Place, 11, City of Georgetown, Demerara-Mahaica, Guyana","6.8088078,-58.1635047",2,0,0,0,0,0,2,0,0
 "ferry street 8, new amsterdam, guyana","Ferry Street, 8, Queenstown - Fort Ordance - Smythfield, New Amsterdam, East Berbice-Corentyne, Guyana","6.2536954,-57.5172782",5,0,0,0,0,0,3,0,0
 "public road 3, georgetown, guyana","Public Road, 3, City of Georgetown, Demerara-Mahaica, Guyana","6.8247136,-58.1375573",45,0,0,0,0,0,9,0,0
 "main street 44, georgetown, guyana","Main Street (northbound), 44, City of Georgetown, Demerara-Mahaica, Guyana","6.818841,-58.1641057",32,0,0,0,0,0,4,0,0

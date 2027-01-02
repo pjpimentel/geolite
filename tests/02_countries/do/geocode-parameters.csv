@@ -5,7 +5,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Av. Máximo Gómez esq. Santiago No. 02, Gazcue, Santo Domingo","Avenida Máximo Gómez, 2, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4632496,-69.9086405",147,0,1,0,1,0,5,0,0
 "Av. Pedro Henríquez Ureña esq. Leopoldo Navarro, Santo Domingo","Avenida Pedro Henríquez Ureña, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4733593,-69.906298",165,0,1,0,0,0,2,0,0
 "Av. Enrique Jiménez Moya, Centro de los Héroes, Santo Domingo","Avenida Comandante Enrique Jiménez Moya, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4479791,-69.9249737",110,0,0,0,0,0,5,0,0
-"C/ Hipólito Herrera Billini, Centro de los Héroes, Distrito Nacional","Calle Hipólito Herrera Billini (southbound), Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4488344,-69.9256222",19,0,0,0,0,0,10,0,0
+"C/ Hipólito Herrera Billini, Centro de los Héroes, Distrito Nacional","Calle Hipólito Herrera Billini, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4488344,-69.9256222",19,0,0,0,0,0,10,0,0
 "Av. Cayetano Germosén esq. Av. Gregorio Luperón, Mirador Sur, Santo Domingo","Avenida Cayetano Germosén, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4321604,-69.9854885",330,0,0,0,0,0,12,0,0
 "C/ Filomena Gómez de Cova, Ens. Serrallés, Santo Domingo","Calle Filomena Gómez de Cova, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4759589,-69.9346191",41,0,0,0,0,0,2,0,0
 "Av. Independencia, Santo Domingo","Avenida Independencia, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4559465,-69.9180225",65,0,0,0,0,0,2,0,0
@@ -15,9 +15,9 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Av. Winston Churchill 1099, Piantini, Santo Domingo, R.D.","Avenida Winston Churchill (northbound), 1099, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4698758,-69.9395281",5,0,0,0,0,0,5,0,0
 "Av. Máximo Gómez No. 35, Santo Domingo","Avenida Máximo Gómez, 35, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4709818,-69.9111808",54,0,1,0,0,0,10,0,0
 "Av. Máximo Gómez No. 72, El Vergel, Santo Domingo","Avenida Máximo Gómez, 72, El Vergel, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201, 10107","18.4735006,-69.9137028",18,0,0,0,0,0,9,0,0
-"C/ Las Damas, Zona Colonial, Santo Domingo","Calle Las Damas (northbound), Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4758714,-69.8830009",28,0,0,0,0,0,5,0,0
+"C/ Las Damas, Zona Colonial, Santo Domingo","Calle Las Damas, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4758714,-69.8830009",28,0,0,0,0,0,5,0,0
 "C/ Isabel La Católica, Ciudad Colonial, Santo Domingo","Calle Isabel La Católica, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4729597,-69.8840951",38,0,0,0,0,0,7,0,0
-"C/ Santomé, Zona Colonial, Santo Domingo","Calle Santomé (northbound), Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4711907,-69.8891339",13,0,0,0,0,0,2,0,0
+"C/ Santomé, Zona Colonial, Santo Domingo","Calle Santomé, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4711907,-69.8891339",13,0,0,0,0,0,2,0,0
 "Av. George Washington No. 367, Santo Domingo","Avenida George Washington (westbound), 367, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4622715,-69.8998287",20,0,0,0,0,0,10,0,0
 "Av. Tiradentes, Ensanche La Fe, Santo Domingo","Avenida Tiradentes, Santo Domingo de Guzmán, Distrito Nacional, República Dominicana, 03201","18.4881595,-69.9264279",180,0,1,0,0,0,0,1,0
 "C/ Juana Saltitopa No. 74, Santiago de los Caballeros","Calle Juana Saltitopa, 74, Santiago, República Dominicana","19.4669188,-70.7091531",53,0,0,0,0,0,25,0,0
@@ -38,10 +38,10 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Av. 27 de Febrero No. 146, Santiago de los Caballeros","Avenida 27 de Febrero, 146, Santiago, República Dominicana","19.4641228,-70.6708635",409,0,0,0,0,0,2,0,0
 "Av. Juan Pablo Duarte No. 85, Santiago de los Caballeros","Avenida Juan Pablo Duarte, 85, Santiago, República Dominicana","19.4571845,-70.6887801",80,0,0,0,0,0,10,0,0
 "C/ Profesor Juan Bosch, La Vega","Calle Profesor Juan Bosch, La Vega, República Dominicana, 71404","19.2248955,-70.5320962",43,0,0,0,0,0,2,0,0
-"C/ Gral. Juan Rodríguez No. 50, La Vega","Calle General Juan Rodríguez (westbound), 50, La Vega, República Dominicana, 71404","19.2252719,-70.5293277",47,0,0,0,0,0,2,0,0
+"C/ Gral. Juan Rodríguez No. 50, La Vega","Calle General Juan Rodríguez, 50, La Vega, República Dominicana, 71404","19.2252719,-70.5293277",47,0,0,0,0,0,2,0,0
 "C/ Separación, Puerto Plata","Calle Separación, Puerto Plata, República Dominicana, 32106","19.7974602,-70.692928",3,0,0,0,0,0,1,0,0
 "C/ Pedro Clisante, Sosúa, Puerto Plata","Avenida Pedro Clisante, Sosúa, Puerto Plata, República Dominicana, 32107","19.765575,-70.5127375",42,0,0,0,0,0,1,0,0
-"C/ Eugenio A. Miranda No. 53, La Romana","Eugenio A. Miranda (westbound), 53, La Romana, República Dominicana, 41302","18.4234352,-68.966774",24,0,0,0,0,0,2,0,0
+"C/ Eugenio A. Miranda No. 53, La Romana","Eugenio A. Miranda, 53, La Romana, República Dominicana, 41302","18.4234352,-68.966774",24,0,0,0,0,0,2,0,0
 "C/ Agustín Guerrero, Higüey, La Altagracia","Calle Agustín Guerrero, Higüey, La Altagracia, República Dominicana, 41201","18.6146697,-68.7138748",41,0,0,0,0,0,4,0,0
 "Av. Juan XXIII No. 152, Higüey","Avenida Juan XXIII, 152, Higüey, La Altagracia, República Dominicana, 41201","18.6133839,-68.7190737",89,0,0,0,0,0,2,0,0
 "Av. Estados Unidos, Bávaro, Punta Cana","Avenida Estados Unidos, Higüey, La Altagracia, República Dominicana, 41201","18.685302,-68.4532725",135,0,0,0,0,0,3,0,0
@@ -49,22 +49,22 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Av. Laureano Canto No. 5, San Pedro de Macorís","Avenida Laureano Canto, 5, San Pedro de Macorís, República Dominicana, 52606","18.4692139,-69.3077969",104,0,0,0,0,0,18,0,0
 "C/ Ntra. Sra. del Rosario No. 36, Barahona","Calle Nuestra Señora del Rosario, 36, Barahona, República Dominicana, 20301","18.205052,-71.0941586",29,0,0,0,0,0,3,0,0
 "C/ Jaime Mota, Barahona","Calle Doctor Jaime Mota, Barahona, República Dominicana, 20301","18.2054271,-71.094898",15,0,0,0,0,0,1,0,0
-"C/ Duarte No. 31, Azua","Avenida Juan Pablo Duarte (eastbound), 31, Azua de Compostela, Azua, República Dominicana, 90101","18.4536301,-70.7339087",57,0,0,0,0,0,2,0,0
+"C/ Duarte No. 31, Azua","Avenida Juan Pablo Duarte (eastbound, part 1), 31, Azua de Compostela, Azua, República Dominicana, 90101","18.4536301,-70.7339087",57,0,0,0,0,0,2,0,0
 "C/ Emilio Prud'Homme No. 87, Azua","Calle Emilio Prud'Homme, 87, Azua de Compostela, Azua, República Dominicana, 90101","18.4537327,-70.7378946",13,0,0,0,0,0,2,0,0
 "C/ Sánchez No. 32, Baní, Peravia","Calle Francisco del Rosario Sánchez, 32, Baní, Peravia, República Dominicana, 92001","18.2798215,-70.3307677",67,0,0,0,0,0,1,0,0
-"Av. Constitución, San Cristóbal","Avenida Constitución (southbound), San Cristóbal, República Dominicana, 92305","18.4169234,-70.1114121",19,0,0,0,0,0,2,0,0
-"C/ 27 de Febrero No. 19, San Juan de la Maguana","27 de Febrero (southbound), 19, San Juan de la Maguana, San Juan, República Dominicana, 12505","18.8062618,-71.2303438",8802,0,1,1,1,1,2,0,0
+"Av. Constitución, San Cristóbal","Avenida Constitución, San Cristóbal, República Dominicana, 92305","18.4169234,-70.1114121",19,0,0,0,0,0,2,0,0
+"C/ 27 de Febrero No. 19, San Juan de la Maguana","27 de Febrero, 19, San Juan de la Maguana, San Juan, República Dominicana, 12505","18.8062618,-71.2303438",8802,0,1,1,1,1,2,0,0
 "Av. Anacaona No. 49, San Juan de la Maguana","Avenida Anacaona, 49, San Juan de la Maguana, San Juan, República Dominicana, 12505","18.8072278,-71.2311542",112,0,0,0,0,0,3,0,0
 "C/ Independencia No. 13, Moca","Calle Independencia, 13, Moca, Espaillat, República Dominicana, 30804","19.3962766,-70.5271277",93,0,0,0,0,0,2,0,0
 "C/ Nuestra Señora del Rosario No. 80, Moca, Espaillat","Calle Nuestra Señora del Rosario, 80, Moca, Espaillat, República Dominicana, 30804","19.3959932,-70.5258214",51,0,0,0,0,0,1,0,0
 "C/ El Carmen No. 71 esq. Av. Castillo, San Francisco de Macorís","Calle El Carmen, 71, San Francisco de Macorís, Duarte, República Dominicana, 80506","19.2973719,-70.2559382",13,0,0,0,0,0,3,0,0
 "Av. Dr. Pedro A. Columna, Bonao","Avenida Dr. Pedro A. Columna, Bonao, Monseñor Nouel, República Dominicana, 71601","18.9378273,-70.4129523",8,0,0,0,0,0,3,0,0
 "C/ Mella, Cotuí, Sánchez Ramírez","Avenida Mella, Cotuí, Sánchez Ramírez, República Dominicana, 72702","19.0579418,-70.153674",20,0,0,0,0,1,2,0,0
-"C/ Francisco Yapor No. 15, Nagua","Calle Francisco Yapor (southbound), 15, Nagua, María Trinidad Sánchez, República Dominicana, 81503","19.3767025,-69.8495105",16,0,0,0,0,0,2,0,0
+"C/ Francisco Yapor No. 15, Nagua","Calle Francisco Yapor, 15, Nagua, María Trinidad Sánchez, República Dominicana, 81503","19.3767025,-69.8495105",16,0,0,0,0,0,2,0,0
 "C/ Rosa Duarte, Samaná","Calle Rosa Duarte, Samaná, República Dominicana, 82202","19.2046068,-69.3321874",4,0,0,0,0,0,3,0,0
-"C/ Duarte No. 254, Las Terrenas, Samaná","Avenida Juan Pablo Duarte (northbound), 254, Las Terrenas, Samaná, República Dominicana, 82201","19.319687,-69.5389206",3,0,0,0,0,0,1,0,0
+"C/ Duarte No. 254, Las Terrenas, Samaná","Avenida Juan Pablo Duarte, 254, Las Terrenas, Samaná, República Dominicana, 82201","19.319687,-69.5389206",3,0,0,0,0,0,1,0,0
 "C/ Francisca R. Mollins No. 37, Salcedo","Calle Francisca R. Mollins, 37, Salcedo, Hermanas Mirabal, República Dominicana, 81001","19.379178,-70.4171375",26,0,0,0,0,0,1,0,0
-"Av. 27 de Febrero, Santa Cruz de Mao, Valverde","Avenida 27 de Febrero (northbound), Mao, Valverde, República Dominicana, 63103","19.5574826,-71.0715599",50,0,0,0,0,0,3,0,0
+"Av. 27 de Febrero, Santa Cruz de Mao, Valverde","Avenida 27 de Febrero, Mao, Valverde, República Dominicana, 63103","19.5574826,-71.0715599",50,0,0,0,0,0,3,0,0
 "C/ Juan Pablo Duarte No. 64, Mao","Calle Juan Pablo Duarte, 64, Mao, Valverde, República Dominicana, 63103","19.5555652,-71.073384",34,0,0,0,0,0,1,0,0
 "C/ Duarte, Montecristi","Calle Juan Pablo Duarte, Monte Cristi, República Dominicana, 61704","19.8483425,-71.6483665",18,0,0,0,0,0,2,0,0
 "C/ Beller, Dajabón","Calle Beller, Dajabón, República Dominicana, 60401","19.5496317,-71.7064299",10,0,0,0,0,0,2,0,0

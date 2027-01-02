@@ -24,24 +24,24 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "4857 boul. Bourque, Sherbrooke, QC J1N 1E3","Boulevard Bourque (westbound), 4857, Rock Forest–Saint-Élie–Deauville, Brompton–Rock Forest–Saint-Élie–Deauville, Sherbrooke, Québec, Canada","45.3708931,-71.989992",21,0,0,0,0,0,5,0,0
 "3475 boul. Sainte-Anne, Québec, QC G1E 3L5","Boulevard Sainte-Anne, 3475, Vieux-Bourg, Beauport, Québec, Agglomération de Québec, Québec, Canada","46.8536582,-71.1956059",12,0,0,0,0,0,4,0,0
 "111 2e Rue O, Rimouski, QC G5L 7H9","2e Rue Ouest, 111, Rimouski, Rimouski-Neigette, Québec, Canada","48.441596,-68.5210981",7,0,0,0,0,0,6,0,0
-"706 Queen Street, Fredericton, NB E3B 1C5","Rue Queen Street (northbound, part 1), 706, Fredericton, City of Fredericton, New Brunswick / Nouveau-Brunswick, Canada","45.9592497,-66.636276",96,0,0,0,1,1,7,0,0
+"706 Queen Street, Fredericton, NB E3B 1C5","Rue Queen Street, 706, Fredericton, City of Fredericton, New Brunswick / Nouveau-Brunswick, Canada","45.9592497,-66.636276",96,0,0,0,1,1,7,0,0
 "150 Canada Street, Moncton, NB E1C 0V2","Rue Canada Street, 150, Moncton, Moncton Parish, City of Moncton, New Brunswick / Nouveau-Brunswick, Canada","46.0855311,-64.7844706",403,0,0,0,1,1,9,0,0
 "900 Mountain Rd, Moncton, NB E1C 2S2","Chemin Mountain Road, 900, Moncton, City of Moncton, Moncton Parish, New Brunswick / Nouveau-Brunswick, Canada","46.1010798,-64.8125991",5,0,0,0,0,0,4,0,0
-"1726 Hollis Street, Halifax, NS B3J 2Y3","Hollis Street (southbound), 1726, Downtown Halifax, Halifax, Halifax Regional Municipality, Nova Scotia, Canada","44.6478834,-63.5732895",3,0,0,0,0,1,3,0,0
+"1726 Hollis Street, Halifax, NS B3J 2Y3","Hollis Street, 1726, Downtown Halifax, Halifax, Halifax Regional Municipality, Nova Scotia, Canada","44.6478834,-63.5732895",3,0,0,0,0,1,3,0,0
 "1800 Argyle Street, Halifax, NS B3J 2V9","Argyle Street, 1800, Downtown Halifax, Halifax, Halifax Regional Municipality, Nova Scotia, Canada","44.6482493,-63.5767567",11,0,0,0,0,0,0,1,0
 "5675 Spring Garden Rd, Halifax, NS B3J 1G9","Spring Garden Road, 5675, Downtown Halifax, Halifax, Halifax Regional Municipality, Nova Scotia, Canada","44.6426729,-63.5791452",3,0,0,0,0,0,3,0,0
-"165 Richmond Street, Charlottetown, PE C1A 1J1","Richmond Street (eastbound, part 2), 165, Charlottetown, City of Charlottetown, Prince Edward Island, Canada","46.2349746,-63.1261811",351,0,0,0,1,1,6,0,0
+"165 Richmond Street, Charlottetown, PE C1A 1J1","Richmond Street, 165, Charlottetown, City of Charlottetown, Prince Edward Island, Canada","46.2349746,-63.1261811",351,0,0,0,1,1,6,0,0
 "46 Kensington Road, Charlottetown, PE C1A 5H6","Kensington Road, 46, Charlottetown, City of Charlottetown, Prince Edward Island, Canada","46.245193,-63.1174029",13,0,0,0,0,0,7,0,0
 "2 Stratford Rd, Stratford, PE C1B 1T5","Stratford Road, 2, Stratford, Town of Stratford, Prince Edward Island, Canada","46.2291393,-63.1007097",5,0,0,0,0,0,6,0,0
 "100 Prince Philip Drive, St. John's, NL A1B 3R4","Prince Phillip Drive, 100, Pippy Park, St. John's, Newfoundland and Labrador, Canada","47.5834267,-52.7238629",78,0,1,0,0,0,13,0,0
-"50 New Gower Street, St. John's, NL A1C 1J3","New Gower Street (westbound), 50, Downtown, St. John's, Newfoundland and Labrador, Canada","47.5601324,-52.7131868",4,0,0,0,0,0,3,0,0
+"50 New Gower Street, St. John's, NL A1C 1J3","New Gower Street (southbound), 50, Downtown, St. John's, Newfoundland and Labrador, Canada","47.5601324,-52.7131868",4,0,0,0,0,0,3,0,0
 "54 Kenmount Rd, St. John's, NL A1B 1W2","Kenmount Road, 54, St. John's, Newfoundland and Labrador, Canada","47.5593353,-52.7536056",22,0,0,0,0,0,7,0,0
 "2071 2nd Avenue, Whitehorse, YT Y1A 1A9","Second Avenue, 2071, Whitehorse, Yukon, Canada","60.7167655,-135.0488551",7,0,0,0,0,0,7,0,0
-"200 Hamilton Boulevard, Whitehorse, YT Y1A 0A6","Hamilton Boulevard (westbound), 200, Whitehorse, Yukon, Canada","60.7315385,-135.098468",29,0,0,0,0,0,10,0,0
+"200 Hamilton Boulevard, Whitehorse, YT Y1A 0A6","Hamilton Boulevard (southbound), 200, Whitehorse, Yukon, Canada","60.7315385,-135.098468",29,0,0,0,0,0,10,0,0
 "4227 4th Ave, Whitehorse, YT Y1A 1K1","Fourth Avenue, 4227, Whitehorse, Yukon, Canada","60.7275331,-135.0649515",4,0,0,0,0,0,4,0,0
 "4570 48 Street, Yellowknife, NT X1A 3A5","48th Street, 4570, Yellowknife, Northwest Territories, Canada","62.4594409,-114.3820003",0,0,0,0,0,0,0,0,1
 "41 Kam Lake Road, Yellowknife, NT X1A 2N4","Kam Lake Road, 41, Yellowknife, Northwest Territories, Canada","62.4412834,-114.3990097",10,0,0,0,0,0,8,0,0
-"202 Old Airport Rd, Yellowknife, NT X1A 3T4","Old Airport Road (eastbound), 202, Yellowknife, Northwest Territories, Canada","62.4452983,-114.4048458",50,0,0,0,1,0,4,0,0
+"202 Old Airport Rd, Yellowknife, NT X1A 3T4","Old Airport Road (northbound), 202, Yellowknife, Northwest Territories, Canada","62.4452983,-114.4048458",50,0,0,0,1,0,4,0,0
 "926 Federal Road, Iqaluit, NU X0A 0A1","Federal Road, 926, Iqaluit ᐃᖃᓗᐃᑦ, ᓄᓇᕗᑦ Nunavut, Canada","63.7502386,-68.5232394",0,0,0,0,0,0,0,0,1
 "1085 Mivvik Street, Iqaluit, NU X0A 3H0","ᒥᕝᕕᒃ Mivvik Street, 1085, Iqaluit ᐃᖃᓗᐃᑦ, ᓄᓇᕗᑦ Nunavut, Canada","63.7498125,-68.5289367",17,0,0,0,0,0,3,0,0
 "2804 Niaqunngusiariaq, Iqaluit, NU X0A 2H0","ᓂᐊᖁᓐᖑᓯᐊᕆᐊᖅ Niaqunngusiariaq, 2804, Iqaluit ᐃᖃᓗᐃᑦ, ᓄᓇᕗᑦ Nunavut, Canada","63.7400562,-68.4787317",116,0,0,0,0,0,10,0,0

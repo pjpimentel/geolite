@@ -126,7 +126,10 @@ the pieces as they grow, so two pieces that share an area only through what each
 absorbed still join, which is what a second run would find: a second run finds nothing. a street
 with no area never folds, since nothing says it is one street.
 
-inside a street, `street_rows` says which ways are one row. two ways driven both ways are one row
+inside a street, `street_rows` says which ways are one row. a street is divided only when two of its
+rows are the carriageways of an avenue: driven in opposite directions and side by side for at least
+half of the shorter one. any other street is one row, so a street driven one way that goes on both
+ways, or that changes direction halfway, is not told by a direction. in a divided street, two ways driven both ways are one row
 when they are near; two one-way ways only when one goes on from the other, the end of one within
 20 m of the start of the next and turning 90° at most, so the two carriageways of an avenue stay two
 rows. a row shorter than 50 m is a piece of a crossing and goes to the nearest row. the rows of a

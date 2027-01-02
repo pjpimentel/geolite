@@ -1,14 +1,14 @@
 input_query,expected_first_friendly_name,expected_first_coordinates,quality_factor,compound_number,wrong_area,wrong_city,wrong_number,wrong_street,reverse_quality_factor,reverse_wrong_street,not_covered
-"153 Calle San Francisco, San Juan, PR 00901","Calle de San Francisco (westbound), 153, Viejo San Juan, San Juan, Puerto Rico, United States","18.4654904,-66.1166527",1,0,0,0,0,0,1,0,0
+"153 Calle San Francisco, San Juan, PR 00901","Calle de San Francisco, 153, Viejo San Juan, San Juan, Puerto Rico, United States","18.4654904,-66.1166527",1,0,0,0,0,0,1,0,0
 "63 Calle Fortaleza, San Juan, PR 00901","Calle de la Fortaleza, 63, Viejo San Juan, San Juan, Puerto Rico, United States","18.4641061,-66.1192296",12,0,0,0,0,0,4,0,0
 "Ave. Constitución, San Juan, PR 00901","Avenida de la Constitución, Viejo San Juan, San Juan, Puerto Rico, United States","18.466807,-66.1059493",77,0,0,0,0,0,7,0,0
 "8 Avenida de la Constitución, San Juan, PR 00901","Avenida de la Constitución, 8, Viejo San Juan, San Juan, Puerto Rico, United States","18.4633084,-66.0881752",228,0,0,0,0,0,11,0,0
 "10 Paseo Covadonga, San Juan, PR 00901","Paseo Covadonga, 10, Viejo San Juan, San Juan, Puerto Rico, United States","18.465119,-66.1095848",19,0,0,0,0,0,7,0,0
-"100 Calle del Cristo, San Juan, PR 00901","Calle del Cristo (southbound), 100, Viejo San Juan, San Juan, Puerto Rico, United States","18.4660531,-66.118534",5,0,0,0,0,0,4,0,0
+"100 Calle del Cristo, San Juan, PR 00901","Calle del Cristo, 100, Viejo San Juan, San Juan, Puerto Rico, United States","18.4660531,-66.118534",5,0,0,0,0,0,4,0,0
 "150 Ave. Carlos Chardón, San Juan, PR 00918","Avenida Carlos E. Chardón, 150, Hato Rey Norte, San Juan, Puerto Rico, United States","18.4239387,-66.0648284",73,0,0,0,0,0,7,0,0
 "209 Ave. Luis Muñoz Rivera, Hato Rey, San Juan, PR 00918","Avenida Luis Muñoz Rivera, 209, Hato Rey Norte, San Juan, Puerto Rico, United States","18.4271119,-66.0585316",7,0,0,0,0,0,3,0,0
 "1451 Ave. Ashford, San Juan, PR 00907","Avenida Dr. Ashford, 1451, Santurce, San Juan, Puerto Rico, United States","18.4559501,-66.0654175",14,0,1,0,0,0,13,0,0
-"1462 Calle Prof. Augusto Rodríguez, San Juan, PR 00910","Calle Profesor Augusto Rodríguez / Calle Asia (westbound), 1462, Santurce, San Juan, Puerto Rico, United States","18.4449339,-66.0696675",10,0,0,0,1,0,1,0,0
+"1462 Calle Prof. Augusto Rodríguez, San Juan, PR 00910","Calle Profesor Augusto Rodríguez / Calle Asia, 1462, Santurce, San Juan, Puerto Rico, United States","18.4449339,-66.0696675",10,0,0,0,1,0,1,0,0
 "299 Ave. de Diego, Santurce, San Juan, PR 00909","Avenida José de Diego, 299, Santurce, San Juan, Puerto Rico, United States","18.448276,-66.066284",50,0,0,0,1,0,6,0,0
 "1220 Ave. Ponce de León, San Juan, PR 00907","Avenida Juan Ponce de León, 1220, Santurce, San Juan, Puerto Rico, United States","18.4499776,-66.0743549",247,0,1,0,0,0,7,0,0
 "Calle 5, Urb. Villa Nevárez, San Juan, PR 00927","Calle 5, Urbanización Villa Nevárez, El Cinco, San Juan, Puerto Rico, United States","18.3966735,-66.0696982",19,0,0,0,1,0,3,0,0

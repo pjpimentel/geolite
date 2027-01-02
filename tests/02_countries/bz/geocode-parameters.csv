@@ -8,10 +8,10 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "4 basra street, belize city","Basra Street, 4, Belize City, Belize District, Belize","17.491487,-88.191022",10,0,0,0,0,0,1,0,0
 "64 regent street, belize city","Dr. Dame Minita Gordon Drive, 64, Belize City, Belize District, Belize","17.490947,-88.187138",25,0,0,0,0,0,1,0,0
 "106 princess margaret drive, belize city","Princess Margaret Drive, 106, Belize City, Belize District, Belize","17.506486,-88.196767",13,0,0,0,0,0,4,0,0
-"120 north front street, belize city","North Front Street (southbound), 120, Belize City, Belize District, Belize","17.497606,-88.188687",2,0,0,0,0,0,2,0,0
+"120 north front street, belize city","North Front Street, 120, Belize City, Belize District, Belize","17.497606,-88.188687",2,0,0,0,0,0,2,0,0
 "gabourel lane, belize city","Gabourel Lane, Belize City, Belize District, Belize","17.49826,-88.183585",16,0,0,0,0,0,2,0,0
-"4A albert street, belize city","Albert Street (southbound), 4A, Belize City, Belize District, Belize","17.493177,-88.187442",21,0,0,0,0,0,1,0,0
-"north park street, belize city","Taiwan Street (westbound), Belize City, Belize District, Belize","17.495587,-88.181671",12,0,0,0,0,0,4,0,0
+"4A albert street, belize city","Albert Street, 4A, Belize City, Belize District, Belize","17.493177,-88.187442",21,0,0,0,0,0,1,0,0
+"north park street, belize city","Taiwan Street, Belize City, Belize District, Belize","17.495587,-88.181671",12,0,0,0,0,0,4,0,0
 "2 1/2 miles northern highway, belize city","Philip Goldson Highway (westbound, part 2), Belize City, Belize District, Belize","17.510046,-88.209596",78,0,0,0,1,0,3,0,0
 "5 park street, orange walk town","Park Street, 5, Orange Walk Town, Orange Walk, Belize","18.080143,-88.560164",13,0,0,0,0,0,1,0,0
 "47 progress street, orange walk town, orange walk district","Progress Street, 47, Orange Walk Town, Orange Walk, Belize","18.0796457,-88.5630388",2,0,0,0,0,0,2,0,0

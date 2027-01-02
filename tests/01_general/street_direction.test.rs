@@ -1,5 +1,5 @@
 use crate::admin_level::admin_levels_at;
-use crate::common::harness::{encode, get, query_at, world};
+use crate::common::harness::{encode, get, world};
 use crate::common::query::{first, id_of, matches, name_at, point_of};
 use crate::extract::{REGENERATE, count, extracted};
 use crate::general::world;
@@ -7,6 +7,7 @@ use crate::street_merge::{LOWER_WAY, UPPER_WAY, indexed_and_merged, lines_of, re
 use rusqlite::OptionalExtension;
 
 const NORTH: u8 = 0;
+const SOUTH: u8 = 2;
 const TWO_WAY_AVENUE: &str = "avenida conselheiro nebias, boqueirao, santos";
 const NORTHBOUND: &str = "Avenida Conselheiro Nébias (sentido norte)";
 const SOUTHBOUND: &str = "Avenida Conselheiro Nébias (sentido sul)";
@@ -45,25 +46,37 @@ fn streets_answered(w: &world, query: &str) -> Vec<String> {
     .collect()
 }
 
-// 00.00. a stretch driven one way and a stretch driven both ways are two rows of one street
+// 00.00. the two carriageways of an avenue are two rows of one street, each with its direction
 #[test]
 #[ignore]
-fn _00_00_a_street_keeps_one_row_per_direction_under_one_street_id() {
+fn _00_00_the_carriageways_of_an_avenue_are_rows_under_one_street_id() {
+  const SQL_HEADINGS: &str = "
+    SELECT
+      heading
+    FROM admin_levels
+    WHERE name = 'Conselheiro Nébias'
+    AND heading IS NOT NULL
+    AND street_id = (
+      SELECT
+        street_id
+      FROM admin_levels
+      WHERE name = 'Conselheiro Nébias'
+      AND heading = 0
+      LIMIT 1
+    )
+    ORDER BY heading
+  ";
+
   let conn = world().open_sqlite();
-  let (both_ways, one_way) = (
-    direction_of(&conn, LOWER_WAY),
-    direction_of(&conn, UPPER_WAY),
-  );
-  assert!(both_ways.two_way, "{REGENERATE}");
-  assert!(!one_way.two_way, "{REGENERATE}");
-  assert_eq!(both_ways.street_id, Some(way(LOWER_WAY)));
-  assert_eq!(one_way.street_id, Some(way(LOWER_WAY)));
-  assert_eq!(
-    both_ways.heading, None,
-    "no direction to tell on a two way row"
-  );
-  assert_eq!(one_way.heading, Some(NORTH), "{REGENERATE}");
-  assert_eq!(one_way.part, None, "the only row that goes north");
+  let headings: Vec<u8> = conn
+    .prepare(SQL_HEADINGS)
+    .expect("failed to prepare the headings")
+    .query_map([], |r| r.get(0))
+    .expect("failed to query the headings")
+    .map(|r| r.expect("failed to read a heading"))
+    .collect();
+  assert!(headings.contains(&NORTH), "{headings:?}; {REGENERATE}");
+  assert!(headings.contains(&SOUTH), "{headings:?}; {REGENERATE}");
 }
 
 // 00.01. a street that is one row has nothing to be told apart from
@@ -110,7 +123,7 @@ fn _00_02_the_rows_of_a_street_are_never_told_by_the_same_suffix() {
 fn _00_03_a_way_driven_against_its_points_is_kept_reversed() {
   let w = world();
   let s = extracted(w, "street_direction_reversed", "2", &[]);
-  let drawn = lines_of(&w.open_sqlite(), way(UPPER_WAY));
+  let folded = lines_of(&w.open_sqlite(), way(LOWER_WAY));
   let changed = rusqlite::Connection::open(s.dir.join("osm_data.sqlite3"))
     .expect("failed to open the osm data")
     .execute(
@@ -123,10 +136,41 @@ fn _00_03_a_way_driven_against_its_points_is_kept_reversed() {
   admin_levels_at(w, &s.dir, "2,4,8,10,12", &[]);
 
   let conn = s.ledger();
-  let mut reversed = drawn[0].clone();
+  let mut reversed = folded.last().expect("the street has a line").clone();
   reversed.0.reverse();
   assert_eq!(lines_of(&conn, way(UPPER_WAY)), vec![reversed]);
   assert!(!direction_of(&conn, UPPER_WAY).two_way);
+}
+
+// 00.04. a street driven one way that goes on both ways has no carriageway to be told apart from, so
+// it is one row with no direction
+#[test]
+#[ignore]
+fn _00_04_a_one_way_stretch_that_goes_on_both_ways_is_one_row_without_a_direction() {
+  let w = world();
+  let s = resolved(w, "street_direction_one_carriageway");
+  let apart = s.ledger();
+  assert!(direction_of(&apart, LOWER_WAY).two_way, "{REGENERATE}");
+  assert!(!direction_of(&apart, UPPER_WAY).two_way, "{REGENERATE}");
+  drop(apart);
+
+  indexed_and_merged(w, &s.dir);
+
+  let conn = s.ledger();
+  let street = direction_of(&conn, LOWER_WAY);
+  assert_eq!(street.street_id, None);
+  assert_eq!(street.heading, None);
+  assert_eq!(street.part, None);
+  assert_eq!(
+    count(
+      &conn,
+      &format!(
+        "SELECT COUNT(*) FROM admin_levels WHERE id = {}",
+        way(UPPER_WAY)
+      )
+    ),
+    0
+  );
 }
 
 // 01.00. contract: a text answers the street once per direction, each under its own name
@@ -186,19 +230,31 @@ fn _01_03_the_record_of_a_direction_is_its_match() {
   }
 }
 
-// 01.04. the directions of a street share its known numbers: the one that holds the number answers
+// 01.04. a street without a second carriageway answers once, with no direction in its name
+#[test]
+#[ignore]
+fn _01_04_a_street_of_one_carriageway_answers_once_without_a_direction() {
+  assert_eq!(
+    streets_answered(world(), "rua castro alves 35, embare, santos, sao paulo"),
+    ["Rua Castro Alves"],
+    "{REGENERATE}"
+  );
+}
+
+// 01.05. the directions of a street share its known numbers: the one that holds the number answers
 // first, and the other one answers beside it
 #[test]
 #[ignore]
-fn _01_04_the_direction_that_holds_the_number_answers_first() {
-  let w = world();
-  let s = resolved(w, "street_direction_numbers");
-  indexed_and_merged(w, &s.dir);
-  let result = query_at(w, &s.dir, "rua castro alves 35, embare, santos, sao paulo");
+fn _01_05_the_direction_that_holds_the_number_answers_first() {
+  let result = world().run(&["avenida washington luiz 565, boqueirao, santos"]);
   let top = first(&result);
   assert_eq!(
     name_at(top, 12).as_deref(),
-    Some("Rua Castro Alves (sentido norte)")
+    Some("Avenida Washington Luiz (sentido norte)")
   );
   assert_eq!(top["house_number"]["kind"], "from_osm_data", "{REGENERATE}");
+  assert_eq!(
+    name_at(&matches(&result)[1], 12).as_deref(),
+    Some("Avenida Washington Luiz (sentido sul)")
+  );
 }

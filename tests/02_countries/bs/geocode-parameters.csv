@@ -2,7 +2,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Marlborough Street, Nassau, Bahamas","Marlborough Street, New Providence, The Bahamas","25.0776035,-77.3463791",3,0,0,0,0,0,3,0,0
 "Madeira St, Palmdale, Nassau, Bahamas","Madeira Street, New Providence, The Bahamas","25.0657019,-77.3270834",19,0,0,0,0,0,2,0,0
 "Russell Road, Oakes Field, Nassau, Bahamas","Russel Road, New Providence, The Bahamas","25.0625295,-77.3557586",7,0,0,0,0,0,2,0,0
-"Bahamas Games Blvd, Nassau, Bahamas","Bahamas Games Boulevard (eastbound), New Providence, The Bahamas","25.0543008,-77.3602027",25,0,0,0,0,0,23,0,0
+"Bahamas Games Blvd, Nassau, Bahamas","Bahamas Games Boulevard (northbound), New Providence, The Bahamas","25.0543008,-77.3602027",25,0,0,0,0,0,23,0,0
 "42 Queen St, Nassau, Bahamas","Queen Street, 42, New Providence, The Bahamas","25.0773091,-77.3468078",4,0,0,0,0,0,2,0,0
 "West Hill Street, Nassau, N.P., Bahamas","West Hill Street, New Providence, The Bahamas","25.0755678,-77.3473607",9,0,0,0,0,0,4,0,0
 "Shirley St, Nassau, Bahamas","Shirley Street, New Providence, The Bahamas","25.0764769,-77.3405225",165,0,0,0,0,0,3,0,0
@@ -12,7 +12,7 @@ input_query,expected_first_friendly_name,expected_first_coordinates,quality_fact
 "Bay St, Nassau, Bahamas","Bay Street, New Providence, The Bahamas","25.0782758,-77.343405",172,0,0,0,0,0,2,0,0
 "Market St., Nassau, Bahamas","Market Street, New Providence, The Bahamas","25.0765303,-77.3435147",78,0,0,0,0,0,1,0,0
 "191 Shirley Street, Nassau, Bahamas","Shirley Street, 191, New Providence, The Bahamas","25.0749699,-77.3313808",202,0,0,0,0,0,1,0,0
-"11 West St, Nassau, Bahamas","West Street (northbound), 11, New Providence, The Bahamas","25.0771103,-77.3474045",7,0,0,0,0,0,1,0,0
+"11 West St, Nassau, Bahamas","West Street, 11, New Providence, The Bahamas","25.0771103,-77.3474045",7,0,0,0,0,0,1,0,0
 "308 E Bay St, Nassau, Bahamas","East Bay Street, 308, New Providence, The Bahamas","25.0739615,-77.3152898",200,0,0,0,0,0,3,0,0
 "101 East Hill Street, Nassau, Bahamas","East Hill Street, 101, New Providence, The Bahamas","25.0751723,-77.3427552",21,0,0,0,0,0,3,0,0
 "20 Village Rd, Nassau, Bahamas","Village Road (part 2), 20, New Providence, The Bahamas","25.0673496,-77.3098802",39,0,0,0,0,0,3,0,0
